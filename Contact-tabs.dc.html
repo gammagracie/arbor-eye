@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
 <script src="footer-peek.js?v=3"></script>
-<link rel="stylesheet" href="nav-index.css?v=12">
+<link rel="stylesheet" href="nav-index.css?v=13">
 </head>
 <body>
 <x-dc>
@@ -59,6 +59,8 @@ html { scrollbar-gutter: stable; }
 /* contact form: the field being typed in gets a very light grey ground */
 .contact-form input:focus, .contact-form textarea:focus { background: #EAEAEA !important; }
 .contact-form input, .contact-form textarea { transition: background 0.2s ease; }
+/* (since 2026-11-28, Grace) 25px inside the fields at each side, so the text sits off their edges */
+.contact-form input:not([type=checkbox]), .contact-form textarea { padding-left: 25px !important; padding-right: 25px !important; }
 /* (since 2026-10-21) desktop: the photograph (or the open section) and the row under it centred top to bottom between the header
    and the footer, at least 32px from each */
 @media (min-width: 1100px) { .ct-main { display: flex; flex-direction: column; } }
@@ -121,6 +123,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
    (the photograph's 10px top trim kept; its clip opened at the sides and foot so the shadow shows) */
 .ct-photo { box-shadow: 6px 7px 16px -5px rgba(20,20,20,0.34); clip-path: inset(10px -80px -80px -80px) !important; }
 .ct-ship-img { box-shadow: 6px 7px 16px -5px rgba(20,20,20,0.34); position: relative; }
+/* (since 2026-11-28, Grace) the Get in touch box has the Shipping sculpture's drop shadow */
+.ct-touch { box-shadow: 6px 7px 16px -5px rgba(20,20,20,0.34); }
 /* (since 2026-11-24, Grace) desktop Shipping: the sculpture photo reaches 25px further left, into the text column's right margin (the text
    is unchanged); the hello@ address in the text bold */
 .ct-ship-img { margin-left: -25px; width: calc(100% + 25px) !important; }
@@ -137,8 +141,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <nav style="display: flex; gap: 40px; font-size: calc(13px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase">
           <a href="gallery.html" data-t="Gallery">Gallery</a>
           <a href="About.dc.html" data-t="About">About</a>
-          <a class="nav-index" href="works-index.html" data-t="Index">Index</a>
           <a href="#" onClick="{{ goPhoto }}" style="font-weight: 700; color: #141414" data-t="Contact">Contact</a>
+          <a class="nav-index" href="works-index.html" data-t="Index">Index</a>
         </nav>
       </sc-if>
       <div style="display: flex; gap: 20px; align-items: {{ headerAlign }}">
@@ -277,7 +281,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
       </sc-if>
 
       <sc-if value="{{ deskContact }}" hint-placeholder-val="{{ false }}">
-      <div class="ct-box" style="min-height: var(--ct-h); margin-bottom: 28px; box-sizing: border-box; background: #F4F2EC; padding: 5% 6%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 8%; align-content: center; align-items: center" data-screen-label="Contact — Get in touch">
+      <div class="ct-box ct-touch" style="min-height: var(--ct-h); margin-bottom: 28px; box-sizing: border-box; background: #F4F2EC; padding: 5% 6%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 8%; align-content: center; align-items: center" data-screen-label="Contact — Get in touch">
         <div>
           <h2 class="ct-head">Get in touch</h2>
           <p style="margin: 0; font-size: calc(17px * var(--fs)); line-height: 1.7; color: #2A2A28; max-width: 34ch">Questions about a piece, a print, or a commission? Send a note and I will reply as soon as I can.</p>

@@ -7,7 +7,7 @@
     minus: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14" stroke="currentColor"></path></svg>',
     plus: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor"></path></svg>',
     close: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m1 1 14 14M1 15 15 1" stroke="currentColor"></path></svg>' };
-  let box, bar, scale, dotsEl, xEl, useDots = false, startAt = 2, noScale = false, range, val, items = [], i = 0, level = 2, ratio = 1, back = null, pan = null, gBase = 1, mt = 0;
+  let box, bar, scale, dotsEl, xEl, useDots = false, startAt = 1, noScale = false, range, val, items = [], i = 0, level = 1, ratio = 1, back = null, pan = null, gBase = 1, mt = 0;
   const btn = (cls, label, ic) => '<button class="zv-btn ' + cls + '" aria-label="' + label + '"><span class="zv-ic">' + ic + '</span></button>';
   function build() {
     box = document.createElement('div'); box.className = 'zv'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
@@ -76,7 +76,7 @@
   }
   function step(d) { i = (i + d + items.length) % items.length; show(); }
   function close() { box.hidden = bar.hidden = scale.hidden = dotsEl.hidden = xEl.hidden = true; box.textContent = ''; document.body.style.overflow = ''; still(); if (back && back.focus) back.focus(); }
-  window.ZoomView = { open(list, k, opts) { if (!box) build(); items = list; i = k || 0; useDots = !!(opts && opts.dots) && list.length > 1; startAt = (opts && opts.start) || 2; noScale = !!(opts && opts.noScale); dotsEl.classList.toggle('zv-plain', !!(opts && opts.plainDots));   // (noScale: no slider; plainDots: Process's dots without the glass pill)   // (start: the level it opens at, 2x unless asked) back = document.activeElement;
+  window.ZoomView = { open(list, k, opts) { if (!box) build(); items = list; i = k || 0; useDots = !!(opts && opts.dots) && list.length > 1; startAt = (opts && opts.start) || 1;   /* (since 2026-11-28, Grace) opens at its smallest, 1x (was 2x) */ noScale = !!(opts && opts.noScale); dotsEl.classList.toggle('zv-plain', !!(opts && opts.plainDots));   // (noScale: no slider; plainDots: Process's dots without the glass pill)   // (start: the level it opens at, 2x unless asked) back = document.activeElement;
     box.hidden = false; bar.hidden = useDots; dotsEl.hidden = xEl.hidden = !useDots; scale.classList.toggle('zv-low', useDots); document.body.style.overflow = 'hidden'; show();
     (useDots ? xEl : bar).querySelector('.xl').focus({ preventScroll: true }); } };
 })();

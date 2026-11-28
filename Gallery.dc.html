@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
 <script src="footer-peek.js?v=3"></script>
-<link rel="stylesheet" href="nav-index.css?v=12">
+<link rel="stylesheet" href="nav-index.css?v=13">
 <style>/* (since 2026-11-19, Grace) "Go back to gallery": its clickable area 5px larger on every side (the link itself, and its underline, unmoved) */
 .back-link { position: relative; } .back-link::before { content: ''; position: absolute; inset: -5px; }</style>
 </head>
@@ -164,8 +164,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <nav style="display: flex; gap: 40px; font-size: calc(13px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase">
           <a href="gallery.html" data-t="Gallery">Gallery</a>
           <a href="About.dc.html" data-t="About">About</a>
-          <a class="nav-index" href="works-index.html" data-t="Index">Index</a>
           <a href="Contact-tabs.dc.html" data-t="Contact">Contact</a>
+          <a class="nav-index" href="works-index.html" data-t="Index">Index</a>
         </nav>
       </sc-if>
       <div style="display: flex; gap: 20px; align-items: {{ headerAlign }}">
@@ -535,12 +535,12 @@ class Component extends DCLogic {
     size: vertical ? '6\u2033 x 4\u2033' : '4\u2033 x 6\u2033',   // (since 2026-10-22) every original: 4" x 6" for horizontals, 6" x 4" for verticals
     desc: tag || (DETAILS[t] || {}).desc || ''
   }));
-  // (since 2026-11-23, Grace) the zoom view opens already magnified (2x), centred on the work; the scale on the right, the wheel or a
+  // (since 2026-11-28, Grace) the zoom view opens at its smallest (1x; it was 2x from 2026-11-23), centred on the work; the scale on the right, the wheel or a
   // pinch change it (1x to 5x) and a drag moves the work; clicks on the work do nothing (the double-click steps are gone)
   setZoom(open) {
     cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null;
     document.body.style.overflow = open ? 'hidden' : '';
-    this.setState({ zoom: open, zoomLevel: open ? 2 : 1, zoomVid: false }, () => { if (open) this.zoomCentre(); });
+    this.setState({ zoom: open, zoomLevel: 1, zoomVid: false }, () => { if (open) this.zoomCentre(); });
   }
   zoomCentre() {
     let n = 0; const go = () => { const box = document.querySelector('.zoombox'), img = box && box.querySelector('img');
@@ -979,7 +979,7 @@ class Component extends DCLogic {
       detailDblClick: () => { if (!this.state.mobile) this.setZoom(true); },   // (since 2026-11-06) a single click on the work opens the magnified view, as the magnify icon does (it took a double click)
       detailCursor: m ? 'default' : 'zoom-in',
       zoomLabel: 'Enlarge artwork',
-      // magnified view: white lightbox with the framing dots; opens at 2x; the scale on the right, the wheel or a pinch zoom it (1x-5x)
+      // magnified view: white lightbox with the framing dots; opens at 1x; the scale on the right, the wheel or a pinch zoom it (1x-5x)
       zoomOpen: this.state.zoom,
       closeZoom: () => this.setZoom(false),
       zoomHint: vid && this.state.zoomVid ? 'esc to close' : 'scroll, pinch or use the scale to zoom \u00b7 drag to move \u00b7 esc to close',
@@ -1034,7 +1034,7 @@ class Component extends DCLogic {
 }
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=5">
-<script src="zoom-view.js?v=5"></script>
+<script src="zoom-view.js?v=6"></script>
 <script src="body-fit.js?v=9" data-nav="home"></script>
 <script>
 // (since 2026-11-17, Grace) side by side (desktop): the magnify icon sits right of the work, its ink left-aligned with the text above it
