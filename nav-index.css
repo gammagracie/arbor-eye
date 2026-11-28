@@ -30,9 +30,9 @@ header nav { align-items: baseline; }
 header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20, 20, 20, 0.35); }
 /* (since 2026-11-25, Grace, trial) INDEX22 after INDEX in the header nav (works-index22.html); phones leave it out, as they do INDEX */
 @media (max-width: 767px) { header a.nav-index22 { display: none !important; } }
-/* (since 2026-11-28, Grace, global) the nav reads GALLERY · ABOUT · CONTACT · INDEX: INDEX ends the line-up, 25px further from CONTACT
-   than the link gap, 2px smaller than the other links, and lowered so the foot of its letters sits on the foot of the header icons
+/* (since 2026-11-28, Grace, global) the nav reads GALLERY · ABOUT · CONTACT · INDEX: INDEX ends the line-up at the usual link gap
+   (from 2026-11-28 for a few hours 25px further; saved as tag nav-index-25px-2026-11-28), 2px smaller than the other links, and lowered so the foot of its letters sits on the foot of the header icons
    (the 19px icons are centred on the capitals' middle, 0.339 x 13px x --fs above the baseline, so their foot is 9.5px below that) */
 @media (min-width: 768px) {
-  header a.nav-index { margin-left: 25px; font-size: calc(1em - 2px); transform: translateY(calc(7.5px - (0.339 * 13px + 2px) * var(--fs, 1))); }
+  header a.nav-index { font-size: calc(1em - 2px); transform: translateY(calc(7.5px - (0.339 * 13px + 2px) * var(--fs, 1))); }
 }
