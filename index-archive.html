@@ -136,6 +136,9 @@ html:not(.touch) .art:hover { transform: scale(1.075); z-index: 2; box-shadow: 0
 .edge-fade.t, .edge-fade.b { left: 0; right: 0; height: 90px; }
 .edge-fade.t { top: var(--fade-top, 0px); background: linear-gradient(#FDFDFB, rgba(253, 253, 251, 0)); }
 .edge-fade.b { bottom: 0; background: linear-gradient(rgba(253, 253, 251, 0), #FDFDFB); }
+/* (since 2026-11-29, Grace) longer, eased fades with 24px solid at the stage's edge, as on gallery.html, so no hard line shows */
+.edge-fade.t { height: 174px; background: linear-gradient(#FDFDFB 24px, rgba(253,253,251,0.82) 54px, rgba(253,253,251,0.5) 84px, rgba(253,253,251,0.2) 114px, rgba(253,253,251,0.05) 144px, rgba(253,253,251,0) 174px); }
+.edge-fade.b { height: 174px; background: linear-gradient(rgba(253,253,251,0), rgba(253,253,251,0.05) 30px, rgba(253,253,251,0.2) 60px, rgba(253,253,251,0.5) 90px, rgba(253,253,251,0.82) 120px, #FDFDFB 150px); }
 .edge-fade.l, .edge-fade.r { top: 0; bottom: 0; width: 90px; }
 .edge-fade.l { left: 0; background: linear-gradient(to right, #FDFDFB, rgba(253, 253, 251, 0)); }
 .edge-fade.r { right: 0; background: linear-gradient(to left, #FDFDFB, rgba(253, 253, 251, 0)); }
@@ -207,7 +210,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 :where(button[aria-label^="Previous"], a[aria-label^="Previous"], button[aria-label^="Next"], a[aria-label^="Next"])::before { content: ""; position: absolute; inset: -5px; }
 </style>
 <script src="alt-text.js?v=7"></script>
-<script src="search-data.js?v=4" defer></script>
+<script src="search-data.js?v=5" defer></script>
 <script src="search.js?v=9" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=3">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
@@ -353,12 +356,12 @@ const WORKS = [
   {"f": "ascent_no-1.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 1", "r": 0.667, "g": ""},
   {"f": "ascent_no-2.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 2", "r": 0.667, "g": ""},
   {"f": "ascent_no-3.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 3", "r": 0.667, "g": ""},
-  {"f": "ascent_no-4.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 4", "r": 0.667, "g": ""},
-  {"f": "ascent_no-5.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 5", "r": 0.667, "g": ""},
-  {"f": "ascent_no-6.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 6", "r": 0.667, "g": ""},
-  {"f": "ascent_no-7.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 7", "r": 0.667, "g": ""},
-  {"f": "ascent_no-8.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 8", "r": 0.667, "g": ""},
-  {"f": "ascent_no-9.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 9", "r": 0.667, "g": ""},
+  {"f": "ascent_no-4.jpg", "s": "Ascent", "y": 2025, "t": "The Architecture of Chance", "r": 0.667, "g": "Finding order within the unexpected, not by eliminating uncertainty, but by discovering the possibilities within it."},
+  {"f": "ascent_no-5.jpg", "s": "Ascent", "y": 2025, "t": "Beautiful Discord", "r": 0.667, "g": "Contrasting colors and expressive gestures find cohesion and balance in a framework of geometry."},
+  {"f": "ascent_no-6.jpg", "s": "Ascent", "y": 2025, "t": "Latitude", "r": 0.667, "g": "The intersection of natural formations and imagined boundaries—a reminder that the world does not always conform to the lines we draw upon it."},
+  {"f": "ascent_no-7.jpg", "s": "Ascent", "y": 2025, "t": "Tributaries", "r": 0.667, "g": "Distinct paths converge, blurring the lines between the individual and the collective."},
+  {"f": "ascent_no-8.jpg", "s": "Ascent", "y": 2025, "t": "Nascent", "r": 0.667, "g": "The beginning of something soon to be defined, suspended between possibility and form."},
+  {"f": "ascent_no-9.jpg", "s": "Ascent", "y": 2025, "t": "Ephemeral", "r": 0.667, "g": "The space between experiencing something and remembering it."},
   {"f": "tonal_canopy.jpg", "s": "Tonal", "y": 2024, "t": "Canopy", "r": 1.5, "g": "Life surrounds us."}
 ].filter(w => w.s !== 'Outliers');   // (since 2026-10-24) the Outliers are hidden from the site for now (their files stay in assets/)
 
@@ -984,7 +987,9 @@ if (askedSeries && SERIES_OPTS.some(o => o[0] === askedSeries && o[0] !== 'All')
   const h = location.hash; fSeries = askedSeries; menuRenders.forEach(r => r()); applyFilter(); history.replaceState(null, '', location.pathname + location.search + h);   // (the work named after # is still the one opened)
   // (since 2026-10-23) arriving this way (the Index, a detail page's series link), the Series menu opens, the series chosen in it;
   // a click anywhere else closes it as usual
-  const sm = $('fmSeries'); sm.classList.add('open'); sm.querySelector('.fm-btn').setAttribute('aria-expanded', 'true');
+  // (since 2026-11-29, Grace) but not from a work chosen on the Index (the address names the work after #): the menu stays shut,
+  // still showing the series' name
+  if (!h) { const sm = $('fmSeries'); sm.classList.add('open'); sm.querySelector('.fm-btn').setAttribute('aria-expanded', 'true'); }
 }
 // (since 2026-11-19) a reload keeps the series (the menu stays shut) and ?year=<year> opens with that year chosen
 if (askedSeries && reloaded && SERIES_OPTS.some(o => o[0] === askedSeries && o[0] !== 'All')) { fSeries = askedSeries; menuRenders.forEach(r => r()); applyFilter(); }

@@ -458,49 +458,49 @@ window.SEARCH_DATA = {
 "v": true
 },
 {
-"t": "Ascent No. 4",
+"t": "The Architecture of Chance",
 "s": "Ascent",
-"d": "",
+"d": "Finding order within the unexpected, not by eliminating uncertainty, but by discovering the possibilities within it.",
 "m": "",
 "f": "ascent_no-4.jpg",
 "v": true
 },
 {
-"t": "Ascent No. 5",
+"t": "Beautiful Discord",
 "s": "Ascent",
-"d": "",
+"d": "Contrasting colors and expressive gestures find cohesion and balance in a framework of geometry.",
 "m": "",
 "f": "ascent_no-5.jpg",
 "v": true
 },
 {
-"t": "Ascent No. 6",
+"t": "Latitude",
 "s": "Ascent",
-"d": "",
+"d": "The intersection of natural formations and imagined boundaries—a reminder that the world does not always conform to the lines we draw upon it.",
 "m": "",
 "f": "ascent_no-6.jpg",
 "v": true
 },
 {
-"t": "Ascent No. 7",
+"t": "Tributaries",
 "s": "Ascent",
-"d": "",
+"d": "Distinct paths converge, blurring the lines between the individual and the collective.",
 "m": "",
 "f": "ascent_no-7.jpg",
 "v": true
 },
 {
-"t": "Ascent No. 8",
+"t": "Nascent",
 "s": "Ascent",
-"d": "",
+"d": "The beginning of something soon to be defined, suspended between possibility and form.",
 "m": "",
 "f": "ascent_no-8.jpg",
 "v": true
 },
 {
-"t": "Ascent No. 9",
+"t": "Ephemeral",
 "s": "Ascent",
-"d": "",
+"d": "The space between experiencing something and remembering it.",
 "m": "",
 "f": "ascent_no-9.jpg",
 "v": true
