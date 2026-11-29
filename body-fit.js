@@ -18,7 +18,9 @@
     const foot = document.querySelector('footer > div');
     if (!bar || !logo || !c) return;
     if (!matchMedia('(min-width: 1024px)').matches) {
-      bar.style.paddingLeft = bar.style.paddingRight = ''; if (foot) foot.style.paddingLeft = foot.style.paddingRight = ''; shift = 0; return; }
+      // (since 2026-11-28, Grace) below 1024px the header and footer on the usual side margin (--side-pad, as on the homepage); clearing
+      // them took the templated pages' own margin away too, so About, Contact and the artwork page had their header against the window's edges
+      bar.style.paddingLeft = bar.style.paddingRight = 'var(--side-pad)'; if (foot) foot.style.paddingLeft = foot.style.paddingRight = 'var(--side-pad)'; shift = 0; return; }
     // (since 2026-11-09, Grace) the homepage is H77: the header and footer on its lines, the logo's left edge and the bag icon's
     // right edge (the footer's copy too) on the edges of its painting: --h77-pad, the same sum as index.html's stylesheet
     bar.style.paddingLeft = bar.style.paddingRight = '';

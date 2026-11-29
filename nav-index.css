@@ -36,3 +36,27 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
 @media (min-width: 768px) {
   header a.nav-index { font-size: calc(1em - 2px); transform: translateY(calc(7.5px - (0.339 * 13px + 2px) * var(--fs, 1))); }
 }
+/* (since 2026-11-28, Grace: "all top nav items should always be in the same exact position") (1) the header row aligned on the
+   baseline from the very first frame: on the pages drawn by script (About, Contact, the artwork page) its align-items is a
+   placeholder until the script runs, so the nav and icons showed 10px high for a frame or two, then dropped; the page's own
+   value replaces this as soon as it is set, and it is the same. (2) 1024-1439px wide: the homepage's header on the same 80% side
+   margins as every other page (--nav-hp above); the homepage's painting keeps its own margins. */
+@media (min-width: 768px) { header > div { align-items: baseline; } }
+@media (min-width: 1024px) and (max-width: 1439px) { html header > div { padding-left: var(--nav-hp) !important; padding-right: var(--nav-hp) !important; } }
+/* (since 2026-11-28, Grace) PHONES (under 768px), every page:
+   - the logo 7px lower;
+   - the hamburger 25% larger, its middle bar on the middle bar of the E in EYE (39.31px down the 58.88px logo image, the image
+     6.52px from the top, plus the 7px: 52.82px from the top). The static pages' .burger has its middle bar at 40.75px, the
+     templated pages' at 36.00px, so each moves its own distance; both grow about that bar;
+   - the open menu on 80% white instead of solid;
+   - the footer without the copyright line, and the address instagram.com/arbor.eye/ (the same link) in place of the Instagram icon */
+@media (max-width: 767px) {
+  header a[aria-label="Arbor & Eye"] { translate: 0 7px; }
+  header button.burger { scale: 1.25; translate: 0 12.07px; }
+  header button[aria-label="Menu"]:not(.burger) { scale: 1.25; translate: 0 16.82px; }
+  .menu, nav[data-screen-label="Mobile menu"] { background: rgba(255, 255, 255, 0.8) !important; }
+  footer > div > p:first-child { display: none !important; }
+  footer > div > :last-child { margin-left: auto; }   /* the Instagram address stays on the right where the icon was */
+  footer a[aria-label="Instagram"] img { display: none !important; }
+  footer a[aria-label="Instagram"]::after { content: "instagram.com/arbor.eye/"; font-size: 12px; letter-spacing: 0.06em; color: inherit; white-space: nowrap; }
+}
