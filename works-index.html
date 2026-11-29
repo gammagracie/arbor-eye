@@ -171,7 +171,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 /* (since 2026-11-29, Grace: "same as Gallery") All series and Horizontal: no genie any more; only the hovered work grows, 107.5% from its
    centre over 0.9s on the Gallery's gentle ease, both ways, as one series and Vertical already did */
 .idx:not(.m-s):not(.m-v) .idx-item { transform-origin: center center; }
-.idx:not(.m-s):not(.m-v) .idx-item.hot { transform: scale(1.075); }
+.idx:not(.m-s):not(.m-v) .idx-item.hot { transform: scale(1.15); }   /* (since 2026-11-29 later, Grace) 115%, twice the growth (107.5% earlier that day); HOV_ALL in the script */
 .idx-item img { display: block; height: 100%; width: auto; }
 /* (since 2026-11-23, Grace) every work a subtle, feathered drop shadow at rest, soft and a little down and to the right (a hovered work keeps its deeper one) */
 .idx-item { box-shadow: 3px 5px 14px -4px rgba(20,20,20,0.24); }
@@ -434,7 +434,8 @@ function capMid() {
   const m = capCtx.measureText('H'), content = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
   return (title.offsetHeight - content) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2;
 }
-const TGAP = 25, HOV_S = 1.3;   // HOV_S: a work's hover size in one series (since 2026-10-30; Vertical's is 1.075). TGAP: a hover title's gap under its work, in the spread-out layouts (4px, then 7px more since 2026-10-29)
+const TGAP = 25, HOV_S = 1.3, HOV_ALL = 1.15;   // HOV_ALL: the hovered work's size in all series and Horizontal (the CSS's .hot scale)
+// HOV_S: a work's hover size in one series (since 2026-10-30; Vertical's is 1.075). TGAP: a hover title's gap under its work, in the spread-out layouts (4px, then 7px more since 2026-10-29)
 function placeTitle(row) {
   const box = idx.getBoundingClientRect(), pad = parseFloat(getComputedStyle(idx).paddingRight);
   let x, y;
@@ -446,14 +447,14 @@ function placeTitle(row) {
     const line = items.filter(a => a.offsetTop === hot.offsetTop), last = line[line.length - 1], h = last.offsetHeight;
     // (since 2026-11-25 night, Grace) a series' second line (Ascent): the title holds one height for every work on it, the height it has
     // when the third-from-last work is hovered (the line's last thumbnail then swells about 12.5%)
-    const sc = last === hot ? 1.075 : 1;   // (since 2026-11-29) only the hovered work grows (107.5%, from its centre)
+    const sc = last === hot ? HOV_ALL : 1;   // (since 2026-11-29) only the hovered work grows (115%, from its centre)
     const mid = true;
     y = (mid ? last.offsetTop + h / 2 : last.offsetTop + h - h * sc / 2) - capMid();   // its capitals centred on the work
     x = Math.min(last.offsetLeft + last.offsetWidth / 2 + (last._dx || 0) + last.offsetWidth * sc / 2 + 24 + 15, box.width - pad - title.offsetWidth);   // never past the bag icon's line   // (since 2026-11-25, Grace) 39px past the line's last thumbnail (was 24)
   } else {   // under the hovered work, centred on it (following it where the genie nudges it)
     const it = title._for; if (!it) return;   // (the work it names: it never slides on to the next one, see below)
     x = Math.max(pad, Math.min(it.offsetLeft + it.offsetWidth / 2 + (it._dx || 0) - title.offsetWidth / 2, box.width - pad - title.offsetWidth));
-    y = mode === 'h' ? it.offsetTop + it.offsetHeight * (1 + 0.075 / 2) + 8   // Horizontal (since 2026-10-30): 8px under the work's swell, which grows out on all four sides
+    y = mode === 'h' ? it.offsetTop + it.offsetHeight * (1 + (HOV_ALL - 1) / 2) + 8   // Horizontal (since 2026-10-30): 8px under the work's swell, which grows out on all four sides
       : it.offsetTop + it.offsetHeight * (mode === 's' && it.classList.contains('lastrow') ? 1 : 1 + ((parseFloat(getComputedStyle(it).getPropertyValue('--hz')) || 1.075) - 1) / 2) + TGAP - 8;   // (under its hover size, centre-out: its genie swell in one series, 107.5% in Vertical; a series' last row grows upward; 8px higher since 2026-11-02)
   }
   const jump = !title.classList.contains('show');   // a title coming into view is put in place at once, only then follows the swell
