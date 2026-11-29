@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <script src="./support.js"></script>
 <script src="alt-text.js?v=7" data-auto></script>
-<script src="search-data.js?v=2" defer></script>
+<script src="search-data.js?v=3" defer></script>
 <script src="search.js?v=9" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=3">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="nav-match.css?v=4">
@@ -444,7 +444,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <p>The small scale of the work creates a slower and more intimate process, where subtle changes in tone, texture, and balance become increasingly important over time.</p></div>
           </div>
           <div class="ab-proc-media" style="position: relative; width: min(calc((var(--ab-h) - 28px) * 4 / 3), calc(var(--ab-w) - var(--ab-gap) - var(--proc-text)))">
-            <div class="proc-slider" onClick="{{ openLb }}" onTouchStart="{{ procDeskTouchStart }}" onTouchEnd="{{ procDeskTouchEnd }}" style="overflow: hidden; clip-path: inset(0 1px); touch-action: pan-y">
+            <div class="proc-slider" onClick="{{ openLb }}" onTouchStart="{{ procDeskTouchStart }}" onTouchEnd="{{ procDeskTouchEnd }}" style="overflow: hidden; touch-action: pan-y">
               <div style="display: grid">   <!-- (since 2026-11-28, Grace) the slides fade one into the next, 7 seconds each, instead of sliding -->
                 <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD0 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide0 }}">
                   <img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" style="display: block; width: 100%; height: 100%; object-fit: cover">
@@ -460,7 +460,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
                 </div>
               </div>
             </div>
-            <!-- (the 1px clip at each side hides the hairline of the neighbouring slide the fractional track width lets through) -->
+            <!-- (since 2026-11-29, Grace) no 1px clip at the sides any more: it showed as a thin white line between the picture and its shadow; the slides fade in place, so there is no neighbouring slide to hide -->
             <!-- the dots hang under the photo, so the copy stays centred on the photo itself -->
             <!-- (since 2026-11-23 evening, Grace) static round dots again, 12px apart: the current one filled light gray, the others a ring with a 2px gray edge. Each a 24px target (a 6px clear border round what it draws). 2026-11-22 to 11-23: animated pill dots -->
             <div style="position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: center; gap: 0; padding-top: 14px">

@@ -167,7 +167,11 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
    name in the first row, and Canyons and Verdance either side of them) all series: swell from their centres
    rather than up from their bases, so they stay clear of the name */
 .idx:not(.m-s):not(.m-v):not(.m-h) .idx-item.mid { transform-origin: center center; }
-.idx-item.hot { z-index: 3; box-shadow: 0 6px 18px rgba(20,20,20,0.374); }   /* (since 2026-11-02) 170% of the earlier 0.22 */
+.idx-item.hot { z-index: 3; box-shadow: 3px 5px 14px -4px rgba(20,20,20,0.41); }   /* (since 2026-11-29, Grace: as the Gallery's works) the hovered work's shadow the same shape as at rest, 1.7 times as dark (0 6px 18px, 37% before) */
+/* (since 2026-11-29, Grace: "same as Gallery") All series and Horizontal: no genie any more; only the hovered work grows, 107.5% from its
+   centre over 0.9s on the Gallery's gentle ease, both ways, as one series and Vertical already did */
+.idx:not(.m-s):not(.m-v) .idx-item { transform-origin: center center; }
+.idx:not(.m-s):not(.m-v) .idx-item.hot { transform: scale(1.075); }
 .idx-item img { display: block; height: 100%; width: auto; }
 /* (since 2026-11-23, Grace) every work a subtle, feathered drop shadow at rest, soft and a little down and to the right (a hovered work keeps its deeper one) */
 .idx-item { box-shadow: 3px 5px 14px -4px rgba(20,20,20,0.24); }
@@ -250,7 +254,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 @keyframes tp-close { 49% { transform: translateY(-34px); } 50% { transform: translateY(34px); } }
 </style>
 <script src="alt-text.js?v=7"></script>
-<script src="search-data.js?v=2" defer></script>
+<script src="search-data.js?v=3" defer></script>
 <script src="search.js?v=9" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=3">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
@@ -363,6 +367,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
       <a class="idx-item v" data-y="2025" href="index-archive.html?view=1&amp;series=Structure#structure_crossings.jpg"><img src="assets/thumbs-m70/structure_crossings.jpg" style="aspect-ratio: 2 / 3" alt="Crossings" data-alt-title="Crossings" data-alt-size="s"></a>
       <a class="idx-item v" data-y="2025" href="index-archive.html?view=1&amp;series=Structure#structure_within.jpg"><img src="assets/thumbs-m70/structure_within.jpg" style="aspect-ratio: 2 / 3" alt="Within" data-alt-title="Within" data-alt-size="s"></a>
       <a class="idx-item v" data-y="2025" href="index-archive.html?view=1&amp;series=Structure#structure_cubicle.jpg"><img src="assets/thumbs-m70/structure_cubicle.jpg" style="aspect-ratio: 2 / 3" alt="Cubicle" data-alt-title="Cubicle" data-alt-size="s"></a>
+      <a class="idx-item v" data-y="2025" href="index-archive.html?view=1&amp;series=Structure#structure_still-point.jpg"><img src="assets/thumbs-m70/structure_still-point.jpg" style="aspect-ratio: 2 / 3" alt="Still Point" data-alt-title="Still Point" data-alt-size="s"></a>
+      <a class="idx-item v" data-y="2025" href="index-archive.html?view=1&amp;series=Structure#structure_the-geometry-of-time.jpg"><img src="assets/thumbs-m70/structure_the-geometry-of-time.jpg" style="aspect-ratio: 2 / 3" alt="The Geometry of Time" data-alt-title="The Geometry of Time" data-alt-size="s"></a>
     </section>
     <section class="idx-row" data-s="The Turning" aria-label="Series 7, The Turning">
       <a class="idx-item" data-y="2024" href="index-archive.html?view=1&amp;series=The%20Turning#the-turning_revelation.jpg"><img src="assets/thumbs-m70/the-turning_revelation.jpg" style="aspect-ratio: 3 / 2" alt="Revelation" data-alt-title="Revelation" data-alt-size="s"></a>
@@ -439,14 +445,14 @@ function placeTitle(row) {
     const line = items.filter(a => a.offsetTop === hot.offsetTop), last = line[line.length - 1], h = last.offsetHeight;
     // (since 2026-11-25 night, Grace) a series' second line (Ascent): the title holds one height for every work on it, the height it has
     // when the third-from-last work is hovered (the line's last thumbnail then swells about 12.5%)
-    const sc = hot.offsetTop !== items[0].offsetTop ? 1 + PEAK * Math.exp(-Math.pow(2 / 1.7, 2)) : (last._sc || 1);
-    const mid = Math.abs(parseFloat(getComputedStyle(last).transformOrigin.split(' ')[1]) - h) > 2;   // (centre-out in the top row, base-up elsewhere)
+    const sc = last === hot ? 1.075 : 1;   // (since 2026-11-29) only the hovered work grows (107.5%, from its centre)
+    const mid = true;
     y = (mid ? last.offsetTop + h / 2 : last.offsetTop + h - h * sc / 2) - capMid();   // its capitals centred on the work
     x = Math.min(last.offsetLeft + last.offsetWidth / 2 + (last._dx || 0) + last.offsetWidth * sc / 2 + 24 + 15, box.width - pad - title.offsetWidth);   // never past the bag icon's line   // (since 2026-11-25, Grace) 39px past the line's last thumbnail (was 24)
   } else {   // under the hovered work, centred on it (following it where the genie nudges it)
     const it = title._for; if (!it) return;   // (the work it names: it never slides on to the next one, see below)
     x = Math.max(pad, Math.min(it.offsetLeft + it.offsetWidth / 2 + (it._dx || 0) - title.offsetWidth / 2, box.width - pad - title.offsetWidth));
-    y = mode === 'h' ? it.offsetTop + it.offsetHeight * (1 + ((it._sc || 1) - 1) / 2) + 8   // Horizontal (since 2026-10-30): 8px under the work's swell, which grows out on all four sides
+    y = mode === 'h' ? it.offsetTop + it.offsetHeight * (1 + 0.075 / 2) + 8   // Horizontal (since 2026-10-30): 8px under the work's swell, which grows out on all four sides
       : it.offsetTop + it.offsetHeight * (mode === 's' && it.classList.contains('lastrow') ? 1 : 1 + ((parseFloat(getComputedStyle(it).getPropertyValue('--hz')) || 1.075) - 1) / 2) + TGAP - 8;   // (under its hover size, centre-out: its genie swell in one series, 107.5% in Vertical; a series' last row grows upward; 8px higher since 2026-11-02)
   }
   const jump = !title.classList.contains('show');   // a title coming into view is put in place at once, only then follows the swell
@@ -498,7 +504,7 @@ function genie(row, x, item, peak = PEAK) {
   placeTitle(row);
 }
 function settle(row) {   // (one series and Vertical keep their own CSS easing, so every hover there grows the same way)
-  row.querySelectorAll('.idx-item').forEach(it => { it._dx = 0; it._sc = 1; it.style.transition = mode === 's' || mode === 'v' ? '' : 'transform 1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1s cubic-bezier(0.22, 1, 0.36, 1)'; it.style.transform = ''; it.style.zIndex = ''; it.classList.remove('hot'); });
+  row.querySelectorAll('.idx-item').forEach(it => { it._dx = 0; it._sc = 1; it.style.transition = ''; it.style.transform = ''; it.style.zIndex = ''; it.classList.remove('hot'); });
 }
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 document.querySelectorAll('.idx-row').forEach(row => {
@@ -509,8 +515,7 @@ document.querySelectorAll('.idx-row').forEach(row => {
     // (since 2026-11-02) a work the pointer was already resting on when a series finished arriving gets no mouseenter: moving over it
     // brings its title up all the same
     if (mode !== 'all' && (title._for !== it || !title.classList.contains('show')) && !titleSwap) it.dispatchEvent(new MouseEvent('mouseenter'));
-    if (mode === 'v' || mode === 's') placeTitle(row);   // the enlarged works grow a little from their centres, as G5's grid does (CSS; one series since 2026-11-02, the genie before)
-    else genie(row, e.clientX, it);
+    placeTitle(row);   // the hovered work grows a little from its centre, as the Gallery's do (CSS; every view since 2026-11-29, the genie before in All series and Horizontal)
     row.querySelectorAll('.idx-item.hot').forEach(h => h !== it && h.classList.remove('hot')); it.classList.add('hot');
   });
   // (since 2026-11-25) in a year's block (rows without a box of their own) the gap between two works is not leaving: only leaving the block is
@@ -547,7 +552,8 @@ const SERIES_COLS = { 'Ascent': 6, 'Convergence': 3, 'Core': 3, 'Select': 3, 'Sp
 // The Turning two across (Gallery's 2 x 2 pages; here every work at once, as large as fits the screen), Structure 3 over 2, Ascent 5 over 4
 // (Spectrum two across and Tonal 3 over 2 already matched). Before: Convergence 3/3, Core and Select 3/3/2, The Turning 4/3, Structure 5
 // (since 2026-11-25, Grace) The Turning 4 + 3, every work on the first screen (FIT_ALL; it was 2/2/2/1, scrolling); Structure's five in one row, larger
-const SERIES_ROWS = { 'The Turning': [4, 3], 'Ascent': [5, 4], 'Structure': [5], 'Convergence': [2, 2, 2], 'Core': [3, 2, 3], 'Select': [3, 2, 3] };   // (Structure's five in one row since 2026-11-19, Grace; they were 3 + 2)   // (Ascent's nine 5 + 4 since 2026-11-19, Grace; they were 6 + 3)   // (since 2026-11-19 Convergence's six fall into 3 + 3 and The Turning's seven are 4 + 3, Convergence 6 and The Turning 6 having left the site; Convergence's seven were 3/1/3)   // (Core and Select 3 + 2 + 3 since 2026-11-24, Grace; they were 2/2/2/2)
+const SERIES_ROWS = { 'The Turning': [4, 3], 'Ascent': [5, 4], 'Structure': [4, 3],   // (since 2026-11-29, Grace: Still Point and The Geometry of Time added, seven works, 4 over 3)
+  'Convergence': [2, 2, 2], 'Core': [3, 2, 3], 'Select': [3, 2, 3] };   // (Structure's five in one row since 2026-11-19, Grace; they were 3 + 2)   // (Ascent's nine 5 + 4 since 2026-11-19, Grace; they were 6 + 3)   // (since 2026-11-19 Convergence's six fall into 3 + 3 and The Turning's seven are 4 + 3, Convergence 6 and The Turning 6 having left the site; Convergence's seven were 3/1/3)   // (Core and Select 3 + 2 + 3 since 2026-11-24, Grace; they were 2/2/2/2)
 // (since 2026-11-19, Grace) a year's works in rows of these lengths, in order, series running on into the next row where they
 // must (2025: 7 + 7; 2024: 5, 4, 4, 5), each row centred; laid out in one block (#idxYear, see layout) whose series rows flow
 // (since 2026-11-23, Grace, matching Gallery) 2025 four across (was 7 + 7); Vertical (the same fourteen portraits) laid out the same way
@@ -555,17 +561,20 @@ const SERIES_ROWS = { 'The Turning': [4, 3], 'Ascent': [5, 4], 'Structure': [5],
 // (since 2026-11-23) a grid of more than two rows: its works the size Gallery's two-row pages give them, the page scrolling to the
 // rows below (fitting every row on one screen made them about half that)
 const FIT_ROWS = 2;
-const FIT_ALL = { 'Core': 1, 'Select': 1, 'The Turning': 1 };   // (since 2026-11-24, Grace) the series of 8, in 3 + 2 + 3: as large as fits, every row on one screen
+const FIT_ALL = { 'Core': 1, 'Select': 1, 'The Turning': 1, 'Structure': 1 };   // (Structure since 2026-11-29: its 4 + 3 as The Turning's)
+   // (since 2026-11-24, Grace) the series of 8, in 3 + 2 + 3: as large as fits, every row on one screen
 // and no wider than the nav's margins (the logo's left edge to the bag's right)
 // (since 2026-11-25, Grace) 2025 and Vertical (Ascent's 18 portraits and Structure's 5) six across, 6 + 6 + 6 + 5, every row on the
 // first screen (they had fallen back to one long row of tiny works once Ascent grew to 18); Horizontal in five rows of 6, 8, 8, 8, 8,
 // laid out as a year is, with the fourth series' works (Tonal) moved after the fifth's so they fill out the bottom two rows (HZ_ORDER)
-const YEAR_ROWS = { '2025': [6, 6, 6, 5], '2024': [5, 4, 4, 5], 'Vertical': [6, 6, 6, 5], 'Horizontal': [6, 8, 8, 8, 8] };
+const YEAR_ROWS = { '2025': [7, 6, 6, 6], '2024': [5, 4, 4, 5], 'Vertical': [7, 6, 6, 6],   // (since 2026-11-29: 25 portraits with Structure's two new works; 6 + 6 + 6 + 5 before)
+  'Horizontal': [6, 8, 8, 8, 8] };
 const HZ_ORDER = [0, 1, 2, 4, 3, 5];
 // sized as if in rows of this many, then scaled, and allowed past the content width to 96px from the screen's edges (the page may
 // scroll): Ascent 15% larger, Spectrum 46% (35%, then 20% more, then 10% smaller on 2026-10-30), Tonal 25% larger than it was in
 // rows of 2 (2026-10-30)
-const SERIES_SIZE = { 'Structure': [5, 1.35], 'Ascent': [6, 1.15],   // (Structure since 2026-11-19, Grace: one row of five, about 12% larger than its 3 + 2 had been)
+const SERIES_SIZE = { 'Ascent': [6, 1.15],   // (Structure's [5, 1.35], for its one row of five, out since 2026-11-29)
+    // (Structure since 2026-11-19, Grace: one row of five, about 12% larger than its 3 + 2 had been)
   'Spectrum': [2, 1.35 * 1.2 * 0.9], 'Tonal': [2, 1.25] };
 // (since 2026-11-02) each series' own adjustments on top of that: k = size, cx / cy = the space between columns / rows, dy = moved up (-)
 // or down, row2 = the second row that much lower, zoom = the hovered work's size (the growth over 1.075's 7.5%: Ascent 1.25 times,
@@ -577,7 +586,8 @@ const Z = f => 1 + 0.075 * f, ZOOM = Z(2.5);
 const SERIES_TUNE = {
   'Ascent': { k: 0.9, row2: 20, cx: 2 },
   'Convergence': { k: 1.15, dy: -30, cx: 2 }, 'Core': { k: 1.15, dy: -30, cx: 2 },
-  'Select': { k: 1.15, dy: -30, cx: 2 }, 'Structure': { k: 1.15, dy: -30, cx: 0.9 },   // (since 2026-11-19, Grace) one row of five (SERIES_ROWS), the columns closer (0.9, was 2) so the works can be larger within the content width; row1 = the top row that much lower (Structure's 15px while it was 3 + 2)
+  'Select': { k: 1.15, dy: -30, cx: 2 }, 'Structure': { k: 1.15, cx: 2 },   // (since 2026-11-29, as The Turning: 4 + 3; it was { k: 1.15, dy: -30, cx: 0.9 } for one row of five)
+    // (since 2026-11-19, Grace) one row of five (SERIES_ROWS), the columns closer (0.9, was 2) so the works can be larger within the content width; row1 = the top row that much lower (Structure's 15px while it was 3 + 2)
  
   'Spectrum': { k: 0.9, cxRow: true, zoom: Z(2.5 * 0.8) },
   'The Turning': { k: 1.15, cx: 2 },

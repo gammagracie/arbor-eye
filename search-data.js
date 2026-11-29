@@ -210,6 +210,22 @@ window.SEARCH_DATA = {
 "v": true
 },
 {
+"t": "Still Point",
+"s": "Structure",
+"d": "A vivid concentration of color, anchored within a composition defined by movement.",
+"m": "",
+"f": "structure_still-point.jpg",
+"v": true
+},
+{
+"t": "The Geometry of Time",
+"s": "Structure",
+"d": "Through repetition, overlap and diminishing scale, the composition gives physical dimension to the passage of time.",
+"m": "",
+"f": "structure_the-geometry-of-time.jpg",
+"v": true
+},
+{
 "t": "Character",
 "s": "The Turning",
 "d": "Every mark leaves its mark.",
