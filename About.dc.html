@@ -62,6 +62,7 @@
 .ab-stu-slide > img:first-child { width: 100% !important; aspect-ratio: auto !important; object-position: 100% 50%; }
 .ab-stu-slide + .ab-stu-slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
 .ab-stu-slide + .ab-stu-slide > img { width: 100% !important; aspect-ratio: auto !important; object-position: 50% 50%; }
+.ab-stu-slide.ab-stu-room { grid-template-columns: minmax(0, 1fr) !important; }   /* (since 2026-11-28, Grace) slide 3, the room: one photo across the whole strip */
 @media (min-width: 1000px) and (max-width: 2000px) { .ab-stu-box > .stu-slider { --stu-h: calc(var(--ab-h) + 15px) !important; margin-bottom: -15px; }
   .ab-stu-box > .ab-stu-dots { transform: translateY(22px); } }   /* the dots 8px lower, under the taller photos */
 /* (since 2026-11-23 evening, Grace) desktop: the photos with a drop shadow for depth (since 2026-11-24 tighter than the Gallery works': 6px 7px 16px -5px, 34% black; it was theirs, 12px 14px 32px -8px): Biography's portrait, Tree of Life's
@@ -69,7 +70,7 @@
 .ab-portrait-crop, .ab-tol-img, .ab-proc-media, .ab-stu-slide > img { box-shadow: 6px 7px 16px -5px rgba(20,20,20,0.34); }
 /* (since 2026-11-24, Grace) Tree of Life's photo has a transparent ground to the right of the fresco, so its shadow follows what is
    drawn (the fresco's edge and the two sculptures), not the rectangle */
-.ab-tol-img { box-shadow: none; filter: drop-shadow(4px 5px 6px rgba(20,20,20,0.30)); }
+.ab-tol-img { box-shadow: none; filter: drop-shadow(5px 6px 8px rgba(20,20,20,0.34)); }   /* (since 2026-11-28, Grace: Ned likes the Shipping shadow) as near Contact's Shipping sculpture shadow (6px 7px 16px -5px, 34%) as a shadow that follows the shape can be; before 4px 5px 6px, 30% */
 .ab-portrait-crop { height: var(--ab-h); width: calc((var(--ab-h) + 60px) * 3 / 4); overflow: hidden; }   /* (since 2026-11-18, Grace) the portrait's sides are never cropped: it is always its full width, and the copy takes what is left up to the bag icon's line (the gap unchanged), narrowing where it must */   /* (since 2026-11-17, Grace) always as tall as Contact's photo, top and bottom level with it; where the copy needs its width (2560 x 1440, say) the portrait's sides are cropped rather than the whole picture shrinking. Before: as large as left the copy its width */   /* (since 2026-11-01) the portrait's box as tall as the tab's box, or as large as leaves the copy its width */
 .ab-portrait-crop .ab-portrait { height: calc(100% + 60px); margin-top: -30px; width: 100% !important; object-fit: cover; }   /* (since 2026-11-13, Grace) the portrait 60px taller in the same box, 30px cropped off its top and bottom; the copy moves right with it, the gap unchanged */   /* (since 2026-11-01) the portrait as tall as the box, or as large as leaves the copy its width (80% of the box from 2026-10-30) */
 /* (since 2026-11-23, Grace, at 1280) desktops 1280-1439px wide: every tab's pictures 60px shorter, so the tab bar under them sits
@@ -129,6 +130,7 @@
 html { scroll-behavior: smooth; }
 .ab-films-btn { position: absolute; top: 100%; right: 0; margin-top: 14px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: none; background: transparent; color: #6E6A63; cursor: pointer; }
 .ab-films-btn:hover { color: #141414; }
+.ab-films-btn-st { top: 50%; margin-top: -12px; }   /* (since 2026-11-28) under 1000px: at the right of the dots row */
 @media (min-width: 2501px) { .ab-films-btn { width: 32px; height: 32px; } .ab-films-btn svg { transform: scale(1.3); } }
 body { margin: 0; background: #FDFDFB; color: #141414; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: #141414; text-decoration: none; }
@@ -321,12 +323,13 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   <section data-screen-label="About — Process" style="padding: {{ sectionPad }}; display: grid; grid-template-columns: {{ twoCols }}; gap: {{ twoColGap }}; align-items: center">
     <div style="display: grid; gap: 16px; order: {{ procImgOrder }}">
       <div onClick="{{ procTap }}" onTouchStart="{{ procTouchStart }}" onTouchEnd="{{ procTouchEnd }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
-        <div style="grid-area: 1 / 1; opacity: {{ procD0 }}; transition: opacity 0.7s ease; aspect-ratio: 4 / 3"><img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-        <div style="grid-area: 1 / 1; opacity: {{ procD1 }}; transition: opacity 0.7s ease; aspect-ratio: 4 / 3"><img src="uploads/about/watercolors.webp" alt="Watercolor palettes and finished postcards laid out on the table" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-        <div style="grid-area: 1 / 1; opacity: {{ procD2 }}; transition: opacity 0.7s ease; aspect-ratio: 4 / 3"><video class="ab-film" data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
-        <div style="grid-area: 1 / 1; opacity: {{ procD3 }}; transition: opacity 0.7s ease; aspect-ratio: 4 / 3"><video class="ab-film" data-src="uploads/about/process-film-2.mp4" poster="uploads/about/process-film-2.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a painting and lifting it from its mount" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+        <div style="grid-area: 1 / 1; opacity: {{ procD0 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ procD1 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><img src="uploads/about/watercolors.webp" alt="Watercolor palettes and finished postcards laid out on the table" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ procD2 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><video class="ab-film" data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+        <div style="grid-area: 1 / 1; opacity: {{ procD3 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><img src="uploads/about/process-ned-painting.webp" alt="Ned Church painting with a brush held in his mouth, the painting on a clear easel arm at his wheelchair" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block"></div>
       </div>
-      <div style="display: flex; align-items: center; justify-content: center; gap: 12px">
+      <div style="position: relative; display: flex; align-items: center; justify-content: center; gap: 12px">
+        <button class="ab-films-btn ab-films-btn-st" onClick="{{ filmsToggle }}" aria-label="{{ filmsLabel }}" aria-pressed="{{ filmsPressed }}" title="{{ filmsLabel }}"><svg style="display: {{ pauseIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="1" y="0" width="2.5" height="12"></rect><rect x="6.5" y="0" width="2.5" height="12"></rect></svg><svg style="display: {{ playIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M1 0v12l9-6z"></path></svg></button>
         <button onClick="{{ procPrev }}" aria-label="Previous photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
         <div style="display: flex; gap: 0; align-items: center">   <!-- (since 2026-11-25, Grace) Studio's dots -->
           <sc-for list="{{ procDots }}" as="d" hint-placeholder-count="4">
@@ -365,11 +368,12 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         </span>
       </div>
         </div>
+        <div style="grid-area: 1 / 1; opacity: {{ stuD2 }}; transition: opacity 0.7s ease; align-self: stretch"><img src="uploads/about/studio-room.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%"></div>
       </div>
       <div style="display: flex; align-items: center; justify-content: center; gap: 12px">
         <button onClick="{{ stuPrev }}" aria-label="Previous slide" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
         <div style="display: flex; gap: 0; align-items: center">   <!-- (since 2026-11-25, Grace) Studio's dots -->
-          <sc-for list="{{ stuDots }}" as="d" hint-placeholder-count="2">
+          <sc-for list="{{ stuDots }}" as="d" hint-placeholder-count="3">
             <button onClick="{{ d.go }}" aria-label="Go to slide" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
           </sc-for>
         </div>
@@ -441,18 +445,18 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           </div>
           <div class="ab-proc-media" style="position: relative; width: min(calc((var(--ab-h) - 28px) * 4 / 3), calc(var(--ab-w) - var(--ab-gap) - var(--proc-text)))">
             <div class="proc-slider" onClick="{{ openLb }}" onTouchStart="{{ procDeskTouchStart }}" onTouchEnd="{{ procDeskTouchEnd }}" style="overflow: hidden; clip-path: inset(0 1px); touch-action: pan-y">
-              <div style="display: flex; width: 400%; transform: translateX({{ procDeskShift }}); transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1)">
-                <div class="ab-proc-slide" style="width: 25%; aspect-ratio: 4 / 3" aria-hidden="{{ procDeskHide0 }}">
+              <div style="display: grid">   <!-- (since 2026-11-28, Grace) the slides fade one into the next, 7 seconds each, instead of sliding -->
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD0 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide0 }}">
                   <img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" style="display: block; width: 100%; height: 100%; object-fit: cover">
                 </div>
-                <div class="ab-proc-slide" style="width: 25%; aspect-ratio: 4 / 3" aria-hidden="{{ procDeskHide1 }}">
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD1 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide1 }}">
                   <img src="uploads/about/process-table.webp" alt="The camera and tripod at the end of the work table, the painting laid out with paints and brushes" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
                 </div>
-                <div class="ab-proc-slide" style="width: 25%; aspect-ratio: 4 / 3" aria-hidden="{{ procDeskHide2 }}">
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD2 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide2 }}">
                   <video class="ab-film" data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
                 </div>
-                <div class="ab-proc-slide" style="width: 25%; aspect-ratio: 4 / 3" aria-hidden="{{ procDeskHide3 }}">
-                  <video class="ab-film" data-src="uploads/about/process-film-2.mp4" poster="uploads/about/process-film-2.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a painting and lifting it from its mount" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD3 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide3 }}">
+                  <img src="uploads/about/process-ned-painting.webp" alt="Ned Church painting with a brush held in his mouth, the painting on a clear easel arm at his wheelchair" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
                 </div>
               </div>
             </div>
@@ -466,7 +470,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
               </sc-for>
               <button class="dot-arrow" onClick="{{ procDeskNext }}" aria-label="Next photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
             </div>
-            <!-- (since 2026-11-09) pause / play for the two looping films, at the right under the photo, level with the dots -->
+            <!-- (since 2026-11-09) pause / play, at the right under the photo, level with the dots: since 2026-11-28 it stops the slideshow and the film -->
             <button class="ab-films-btn" onClick="{{ filmsToggle }}" aria-label="{{ filmsLabel }}" aria-pressed="{{ filmsPressed }}" title="{{ filmsLabel }}"><svg style="display: {{ pauseIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="1" y="0" width="2.5" height="12"></rect><rect x="6.5" y="0" width="2.5" height="12"></rect></svg><svg style="display: {{ playIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><polygon points="1,0 10,6 1,12"></polygon></svg></button>
           </div>
         </div>
@@ -485,15 +489,19 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
              middle photo, a sideways swipe (finger or trackpad) or the left / right arrow keys move between them -->
         <h2 class="ab-head">Studio</h2>
         <div class="stu-slider" onClick="{{ openLb }}" onTouchStart="{{ stuDeskTouchStart }}" onTouchEnd="{{ stuDeskTouchEnd }}" style="--stu-h: min(calc(var(--ab-h) - var(--ab-head) * 1.9 - 28px), calc((var(--ab-w) - 2 * clamp(25px, 1.6vw, 80px)) / 3 * 4 / 3)); overflow: hidden; clip-path: inset(0 1px); touch-action: pan-y">
-          <div style="display: flex; width: 200%; transform: translateX({{ stuDeskShift }}); transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1)">
-            <div class="ab-stu-slide" style="width: 50%; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between" aria-hidden="{{ stuDeskHide0 }}">
+          <div style="display: flex; width: 300%; transform: translateX({{ stuDeskShift }}); transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1)">
+            <div class="ab-stu-slide" style="width: calc(100% / 3); display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between" aria-hidden="{{ stuDeskHide0 }}">
               <img src="uploads/about/studio-brush-roll.webp" alt="A leather roll of watercolor brushes open on the desk" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 2800 / 1900; object-fit: cover">
               <img src="uploads/about/studio-table.webp" alt="The work table with watercolor palettes and paintings" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 2800 / 2556; object-fit: cover">
             </div>
-            <div class="ab-stu-slide" style="width: 50%; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between" aria-hidden="{{ stuDeskHide1 }}">
+            <div class="ab-stu-slide" style="width: calc(100% / 3); display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between" aria-hidden="{{ stuDeskHide1 }}">
               <img src="uploads/about/process-lightbox-1.webp" alt="The camera looking down into a light box, a painting inside it" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
               <img src="uploads/about/process-lightbox-2.webp" alt="The light box and camera on the table in the evening" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
               <img class="ab-stu-out" src="uploads/about/process-lightbox-3.webp" alt="Down the camera rig to the light box, the painting on the camera's screen" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
+            </div>
+            <!-- (since 2026-11-28, Grace) slide 3: Ned at the studio window, the lake and mountains behind, across the room both photos take -->
+            <div class="ab-stu-slide ab-stu-room" style="width: calc(100% / 3); display: grid" aria-hidden="{{ stuDeskHide2 }}">
+              <img src="uploads/about/studio-room.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="display: block; height: var(--stu-h); width: 100%; object-fit: cover; object-position: 50% 40%">
             </div>
           </div>
         </div>
@@ -501,7 +509,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
              each a 24px target. 2026-11-23 (day): animated pill dots; 2026-11-06 to 11-22: static round dots, the current one black -->
         <div class="ab-stu-dots" style="display: flex; justify-content: center; gap: 0; padding-top: 14px; margin-bottom: -6px">
           <button class="dot-arrow" onClick="{{ stuDeskPrev }}" aria-label="Previous slide"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
-          <sc-for list="{{ stuDeskDots }}" as="d" hint-placeholder-count="2">
+          <sc-for list="{{ stuDeskDots }}" as="d" hint-placeholder-count="3">
             <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
           </sc-for>
           <button class="dot-arrow" onClick="{{ stuDeskNext }}" aria-label="Next slide"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
@@ -565,11 +573,11 @@ class Component extends DCLogic {
     this.onResize = () => this.measureBio(); window.addEventListener('resize', this.onResize);
     // desktop Studio and Process strips (since 2026-10-21 / 10-24): the left / right arrow keys, and a sideways trackpad swipe over the
     // strip, move one slide (one move per gesture, stopping at the ends; the swipe never turns into the browser's back / forward)
-    const strips = { studio: ['stuDesk', 2], process: ['procDesk', 4] };
+    const strips = { studio: ['stuDesk', 3], process: ['procDesk', 4] };
     const step = (tab, d) => { const [key, n] = strips[tab]; this.setState(s => ({ [key]: Math.max(0, Math.min(n - 1, s[key] + d)) })); };
     // (since 2026-11-02) under 1000px the arrow keys step the open tab's crossfade carousel too (Biography, Process, Studio), round
     // and round as its own arrows do
-    const fades = { bio: ['bio', 2], process: ['proc', 4], studio: ['stu', 2] };
+    const fades = { bio: ['bio', 2], process: ['proc', 4], studio: ['stu', 3] };
     this.onKey = e => {
       if (this.state.lb) {   // the lightbox: arrows step round, escape closes
         if (e.key === 'Escape') this.setState({ lb: null });
@@ -595,7 +603,17 @@ class Component extends DCLogic {
     window.addEventListener('wheel', this.onWheel, { passive: false });
     if (document.fonts) document.fonts.ready.then(() => this.measureBio());
   }
-  componentDidUpdate() { this.measureBio(); this.playFilms(); }
+  componentDidUpdate() { this.measureBio(); this.playFilms(); this.procAuto(); }
+  // (since 2026-11-28, Grace) Process plays as a slideshow: 7 seconds a slide, fading one into the next, round and round; the
+  // pause / play button stops it (and the film); a move by hand starts the 7 seconds again; it waits while the zoom view is open
+  procAuto() {
+    const st = this.state, run = st.tab === 'process' && !st.filmsPaused;
+    const key = [run, st.proc, st.procDesk].join();
+    if (key === this.autoKey) return; this.autoKey = key; clearTimeout(this.autoT);
+    if (!run) return;
+    const tick = () => { if (document.querySelector('.zv:not([hidden])') || document.hidden) { this.autoT = setTimeout(tick, 7000); return; } this.setState(s => ({ proc: (s.proc + 1) % 4, procDesk: (s.procDesk + 1) % 4 })); };
+    this.autoT = setTimeout(tick, 7000);
+  }
   // (since 2026-11-02) the Process films: muted (so they may play on their own), looping
   playFilms() { const stop = this.state.filmsPaused; /* (since 2026-11-14) lazy: a film's file loads only once it is on screen and its slide is showing; until then its poster stands in */ const near = v => { if (!v.getClientRects().length) return false; const pe = v.parentElement; if (pe && pe.style.opacity === '0') return false; const r = v.getBoundingClientRect(); return r.bottom > -200 && r.top < innerHeight + 200; }; document.querySelectorAll('video.ab-film').forEach(v => { if (!v.getAttribute('src')) { if (!near(v)) return; v.src = v.dataset.src; } v.muted = true; if (stop) { if (!v.paused) v.pause(); } else if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); }
   // Biography opener: the heading and copy are centred on the photo unless they are more than 80px taller than it; then
@@ -644,7 +662,7 @@ class Component extends DCLogic {
       lbOpen: !!lb,
       // the films' pause / play button (WCAG 2.2.2, since 2026-11-09)
       filmsToggle: e => { e.stopPropagation(); this.setState({ filmsPaused: !this.state.filmsPaused }); },
-      filmsLabel: this.state.filmsPaused ? 'Play the process films' : 'Pause the process films',
+      filmsLabel: this.state.filmsPaused ? 'Play the slideshow' : 'Pause the slideshow',
       filmsPressed: this.state.filmsPaused ? 'true' : 'false',
       pauseIcon: this.state.filmsPaused ? 'none' : 'block',
       playIcon: this.state.filmsPaused ? 'block' : 'none',
@@ -739,8 +757,8 @@ class Component extends DCLogic {
       ...this.car('bio', 2),
       ...this.car('proc', 4),
       ...this.car('procDesk', 4),   // the desktop Process strip (the stacked layout keeps its 'proc' crossfade carousel; both since 2026-11-02 end with the two films)
-      ...this.car('stu', 2),   // the stacked layout's Studio carousel
-      ...this.car('stuDesk', 2)   // the desktop Studio strip
+      ...this.car('stu', 3),   // the stacked layout's Studio carousel
+      ...this.car('stuDesk', 3)   // the desktop Studio strip (a third slide, the room, since 2026-11-28)
     };
   }
 }
