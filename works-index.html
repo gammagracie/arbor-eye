@@ -660,6 +660,10 @@ function rollRows() {
     b.style.top = (lr.top - bx.top + lr.height / 2).toFixed(1) + 'px';
     b.style.setProperty('--rh', (lr.height * 0.26).toFixed(1) + 'px');
   });
+  // (since 2026-11-29, Grace) every roll arrow the size of the largest (Ascent's), not sized to its own row's works
+  const shown = [...idx.querySelectorAll('.roll-btn:not([hidden])')];
+  const rh = Math.max(0, ...shown.map(b => parseFloat(b.style.getPropertyValue('--rh')) || 0));
+  shown.forEach(b => b.style.setProperty('--rh', rh.toFixed(1) + 'px'));
 }
 function roll(row) {
   if (rolling) return;
