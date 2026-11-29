@@ -52,27 +52,27 @@
     const p = q('.hp'); if (!p) return;
     p.classList.add('arr-on'); clearTimeout(arT); arT = setTimeout(() => p.classList.remove('arr-on'), ms || ARROWS_MS);
   }
-  function pick(k) {
+  function pick(k, glide) {   // glide (since 2026-11-29, Grace): a thumbnail tap, an arrow or a swipe brings the work in with the slideshow's soft zoom-out, then it holds
     const bg = q('.hp-bg'); if (!bg) return;
     k = mod(k); if (k === cur) return; cur = k; const w = W[k];
     strip(); bg.style.opacity = 0; clearTimeout(swap);
     swap = setTimeout(() => {
-      bg.onload = () => { bg.style.opacity = 1; if (auto) play(); };
+      bg.onload = () => { bg.style.opacity = 1; if (auto) play(); else if (glide) play(true); };
       if (!auto && move) { move.cancel(); move = null; }
       bg.src = 'assets/works/' + w[1] + '.jpg'; bg.alt = w[0];
       q('.hp-k').textContent = w[2]; q('.hp-t').textContent = w[0]; q('.hp-d').textContent = w[3]; q('.hp-btn').href = href(k);
     }, FADE_MS);   // (26 Nov late) the new painting goes in only once the old one has faded right out, so nothing pops
   }
   // the slideshow: the painting moves for 3.5s, fades, and the next one comes up and moves in turn
-  function play() {
-    const bg = q('.hp-bg'); if (!bg || !auto) return;
+  function play(once) {   // once: one move only (a tapped thumbnail's), with no next work after it
+    const bg = q('.hp-bg'); if (!bg || (!auto && !once)) return;
     const [s0, s1, a, b] = MOVES[moveN++ % MOVES.length];
     if (move) move.cancel();
     // the first painting starts from where it already sits (its resting pose, the first move's start), so nothing jumps when the
     // wordmark fades; the later ones start their own move as they fade in
-    const from = moveN === 1 ? getComputedStyle(bg).transform : 'scale(' + s0 + ') translate(' + a[0] + '%, ' + a[1] + '%)';
+    const from = moveN === 1 && !once ? getComputedStyle(bg).transform : 'scale(' + s0 + ') translate(' + a[0] + '%, ' + a[1] + '%)';
     if (!CALM.matches && bg.animate) move = bg.animate([{ transform: from }, { transform: 'scale(' + s1 + ') translate(' + b[0] + '%, ' + b[1] + '%)' }], { duration: MOVE_MS, easing: 'cubic-bezier(0.37, 0, 0.63, 1)', fill: 'forwards' });
-    clearTimeout(nextT); nextT = setTimeout(() => { if (auto) pick(cur + 1); }, MOVE_MS - FADE_MS);   // the fade out ends as the move does
+    clearTimeout(nextT); if (once) return; nextT = setTimeout(() => { if (auto) pick(cur + 1); }, MOVE_MS - FADE_MS);   // the fade out ends as the move does
   }
   function stop() { stopped = true; if (!auto) return; auto = false; clearTimeout(nextT); if (move) move.pause(); }
   // the intro, timed as on desktop (index.html): the tree in from 0.15s, away from 3.55s, the wordmark in from 5.15s, away from
@@ -109,9 +109,9 @@
   document.addEventListener('click', e => {
     setTimeout(menu, 30);
     const t = e.target.closest ? e.target : null; if (!t || !t.closest('.hp')) return;
-    const b = t.closest('.hp-strip button'); if (b) { stop(); endIntro(); return pick(cur + +b.dataset.slot); }
+    const b = t.closest('.hp-strip button'); if (b) { stop(); endIntro(); return pick(cur + +b.dataset.slot, true); }
     if (t.closest('.hp-strip')) return;
-    const a = t.closest('.hp-arr'); if (a) { stop(); pick(cur + (a.classList.contains('next') ? 1 : -1)); return reveal(); }
+    const a = t.closest('.hp-arr'); if (a) { stop(); pick(cur + (a.classList.contains('next') ? 1 : -1), true); return reveal(); }
     if (t.closest('a')) return;   // the "View this work" link goes there itself
     stop(); reveal();
   });
@@ -123,7 +123,7 @@
   }, { passive: true });
   document.addEventListener('touchend', e => {
     if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { stop(); endIntro(); pick(cur + (dx < 0 ? 1 : -1)); showArrows(); }
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { stop(); endIntro(); pick(cur + (dx < 0 ? 1 : -1), true); showArrows(); }
   }, { passive: true });
   // the footer, with a mouse: as footer-peek.js does on desktop, but the page itself slides up (so the thumbnails rise with the
   // footer) after the pointer rests in the bottom 20px for 1.5s, and back down once it moves above the footer

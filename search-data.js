@@ -42,6 +42,14 @@ window.SEARCH_DATA = {
 "v": false
 },
 {
+"t": "Untitled",
+"s": "Core",
+"d": "",
+"m": "",
+"f": "core_untitled.jpg",
+"v": false
+},
+{
 "t": "Habitat",
 "s": "Core",
 "d": "Living forms establish a shared environment.",

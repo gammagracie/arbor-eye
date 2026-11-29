@@ -219,7 +219,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 :where(button[aria-label^="Previous"], a[aria-label^="Previous"], button[aria-label^="Next"], a[aria-label^="Next"])::before { content: ""; position: absolute; inset: -5px; }
 </style>
 <script src="alt-text.js?v=7"></script>
-<script src="search-data.js?v=3" defer></script>
+<script src="search-data.js?v=4" defer></script>
 <script src="search.js?v=9" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=3">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
@@ -306,6 +306,7 @@ const WORKS = [
   {"f": "core_symbiosis.jpg", "s": "Core", "y": 2003, "t": "Symbiosis", "r": 1.5, "g": "Distinct forms exist through mutual relationships."},
   {"f": "core_conduit.jpg", "s": "Core", "y": 2003, "t": "Conduit", "r": 1.5, "g": "Pathways connect a shared structure."},
   {"f": "core_chamber.jpg", "s": "Core", "y": 2003, "t": "Chamber", "r": 1.5, "g": "Defined spaces establish internal relationships."},
+  {"f": "core_untitled.jpg", "s": "Core", "t": "Untitled", "r": 1.5, "g": ""},
   {"f": "core_habitat.jpg", "s": "Core", "y": 2003, "t": "Habitat", "r": 1.5, "g": "Living forms establish a shared environment."},
   {"f": "core_affinity.jpg", "s": "Core", "y": 2003, "t": "Affinity", "r": 1.5, "g": "Related forms create a unified field."},
   {"f": "core_upwelling.jpg", "s": "Core", "y": 1994, "t": "Upwelling", "r": 1.5, "g": "Parallel forms organize a living field."},
@@ -439,6 +440,7 @@ const SERIES_LAYOUT = { 'Ascent': { cols: 2, per: 4, grow: 1.1 }, 'Convergence':
 // 7% smaller, then later that day 10% larger than that, 0.93 x 1.1; Ascent the same size as Vertical, its 30% cap (cap30) dropped)
 const SERIES_DESK = { 'Vertical': { cols: 4, per: 8, step: 4, below: true, grow: 1.2, gc: 0.6 }, 'Tonal': { cols: 3, per: 5, below: true, k: 0.88 * 1.15 }, 'Ascent': { cols: 5, per: 9, below: true, grow: 1.15, gc: 0.6, k: 0.85 },   // (since 2026-11-19, later, Grace) all nine on one page, 5 over 4, as on the Index (was one row, pages of 3); then 15% smaller (k)
  
+  'Structure': { cols: 4, per: 7, below: true, grow: 1.15, gc: 0.6 },   // (since 2026-11-29, Grace) desktop: all seven on one page, 4 over 3, as on the Index (it was 3 over 2, five a page)
   'year:2025': { cols: 4, per: 8, step: 4, below: true, grow: 1.15, gc: 0.6 } };
 const layoutKey = () => fSeries !== 'All' ? fSeries : fYear !== 'All' ? 'year:' + fYear : 'All';
 const curSeries = () => { try { return layoutKey(); } catch (e) { return 'All'; } };   // (the filters' state is declared further down)
