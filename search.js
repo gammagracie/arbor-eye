@@ -1,6 +1,8 @@
 // Site search (since 2026-11-04): the magnifying glass in the header, left of the account icon, opens a search panel over the
 // page. It searches every work shown on the site by title, series, description, medium and orientation, and the site's pages
 // (search-data.js, built from the works list by _incoming/make_search.py). Every word typed must match; titles rank first.
+// (since 2026-11-30, Grace) a work's year counts too (typing 2024 lists that year's works) and shows after the series; thumbnails
+// from assets/thumbs-m70 (the current images; the old assets/thumbs lacked the newer works)
 // Keyboard: / opens it, Escape closes, the up / down arrows move through the results and Enter opens one.
 (function () {
   const css = `
@@ -86,16 +88,16 @@
     sel = -1;
     box.classList.toggle('q', words.length > 0);
     if (!words.length) { list.innerHTML = ''; count.textContent = ''; links = []; return; }
-    const works = D.works.map(w => ({ w, s: score(w, words, [[w.t, 10], [w.s, 5], [w.d, 3], [w.m, 1], [w.v ? 'vertical portrait' : 'horizontal landscape', 1]]) })).filter(x => x.s).sort((a, b) => b.s - a.s);
+    const works = D.works.map(w => ({ w, s: score(w, words, [[w.t, 10], [w.s, 5], [w.d, 3], [w.y || '', 5], [w.m, 1], [w.v ? 'vertical portrait' : 'horizontal landscape', 1]]) })).filter(x => x.s).sort((a, b) => b.s - a.s);
     const pages = D.pages.map(p => ({ p, s: score(p, words, [[p.t, 10], [p.k, 2]]) })).filter(x => x.s).sort((a, b) => b.s - a.s);
     let html = '';
     if (works.length) html += '<h2>Works</h2><ul role="listbox" aria-label="Works">' + works.map(({ w }) =>
-      `<li><a role="option" href="Gallery.dc.html#${encodeURIComponent(w.f)}"><img class="${w.v ? 'v' : ''}" src="assets/thumbs/${esc(w.f)}" alt="" loading="lazy"><span><span class="t">${mark(w.t, words)}</span><span class="d">${mark(w.s, words)}${w.d ? ' · ' + mark(w.d, words) : ''}</span></span></a></li>`).join('') + '</ul>';
+      `<li><a role="option" href="Gallery.dc.html#${encodeURIComponent(w.f)}"><img class="${w.v ? 'v' : ''}" src="assets/thumbs-m70/${esc(w.f)}" alt="" loading="lazy"><span><span class="t">${mark(w.t, words)}</span><span class="d">${mark(w.s, words)}${w.y ? ' · ' + mark(w.y, words) : ''}${w.d ? ' · ' + mark(w.d, words) : ''}</span></span></a></li>`).join('') + '</ul>';
     if (pages.length) html += '<h2>Pages</h2><ul role="listbox" aria-label="Pages">' + pages.map(({ p }) => `<li><a role="option" href="${esc(p.u)}"><span><span class="t">${mark(p.t, words)}</span></span></a></li>`).join('') + '</ul>';
     list.innerHTML = html || '';
     const n = works.length + pages.length;
     count.textContent = n ? n + (n === 1 ? ' result' : ' results') : '';
-    if (!n) list.innerHTML = '<p class="srch-empty">Nothing matches “' + esc(input.value.trim()) + '”. Try a title, a series (Ascent, Core, Structure…) or a word from a description.</p>';
+    if (!n) list.innerHTML = '<p class="srch-empty">Nothing matches “' + esc(input.value.trim()) + '”. Try a title, a series (Ascent, Core, Structure…), a year (2025, 2024…) or a word from a description.</p>';
     links = [...list.querySelectorAll('a')];
     // a link to the page already open (another work on the gallery, a different About tab) only changes the hash: close the panel too
     links.forEach(a => a.addEventListener('click', () => setTimeout(close, 0)));

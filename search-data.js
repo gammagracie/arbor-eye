@@ -7,7 +7,8 @@ window.SEARCH_DATA = {
 "d": "Light reveals what was always there.",
 "m": "Acrylic and pastel on canvas",
 "f": "select_brilliance.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Script",
@@ -15,7 +16,8 @@ window.SEARCH_DATA = {
 "d": "Repeated strokes form a visual language.",
 "m": "Acrylic and pastel on canvas",
 "f": "core_script.jpg",
-"v": false
+"v": false,
+"y": "2003"
 },
 {
 "t": "Symbiosis",
@@ -23,7 +25,8 @@ window.SEARCH_DATA = {
 "d": "Distinct forms exist through mutual relationships.",
 "m": "Acrylic and pastel on canvas",
 "f": "core_symbiosis.jpg",
-"v": false
+"v": false,
+"y": "2003"
 },
 {
 "t": "Conduit",
@@ -31,7 +34,8 @@ window.SEARCH_DATA = {
 "d": "Pathways connect a shared structure.",
 "m": "Acrylic and pastel on canvas",
 "f": "core_conduit.jpg",
-"v": false
+"v": false,
+"y": "2003"
 },
 {
 "t": "Chamber",
@@ -39,7 +43,8 @@ window.SEARCH_DATA = {
 "d": "Defined spaces establish internal relationships.",
 "m": "Acrylic and pastel on canvas",
 "f": "core_chamber.jpg",
-"v": false
+"v": false,
+"y": "2003"
 },
 {
 "t": "Untitled",
@@ -47,7 +52,8 @@ window.SEARCH_DATA = {
 "d": "",
 "m": "",
 "f": "core_untitled.jpg",
-"v": false
+"v": true,
+"y": "2003"
 },
 {
 "t": "Habitat",
@@ -55,7 +61,8 @@ window.SEARCH_DATA = {
 "d": "Living forms establish a shared environment.",
 "m": "Acrylic and pastel on canvas",
 "f": "core_habitat.jpg",
-"v": false
+"v": false,
+"y": "2003"
 },
 {
 "t": "Affinity",
@@ -63,7 +70,8 @@ window.SEARCH_DATA = {
 "d": "Related forms create a unified field.",
 "m": "",
 "f": "core_affinity.jpg",
-"v": false
+"v": false,
+"y": "2003"
 },
 {
 "t": "Upwelling",
@@ -71,7 +79,8 @@ window.SEARCH_DATA = {
 "d": "Parallel forms organize a living field.",
 "m": "Acrylic and pastel on canvas",
 "f": "core_upwelling.jpg",
-"v": false
+"v": false,
+"y": "1994"
 },
 {
 "t": "Emergence",
@@ -79,7 +88,8 @@ window.SEARCH_DATA = {
 "d": "Variation gives rise to complexity.",
 "m": "",
 "f": "core_emergence.jpg",
-"v": false
+"v": false,
+"y": "2003"
 },
 {
 "t": "Passage",
@@ -87,7 +97,8 @@ window.SEARCH_DATA = {
 "d": "The journey continues.",
 "m": "Acrylic and pastel on canvas",
 "f": "the-turning_passage.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Aurora",
@@ -95,7 +106,8 @@ window.SEARCH_DATA = {
 "d": "Creation unfolds through harmony.",
 "m": "Acrylic and pastel on canvas",
 "f": "select_aurora.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Confluence",
@@ -103,7 +115,8 @@ window.SEARCH_DATA = {
 "d": "Movement gives rise to a shared course.",
 "m": "",
 "f": "select_confluence.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Emanation",
@@ -111,7 +124,8 @@ window.SEARCH_DATA = {
 "d": "Unity creates renewal.",
 "m": "",
 "f": "select_emanation.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Singularity",
@@ -119,7 +133,8 @@ window.SEARCH_DATA = {
 "d": "Creation begins from within.",
 "m": "",
 "f": "select_singularity.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Grove",
@@ -127,7 +142,8 @@ window.SEARCH_DATA = {
 "d": "Rooted in nature, shared by connection.",
 "m": "",
 "f": "select_grove.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Meridian",
@@ -135,7 +151,8 @@ window.SEARCH_DATA = {
 "d": "Growth follows an unseen order.",
 "m": "",
 "f": "select_meridian.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Resonance",
@@ -143,7 +160,8 @@ window.SEARCH_DATA = {
 "d": "Connection amplifies possibility.",
 "m": "Acrylic and pastel on canvas",
 "f": "select_resonance.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Biome",
@@ -151,7 +169,8 @@ window.SEARCH_DATA = {
 "d": "Diversity shapes the whole.",
 "m": "",
 "f": "spectrum_biome.jpg",
-"v": false
+"v": false,
+"y": ""
 },
 {
 "t": "Archipelago",
@@ -159,7 +178,8 @@ window.SEARCH_DATA = {
 "d": "Separation reveals connection.",
 "m": "",
 "f": "spectrum_archipelago.jpg",
-"v": false
+"v": false,
+"y": ""
 },
 {
 "t": "Opalescence",
@@ -167,7 +187,8 @@ window.SEARCH_DATA = {
 "d": "Light reveals the unseen.",
 "m": "",
 "f": "spectrum_opalescence.jpg",
-"v": false
+"v": false,
+"y": ""
 },
 {
 "t": "Chroma",
@@ -175,7 +196,8 @@ window.SEARCH_DATA = {
 "d": "Color gives form to diversity.",
 "m": "",
 "f": "spectrum_chroma.jpg",
-"v": false
+"v": false,
+"y": ""
 },
 {
 "t": "Cubicle",
@@ -183,7 +205,8 @@ window.SEARCH_DATA = {
 "d": "Planes construct an implied volume.",
 "m": "",
 "f": "structure_cubicle.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Within",
@@ -191,7 +214,8 @@ window.SEARCH_DATA = {
 "d": "Line defines a space for color.",
 "m": "",
 "f": "structure_within.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Cadence",
@@ -199,7 +223,8 @@ window.SEARCH_DATA = {
 "d": "Color follows an arc of repeating forms.",
 "m": "",
 "f": "structure_cadence.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Crossings",
@@ -207,7 +232,8 @@ window.SEARCH_DATA = {
 "d": "Color settles where forms overlap and diverge.",
 "m": "Acrylic and pastel on canvas",
 "f": "structure_crossings.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Framework",
@@ -215,7 +241,8 @@ window.SEARCH_DATA = {
 "d": "Color settles within a framework of line and form.",
 "m": "",
 "f": "structure_framework.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Still Point",
@@ -223,7 +250,8 @@ window.SEARCH_DATA = {
 "d": "A vivid concentration of color, anchored within a composition defined by movement.",
 "m": "",
 "f": "structure_still-point.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "The Geometry of Time",
@@ -231,7 +259,8 @@ window.SEARCH_DATA = {
 "d": "Through repetition, overlap and diminishing scale, the composition gives physical dimension to the passage of time.",
 "m": "",
 "f": "structure_the-geometry-of-time.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Character",
@@ -239,7 +268,8 @@ window.SEARCH_DATA = {
 "d": "Every mark leaves its mark.",
 "m": "",
 "f": "the-turning_character.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Discovery",
@@ -247,7 +277,8 @@ window.SEARCH_DATA = {
 "d": "Possibility unfolds.",
 "m": "",
 "f": "the-turning_discovery.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Momentum",
@@ -255,7 +286,8 @@ window.SEARCH_DATA = {
 "d": "Movement creates possibility.",
 "m": "",
 "f": "the-turning_momentum.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "The Calling",
@@ -263,7 +295,8 @@ window.SEARCH_DATA = {
 "d": "Purpose awaits.",
 "m": "",
 "f": "the-turning_the-calling.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Horizon",
@@ -271,7 +304,8 @@ window.SEARCH_DATA = {
 "d": "Beyond awaits.",
 "m": "",
 "f": "the-turning_horizon.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Revelation",
@@ -279,7 +313,8 @@ window.SEARCH_DATA = {
 "d": "The ordinary made extraordinary.",
 "m": "",
 "f": "the-turning_revelation.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Current",
@@ -287,7 +322,8 @@ window.SEARCH_DATA = {
 "d": "Everything flows.",
 "m": "",
 "f": "tonal_current.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Firelight",
@@ -295,7 +331,8 @@ window.SEARCH_DATA = {
 "d": "Warmth endures.",
 "m": "",
 "f": "tonal_firelight.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Vesper",
@@ -303,7 +340,8 @@ window.SEARCH_DATA = {
 "d": "The quiet deepens.",
 "m": "",
 "f": "tonal_vesper-2.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Vesper",
@@ -311,7 +349,8 @@ window.SEARCH_DATA = {
 "d": "Stillness remains.",
 "m": "",
 "f": "tonal_vesper-1.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Counterform",
@@ -319,7 +358,8 @@ window.SEARCH_DATA = {
 "d": "Complementary forms establish a shared structure.",
 "m": "",
 "f": "convergence_counterform.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Synthesis",
@@ -327,7 +367,8 @@ window.SEARCH_DATA = {
 "d": "Independent elements become something greater.",
 "m": "",
 "f": "convergence_synthesis.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Counterline",
@@ -335,7 +376,8 @@ window.SEARCH_DATA = {
 "d": "A shared boundary preserves distinction.",
 "m": "",
 "f": "convergence_counterline.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Counterpart",
@@ -343,7 +385,8 @@ window.SEARCH_DATA = {
 "d": "Corresponding forms mirror across a shared divide.",
 "m": "",
 "f": "convergence_counterpart.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Counterpoint",
@@ -351,7 +394,8 @@ window.SEARCH_DATA = {
 "d": "Independent gestures create a shared rhythm.",
 "m": "",
 "f": "convergence_counterpoint.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Convergence 7",
@@ -359,7 +403,8 @@ window.SEARCH_DATA = {
 "d": "",
 "m": "",
 "f": "convergence_convergence-7.jpg",
-"v": false
+"v": false,
+"y": "2024"
 },
 {
 "t": "Canyons",
@@ -367,7 +412,8 @@ window.SEARCH_DATA = {
 "d": "Ancient channels carve the landscape, exposing a terrain shaped from within.",
 "m": "",
 "f": "ascent_canyons.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Verdance",
@@ -375,7 +421,8 @@ window.SEARCH_DATA = {
 "d": "Layers of green and violet gather into a landscape alive with quiet renewal.",
 "m": "",
 "f": "ascent_verdance.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Living Current",
@@ -383,7 +430,8 @@ window.SEARCH_DATA = {
 "d": "Movement gathers, divides, and begins again, revealing a form that is never fixed.",
 "m": "",
 "f": "ascent_living-current.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Coastal Silence",
@@ -391,7 +439,8 @@ window.SEARCH_DATA = {
 "d": "Stillness settles as movement comes to rest.",
 "m": "Acrylic and pastel on canvas",
 "f": "ascent_coastal-silence.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Shared Orbit",
@@ -399,7 +448,8 @@ window.SEARCH_DATA = {
 "d": "Separate forms move within the same field, each shaped by the gravity of the whole.",
 "m": "",
 "f": "ascent_shared-orbit.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Inner Eclipse",
@@ -407,7 +457,8 @@ window.SEARCH_DATA = {
 "d": "Light returns to its center, where every passage alters what remains.",
 "m": "",
 "f": "ascent_inner-eclipse.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Origin",
@@ -415,7 +466,8 @@ window.SEARCH_DATA = {
 "d": "The first instructions unfold within a single helix.",
 "m": "",
 "f": "ascent_origin.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Koi",
@@ -423,7 +475,8 @@ window.SEARCH_DATA = {
 "d": "Beneath still waters, crimson forms weave through a landscape of quiet motion.",
 "m": "",
 "f": "ascent_koi.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Overlook",
@@ -431,7 +484,8 @@ window.SEARCH_DATA = {
 "d": "From above, land and water trace a landscape shaped by quiet movement.",
 "m": "",
 "f": "ascent_overlook.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Ascent No. 1",
@@ -439,7 +493,8 @@ window.SEARCH_DATA = {
 "d": "",
 "m": "",
 "f": "ascent_no-1.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Ascent No. 2",
@@ -447,7 +502,8 @@ window.SEARCH_DATA = {
 "d": "",
 "m": "",
 "f": "ascent_no-2.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Ascent No. 3",
@@ -455,7 +511,8 @@ window.SEARCH_DATA = {
 "d": "",
 "m": "",
 "f": "ascent_no-3.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "The Architecture of Chance",
@@ -463,7 +520,8 @@ window.SEARCH_DATA = {
 "d": "Finding order within the unexpected, not by eliminating uncertainty, but by discovering the possibilities within it.",
 "m": "",
 "f": "ascent_no-4.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Beautiful Discord",
@@ -471,7 +529,8 @@ window.SEARCH_DATA = {
 "d": "Contrasting colors and expressive gestures find cohesion and balance in a framework of geometry.",
 "m": "",
 "f": "ascent_no-5.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Latitude",
@@ -479,7 +538,8 @@ window.SEARCH_DATA = {
 "d": "The intersection of natural formations and imagined boundaries—a reminder that the world does not always conform to the lines we draw upon it.",
 "m": "",
 "f": "ascent_no-6.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Tributaries",
@@ -487,7 +547,8 @@ window.SEARCH_DATA = {
 "d": "Distinct paths converge, blurring the lines between the individual and the collective.",
 "m": "",
 "f": "ascent_no-7.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Nascent",
@@ -495,7 +556,8 @@ window.SEARCH_DATA = {
 "d": "The beginning of something soon to be defined, suspended between possibility and form.",
 "m": "",
 "f": "ascent_no-8.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Ephemeral",
@@ -503,7 +565,8 @@ window.SEARCH_DATA = {
 "d": "The space between experiencing something and remembering it.",
 "m": "",
 "f": "ascent_no-9.jpg",
-"v": true
+"v": true,
+"y": "2025"
 },
 {
 "t": "Canopy",
@@ -511,13 +574,14 @@ window.SEARCH_DATA = {
 "d": "Life surrounds us.",
 "m": "Acrylic and pastel on canvas",
 "f": "tonal_canopy.jpg",
-"v": false
+"v": false,
+"y": "2024"
 }
 ],
 "pages": [
 {
 "t": "Gallery",
-"u": "index-archive.html",
+"u": "gallery-filmstrip-2.html",
 "k": "gallery works paintings originals prints series"
 },
 {
