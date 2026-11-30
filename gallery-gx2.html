@@ -290,7 +290,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 // Works shown in the filmstrip. Generated from Gallery.dc.html (hidden works left out): f = file in assets/works,
 // s = series, t = title, r = width / height. Keep in step with the gallery's list when works change.
 const WORKS = [
-  {"f": "select_brilliance.jpg", "s": "Select", "y": 2004, "t": "Brilliance", "r": 1.5, "g": "Light reveals what was always there."},
+  {"f": "select_brilliance.jpg", "s": "Select", "y": 2024, "t": "Brilliance", "r": 1.5, "g": "Light reveals what was always there."},
   {"f": "core_script.jpg", "s": "Core", "y": 2003, "t": "Script", "r": 1.5, "g": "Repeated strokes form a visual language."},
   {"f": "core_symbiosis.jpg", "s": "Core", "y": 2003, "t": "Symbiosis", "r": 1.5, "g": "Distinct forms exist through mutual relationships."},
   {"f": "core_conduit.jpg", "s": "Core", "y": 2003, "t": "Conduit", "r": 1.5, "g": "Pathways connect a shared structure."},
@@ -298,7 +298,7 @@ const WORKS = [
   {"f": "core_habitat.jpg", "s": "Core", "y": 2003, "t": "Habitat", "r": 1.5, "g": "Living forms establish a shared environment."},
   {"f": "core_affinity.jpg", "s": "Core", "y": 2003, "t": "Affinity", "r": 1.5, "g": "Related forms create a unified field."},
   {"f": "core_upwelling.jpg", "s": "Core", "y": 1994, "t": "Upwelling", "r": 1.5, "g": "Parallel forms organize a living field."},
-  {"f": "core_emergence.jpg", "s": "Core", "y": 1994, "t": "Emergence", "r": 1.5, "g": "Variation gives rise to complexity."},
+  {"f": "core_emergence.jpg", "s": "Core", "y": 2003, "t": "Emergence", "r": 1.5, "g": "Variation gives rise to complexity."},
   {"f": "the-turning_passage.jpg", "s": "The Turning", "y": 2024, "t": "Passage", "r": 1.5, "g": "The journey continues."},
   {"f": "outliers_outliers-1.jpg", "s": "Outliers", "t": "Outliers 1", "r": 1.5, "g": ""},
   {"f": "outliers_outliers-2.jpg", "s": "Outliers", "t": "Outliers 2", "r": 1.5, "g": ""},
@@ -307,13 +307,13 @@ const WORKS = [
   {"f": "outliers_outliers-5.jpg", "s": "Outliers", "t": "Outliers 5", "r": 1.5, "g": ""},
   {"f": "outliers_outliers-6.jpg", "s": "Outliers", "t": "Outliers 6", "r": 1.5, "g": ""},
   {"f": "outliers_outliers-7.jpg", "s": "Outliers", "t": "Outliers 7", "r": 1.5, "g": ""},
-  {"f": "select_aurora.jpg", "s": "Select", "y": 2004, "t": "Aurora", "r": 1.5, "g": "Creation unfolds through harmony."},
-  {"f": "select_confluence.jpg", "s": "Select", "y": 2004, "t": "Confluence", "r": 1.5, "g": "Movement gives rise to a shared course."},
-  {"f": "select_emanation.jpg", "s": "Select", "y": 2004, "t": "Emanation", "r": 1.5, "g": "Unity creates renewal."},
-  {"f": "select_singularity.jpg", "s": "Select", "y": 2004, "t": "Singularity", "r": 1.5, "g": "Creation begins from within."},
-  {"f": "select_grove.jpg", "s": "Select", "y": 2004, "t": "Grove", "r": 1.5, "g": "Rooted in nature, shared by connection."},
-  {"f": "select_meridian.jpg", "s": "Select", "y": 2004, "t": "Meridian", "r": 1.5, "g": "Growth follows an unseen order."},
-  {"f": "select_resonance.jpg", "s": "Select", "y": 2004, "t": "Resonance", "r": 1.5, "g": "Connection amplifies possibility."},
+  {"f": "select_aurora.jpg", "s": "Select", "y": 2024, "t": "Aurora", "r": 1.5, "g": "Creation unfolds through harmony."},
+  {"f": "select_confluence.jpg", "s": "Select", "y": 2024, "t": "Confluence", "r": 1.5, "g": "Movement gives rise to a shared course."},
+  {"f": "select_emanation.jpg", "s": "Select", "y": 2024, "t": "Emanation", "r": 1.5, "g": "Unity creates renewal."},
+  {"f": "select_singularity.jpg", "s": "Select", "y": 2024, "t": "Singularity", "r": 1.5, "g": "Creation begins from within."},
+  {"f": "select_grove.jpg", "s": "Select", "y": 2024, "t": "Grove", "r": 1.5, "g": "Rooted in nature, shared by connection."},
+  {"f": "select_meridian.jpg", "s": "Select", "y": 2024, "t": "Meridian", "r": 1.5, "g": "Growth follows an unseen order."},
+  {"f": "select_resonance.jpg", "s": "Select", "y": 2024, "t": "Resonance", "r": 1.5, "g": "Connection amplifies possibility."},
   {"f": "spectrum_biome.jpg", "s": "Spectrum", "t": "Biome", "r": 1.5, "g": "Diversity shapes the whole."},
   {"f": "spectrum_archipelago.jpg", "s": "Spectrum", "t": "Archipelago", "r": 1.5, "g": "Separation reveals connection."},
   {"f": "spectrum_opalescence.jpg", "s": "Spectrum", "t": "Opalescence", "r": 1.5, "g": "Light reveals the unseen."},
@@ -915,7 +915,7 @@ $('burger').addEventListener('click', () => document.body.classList.toggle('menu
 
 // ---- Filters: Series (each series, or horizontal / vertical works) and Year. Picking one narrows the featured window and
 // the filmstrip to the matching works and starts again from the first of them. Years are read from each work's "y"
-// (since 2026-10-21: Core 2003, its Upwelling and Emergence 1994; Select 2004; The Turning, Convergence and Tonal 2024; Ascent
+// (since 2026-10-21: Core 2003, its Upwelling 1994; Select, The Turning, Convergence and Tonal 2024 (since 2026-11-29, Grace: Select was 2004, Emergence 1994); Ascent
 // and Structure 2025; Outliers and Spectrum have no year yet and show only under All Years).
 const ALL = WORKS.slice();
 let fSeries = 'All', fYear = 'All', gridWas = false;
