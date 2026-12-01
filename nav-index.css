@@ -72,3 +72,13 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
   body.menu-open .menu svg, nav[data-screen-label="Mobile menu"] svg { stroke: #fff !important; }
   body.menu-open .menu img, nav[data-screen-label="Mobile menu"] img { filter: brightness(0) invert(1); }
 }
+/* (since 2026-12-01, Grace) phones: no green "older pages" box; search sits level with the menu button, beside it */
+@media (max-width: 767px) {
+  .prev-box { display: none !important; }
+  header :has(> [data-search-open]):has(> button[aria-label="Menu"]) { align-items: center !important; }
+  header :has(> button.burger) > [data-search-open] { translate: 0 12.07px; scale: 1.15; }   /* level with the menu button (moved by the same distance) */
+  /* templated pages (Home, About, Contact, the work's page): their icon group was hidden on phones; it shows again with only search */
+  header div:has(> [data-search-open]) { display: flex !important; }
+  header div:not(.icons) > [data-search-open] { translate: 0 16.82px; scale: 1.15; }
+  header div:has(> [data-search-open]) > a[aria-label="Account"], header div:has(> [data-search-open]) > a[aria-label="Cart"] { display: none !important; }
+}

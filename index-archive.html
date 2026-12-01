@@ -218,7 +218,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
 <script src="footer-peek.js?v=3"></script>
-<link rel="stylesheet" href="nav-index.css?v=20">
+<link rel="stylesheet" href="nav-index.css?v=21">
 </head>
 <body>
 <div class="page" id="page">
@@ -724,6 +724,8 @@ function setWindow(f, scrollIntoView, dir, axis) {
   const q = new URLSearchParams(); if (!phone.matches) q.set('view', tab.matches ? tabView : deskView);
   if (fSeries !== 'All') q.set('series', fSeries); else if (fYear !== 'All') q.set('year', fYear);
   history.replaceState(null, '', location.pathname + '?' + q.toString() + '#' + encodeURIComponent(WORKS[f].f));
+  // (since 2026-12-01, Grace) nothing more to see (every work of the list on screen, as Spectrum in the 9 view): no arrows
+  $('prev').style.visibility = $('next').style.visibility = canStep(1) ? '' : 'hidden';
 }
 // arrows, keys and swipes move by a whole window (one-up wraps round at the ends; wider windows stop at them)
 function stepBy(d, axis) {
@@ -914,7 +916,7 @@ $('next').addEventListener('click', () => stepBy(1, 'y'));
 let drag = null, swallowClick = false;
 stage.addEventListener('pointerdown', e => {
   if (e.button !== 0 || e.target.closest('.step')) return;
-  drag = { id: e.pointerId, x: e.clientX, moved: false };
+  drag = { id: e.pointerId, x: e.clientX, moved: false, touch: e.pointerType === 'touch' };
 });
 stage.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
@@ -928,7 +930,8 @@ stage.addEventListener('pointermove', e => {
   const dx = e.clientX - drag.x, d = drag; drag = null;
   if (!d.moved) return;
   swallowClick = true;
-  if (Math.abs(dx) > 40 && canStep(dx > 0 ? 1 : -1)) { row.style.transition = ''; row.style.transform = ''; stepBy(dx > 0 ? 1 : -1); }
+  const sd = (dx > 0 ? 1 : -1) * (d.touch ? -1 : 1);   // (since 2026-12-01, Grace) a finger swiped left brings the next works, as on any tablet; a mouse pull right still does
+  if (Math.abs(dx) > 40 && canStep(sd)) { row.style.transition = ''; row.style.transform = ''; stepBy(sd); }
   else { row.style.transition = 'transform 0.4s cubic-bezier(0.3, 0, 0.2, 1)'; row.style.transform = 'translate(-50%, -50%)'; setTimeout(() => { row.style.transition = ''; }, 450); }
 }));
 stage.addEventListener('click', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, true);
