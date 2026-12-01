@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/fonts/neuzeit.css">
+<link rel="preload" href="assets/fonts/NeuzeitGro-Reg.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/NeuzeitGro-Bol.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/fonts/neuzeit.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -186,8 +186,10 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 /* (since 2026-10-28) Series and Year menus at the top right, on the bag icon's line, as on G5: a series shows only its row,
    Horizontal / Vertical and a year only the matching works, each remaining row still on its own line */
 .index .tools { padding-top: 14px; }
-/* (since 2026-11-19, Grace) desktop: the SERIES / YEAR menus 7px lower; the series name sits on their baseline (liftLabel) */
-@media (min-width: 768px) { .index .filters { position: relative; top: 7px; } }
+/* (since 2026-12-01, Grace) desktop: the SERIES / YEAR menus exactly where they sit on the Gallery, so nothing moves between the two
+   pages (the Gallery's toolbar is 2px taller); the series name sits on their baseline (liftLabel) */
+@media (min-width: 768px) { .index .filters { position: relative; top: 1px; } }
+@media (min-width: 2001px) { .index .filters { top: 0; } }
 /* (since 2026-11-17, Grace) desktop: the menus' line, where the hovered series' name also shows, stays on screen under the header;
    the thumbnails slide under it as the page scrolls. The band reaches 14px below that line (--band-ext, set by the script) on the
    page's own background; the series name sticks with it */

@@ -24,7 +24,7 @@
 <script src="footer-peek.js?v=3"></script>
 <link rel="stylesheet" href="nav-index.css?v=20">
 <style>/* (since 2026-11-19, Grace) "Go back to gallery": its clickable area 5px larger on every side (the link itself, and its underline, unmoved) */
-.back-link { position: relative; } .back-link::before { content: ''; position: absolute; inset: -5px; }</style>
+.back-link { position: relative; z-index: 30; } .back-link::before { content: ''; position: absolute; inset: -15px -15px -16px; }   /* (since 2026-12-01, Grace, global) 15px on every side, above the work */</style>
 </head>
 <body>
 <x-dc>
@@ -283,7 +283,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   <sc-if value="{{ isPrint }}" hint-placeholder-val="{{ false }}">
     <section data-screen-label="Gallery — Print detail" style="padding: {{ topPad }} 0 72px; display: grid; gap: 32px; align-content: start">
       <div>
-        <button onClick="{{ viewOriginal }}" style="border: none; background: transparent; cursor: pointer; padding: 0 0 3px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; color: #141414; border-bottom: 1px solid #141414" style-hover="color: #6E6B66">View original</button>
+        <button class="back-link" onClick="{{ viewOriginal }}" style="border: none; background: transparent; cursor: pointer; padding: 0 0 3px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; color: #141414; border-bottom: 1px solid #141414" style-hover="color: #6E6B66">View original</button>
       </div>
       <div style="display: grid; grid-template-columns: {{ printCols }}; gap: {{ printColGap }}; align-items: {{ printAlign }}; container-type: inline-size">
         <div class="print-car" style="order: {{ printMainOrder }}; position: relative">

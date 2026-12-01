@@ -959,7 +959,7 @@ if (askedSeries && ALL.some(w => w.s === askedSeries)) {
   const h = location.hash; fSeries = askedSeries; menuRenders.forEach(r => r()); applyFilter(); history.replaceState(null, '', location.pathname + location.search + h);   // (the work named after # is still the one opened)
   // (since 2026-10-23) arriving this way (the Index, a detail page's series link), the Series menu opens, the series chosen in it;
   // a click anywhere else closes it as usual
-  const sm = $('fmSeries'); sm.classList.add('open'); sm.querySelector('.fm-btn').setAttribute('aria-expanded', 'true');
+  // (since 2026-12-01, Grace, global) the Series menu no longer opens by itself on arrival: menus open only when clicked and close on a choice
 }
 // start on the work named in the URL, else the first work
 /* (since 2026-11-15, Grace) "Back" from a work's detail page lands on the gallery as it was left: the same view (1, 3 or 3 x 3),
