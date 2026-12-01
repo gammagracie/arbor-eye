@@ -309,6 +309,7 @@ const WORKS = [
   {"f": "core_script.jpg", "s": "Core", "y": 2003, "t": "Script", "r": 1.5, "g": "Repeated strokes form a visual language."},
   {"f": "core_symbiosis.jpg", "s": "Core", "y": 2003, "t": "Symbiosis", "r": 1.5, "g": "Distinct forms exist through mutual relationships."},
   {"f": "core_conduit.jpg", "s": "Core", "y": 2003, "t": "Conduit", "r": 1.5, "g": "Pathways connect a shared structure."},
+  {"f": "core_articulation.jpg", "s": "Core", "t": "Articulation", "r": 2.119, "g": "Individual forms define a shared rhythm."},
   {"f": "core_chamber.jpg", "s": "Core", "y": 2003, "t": "Chamber", "r": 1.5, "g": "Defined spaces establish internal relationships."},
   {"f": "core_untitled.jpg", "s": "Core", "y": 2003, "t": "Untitled", "r": 1.5, "g": ""},
   {"f": "core_habitat.jpg", "s": "Core", "y": 2003, "t": "Habitat", "r": 1.5, "g": "Living forms establish a shared environment."},
@@ -695,7 +696,8 @@ function fit() {
     const two2 = !tab.matches && SL && SL.cols === 2 && SL.per === 4, XG = !tab.matches ? (two2 ? 40 + (midDesk ? 25 : 0) : key === 'Tonal' ? 30 : key === 'Spectrum' ? 25 : 0) : 0;   // (2 x 2 up to 2000px wide: its bottom row 25px lower again, Grace at 1920; since 2026-11-30, Grace: Spectrum's 3 over 2, its bottom row 25px lower)
     row.style.columnGap = (GC(a) + EX).toFixed(1) + 'px'; row.style.rowGap = (gRowX + XG).toFixed(1) + 'px';
     const up = s => !SL && WORKS[s.idx] && WORKS[s.idx].r < 1;   // a portrait in the plain grid: the landscape box turned upright
-    slots.forEach(s => { s.a.style.width = a * (SL ? (WORKS[s.idx] && WORKS[s.idx].r < 1 ? WORKS[s.idx].r : boxR) : up(s) ? 1 : R(s)) + 'px'; s.a.style.height = a * (up(s) ? 1.5 : 1) + 'px'; s.a.style.gridColumn = SL ? '' : 'span 2'; });
+    const wide = s => WORKS[s.idx] && WORKS[s.idx].r > 1.6;   // (since 2026-12-01) a sheet wider than 3:2 (Articulation): the box as wide as the others, only as tall as the sheet, centred on its row, so no empty band shows
+    slots.forEach(s => { s.a.style.width = a * (SL ? (WORKS[s.idx] && WORKS[s.idx].r < 1 ? WORKS[s.idx].r : boxR) : up(s) ? 1 : R(s)) + 'px'; s.a.style.height = a * (up(s) ? 1.5 : 1) * (wide(s) ? 1.5 / WORKS[s.idx].r : 1) + 'px'; s.a.style.alignSelf = wide(s) ? 'center' : ''; s.a.style.gridColumn = SL ? '' : 'span 2'; });
     const lastStart = Math.floor((slots.length - 1) / nc) * nc, short = slots.length - lastStart;
     if (!SL && short < nc && slots[lastStart]) slots[lastStart].a.style.gridColumn = (nc - short + 1) + ' / span 2';
     const usedNow = Math.ceil(slots.length / nc);   // this page's rows (a short last page may have fewer)

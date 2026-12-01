@@ -38,6 +38,15 @@ window.SEARCH_DATA = {
 "y": "2003"
 },
 {
+"t": "Articulation",
+"s": "Core",
+"d": "Individual forms define a shared rhythm.",
+"m": "",
+"f": "core_articulation.jpg",
+"v": false,
+"y": ""
+},
+{
 "t": "Chamber",
 "s": "Core",
 "d": "Defined spaces establish internal relationships.",
