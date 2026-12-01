@@ -186,6 +186,20 @@ html { scrollbar-gutter: stable; }
 .dot-arrow { width: 24px; height: 24px; border: none; background: transparent; padding: 0; display: grid; place-items: center; cursor: pointer; color: #A8A39A; transition: color 0.2s ease; }
 .dot-arrow:hover { color: #6E6B66; }
 .dot-arrow svg { display: block; }
+/* (since 2026-11-30, Grace) desktop Process and Studio: each arrow in a circle like the zoom view's + button (its liquid glass, rim
+   light and soft outer glow), half its size (22px, the zoom's is 44px), with a dark chevron; a slight swell on hover, a squeeze on press */
+.dot-arrow { position: relative; isolation: isolate; width: 22px; height: 22px; border-radius: 9999px; color: #1C1C1C;
+  background: linear-gradient(170deg, rgba(236, 244, 255, 0.40), rgba(214, 228, 250, 0.28));
+  box-shadow: inset 1px 1px 1px -0.25px rgba(255, 255, 255, 1), inset -0.75px -1px 1px -0.25px rgba(190, 210, 240, 0.75),
+    inset 0 1.5px 3px -1px rgba(255, 255, 255, 0.6), inset 0 -3px 5px -2px rgba(40, 70, 120, 0.22),
+    inset 0 0 5px 0.5px rgba(255, 255, 255, 0.3), inset 0 -7px 10px -7px rgba(20, 30, 60, 0.22),
+    0 4px 12px rgba(20, 20, 20, 0.16), 0 0.5px 1.5px rgba(20, 20, 20, 0.10);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease; }
+.dot-arrow::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 0.5px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.dot-arrow:hover { color: #1C1C1C; transform: scale(1.06); } .dot-arrow:active { transform: scale(0.94); transition-duration: 0.12s; }
+.dot-arrow svg { width: 5px; height: 9px; }
 /* the desktop strips open the lightbox */
 .proc-slider img, .proc-slider video, .stu-slider img { cursor: zoom-in; }
 @keyframes tp-close { 49% { transform: translateY(-34px); } 50% { transform: translateY(34px); } }

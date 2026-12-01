@@ -160,7 +160,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 .idx.hovering .idx-row { opacity: 0.25; }   /* (since 2026-10-29, as martonperlaki.com/thumbnails) the other rows fade to 25% over 0.3s while one is hovered; the names fade in over 0.6s on the same curve */
 .idx.hovering .idx-row.on { opacity: 1; }
 .idx-row { --ih: var(--idx-h); display: flex; flex-wrap: wrap; gap: var(--idx-gap); }
-.idx-item { position: relative; display: block; flex: none; height: var(--ih); transform-origin: center bottom; transition: transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.9s cubic-bezier(0.25, 0.1, 0.25, 1); }   /* hover growth (since 2026-10-21): slow and soft both ways, 0.9s on a gentle ease, the same coming back */
+.idx-item { position: relative; display: block; flex: none; height: var(--ih); transform-origin: center bottom; transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }   /* (since 2026-11-30, Grace) 0.7s in every Index view (was 0.9s), as the genie */   /* hover growth (since 2026-10-21): slow and soft both ways, 0.9s on a gentle ease, the same coming back */
 /* the genie, as on G5 (since 2026-10-29): the thumbnail under the cursor swells most (150%), its neighbours less along a wide
    bell curve, each growing up from its own base and nudged sideways so they never overlap (set by the script below) */
 /* (since 2026-11-09, Grace: the whole top row, marked by the script below; since 2026-11-02 Koi, Artifact and Overlook, under the series
@@ -171,7 +171,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 /* (since 2026-11-29, Grace: "same as Gallery") All series and Horizontal: no genie any more; only the hovered work grows, 107.5% from its
    centre over 0.9s on the Gallery's gentle ease, both ways, as one series and Vertical already did */
 .idx:not(.m-s):not(.m-v) .idx-item { transform-origin: center center; }
-.idx:not(.m-s):not(.m-v) .idx-item.hot { transform: scale(1.15); }   /* (since 2026-11-29 later, Grace) 115%, twice the growth (107.5% earlier that day); HOV_ALL in the script */
+.idx:not(.m-s):not(.m-v) .idx-item.hot { transform: scale(1.3); }   /* (since 2026-11-30, Grace) 130%; the genie's inline transform takes over while the pointer moves */   /* (since 2026-11-29 later, Grace) 115%, twice the growth (107.5% earlier that day); HOV_ALL in the script */
 .idx-item img { display: block; height: 100%; width: auto; }
 /* (since 2026-11-23, Grace) every work a subtle, feathered drop shadow at rest, soft and a little down and to the right (a hovered work keeps its deeper one) */
 .idx-item { box-shadow: 3px 5px 14px -4px rgba(20,20,20,0.24); }
@@ -218,11 +218,11 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 .idx.m-s .idx-item, .idx.m-v .idx-item, .idx.m-h .idx-item { transform-origin: center center; }   /* (Horizontal's genie too, since 2026-10-30: it swells out on all four sides) */
 /* (since 2026-11-02) one series and Vertical: every hover grows and shrinks the same way, as G5's works do: 0.9s on a gentle
    ease both ways (0.5s, quick then settling, earlier that day) */
-.idx.m-s .idx-item, .idx.m-v .idx-item { transition: transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.9s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.idx.m-s .idx-item, .idx.m-v .idx-item { transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
 /* (since 2026-11-19, Grace) a year in rows set by hand (YEAR_ROWS): its series rows flow as one block; the other series' works fade while one is hovered */
 .idx-yr { display: flex; flex-wrap: wrap; justify-content: center; margin-inline: auto; flex: none; }
 .idx-yr > .idx-row { display: contents; }
-.idx-yr .idx-item { transition: transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.idx-yr .idx-item { transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.7s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
 /* (since 2026-11-25, Grace) no fading: as on a single series' page, only the hovered work grows (the other series' works faded to 25% before) */
 .idx.m-v.hovering .idx-row { opacity: 1; }
 .idx.m-v .idx-item.hot, .idx.m-s .idx-item.hot { transform: scale(var(--hz, 1.075)); }   /* --hz: a series' own hover size (since 2026-11-02, set by layout()) */   /* (1.03 until 2026-10-29; one series too since 2026-11-02, in place of the genie, as G5's grid) */
@@ -434,7 +434,8 @@ function capMid() {
   const m = capCtx.measureText('H'), content = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
   return (title.offsetHeight - content) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2;
 }
-const TGAP = 25, HOV_S = 1.3, HOV_ALL = 1.15;   // HOV_ALL: the hovered work's size in all series and Horizontal (the CSS's .hot scale)
+const TGAP = 25, HOV_S = 1.3, HOV_ALL = 1.3;   // (the peak of the genie in All series and Horizontal since 2026-11-30)
+// HOV_ALL: the hovered work's size in all series and Horizontal (the CSS's .hot scale)
 // HOV_S: a work's hover size in one series (since 2026-10-30; Vertical's is 1.075). TGAP: a hover title's gap under its work, in the spread-out layouts (4px, then 7px more since 2026-10-29)
 function placeTitle(row) {
   const box = idx.getBoundingClientRect(), pad = parseFloat(getComputedStyle(idx).paddingRight);
@@ -447,7 +448,7 @@ function placeTitle(row) {
     const line = items.filter(a => a.offsetTop === hot.offsetTop), last = line[line.length - 1], h = last.offsetHeight;
     // (since 2026-11-25 night, Grace) a series' second line (Ascent): the title holds one height for every work on it, the height it has
     // when the third-from-last work is hovered (the line's last thumbnail then swells about 12.5%)
-    const sc = last === hot ? HOV_ALL : 1;   // (since 2026-11-29) only the hovered work grows (115%, from its centre)
+    const sc = last._sc && last._sc !== 1 ? last._sc : last === hot ? HOV_ALL : 1;   // (the genie's swell, since 2026-11-30)   // (since 2026-11-29) only the hovered work grows (115%, from its centre)
     const mid = true;
     y = (mid ? last.offsetTop + h / 2 : last.offsetTop + h - h * sc / 2) - capMid();   // its capitals centred on the work
     x = Math.min(last.offsetLeft + last.offsetWidth / 2 + (last._dx || 0) + last.offsetWidth * sc / 2 + 24 + 15, box.width - pad - title.offsetWidth);   // never past the bag icon's line   // (since 2026-11-25, Grace) 39px past the line's last thumbnail (was 24)
@@ -466,7 +467,7 @@ function placeTitle(row) {
 // along a bell curve centred on the cursor (150% at its peak, spreading 1.7 thumbnails either way), each growing up from its
 // base and nudged sideways so they never overlap, the thumbnail under the cursor staying under it; following the cursor
 // softly (0.45s); leaving the row lets them settle back (0.5s)
-const PEAK = 0.5;
+const PEAK = 0.5, GENIE_PEAK = 0.3, HOV_MS = 700;   // GENIE_PEAK, HOV_MS: the genie's peak growth and timing since 2026-11-30 (PEAK still sizes the row spacing)
 function genie(row, x, item, peak = PEAK) {
   const box = idx.getBoundingClientRect(), line = [...row.querySelectorAll('.idx-item:not([hidden])')].filter(it => it.offsetTop === item.offsetTop);
   const base = line.map(it => ({ cx: box.left + it.offsetLeft + it.offsetWidth / 2, w: it.offsetWidth }));
@@ -493,7 +494,7 @@ function genie(row, x, item, peak = PEAK) {
   line.forEach((it, k) => {
     const shift = acc + extra[k] / 2 - pivot + fit; acc += extra[k];
     it._dx = shift; it._sc = sc[k];
-    it.style.transition = 'transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.6s ease';   /* (since 2026-11-17, Grace) quicker to react: 0.6s, moving at once and settling softly (0.9s on a slow-starting ease before) */   // (since 2026-11-13, Grace) half the speed (was 0.45s)
+    it.style.transition = 'transform ' + HOV_MS + 'ms cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow ' + HOV_MS + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)';   // (since 2026-11-30, Grace) the same timing and ease as every other Index hover   /* (since 2026-11-17, Grace) quicker to react: 0.6s, moving at once and settling softly (0.9s on a slow-starting ease before) */   // (since 2026-11-13, Grace) half the speed (was 0.45s)
     it.style.transform = 'translateX(' + shift.toFixed(1) + 'px) scale(' + sc[k].toFixed(3) + ')';
     it.style.zIndex = String(Math.round(sc[k] * 100) + (it === item ? 1000 : 0));   // (since 2026-11-25, Grace) the hovered work always on the top layer
   });
@@ -517,7 +518,9 @@ document.querySelectorAll('.idx-row').forEach(row => {
     // (since 2026-11-02) a work the pointer was already resting on when a series finished arriving gets no mouseenter: moving over it
     // brings its title up all the same
     if (mode !== 'all' && (title._for !== it || !title.classList.contains('show')) && !titleSwap) it.dispatchEvent(new MouseEvent('mouseenter'));
-    placeTitle(row);   // the hovered work grows a little from its centre, as the Gallery's do (CSS; every view since 2026-11-29, the genie before in All series and Horizontal)
+    // (since 2026-11-30, Grace) All series and Horizontal: the cascading genie again, gentler than before (130% at its peak, was 150%;
+    // 0.7s on the gentle ease, was 0.6s quick-starting); a single series, Vertical and the years keep the one-work hover
+    if (mode === 'all' || mode === 'h') genie(row, e.clientX, it, GENIE_PEAK); else placeTitle(row);
     row.querySelectorAll('.idx-item.hot').forEach(h => h !== it && h.classList.remove('hot')); it.classList.add('hot');
   });
   // (since 2026-11-25) in a year's block (rows without a box of their own) the gap between two works is not leaving: only leaving the block is
