@@ -157,7 +157,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 .idx-series { margin: 0 0 14px; height: 20px; text-align: center; font-size: calc(12px * var(--fs) + 2px); letter-spacing: 0.22em; text-transform: uppercase; color: #141414; opacity: 0; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
 .idx-series.show { opacity: 1; }   /* (since 2026-11-19, Grace) the series name 2px larger than the SERIES / YEAR menus' text (it was 13px x --fs, 1px x --fs larger) */
 .idx-row { transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-.idx.hovering .idx-row { opacity: 0.25; }   /* (since 2026-10-29, as martonperlaki.com/thumbnails) the other rows fade to 25% over 0.3s while one is hovered; the names fade in over 0.6s on the same curve */
+.idx.hovering .idx-row { opacity: 0.625; }   /* (since 2026-12-01, Grace: half as muted, 62.5%; it was 25%) (since 2026-10-29, as martonperlaki.com/thumbnails) the other rows fade to 25% over 0.3s while one is hovered; the names fade in over 0.6s on the same curve */
 .idx.hovering .idx-row.on { opacity: 1; }
 .idx-row { --ih: var(--idx-h); display: flex; flex-wrap: wrap; gap: var(--idx-gap); }
 .idx-item { position: relative; display: block; flex: none; height: var(--ih); transform-origin: center bottom; transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }   /* (since 2026-11-30, Grace) every Index hover 0.6s on an ease-out that moves at once (0.7s on a slow-starting ease earlier that day lagged) */   /* hover growth (since 2026-10-21): slow and soft both ways, 0.9s on a gentle ease, the same coming back */
@@ -208,7 +208,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 .roll-btn[hidden] { display: none; }
 .roll-btn svg { height: var(--rh, 30px); width: auto; transition: transform 0.4s ease; }
 .roll-btn.back svg { transform: scaleX(-1); }
-.idx.hovering .roll-btn { opacity: 0.25; }
+.idx.hovering .roll-btn { opacity: 0.625; }
 
 /* (since 2026-10-29) the spread-out layouts, sized by the script below: one series (.m-s), Horizontal (.m-h) and Vertical (.m-v).
    Rows centred, each work's title under it on hover (as on G5); one series and Vertical enlarge the works and hover them as
