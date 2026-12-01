@@ -22,6 +22,7 @@
    (since 2026-12-01, Grace, global: detail and buy views) 15px on every side, and above the work, so a click near it never opens the magnify view */
 .detail-img img, .detail-img video, .print-stage img, .print-stage video { cursor: zoom-in; }   /* (since 2026-12-01) the zoom-in cursor only over the work */
 .back-link { position: relative; z-index: 30; } .back-link::before { content: ''; position: absolute; inset: -15px -15px -16px; }</style>
+<style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 </head>
 <body>
 <x-dc>
@@ -299,7 +300,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
                showing that series), medium and size, the edition and certificate lines, then the two links -->
           <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Original</p>
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464">{{ detailTitle }}</h1>
-          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: pretty; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: pretty; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
           <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
           <a href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
           </sc-if>
@@ -366,7 +367,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464">{{ detailTitle }}</h1>
           <!-- (since 2026-10-24) under the title, as on the detail page: the description in quotation marks, then the series (a link to
                G5 showing that series), then the price -->
-          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: pretty; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: pretty; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
           <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
           <a href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
           </sc-if>
@@ -844,7 +845,10 @@ class Component extends DCLogic {
     // link's underline (the 1.09vh the 11-23 lift raised it by, plus 12px), the work that much shorter so its bottom stays put
     // (since 2026-12-01, Grace, global) a click opens the magnified view / framing views only on the work and 20px round it, never the
     // white (or wall) space beside it; with no event (a keyboard call) it always counts
-    const nearArt = (e, pad = 20) => {
+    // (since 2026-12-01, Grace) a long description (over 60 characters) breaks onto a second line after the comma nearest its middle
+const splitAtComma = t => { if (t.length <= 60) return t; let best = -1; t.replace(/, /g, (m, i) => { if (best < 0 || Math.abs(i - t.length / 2) < Math.abs(best - t.length / 2)) best = i; return m; });
+  return best > 15 && best < t.length - 15 ? t.slice(0, best + 1) + '\n' + t.slice(best + 2) : t; };
+const nearArt = (e, pad = 20) => {
       if (!e || e.clientX == null || !e.currentTarget) return true;
       if (e.detail === 0) return true;
       const el = [...e.currentTarget.querySelectorAll('img, video')].find(x => x.offsetWidth > 40);
@@ -1054,7 +1058,7 @@ class Component extends DCLogic {
       detailTextW: m ? 'auto' : this.state.detailTextW,
       detailTextJustify: !m && oneCol ? 'center' : 'stretch',
       detailTextMax: oneCol ? 'none' : this.state.detailTextMax,
-      detailDescMax: !oneCol && this.state.detailRatio < 1 ? '24em' : 'none',   // portraits, side by side: a long tagline breaks onto a second line (Overlook: after "landscape")
+      detailDescMax: !oneCol ? '24em' : 'none',   // side by side: a long tagline breaks onto a second line (Overlook: after "landscape"); landscapes too since 2026-12-01 (Grace), so a long one no longer widens the text and shrinks the work
       zoomDisplay: m ? 'none' : 'flex',
       // framing views carousel (dots below the image)
       viewTouchStart: (e) => this.viewTouchStart(e),
@@ -1082,7 +1086,7 @@ class Component extends DCLogic {
       detailSize: d ? d.size : '',
       detailDesc: d ? d.desc : '',
       quoteDisplay: d ? 'block' : 'none',
-      detailQuote: d ? '\u201c' + (d.desc ? d.desc.replace(/\s+$/, '') : 'Description text goes here') + '\u201d' : '',   // the description in quotation marks (since 2026-10-22; its lines after the first hang under the first letter, past the opening mark, since 2026-10-24); a work without one shows placeholder text (FPO, since 2026-10-24) until Ned's arrives
+      detailQuote: d ? '\u201c' + (d.desc ? splitAtComma(d.desc.replace(/\s+$/, '')) : 'Description text goes here') + '\u201d' : '',   // the description in quotation marks (since 2026-10-22; its lines after the first hang under the first letter, past the opening mark, since 2026-10-24); a work without one shows placeholder text (FPO, since 2026-10-24) until Ned's arrives
     };
   }
 }
@@ -1106,7 +1110,10 @@ class Component extends DCLogic {
       const sr = svg.closest('button').getBoundingClientRect(), dr = dock.getBoundingClientRect();
       const inkL = sr.left - dr.left, inkB = dr.bottom - sr.bottom;   // (since 2026-11-30, Grace) the glass circle's left edge and its foot
       if (!dock._orig) dock._orig = dock.style.cssText;
-      Object.assign(dock.style, { top: 'auto', marginTop: '0px', width: 'auto', justifyItems: 'start', left: (tr.left - box.left - inkL).toFixed(1) + 'px', bottom: (box.bottom - ir.bottom - inkB).toFixed(1) + 'px' });
+      // (since 2026-12-01, Grace: never over the links) where the text runs lower than the work, the icon sits 28px under the text's last line instead
+      const last = text.lastElementChild ? [...text.children].reduce((m, c) => Math.max(m, c.getBoundingClientRect().bottom), 0) : tr.bottom;
+      const foot = Math.max(ir.bottom, last + 28 + sr.height);
+      Object.assign(dock.style, { top: 'auto', marginTop: '0px', width: 'auto', justifyItems: 'start', left: (tr.left - box.left - inkL).toFixed(1) + 'px', bottom: (box.bottom - foot - inkB).toFixed(1) + 'px' });
     } else if (dock._orig) { dock.style.cssText = dock._orig; dock._orig = null; }
   }
   requestAnimationFrame(place);
