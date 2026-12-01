@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="nav-index.css?v=21">
 <style>/* (since 2026-11-19, Grace) "Go back to gallery": its clickable area larger on every side (the link itself, and its underline, unmoved);
    (since 2026-12-01, Grace, global: detail and buy views) 15px on every side, and above the work, so a click near it never opens the magnify view */
+.detail-img img, .detail-img video, .print-stage img, .print-stage video { cursor: zoom-in; }   /* (since 2026-12-01) the zoom-in cursor only over the work */
 .back-link { position: relative; z-index: 30; } .back-link::before { content: ''; position: absolute; inset: -15px -15px -16px; }</style>
 </head>
 <body>
@@ -348,7 +349,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
       </div>
       <div style="display: grid; grid-template-columns: {{ printCols }}; gap: {{ printColGap }}; align-items: {{ printAlign }}; container-type: inline-size">
         <div class="print-car" style="order: {{ printMainOrder }}; position: relative">
-          <div onClick="{{ openLightbox }}" role="button" aria-label="View framing options" style="position: relative; background: #F0F2EF; display: flex; align-items: center; justify-content: center; padding: {{ printWallPad }}; box-sizing: border-box; min-height: {{ printStageMin }}; height: {{ printWallH }}; cursor: zoom-in">
+          <div class="print-stage" onClick="{{ openLightbox }}" role="button" aria-label="View framing options" style="position: relative; background: #F0F2EF; display: flex; align-items: center; justify-content: center; padding: {{ printWallPad }}; box-sizing: border-box; min-height: {{ printStageMin }}; height: {{ printWallH }}; cursor: default">
             {{ printImg }}
           </div>
           <!-- (since 2026-11-06) the dots 30px apart (2.5 times the 12px they were) and each one a 24px target, twice the 12px dot it draws (a 6px clear border round it) -->
@@ -841,6 +842,16 @@ class Component extends DCLogic {
     // and the page never scrolls (the screen's height less the header and 218px)
     // (since 2026-11-30, Grace) side by side, a vertical work never touches the "Go back to gallery" link: its top 12px below the
     // link's underline (the 1.09vh the 11-23 lift raised it by, plus 12px), the work that much shorter so its bottom stays put
+    // (since 2026-12-01, Grace, global) a click opens the magnified view / framing views only on the work and 20px round it, never the
+    // white (or wall) space beside it; with no event (a keyboard call) it always counts
+    const nearArt = (e, pad = 20) => {
+      if (!e || e.clientX == null || !e.currentTarget) return true;
+      if (e.detail === 0) return true;
+      const el = [...e.currentTarget.querySelectorAll('img, video')].find(x => x.offsetWidth > 40);
+      if (!el) return true;
+      const r = el.getBoundingClientRect();
+      return e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
+    };
     const VCLEAR = 'calc(1.0905vh + 12px)';
     const detailW = (() => {
       const r = this.state.detailRatio, f = detailFrame;
@@ -992,7 +1003,7 @@ class Component extends DCLogic {
       // lightbox carousel of the framing views
       lightboxOpen: this.state.lightbox,
       // (since 2026-11-25, Grace) the print opens in the shared zoom view (zoom-view.js), the original's slider zoom, not the plain lightbox
-      openLightbox: () => window.ZoomView.open(views.map(([f, label]) => mockOf(f) ? { src: mockOf(f), alt: mockAlt(f) } : { src: d.src, alt: d.title + ', ' + label.toLowerCase(), style: framed(f, '0 6px 24px rgba(20,20,20,0.20)') }).concat(vid ? [{ src: d.video + '.mp4', poster: d.video + '.jpg', video: true, alt: d.title + ', framed, in a room' }] : []), pcI),
+      openLightbox: (e) => nearArt(e) && window.ZoomView.open(views.map(([f, label]) => mockOf(f) ? { src: mockOf(f), alt: mockAlt(f) } : { src: d.src, alt: d.title + ', ' + label.toLowerCase(), style: framed(f, '0 6px 24px rgba(20,20,20,0.20)') }).concat(vid ? [{ src: d.video + '.mp4', poster: d.video + '.jpg', video: true, alt: d.title + ', framed, in a room' }] : []), pcI),
       // the buy page's print: arrows and dots step through the framing views (the frame colour choice follows)
       pcPrev: (e) => { e.stopPropagation(); pcGo((pcI + nPc - 1) % nPc); },
       pcNext: (e) => { e.stopPropagation(); pcGo((pcI + 1) % nPc); },
@@ -1016,8 +1027,8 @@ class Component extends DCLogic {
       addToCart: () => this.setState(s => ({ added: s.added + 1 })),
       toggleZoom: () => this.setZoom(true),
       // double-clicking the artwork opens the magnified view too (desktop and tablet, where the zoom button shows)
-      detailDblClick: () => { if (!this.state.mobile) this.setZoom(true); },   // (since 2026-11-06) a single click on the work opens the magnified view, as the magnify icon does (it took a double click)
-      detailCursor: m ? 'default' : 'zoom-in',
+      detailDblClick: (e) => { if (!this.state.mobile && nearArt(e)) this.setZoom(true); },   // (since 2026-12-01, Grace, global) only on the work and 20px round it (the + icon has its own button), never the white space beside it   // (since 2026-11-06) a single click on the work opens the magnified view, as the magnify icon does (it took a double click)
+      detailCursor: 'default',   // (since 2026-12-01) the zoom-in cursor only over the work itself (.detail-img img / video)
       zoomLabel: 'Enlarge artwork',
       // magnified view: white lightbox with the framing dots; opens at 1x; the scale on the right, the wheel or a pinch zoom it (1x-5x)
       zoomOpen: this.state.zoom,
