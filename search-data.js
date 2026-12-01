@@ -56,9 +56,9 @@ window.SEARCH_DATA = {
 "y": "2003"
 },
 {
-"t": "Untitled",
+"t": "Recurrence",
 "s": "Core",
-"d": "",
+"d": "The interplay between rhythm and impulse, revealing continuity without uniformity.",
 "m": "",
 "f": "core_untitled.jpg",
 "v": true,
@@ -533,27 +533,27 @@ window.SEARCH_DATA = {
 "y": "2025"
 },
 {
-"t": "Ascent No. 1",
+"t": "The Weight of Light",
 "s": "Ascent",
-"d": "",
+"d": "A moment of alignment, suspended between its border and the light that surrounds it.",
 "m": "",
 "f": "ascent_no-1.jpg",
 "v": true,
 "y": "2025"
 },
 {
-"t": "Ascent No. 2",
+"t": "Within and Without",
 "s": "Ascent",
-"d": "",
+"d": "Defined by layers of enclosure, the composition explores the relationship between interior space and its surroundings.",
 "m": "",
 "f": "ascent_no-2.jpg",
 "v": true,
 "y": "2025"
 },
 {
-"t": "Ascent No. 3",
+"t": "A Light Across the Water",
 "s": "Ascent",
-"d": "",
+"d": "Drawn from “the green light” in The Great Gatsby, this is a reflection on our experience as humans—our inclination to look toward the future while remaining inextricably tethered to the past. “So we beat on, boats against the current, borne back ceaselessly into the past.” — F. Scott Fitzgerald, The Great Gatsby, 1925",
 "m": "",
 "f": "ascent_no-3.jpg",
 "v": true,

@@ -317,7 +317,7 @@ const WORKS = [
   {"f": "core_conduit.jpg", "s": "Core", "y": 2003, "t": "Conduit", "r": 1.5, "g": "Pathways connect a shared structure."},
   {"f": "core_articulation.jpg", "s": "Core", "t": "Articulation", "r": 2.119, "g": "Individual forms define a shared rhythm."},
   {"f": "core_chamber.jpg", "s": "Core", "y": 2003, "t": "Chamber", "r": 1.5, "g": "Defined spaces establish internal relationships."},
-  {"f": "core_untitled.jpg", "s": "Core", "y": 2003, "t": "Untitled", "r": 1.5, "g": ""},
+  {"f": "core_untitled.jpg", "s": "Core", "y": 2003, "t": "Recurrence", "r": 1.5, "g": "The interplay between rhythm and impulse, revealing continuity without uniformity."},
   {"f": "core_habitat.jpg", "s": "Core", "y": 2003, "t": "Habitat", "r": 1.5, "g": "Living forms establish a shared environment."},
   {"f": "core_affinity.jpg", "s": "Core", "y": 2003, "t": "Affinity", "r": 1.5, "g": "Related forms create a unified field."},
   {"f": "core_upwelling.jpg", "s": "Core", "y": 1994, "t": "Upwelling", "r": 1.5, "g": "Parallel forms organize a living field."},
@@ -377,9 +377,9 @@ const WORKS = [
   {"f": "ascent_origin.jpg", "s": "Ascent", "y": 2025, "t": "Origin", "r": 0.667, "g": "The first instructions unfold within a single helix."},
   {"f": "ascent_koi.jpg", "s": "Ascent", "y": 2025, "t": "Koi", "r": 0.667, "g": "Beneath still waters, crimson forms weave through a landscape of quiet motion."},
   {"f": "ascent_overlook.jpg", "s": "Ascent", "y": 2025, "t": "Overlook", "r": 0.667, "g": "From above, land and water trace a landscape shaped by quiet movement."},
-  {"f": "ascent_no-1.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 1", "r": 0.667, "g": ""},
-  {"f": "ascent_no-2.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 2", "r": 0.667, "g": ""},
-  {"f": "ascent_no-3.jpg", "s": "Ascent", "y": 2025, "t": "Ascent No. 3", "r": 0.667, "g": ""},
+  {"f": "ascent_no-1.jpg", "s": "Ascent", "y": 2025, "t": "The Weight of Light", "r": 0.667, "g": "A moment of alignment, suspended between its border and the light that surrounds it."},
+  {"f": "ascent_no-2.jpg", "s": "Ascent", "y": 2025, "t": "Within and Without", "r": 0.667, "g": "Defined by layers of enclosure, the composition explores the relationship between interior space and its surroundings."},
+  {"f": "ascent_no-3.jpg", "s": "Ascent", "y": 2025, "t": "A Light Across the Water", "r": 0.667, "g": "Drawn from “the green light” in The Great Gatsby, this is a reflection on our experience as humans—our inclination to look toward the future while remaining inextricably tethered to the past. “So we beat on, boats against the current, borne back ceaselessly into the past.” — F. Scott Fitzgerald, The Great Gatsby, 1925"},
   {"f": "ascent_no-4.jpg", "s": "Ascent", "y": 2025, "t": "The Architecture of Chance", "r": 0.667, "g": "Finding order within the unexpected, not by eliminating uncertainty, but by discovering the possibilities within it."},
   {"f": "ascent_no-5.jpg", "s": "Ascent", "y": 2025, "t": "Beautiful Discord", "r": 0.667, "g": "Contrasting colors and expressive gestures find cohesion and balance in a framework of geometry."},
   {"f": "ascent_no-6.jpg", "s": "Ascent", "y": 2025, "t": "Latitude", "r": 0.667, "g": "The intersection of natural formations and imagined boundaries—a reminder that the world does not always conform to the lines we draw upon it."},
@@ -873,6 +873,9 @@ function setWindow(f, scrollIntoView, dir, axis) {
   const moving = (preOut || slots[0].idx >= 0) && f !== first;
   const d0 = dir || (f > (slots[0].idx >= 0 ? slots[0].idx : first) ? 1 : -1);
   const SLs = seriesLayout(), byRow = !!(SLs && SLs.step && sets() && axis === 'y' && f - first === d0 * SLs.step);   // a layout paged one row at a time, moving to the next (or previous) page: slide by one row
+  // (since 2026-12-01, Grace) the works coming in set the direction, whether by arrow, key or thumbnail: landscapes slide sideways,
+  // portraits up / down (a mixed set, or a layout paged a row at a time, keeps the old rule)
+  if (!byRow) { const port = ks.filter(k => WORKS[k].r < 1).length; if (port === ks.length) axis = 'y'; else if (port === 0) axis = 'x'; }
   first = current = f;
   if (moving) slideTo(ks, d0, axis, preOut, byRow); else slots.forEach((s, i) => assign(s, ks[i]));
   [...track.children].forEach((b, i) => { const on = ks.includes(i); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
