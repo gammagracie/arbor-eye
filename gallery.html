@@ -692,7 +692,7 @@ function fit() {
     }
     // (since 2026-11-24, Grace) desktop: more room between the rows for the hover titles. A series in 2 x 2: its top row 20px higher and
     // its bottom row 20px lower; Tonal's 3 over 2: its second row 30px lower
-    const two2 = !tab.matches && SL && SL.cols === 2 && SL.per === 4, XG = !tab.matches ? (two2 ? 40 + (midDesk ? 25 : 0) : key === 'Tonal' ? 30 : 0) : 0;   // (2 x 2 up to 2000px wide: its bottom row 25px lower again, Grace at 1920)
+    const two2 = !tab.matches && SL && SL.cols === 2 && SL.per === 4, XG = !tab.matches ? (two2 ? 40 + (midDesk ? 25 : 0) : key === 'Tonal' ? 30 : key === 'Spectrum' ? 25 : 0) : 0;   // (2 x 2 up to 2000px wide: its bottom row 25px lower again, Grace at 1920; since 2026-11-30, Grace: Spectrum's 3 over 2, its bottom row 25px lower)
     row.style.columnGap = (GC(a) + EX).toFixed(1) + 'px'; row.style.rowGap = (gRowX + XG).toFixed(1) + 'px';
     const up = s => !SL && WORKS[s.idx] && WORKS[s.idx].r < 1;   // a portrait in the plain grid: the landscape box turned upright
     slots.forEach(s => { s.a.style.width = a * (SL ? (WORKS[s.idx] && WORKS[s.idx].r < 1 ? WORKS[s.idx].r : boxR) : up(s) ? 1 : R(s)) + 'px'; s.a.style.height = a * (up(s) ? 1.5 : 1) + 'px'; s.a.style.gridColumn = SL ? '' : 'span 2'; });

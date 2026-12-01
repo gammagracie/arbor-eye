@@ -601,7 +601,7 @@ const SERIES_TUNE = {
   'Select': { k: 1.15, dy: -30, cx: 2 }, 'Structure': { k: 1.15, cx: 2 },   // (since 2026-11-29, as The Turning: 4 + 3; it was { k: 1.15, dy: -30, cx: 0.9 } for one row of five)
     // (since 2026-11-19, Grace) one row of five (SERIES_ROWS), the columns closer (0.9, was 2) so the works can be larger within the content width; row1 = the top row that much lower (Structure's 15px while it was 3 + 2)
  
-  'Spectrum': { k: 0.9, cxRow: true, zoom: Z(2.5 * 0.8) },
+  'Spectrum': { k: 0.9, cxRow: true, row2: 25, dy: 12.5, zoom: Z(2.5 * 0.8) },   // (since 2026-11-30, Grace: the bottom row 25px lower, the top row and the columns where they were)
   'The Turning': { k: 1.15, cx: 2 },
   'Tonal': { dy: -50, cx: 2, cy: 2 }
 };
@@ -748,7 +748,7 @@ function layout() {
     let gyS, gxS;
     const apply = () => {
       gyS = Math.max(gy * (T.cy || 1), (zoom - 1) / 2 * h + TGAP + th + 6) + (T.row2 || 0);
-      gxS = T.cxRow ? gyS : gx * (T.cx || 1);
+      gxS = T.cxRow ? gyS - (T.row2 || 0) : gx * (T.cx || 1);
       set(row, v ? h / 1.5 : h, cols, h * r, gxS, gyS);
     };
     apply();
