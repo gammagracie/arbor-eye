@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <script src="./support.js"></script>
 <script src="alt-text.js?v=7"></script>
-<script src="search-data.js?v=5" defer></script>
+<script src="search-data.js?v=6" defer></script>
 <script src="search.js?v=9" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=3">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
@@ -472,7 +472,7 @@ const DETAILS = {
 // (since 2026-11-29, Grace) each work's year, shown under the series on the original's page and the buy page; the same years as
 // gallery.html's "y" (keep the two in step). Works not listed (Spectrum, the Outliers, Articulation, Ascent 1) have no year yet and show none
 const YEARS = {};
-['ascent_living-current.jpg', 'structure_cubicle.jpg', 'structure_within.jpg', 'structure_cadence.jpg', 'structure_crossings.jpg', 'structure_framework.jpg', 'structure_still-point.jpg', 'structure_the-geometry-of-time.jpg', 'ascent_canyons.jpg', 'ascent_verdance.jpg', 'ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'ascent_shared-orbit.jpg', 'ascent_inner-eclipse.jpg', 'ascent_origin.jpg', 'ascent_koi.jpg', 'ascent_overlook.jpg', 'ascent_no-1.jpg', 'ascent_no-2.jpg', 'ascent_no-3.jpg', 'ascent_no-4.jpg', 'ascent_no-5.jpg', 'ascent_no-6.jpg', 'ascent_no-7.jpg', 'ascent_no-8.jpg', 'ascent_no-9.jpg'].forEach(f => { YEARS[f] = '2025'; });
+['ascent_living-current.jpg', 'structure_cubicle.jpg', 'structure_within.jpg', 'structure_cadence.jpg', 'structure_crossings.jpg', 'structure_framework.jpg', 'structure_no-1.jpg', 'structure_no-2.jpg', 'structure_no-3.jpg', 'structure_no-4.jpg', 'structure_still-point.jpg', 'structure_the-geometry-of-time.jpg', 'ascent_canyons.jpg', 'ascent_verdance.jpg', 'ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'ascent_shared-orbit.jpg', 'ascent_inner-eclipse.jpg', 'ascent_origin.jpg', 'ascent_koi.jpg', 'ascent_overlook.jpg', 'ascent_no-1.jpg', 'ascent_no-2.jpg', 'ascent_no-3.jpg', 'ascent_no-4.jpg', 'ascent_no-5.jpg', 'ascent_no-6.jpg', 'ascent_no-7.jpg', 'ascent_no-8.jpg', 'ascent_no-9.jpg'].forEach(f => { YEARS[f] = '2025'; });
 ['select_brilliance.jpg', 'the-turning_passage.jpg', 'select_aurora.jpg', 'select_confluence.jpg', 'select_emanation.jpg', 'select_singularity.jpg', 'select_grove.jpg', 'select_meridian.jpg', 'select_resonance.jpg', 'the-turning_character.jpg', 'the-turning_discovery.jpg', 'the-turning_momentum.jpg', 'the-turning_the-calling.jpg', 'the-turning_horizon.jpg', 'the-turning_revelation.jpg', 'tonal_current.jpg', 'tonal_firelight.jpg', 'tonal_vesper-2.jpg', 'tonal_vesper-1.jpg', 'convergence_counterform.jpg', 'convergence_synthesis.jpg', 'convergence_counterline.jpg', 'convergence_counterpart.jpg', 'convergence_counterpoint.jpg', 'convergence_convergence-7.jpg', 'tonal_canopy.jpg'].forEach(f => { YEARS[f] = '2024'; });
 ['core_script.jpg', 'core_symbiosis.jpg', 'core_conduit.jpg', 'core_chamber.jpg', 'core_untitled.jpg', 'core_habitat.jpg', 'core_affinity.jpg', 'core_emergence.jpg'].forEach(f => { YEARS[f] = '2003'; });
 ['core_upwelling.jpg'].forEach(f => { YEARS[f] = '1994'; });
@@ -510,15 +510,19 @@ class Component extends DCLogic {
     ['spectrum_archipelago.jpg', 'Spectrum', 'Archipelago', 'Separation reveals connection.', false],
     ['spectrum_opalescence.jpg', 'Spectrum', 'Opalescence', 'Light reveals the unseen.', false],
     ['spectrum_chroma.jpg', 'Spectrum', 'Chroma', 'Color gives form to diversity.', false],
+    ['the-turning_discovery.jpg', 'Spectrum', 'Discovery', 'Possibility unfolds.', false],   // (since 2026-11-30, Grace: moved from The Turning; file name kept)
     ['structure_cubicle.jpg', 'Structure', 'Cubicle', 'Planes construct an implied volume.', true],
     ['structure_within.jpg', 'Structure', 'Within', 'Line defines a space for color.', true],
     ['structure_cadence.jpg', 'Structure', 'Cadence', 'Color follows an arc of repeating forms.', true],
     ['structure_crossings.jpg', 'Structure', 'Crossings', 'Color settles where forms overlap and diverge.', true],
     ['structure_framework.jpg', 'Structure', 'Framework', 'Color settles within a framework of line and form.', true],
+    ['structure_no-1.jpg', 'Structure', 'Structure No. 1', '', true],
+    ['structure_no-2.jpg', 'Structure', 'Structure No. 2', '', true],
+    ['structure_no-3.jpg', 'Structure', 'Structure No. 3', '', true],
+    ['structure_no-4.jpg', 'Structure', 'Structure No. 4', '', true],
     ['structure_still-point.jpg', 'Structure', 'Still Point', 'A vivid concentration of color, anchored within a composition defined by movement.', true],
     ['structure_the-geometry-of-time.jpg', 'Structure', 'The Geometry of Time', 'Through repetition, overlap and diminishing scale, the composition gives physical dimension to the passage of time.', true],
     ['the-turning_character.jpg', 'The Turning', 'Character', 'Every mark leaves its mark.', false],
-    ['the-turning_discovery.jpg', 'The Turning', 'Discovery', 'Possibility unfolds.', false],
     ['the-turning_momentum.jpg', 'The Turning', 'Momentum', 'Movement creates possibility.', false],
     ['the-turning_the-calling.jpg', 'The Turning', 'The Calling', 'Purpose awaits.', false],
     ['the-turning_horizon.jpg', 'The Turning', 'Horizon', 'Beyond awaits.', false],

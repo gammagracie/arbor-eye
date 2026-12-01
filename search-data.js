@@ -200,6 +200,15 @@ window.SEARCH_DATA = {
 "y": ""
 },
 {
+"t": "Discovery",
+"s": "Spectrum",
+"d": "Possibility unfolds.",
+"m": "",
+"f": "the-turning_discovery.jpg",
+"v": false,
+"y": "2024"
+},
+{
 "t": "Cubicle",
 "s": "Structure",
 "d": "Planes construct an implied volume.",
@@ -245,6 +254,42 @@ window.SEARCH_DATA = {
 "y": "2025"
 },
 {
+"t": "Structure No. 1",
+"s": "Structure",
+"d": "",
+"m": "",
+"f": "structure_no-1.jpg",
+"v": true,
+"y": "2025"
+},
+{
+"t": "Structure No. 2",
+"s": "Structure",
+"d": "",
+"m": "",
+"f": "structure_no-2.jpg",
+"v": true,
+"y": "2025"
+},
+{
+"t": "Structure No. 3",
+"s": "Structure",
+"d": "",
+"m": "",
+"f": "structure_no-3.jpg",
+"v": true,
+"y": "2025"
+},
+{
+"t": "Structure No. 4",
+"s": "Structure",
+"d": "",
+"m": "",
+"f": "structure_no-4.jpg",
+"v": true,
+"y": "2025"
+},
+{
 "t": "Still Point",
 "s": "Structure",
 "d": "A vivid concentration of color, anchored within a composition defined by movement.",
@@ -268,15 +313,6 @@ window.SEARCH_DATA = {
 "d": "Every mark leaves its mark.",
 "m": "",
 "f": "the-turning_character.jpg",
-"v": false,
-"y": "2024"
-},
-{
-"t": "Discovery",
-"s": "The Turning",
-"d": "Possibility unfolds.",
-"m": "",
-"f": "the-turning_discovery.jpg",
 "v": false,
 "y": "2024"
 },
