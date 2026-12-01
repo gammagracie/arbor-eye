@@ -504,6 +504,10 @@ function fit() {
   h = Math.min(h, (inner - gap * (nc - 1)) / sumR);   // never under the arrows
   const lift = count === 1 ? 14 : grid ? 15 : 0;   // three-up: centred on the stage, so the works' middle is level with the arrows (it sat 5% lower for part of 2026-10-20)   // one-up sits 14px above centre, so the title below it has more room; nine-up 15px (10px clear above, 40px below)
   if (count === 1) h = Math.min(h, H - 2 * lift - 40);   // and keeps 40px for the title under it
+  // (since 2026-11-30, Grace) one-up on the 1280 desktops (1280-1439px wide): a landscape 15% larger, 10px lower, drawn past the
+  // stage's edges where it needs to (not clipped)
+  const big1 = count === 1 && !tab.matches && !phone.matches && innerWidth >= 1280 && innerWidth < 1440 && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].r >= 1;
+  if (big1) h *= 1.15;
   // (since 2026-11-06, Grace) three-up: the works 90% of that size; portraits below are matched to the landscapes (their height
   // the landscapes' width)
   // (since 2026-11-19, Grace) desktop, YEAR 2024 picked: the three-up works 7% smaller, so the outer ones sit further in from the arrows
@@ -539,7 +543,7 @@ function fit() {
     if (hP > h && hP * WORKS[slots[0].idx].r <= inner) { h = hP; row.style.top = ((iconTop + bottom) / 2 - st.top).toFixed(1) + 'px'; tallPortrait = true; tallBottom = bottom; }
   }
   // (since 2026-11-01) one-up portraits (desktop): the work and its hover title 15px lower
-  const down = count === 1 && !phone.matches && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].r < 1 ? 15 : 0;
+  const down = count === 1 && !phone.matches && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].r < 1 ? 15 : big1 ? 10 : 0;
   if (down) row.style.top = tallPortrait ? (parseFloat(row.style.top) + down).toFixed(1) + 'px' : 'calc(50% - ' + (lift - down) + 'px)';
   // three-up: the works at 95% of that size, the width this frees widening the two gaps (the row keeps its overall width)
   // (since 2026-11-06, Grace) three-up: the space between the works doubled (80px, was 40px), the works' size unchanged; a set of
@@ -706,14 +710,21 @@ function fit() {
       // (and never so wide that the right column, hovered, comes within 24px of the SERIES / YEAR menus: 1512 grows about 5%)
       const aW = (inner - (GC(a) + EX) * (nc - 1)) / (boxR * nc), mL = Math.min(fs.left, fy.right - (parseFloat(getComputedStyle(filters.querySelector('.fm-list')).width) || 0));
       const aM = (2 * (mL - 24 - cx) - (GC(a) + EX) * (nc - 1)) / (boxR * nc + 0.075 * boxR), a2 = cw < 1600 ? Math.max(a, Math.min(a * 1.1, aW, aM)) : a;
-      const gap2 = gRowX + XG - 50 - (a2 - a);
+      // (since 2026-11-30, later, Grace) how much higher: 1728 (1600-1823px) 35px more, 85; 1512 and 1440 (1440-1599px) 20px lower
+      // again, 30; 1920 and 1280 still 50
+      const rise = cw >= 1824 ? 50 : cw >= 1600 ? 85 : cw >= 1440 ? 30 : 50;
+      const gap2 = gRowX + XG - rise - (a2 - a);
       slots.forEach(s => { s.a.style.width = a2 * (WORKS[s.idx] && WORKS[s.idx].r < 1 ? WORKS[s.idx].r : boxR) + 'px'; s.a.style.height = a2 + 'px'; });
       row.style.width = (boxR * nc * a2 + (GC(a) + EX) * (nc - 1) + 2).toFixed(1) + 'px'; row.style.rowGap = gap2.toFixed(1) + 'px';
       rowH = a2 * usedNow + gap2 * (usedNow - 1);
+      // (since 2026-11-30, Grace, 1728 x 1117) rows this close: a top-row work's hover title is drawn over the bottom row's paper
+      // margin, not hidden behind it
+      if (rise === 85) caption._top = true;
     }
     row.style.top = (gridTop + rowH / 2).toFixed(1) + 'px';
   } else { row.style.rowGap = ''; Object.assign(row.style, { display: '', flexWrap: '', justifyContent: '', alignItems: '', width: '' }); slots.forEach(s => { s.a.style.gridColumn = ''; }); $('prev').style.top = $('next').style.top = ''; }
-  stage.style.overflow = gridTop !== null || tallPortrait ? 'visible' : ''; stage.style.clipPath = gridTop !== null ? 'inset(' + (Math.min(0, gridTop) - 24).toFixed(1) + 'px 0 -60px 0)' : tallPortrait ? 'inset(-200px 0 -60px 0)' : '';   // the grid may rise above the stage, up to the icons (and 24px more, so a hovered top-row work is never cut)
+  caption.style.position = caption._top ? 'relative' : ''; caption.style.zIndex = caption._top ? '41' : ''; caption.style.pointerEvents = caption._top ? 'none' : ''; caption._top = false;
+  stage.style.overflow = gridTop !== null || tallPortrait || big1 ? 'visible' : ''; stage.style.clipPath = big1 ? 'inset(-40px 0 -60px 0)' : gridTop !== null ? 'inset(' + (Math.min(0, gridTop) - 24).toFixed(1) + 'px 0 -60px 0)' : tallPortrait ? 'inset(-200px 0 -60px 0)' : '';   // the grid may rise above the stage, up to the icons (and 24px more, so a hovered top-row work is never cut)
   // (since 2026-11-22, Grace, global) the clip reaches 60px below the stage too, so the bottom row's shadow (about 40px, more on
   // hover) is never cut off in a straight line
   const big = grid && document.documentElement.clientWidth >= 2800;
