@@ -652,6 +652,24 @@ const FIRST_LINE = { 'Ascent': 10 };   // (since 2026-11-25, Grace) Ascent's fir
 // work on the 11 shown as on any line. Where 11 do not fit on one line, the series wraps as before.
 // (since 2026-11-29, Grace) Core the same way: 7 of its 9 at a time, the arrow rolling to works 3-9 and back
 const ROLL = { 'Ascent': 11, 'Core': 7 }, rollAt = {}, ROLL_MS = 700;
+// (since 2026-12-01, Grace) phones and upright tablets: Ascent, Core and Select show as many works as fit in 70% of the screen's width,
+// in groups the arrow (20px right of the last work) steps through, the last group pointing back to the first
+const PHONE_ROLL = ['Ascent', 'Core', 'Select'], phoneIdx = () => innerWidth < 768;
+function rollN(row, items) {
+  if (!phoneIdx()) return ROLL[row.dataset.s] || 0;
+  if (!PHONE_ROLL.includes(row.dataset.s)) return 0;
+  const gap = parseFloat(getComputedStyle(row).columnGap) || 0, max = innerWidth * 0.7; let w = 0, n = 0;
+  for (const a of items) { w += (n ? gap : 0) + a.offsetWidth; if (w > max) break; n++; }
+  return Math.max(1, n);
+}
+const rollPages = (len, n) => phoneIdx() ? Math.ceil(len / n) : 2;
+const rollStart = (p, len, n) => phoneIdx() ? Math.min(p * n, len - n) : (p ? len - n : 0);
+// (since 2026-12-01, Grace) desktop: the arrow sits clear of the hover titles (shown right of the line's last work), whichever is hovered
+function titleClear(row, last) {
+  const m = title.cloneNode(false); m.removeAttribute('id'); m.style.cssText = 'visibility: hidden; transform: none; transition: none;'; idx.appendChild(m);
+  let tw = 0; row.querySelectorAll('.idx-item img').forEach(i => { m.textContent = i.alt; tw = Math.max(tw, m.offsetWidth); }); m.remove();
+  return Math.max(95, last.offsetWidth * (HOV_ALL - 1) / 2 + 39 + tw + 30);
+}
 let rolling = false;
 const unroll = row => (row || document).querySelectorAll('.idx-item[data-roll]').forEach(a => { a.hidden = false; a.removeAttribute('data-roll'); });
 function rollBtn(row) {
@@ -665,19 +683,19 @@ function rollBtn(row) {
 }
 function rollRows() {
   document.querySelectorAll('.idx-row').forEach(row => {
-    const n = ROLL[row.dataset.s]; if (!n) return;
+    if (!ROLL[row.dataset.s] && !PHONE_ROLL.includes(row.dataset.s)) return;
     const b = rollBtn(row); if (rolling) return;
     unroll(row); row.style.maxWidth = ''; b.hidden = true;
     if (mode !== 'all' || row.hidden) return;
-    const items = [...row.querySelectorAll('.idx-item:not([hidden])')];
+    const items = [...row.querySelectorAll('.idx-item:not([hidden])')], n = rollN(row, items); if (!n) return;
     if (items.length <= n || items[n - 1].offsetTop !== items[0].offsetTop) return;
-    const at = rollAt[row.dataset.s] ? items.length - n : 0;
+    const P = rollPages(items.length, n), p = Math.min(rollAt[row.dataset.s] || 0, P - 1), at = rollStart(p, items.length, n);
     items.forEach((a, k) => { if (k < at || k >= at + n) { a.hidden = true; a.dataset.roll = '1'; } });
     const last = items[at + n - 1];
-    b.hidden = false; b.classList.toggle('back', !!rollAt[row.dataset.s]);
-    b.setAttribute('aria-label', rollAt[row.dataset.s] ? 'Show the first ' + row.dataset.s + ' works' : 'Show more ' + row.dataset.s + ' works');
+    b.hidden = false; b.classList.toggle('back', p === P - 1);
+    b.setAttribute('aria-label', p === P - 1 ? 'Show the first ' + row.dataset.s + ' works' : 'Show more ' + row.dataset.s + ' works');
     const bx = idx.getBoundingClientRect(), lr = last.getBoundingClientRect();
-    b.style.left = (lr.right - bx.left + 95 - 8).toFixed(1) + 'px';   // (since 2026-11-26 late, Grace) 95px clear between the last work and the arrow (40px earlier that day; less the button's 8px padding)
+    b.style.left = (lr.right - bx.left + (phoneIdx() ? 20 : titleClear(row, last)) - 8).toFixed(1) + 'px';   // (since 2026-11-26 late, Grace) 95px clear between the last work and the arrow (40px earlier that day; less the button's 8px padding)
     b.style.top = (lr.top - bx.top + lr.height / 2).toFixed(1) + 'px';
     b.style.setProperty('--rh', (lr.height * 0.26).toFixed(1) + 'px');
   });
@@ -688,19 +706,20 @@ function rollRows() {
 }
 function roll(row) {
   if (rolling) return;
-  const s = row.dataset.s, n = ROLL[s], was = !!rollAt[s];
-  const shown = [...row.querySelectorAll('.idx-item:not([hidden])')];
-  const w = shown[shown.length - 1].offsetLeft + shown[shown.length - 1].offsetWidth - shown[0].offsetLeft;
+  const s = row.dataset.s;
+  const shown = [...row.querySelectorAll('.idx-item:not([hidden])')], n = shown.length;
   rows_settle(row); rolling = true; unroll(row);
-  const items = [...row.querySelectorAll('.idx-item:not([hidden])')], k = items.length - n;
+  const items = [...row.querySelectorAll('.idx-item:not([hidden])')], P = rollPages(items.length, n), p = Math.min(rollAt[s] || 0, P - 1), q = (p + 1) % P;
+  const a0 = rollStart(p, items.length, n), a1 = rollStart(q, items.length, n), span = a => items[a + n - 1].offsetLeft + items[a + n - 1].offsetWidth - items[a].offsetLeft;
+  const w = Math.max(span(a0), span(a1));
   // (since 2026-11-26, Ned) while it rolls, the line reaches 30px past its last work into a feathered edge, so works slide in and out
   // through a soft fade rather than a hard cut
   const FEATHER = 30, fm = 'linear-gradient(to right, #000 calc(100% - ' + FEATHER + 'px), transparent)';
   Object.assign(row.style, { flexWrap: 'nowrap', overflowX: 'clip', maxWidth: (w + 1 + FEATHER).toFixed(1) + 'px', webkitMaskImage: fm, maskImage: fm });
-  const d = items[k].offsetLeft - items[0].offsetLeft, f = items[0];
-  f.style.transition = 'none'; f.style.marginLeft = (was ? -d : 0) + 'px'; void f.offsetWidth;
-  f.style.transition = 'margin-left ' + ROLL_MS + 'ms cubic-bezier(0.65, 0, 0.35, 1)'; f.style.marginLeft = (was ? 0 : -d) + 'px';
-  rollAt[s] = !was; rollBtn(row).classList.toggle('back', !was);
+  const d0 = items[a0].offsetLeft - items[0].offsetLeft, d1 = items[a1].offsetLeft - items[0].offsetLeft, f = items[0];
+  f.style.transition = 'none'; f.style.marginLeft = -d0 + 'px'; void f.offsetWidth;
+  f.style.transition = 'margin-left ' + ROLL_MS + 'ms cubic-bezier(0.65, 0, 0.35, 1)'; f.style.marginLeft = -d1 + 'px';
+  rollAt[s] = q; rollBtn(row).classList.toggle('back', q === P - 1);
   setTimeout(() => {
     f.style.transition = ''; f.style.marginLeft = ''; Object.assign(row.style, { flexWrap: '', overflowX: '', webkitMaskImage: '', maskImage: '' });
     rolling = false; balanceRows(); markTop();
