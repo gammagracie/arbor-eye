@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* (since 2026-12-01, Grace) upright tablets, 768-1024px wide (iPad, iPad Air, iPad Pro 12.9"), get the phone layout: the page is laid out 767px wide, the widest phone layout, and the tablet scales it to fit. On turning to landscape it goes back to the tablet's own width. Desktop browsers ignore the viewport tag, so desktops are unchanged. */
+(function () { var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+  function fit() { var s = Math.min(screen.width, screen.height), o = screen.orientation && screen.orientation.type,
+      up = o ? o.indexOf('portrait') === 0 : (typeof orientation === 'number' ? Math.abs(orientation) !== 90 : screen.height > screen.width);
+    var c = s >= 768 && s <= 1024 && up ? 'width=767' : 'width=device-width, initial-scale=1'; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }
+  fit(); addEventListener('orientationchange', fit); if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fit);
+})();</script>
 <title>Arbor &amp; Eye | About</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -786,8 +793,17 @@ class Component extends DCLogic {
   function alignTol() {
     const t = [...document.querySelectorAll('.ab-tol-text')].find(e => e.offsetParent), g = document.querySelector('header nav a[data-t="Gallery"]');
     if (!t || !g) return;
-    busy = true; t.style.marginLeft = '';
-    if (innerWidth > 2000) { const d = g.getBoundingClientRect().left - t.getBoundingClientRect().left; t.style.marginLeft = 'calc(-25px + ' + d.toFixed(2) + 'px)'; }
+    busy = true; t.style.marginLeft = ''; t.style.removeProperty('max-width');
+    let base = '';
+    if (innerWidth > 2000) { const d = g.getBoundingClientRect().left - t.getBoundingClientRect().left; base = 'calc(-25px + ' + d.toFixed(2) + 'px)'; t.style.marginLeft = base; }
+    // (since 2026-12-01, Grace) every desktop width: the text moves left by half the white space between the sculptures' right edge
+    // (95.1% across the picture; the rest is transparent) and the text, its right edge staying on the bag icon's line, so it is wider
+    // and runs on fewer lines
+    const img = [...document.querySelectorAll('.ab-tol-img')].find(e => e.offsetParent);
+    if (img && innerWidth >= 1024) {
+      const ir = img.getBoundingClientRect(), gap = t.getBoundingClientRect().left - (ir.left + ir.width * 0.951);
+      if (gap > 0) { t.style.marginLeft = 'calc(' + (base || getComputedStyle(t).marginLeft) + ' - ' + (gap / 2).toFixed(2) + 'px)'; t.style.setProperty('max-width', 'none', 'important'); }
+    }
     busy = false;
   }
   const go = () => { if (!busy) requestAnimationFrame(alignTol); };

@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* (since 2026-12-01, Grace) upright tablets, 768-1024px wide (iPad, iPad Air, iPad Pro 12.9"), get the phone layout: the page is laid out 767px wide, the widest phone layout, and the tablet scales it to fit. On turning to landscape it goes back to the tablet's own width. Desktop browsers ignore the viewport tag, so desktops are unchanged. */
+(function () { var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+  function fit() { var s = Math.min(screen.width, screen.height), o = screen.orientation && screen.orientation.type,
+      up = o ? o.indexOf('portrait') === 0 : (typeof orientation === 'number' ? Math.abs(orientation) !== 90 : screen.height > screen.width);
+    var c = s >= 768 && s <= 1024 && up ? 'width=767' : 'width=device-width, initial-scale=1'; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }
+  fit(); addEventListener('orientationchange', fit); if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fit);
+})();</script>
 <title>Arbor &amp; Eye | Gallery</title>
 <meta name="robots" content="noindex">
 <!-- GX3 also (since 2026-11-06): a 3px grey line (#333 at 30%) under the featured thumbnails in the strip; they have the same shadow as the rest. -->
@@ -78,6 +85,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .bar { align-items: center; }
   nav.main, .icons a { display: none; }
   .burger { display: grid; }
+  .icons { position: relative; top: 4.8px; }   /* (since 2026-12-01, Grace) phones: the search icon and menu button exactly where the homepage has them (they sat 4.8px higher) */
 }
 
 /* stage: the selected work, as large as the space allows */
