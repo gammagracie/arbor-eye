@@ -111,15 +111,17 @@
     links[sel].setAttribute('aria-selected', 'true'); links[sel].scrollIntoView({ block: 'nearest' });
     input.setAttribute('aria-activedescendant', '');
   }
+  let bodyWas = '';
   function open(from) {
     if (!box) build();
     opener = from || document.activeElement;
-    box.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    // (since 2026-12-02, Grace) the page under it stops scrolling; the body too, so a page whose body scrolls (Gallery, Index) shows no scrollbar of its own and the header stays put
+    box.classList.add('open'); document.documentElement.style.overflow = 'hidden'; bodyWas = document.body.style.overflow; document.body.style.overflow = 'hidden';
     centre(); input.focus(); input.select(); run();
   }
   function close() {
     if (!box || !box.classList.contains('open')) return;
-    box.classList.remove('open'); document.documentElement.style.overflow = '';
+    box.classList.remove('open'); document.documentElement.style.overflow = ''; document.body.style.overflow = bodyWas;
     if (opener && opener.focus) opener.focus();
   }
 

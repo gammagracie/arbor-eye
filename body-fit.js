@@ -24,7 +24,9 @@
     // (since 2026-11-09, Grace) the homepage is H77: the header and footer on its lines, the logo's left edge and the bag icon's
     // right edge (the footer's copy too) on the edges of its painting: --h77-pad, the same sum as index.html's stylesheet
     bar.style.paddingLeft = bar.style.paddingRight = '';
-    const W = root.clientWidth, H = innerHeight, hH = bar.getBoundingClientRect().height;   // var(--header-h)
+    // (since 2026-12-02, Grace) the window's whole width, scrollbar or not, as the stylesheets' 100vw and size breakpoints: the header no longer
+    // moved between pages that scroll and pages that don't where scrollbars take room (steady.js keeps that room on every page)
+    const W = innerWidth, H = innerHeight, hH = bar.getBoundingClientRect().height;   // var(--header-h)
     // (since 2026-11-23, Grace, at 1280) 1280-1439px wide: the margins at 80%, as --nav-hp in nav-index.css
     const k = W < 1440 ? 0.8 : 1;
     // (since 2026-11-24, Grace) desktops 1024-1279px wide (the desktop layout since that day): never less than 11.1% of the width before the
@@ -42,7 +44,7 @@
     // the link's box is as wide as its bold self on every page (a hidden bold copy under it), so the box keeps the footer in the same
     // place on Contact, where CONTACT is bold, as everywhere else (since 2026-11-06; measuring the letters put them 0.8px apart)
     const right = a.getBoundingClientRect().right - (parseFloat(getComputedStyle(a).letterSpacing) || 0) + shift;   // (since 2026-11-08) where it sat before the header moved
-    const pad = (root.clientWidth - right).toFixed(2) + 'px';
+    const pad = (root.clientWidth - (parseFloat(root.style.paddingRight) || 0) - right).toFixed(2) + 'px';   // (since 2026-12-02) inside steady.js's scrollbar room
     if (root.style.getPropertyValue('--body-pad') !== pad) root.style.setProperty('--body-pad', pad);
   }
   let n = 0; (function early() { fit(); if (++n < 120) requestAnimationFrame(early); })();   // through the first couple of seconds, while the page renders
