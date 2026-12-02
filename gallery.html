@@ -645,6 +645,9 @@ function fit() {
         a = (a + Math.min(byH3, byW3)) / 2;
       }
       if (SL && SL.grow) a = Math.min(a * SL.grow, (V - ROWNEED * (used - 1)) / used);   // grow: that much larger, the rows drawing closer to fit, but never so close that a title lands on the row below (ROWNEED)
+      // (since 2026-12-02, Grace) a row of works never wider than the nav, the logo's left edge to the bag icon's right (Structure's 6 across, grown, ran 139px past each side at 3840 x 1834)
+      if (!tab.matches && !phone.matches) { const bar = document.querySelector('.bar'), bs = getComputedStyle(bar), navW = bar.getBoundingClientRect().width - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight);
+        for (let i = 0; i < 4; i++) a = Math.min(a, (navW - (GC(a) + EX) * (nc - 1)) / (boxR * nc)); }
       return a; };
     const sizeFor = (maxW, V) => sizeFor0(maxW - EX * (nc - 1), V - EX * (used - 1));
     const gridW = a => boxR * nc * a + (GC(a) + EX) * (nc - 1);
