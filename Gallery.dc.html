@@ -548,7 +548,7 @@ class Component extends DCLogic {
     ['ascent_overlook.jpg', 'Ascent', 'Overlook', 'From above, land and water trace a landscape shaped by quiet movement.', true],
     ['ascent_no-1.jpg', 'Ascent', 'The Weight of Light', 'A moment of alignment, suspended between its border and the light that surrounds it.', true],
     ['ascent_no-2.jpg', 'Ascent', 'Within and Without', 'Defined by layers of enclosure, the composition explores the relationship between interior space and its surroundings.', true],
-    ['ascent_no-3.jpg', 'Ascent', 'A Light Across the Water', 'Drawn from “the green light” in The Great Gatsby, this is a reflection on our experience as humans—our inclination to look toward the future while remaining inextricably tethered to the past. “So we beat on, boats against the current, borne back ceaselessly into the past.” — F. Scott Fitzgerald, The Great Gatsby, 1925', true],
+    ['ascent_no-3.jpg', 'Ascent', 'A Light Across the Water', 'Drawn from “the green light” in The Great Gatsby, this is a reflection on our experience as humans—our inclination to look toward the future while remaining inextricably tethered to the past.\n\n“So we beat on, boats against the current, borne back ceaselessly into the past.”\n\n— F. Scott Fitzgerald, The Great Gatsby, 1925', true],
     ['ascent_no-4.jpg', 'Ascent', 'The Architecture of Chance', 'Finding order within the unexpected, not by eliminating uncertainty, but by discovering the possibilities within it.', true],
     ['ascent_no-5.jpg', 'Ascent', 'Beautiful Discord', 'Contrasting colors and expressive gestures find cohesion and balance in a framework of geometry.', true],
     ['ascent_no-6.jpg', 'Ascent', 'Latitude', 'The intersection of natural formations and imagined boundaries—a reminder that the world does not always conform to the lines we draw upon it.', true],
@@ -666,6 +666,9 @@ class Component extends DCLogic {
     }
     // (since 2026-11-23) sizes compared to the pixel, so a sub-pixel wobble (a scrollbar coming and going) cannot loop
     const diffPx = (a, b) => { const p = parseFloat(a), q = parseFloat(b); return isNaN(p) || isNaN(q) ? a !== b : Math.abs(p - q) > 1; };
+    // (since 2026-12-01, Grace) the description may run as wide as the work's title (never narrower than 24em), so a long one breaks on fewer lines
+    const h1 = text && text.querySelector('h1'), titleW = h1 ? Math.ceil(h1.getBoundingClientRect().width) : 0;
+    if (Math.abs(titleW - (this.state.detailTitleW || 0)) > 1) this.setState({ detailTitleW: titleW });
     if (Math.abs(x - this.state.detailShift) > 0.5 || Math.abs(off - this.state.detailImgOff) > 0.5 || Math.abs(g - (this.state.detailGrow || 0)) > 0.5 || diffPx(dots, this.state.detailDotsW) || diffPx(tw, this.state.detailTextW) || tmax !== this.state.detailTextMax) this.setState({ detailGrow: g, detailShift: x, detailDotsW: dots, detailImgOff: off, detailTextW: tw, detailTextMax: tmax });
   }
   shows(a, st) { return !a.hidden && (st.series === 'All' || a.series === st.series || a.orient === st.series) && (st.avail === 'All' || a.avail === st.avail); }
@@ -1058,7 +1061,7 @@ const nearArt = (e, pad = 20) => {
       detailTextW: m ? 'auto' : this.state.detailTextW,
       detailTextJustify: !m && oneCol ? 'center' : 'stretch',
       detailTextMax: oneCol ? 'none' : this.state.detailTextMax,
-      detailDescMax: !oneCol ? '24em' : 'none',   // side by side: a long tagline breaks onto a second line (Overlook: after "landscape"); landscapes too since 2026-12-01 (Grace), so a long one no longer widens the text and shrinks the work
+      detailDescMax: !oneCol ? 'max(24em, calc(' + (this.state.detailTitleW || 0) + 'px - 0.444em))' : 'none',   // side by side: a long tagline breaks onto a second line (Overlook: after "landscape"); landscapes too since 2026-12-01 (Grace), so a long one no longer widens the text and shrinks the work
       zoomDisplay: m ? 'none' : 'flex',
       // framing views carousel (dots below the image)
       viewTouchStart: (e) => this.viewTouchStart(e),
@@ -1086,7 +1089,9 @@ const nearArt = (e, pad = 20) => {
       detailSize: d ? d.size : '',
       detailDesc: d ? d.desc : '',
       quoteDisplay: d ? 'block' : 'none',
-      detailQuote: d ? '\u201c' + (d.desc ? splitAtComma(d.desc.replace(/\s+$/, '')) : 'Description text goes here') + '\u201d' : '',   // the description in quotation marks (since 2026-10-22; its lines after the first hang under the first letter, past the opening mark, since 2026-10-24); a work without one shows placeholder text (FPO, since 2026-10-24) until Ned's arrives
+      // (since 2026-12-01, Grace) a description in paragraphs (A Light Across the Water's Gatsby quote and its source, as in Ned's sheet):
+      // only the first paragraph is in quotation marks, the rest follow on their own lines
+      detailQuote: d ? (d.desc && d.desc.includes('\n') ? '\u201c' + d.desc.split('\n')[0] + '\u201d' + d.desc.slice(d.desc.indexOf('\n')) : '\u201c' + (d.desc ? splitAtComma(d.desc.replace(/\s+$/, '')) : 'Description text goes here') + '\u201d') : '',   // the description in quotation marks (since 2026-10-22; its lines after the first hang under the first letter, past the opening mark, since 2026-10-24); a work without one shows placeholder text (FPO, since 2026-10-24) until Ned's arrives
     };
   }
 }
