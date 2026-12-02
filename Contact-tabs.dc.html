@@ -29,6 +29,7 @@
 <script src="footer-peek.js?v=3"></script>
 <link rel="stylesheet" href="nav-index.css?v=21">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
+<script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
 <body>
 <x-dc>
@@ -376,6 +377,7 @@ class Component extends DCLogic {
     const h = location.hash.slice(1);
     if (h === 'shipping') this.setState({ tab: h, deskTab: h });
     if (h === 'contact') this.setState({ deskTab: 'contact' });
+    this.mqB = window.matchMedia('(max-width: 1024px)'); this.onMqB = () => this.setState({ burger: this.mqB.matches, menuOpen: this.mqB.matches && this.state.menuOpen }); this.mqB.addEventListener('change', this.onMqB); this.onMqB();   // (since 2026-12-01, Grace) the hamburger header at 1024px wide and narrower
     this.mq = window.matchMedia('(max-width: 767px)');
     this.onMq = () => { document.body.style.overflow = ''; this.setState({ mobile: this.mq.matches, menuOpen: false }); };
     this.mq.addEventListener('change', this.onMq);
@@ -388,15 +390,15 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.onMq); if (this.mqWide) this.mqWide.removeEventListener('change', this.onMqWide); }
   renderVals() {
     const cartCount = this.props.cartCount ?? 0;
-    const m = this.state.mobile, wide = this.state.wide;
+    const bm = this.state.burger ?? this.state.mobile; const m = this.state.mobile, wide = this.state.wide;
     const tab = this.state.tab;
     return {
       cartCount,
       showCartBadge: cartCount > 0,
       imagePosition: !m && (this.props.stickyImages ?? true) ? 'sticky' : 'static',
-      isMobile: m,
-      headerAlign: m ? 'center' : 'baseline', // phones have no nav text to align to
-      isDesktop: !m,
+      isMobile: bm,
+      headerAlign: bm ? 'center' : 'baseline', // phones have no nav text to align to
+      isDesktop: !bm,
       menuOpen: this.state.menuOpen,
       toggleMenu: () => this.setMenu(!this.state.menuOpen),
       footerPos: this.state.menuOpen ? 'fixed' : 'static',
@@ -405,8 +407,8 @@ class Component extends DCLogic {
       barBot: this.state.menuOpen ? 'translateY(-6.5px) rotate(-45deg)' : 'none',
       menuTransform: this.state.menuOpen ? 'translateY(0)' : 'translateY(-100%)',
       menuVis: this.state.menuOpen ? 'visible' : 'hidden',
-      narrow: m, // whenever the hamburger shows, the account and cart icons move into the menu
-      headerIconsDisplay: m ? 'none' : 'flex',
+      narrow: bm, // whenever the hamburger shows, the account and cart icons move into the menu
+      headerIconsDisplay: bm ? 'none' : 'flex',
       badgeDisplay: cartCount > 0 ? 'inline-flex' : 'none',
       closeMenu: () => this.setMenu(false),
       mainPad: '0 var(--side-pad)',

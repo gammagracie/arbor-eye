@@ -81,7 +81,7 @@ body.menu-open .burger span:nth-child(3) { transform: translateY(-6.5px) rotate(
 body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .menu a { padding: 28px 0; border-bottom: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px; }
 .menu a:last-child { border-bottom: none; }
-@media (max-width: 767px) {
+@media (max-width: 1024px) {   /* (since 2026-12-01, Grace) the hamburger header at 1024px wide and narrower (was phones only) */
   .bar { align-items: center; }
   nav.main, .icons a { display: none; }
   .burger { display: grid; }
@@ -267,6 +267,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script src="footer-peek.js?v=3"></script>
 <link rel="stylesheet" href="nav-index.css?v=21">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
+<script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
 <body>
 <div class="page" id="page">

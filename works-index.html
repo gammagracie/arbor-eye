@@ -70,7 +70,7 @@ body.menu-open .burger span:nth-child(3) { transform: translateY(-6.5px) rotate(
 body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .menu a { padding: 28px 0; border-bottom: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px; }
 .menu a:last-child { border-bottom: none; }
-@media (max-width: 767px) {
+@media (max-width: 1024px) {   /* (since 2026-12-01, Grace) the hamburger header at 1024px wide and narrower (was phones only) */
   .bar { align-items: center; }
   nav.main, .icons a { display: none; }
   .burger { display: grid; }
@@ -274,6 +274,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script src="footer-peek.js?v=3"></script>
 <link rel="stylesheet" href="nav-index.css?v=21">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
+<script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
 <body>
 <div class="page index" id="page">
@@ -716,13 +717,17 @@ function roll(row) {
   // through a soft fade rather than a hard cut
   const FEATHER = 30, fm = 'linear-gradient(to right, #000 calc(100% - ' + FEATHER + 'px), transparent)';
   Object.assign(row.style, { flexWrap: 'nowrap', overflowX: 'clip', maxWidth: (w + 1 + FEATHER).toFixed(1) + 'px', webkitMaskImage: fm, maskImage: fm });
+  // (since 2026-12-01, Grace) while it slides the arrow steps right, 20px clear of the sliding line's feathered edge, and goes back once it stops
+  const rb = rollBtn(row), bx0 = idx.getBoundingClientRect(), rl = row.getBoundingClientRect().left - bx0.left, away = rl + w + 1 + FEATHER + 20 - 8;
+  rb.style.transition = 'left 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, opacity 0.3s ease';
+  if (away > parseFloat(rb.style.left)) rb.style.left = away.toFixed(1) + 'px';
   const d0 = items[a0].offsetLeft - items[0].offsetLeft, d1 = items[a1].offsetLeft - items[0].offsetLeft, f = items[0];
   f.style.transition = 'none'; f.style.marginLeft = -d0 + 'px'; void f.offsetWidth;
   f.style.transition = 'margin-left ' + ROLL_MS + 'ms cubic-bezier(0.65, 0, 0.35, 1)'; f.style.marginLeft = -d1 + 'px';
   rollAt[s] = q; rollBtn(row).classList.toggle('back', q === P - 1);
   setTimeout(() => {
     f.style.transition = ''; f.style.marginLeft = ''; Object.assign(row.style, { flexWrap: '', overflowX: '', webkitMaskImage: '', maskImage: '' });
-    rolling = false; balanceRows(); markTop();
+    rolling = false; balanceRows(); markTop(); setTimeout(() => { rb.style.transition = ''; }, 300);
   }, ROLL_MS + 30);
 }
 const rows_settle = row => { try { settle(row); } catch (e) {} };

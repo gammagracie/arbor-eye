@@ -30,6 +30,7 @@
 .detail-img img, .detail-img video, .print-stage img, .print-stage video { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.2%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6F9FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E3ECFA%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%220.45%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.7%22/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22170%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222.5%22%20stdDeviation%3D%222.5%22%20flood-color%3D%22%23141414%22%20flood-opacity%3D%220.2%22/%3E%3C/filter%3E%3C/defs%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%2216%22%20fill%3D%22url%28%23g%29%22%20filter%3D%22url%28%23s%29%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%2215.6%22%20fill%3D%22none%22%20stroke%3D%22url%28%23r%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M20%2012.5v13M13.5%2019h13%22%20stroke%3D%22%231C1C1C%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E") 20 19, zoom-in; }   /* (since 2026-12-01) the zoom-in cursor only over the work; (later on 2026-12-01, Grace) drawn as the + in a circle of the magnify button beside the work */
 .back-link { position: relative; z-index: 30; } .back-link::before { content: ''; position: absolute; inset: -15px -15px -16px; }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
+<script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
 <body>
 <x-dc>
@@ -739,6 +740,7 @@ class Component extends DCLogic {
   componentDidMount() {
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.easeScroll();   // no eased wheel scrolling with reduce motion on (since 2026-11-09)
     this.onResize = () => this.measureDetail(); window.addEventListener('resize', this.onResize);
+    this.mqB = window.matchMedia('(max-width: 1024px)'); this.onMqB = () => this.setState({ burger: this.mqB.matches, menuOpen: this.mqB.matches && this.state.menuOpen }); this.mqB.addEventListener('change', this.onMqB); this.onMqB();   // (since 2026-12-01, Grace) the hamburger header at 1024px wide and narrower
     this.mq = window.matchMedia('(max-width: 767px)');
     this.onMq = () => { document.body.style.overflow = ''; this.setState({ mobile: this.mq.matches, menuOpen: false }); };
     this.mq.addEventListener('change', this.onMq);
@@ -840,7 +842,7 @@ class Component extends DCLogic {
   renderVals() {
     const cartCount = (this.props.cartCount ?? 0) + this.state.added;
     const hoverTitles = this.props.hoverTitles ?? true;
-    const m = this.state.mobile;
+    const bm = this.state.burger ?? this.state.mobile; const m = this.state.mobile;
     const L = this.state.layout;
     const sel = this.state.sel;
     const t = !m && this.state.tablet;
@@ -920,9 +922,9 @@ const nearArt = (e, pad = 20) => {
     return {
       cartCount,
       showCartBadge: cartCount > 0,
-      isMobile: m,
-      headerAlign: m ? 'center' : 'baseline', // phones have no nav text to align to
-      isDesktop: !m,
+      isMobile: bm,
+      headerAlign: bm ? 'center' : 'baseline', // phones have no nav text to align to
+      isDesktop: !bm,
       menuOpen: this.state.menuOpen,
       toggleMenu: () => this.setMenu(!this.state.menuOpen),
       footerPos: this.state.menuOpen ? 'fixed' : 'static',
@@ -931,8 +933,8 @@ const nearArt = (e, pad = 20) => {
       barBot: this.state.menuOpen ? 'translateY(-6.5px) rotate(-45deg)' : 'none',
       menuTransform: this.state.menuOpen ? 'translateY(0)' : 'translateY(-100%)',
       menuVis: this.state.menuOpen ? 'visible' : 'hidden',
-      narrow: m, // whenever the hamburger shows, the account and cart icons move into the menu
-      headerIconsDisplay: m ? 'none' : 'flex',
+      narrow: bm, // whenever the hamburger shows, the account and cart icons move into the menu
+      headerIconsDisplay: bm ? 'none' : 'flex',
       badgeDisplay: cartCount > 0 ? 'inline-flex' : 'none',
       mainPad: '0 var(--side-pad)',
       topPad: m ? '24px' : '36px',
