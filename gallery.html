@@ -813,7 +813,8 @@ async function slideTo(ks, d, axis, preOut, byRow) {
   const ease = 'transform ' + T + 's cubic-bezier(0.45, 0.05, 0.25, 1)';   // soft: eases in gently, glides, and settles slowly
   row.style.transition = ease; out.style.transition = ease;
   // (since 2026-12-01, Grace) sideways: the works leaving go off faster (0.5s) than the new ones arrive (0.8s), so the space between them opens as they move
-  if (!vert) out.style.transition = 'transform 0.5s cubic-bezier(0.45, 0.05, 0.55, 1)';
+  // (later on 2026-12-01, Grace: no jump as it leaves) and fade out quickly as they start to move (0.3s)
+  if (!vert) { out.style.transition = 'transform 0.5s cubic-bezier(0.45, 0.05, 0.55, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.6, 1)'; out.style.opacity = '0'; }
   // (since 2026-11-06, Grace) up / down: the set leaving fades out quickly as it starts to move (0.5s), so it never cuts off at the stage's edge
   if (vert) { out.style.transition = ease + ', opacity 0.5s cubic-bezier(0.4, 0, 0.6, 1)'; out.style.opacity = '0'; }
   row.style.transform = 'translate(-50%, -50%)'; out.style.transform = 'translate(-50%, -50%) ' + to;
