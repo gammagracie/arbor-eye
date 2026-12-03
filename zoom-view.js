@@ -42,7 +42,7 @@
     addEventListener('keydown', e => { if (box.hidden) return; if (['Escape', 'ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); }
       if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); }, true);
   }
-  // while the picture moves the controls step aside; they are back 140ms after the last movement
+  // (since 2026-12-03, Grace) the controls no longer fade while the picture moves: zoom-view.css has no rule for zv-moving any more, so this only marks the body
   const moving = () => { document.body.classList.add('zv-moving'); clearTimeout(mt); mt = setTimeout(still, 140); };
   const still = () => { clearTimeout(mt); document.body.classList.remove('zv-moving'); };
   const glint = e => { if (!box || box.hidden) return; document.querySelectorAll('.zv-bar .zv-btn, .zv-x .zv-btn, .zv-pill').forEach(el => put(el, e)); put(scale, e); };

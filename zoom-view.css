@@ -2,7 +2,8 @@
    page's zoom (Gallery.dc.html) for every other lightbox: About's Process and Studio photos, the Index's Tree of Life row and the
    buy page's framing views. White ground; the picture opens at 2x, centred; liquid-glass previous / close / next circles at the
    foot and the glass scale (-, slider 1x-5x, +, level) just above them; the wheel or a pinch zooms about the pointer, a drag moves
-   the picture, the arrow keys step, Escape closes. While the picture moves the controls fade out and are back the instant it stops. */
+   the picture, the arrow keys step, Escape closes. (since 2026-12-03, Grace) The controls stay up, in the same place, while the picture
+   is zoomed or moved (they used to fade out while it moved, which read as flashing). */
 .zv { position: fixed; inset: 0; z-index: 1000; background: #FFFFFF; overflow: auto; display: flex; align-items: safe center; justify-content: safe center; padding: 56px 32px 200px; box-sizing: border-box; }
 .zv[hidden], .zv-bar[hidden], .zv-scale[hidden], .zv-dots[hidden], .zv-x[hidden] { display: none; }
 .zv img, .zv video { display: block; flex: none; height: auto; box-shadow: 0 6px 24px rgba(20, 20, 20, 0.20); touch-action: none; user-select: none; -webkit-user-drag: none; }
@@ -35,7 +36,6 @@
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.6));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .zv-bar .zv-btn:hover { transform: scale(1.06); } .zv-bar .zv-btn:active { transform: scale(0.94); transition-duration: 0.12s; }
-body.zv-moving .zv-bar, body.zv-moving .zv-scale, body.zv-moving .zv-dots, body.zv-moving .zv-x { opacity: 0; pointer-events: none; }
 .zv-sb { width: 30px; height: 30px; border: none; border-radius: 50%; padding: 0; background: transparent; color: #1C1C1C; cursor: pointer; display: grid; place-items: center; }
 .zv-sb:hover { background: rgba(255,255,255,0.35); box-shadow: inset 0 1px 1px rgba(255,255,255,0.9); }
 .zv-range { width: 200px; height: 20px; margin: 0; accent-color: #141414; cursor: pointer; }
