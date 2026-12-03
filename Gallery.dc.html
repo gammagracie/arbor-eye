@@ -591,7 +591,7 @@ class Component extends DCLogic {
     series: s,
     avail: 'Available',
     medium: (DETAILS[t] || {}).medium || 'Watercolor on paper',
-    size: vertical ? '6\u2033 x 4\u2033' : '4\u2033 x 6\u2033',   // (since 2026-10-22) every original: 4" x 6" for horizontals, 6" x 4" for verticals
+    size: f === 'core_articulation.jpg' ? '3.5\u2033 x 7\u2033' : vertical ? '6\u2033 x 4\u2033' : '4\u2033 x 6\u2033',   // (since 2026-10-22) every original: 4" x 6" for horizontals, 6" x 4" for verticals; (since 2026-12-03, Grace) Articulation: 3.5" x 7"
     desc: tag || (DETAILS[t] || {}).desc || '',
     year: YEARS[f] || ''
   }));

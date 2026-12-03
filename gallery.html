@@ -566,6 +566,13 @@ function fit() {
   // stage's edges where it needs to (not clipped)
   const big1 = count === 1 && !tab.matches && !phone.matches && innerWidth >= 1280 && innerWidth < 1440 && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].r >= 1;
   if (big1) h *= 1.15;
+  // (since 2026-12-03, Grace) one-up, a sheet wider than 3:2 (Articulation, 3.5" x 7"): smaller, at its true size beside the 4" x 6"
+  // works: 7/6 of the width a 3:2 landscape has in the same place (it was as tall as they are, so 41% wider)
+  if (count === 1 && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].r > 1.6) {
+    let h15 = Math.min(H, W / 1.5) * 0.86 * 1.18; h15 = Math.min(h15, inner / 1.5, H - 2 * lift - 40);
+    if (big1) h15 *= 1.15;
+    h = Math.min(h, h15 * 1.5 * (7 / 6) / WORKS[slots[0].idx].r);
+  }
   // (since 2026-11-06, Grace) three-up: the works 90% of that size; portraits below are matched to the landscapes (their height
   // the landscapes' width)
   // (since 2026-11-19, Grace) desktop, YEAR 2024 picked: the three-up works 7% smaller, so the outer ones sit further in from the arrows
@@ -825,14 +832,23 @@ function assign(slot, k) {
 // slide the row: the current works glide out one way while the new set glides in from the other, moving together
 // like a belt. d = +1 for the right arrow (the works travel to the right, the new set arriving from the left),
 // -1 for the left arrow; the incoming images are decoded before anything moves
-let outRow = null, slideFadeT = 0;
+// (since 2026-12-03, Grace) a second move asked for before the first has started (its pictures still loading: a quick second click on an
+// arrow) takes the first one's place cleanly: the set still on screen is the one that leaves, and only the last move asked for goes
+// ahead. Before, the first move carried on into slots already rebuilt for the second: the wrong works showed, sometimes with the old
+// set left standing over them, and the arrows seemed to stop working (the grid above all, where pages differ in size).
+let outRow = null, slideFadeT = 0, pendingOut = null, slideSeq = 0;
 async function slideTo(ks, d, axis, preOut, byRow) {
   busy(1900);   // from the moment of the request, through loading and the slide
-  if (outRow) { outRow.remove(); outRow = null; row.style.transition = 'none'; row.style.transform = ''; }
-  const outW = row.getBoundingClientRect().width;
-  const out = preOut || row.cloneNode(true); out.id = ''; out.style.transition = 'none'; out.style.transform = ''; stage.appendChild(out); outRow = out;
+  const my = ++slideSeq;
+  let keep = null;
+  if (outRow) { if (outRow === pendingOut) keep = outRow; else outRow.remove(); outRow = null; row.style.transition = 'none'; row.style.transform = ''; }
+  const outW = (keep || row).getBoundingClientRect().width;
+  const out = keep || preOut || row.cloneNode(true);
+  if (!keep) { out.id = ''; out.style.transition = 'none'; out.style.transform = ''; stage.appendChild(out); }
+  outRow = pendingOut = out;
   await Promise.all(ks.map(k => { const im = new Image(); im.src = workSrc() + WORKS[k].f; return Promise.race([im.decode ? im.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 800))]); }));
-  if (outRow !== out) return;   // superseded by a later move
+  if (my !== slideSeq) return;   // superseded by a later move
+  pendingOut = null;
   slots.forEach((s, i) => {
     const k = ks[i], w = WORKS[k], im = s.imgs[s.front]; s.idx = k; s.turns++;
     im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.src = workSrc() + w.f; im.classList.add('on'); s.imgs[1 - s.front].classList.remove('on');
@@ -920,14 +936,16 @@ function setWindow(f, scrollIntoView, dir, axis) {
   let preOut = null;
   if (sets()) { ks = PAGES[pageIdx(f)]; f = ks[0]; if (ks.length !== slots.length) { if (slots.length && slots[0].idx >= 0 && f !== first) preOut = row.cloneNode(true); buildSlots(ks.length); } }
   else { f = Math.max(0, Math.min(WORKS.length - slots.length, f)); ks = slots.map((s, i) => f + i); }
-  const moving = (preOut || slots[0].idx >= 0) && f !== first;
+  const moving = (preOut || slots[0].idx >= 0 || pendingOut) && f !== first;   // (pendingOut: a move still waiting for its pictures; this one takes over from it)
   const d0 = dir || (f > (slots[0].idx >= 0 ? slots[0].idx : first) ? 1 : -1);
   const SLs = seriesLayout(), byRow = !!(SLs && SLs.step && sets() && axis === 'y' && f - first === d0 * SLs.step);   // a layout paged one row at a time, moving to the next (or previous) page: slide by one row
-  // (since 2026-12-01, Grace) the works coming in set the direction, whether by arrow, key or thumbnail: landscapes slide sideways,
-  // portraits up / down (a mixed set, or a layout paged a row at a time, keeps the old rule)
-  if (!byRow) { const port = ks.filter(k => WORKS[k].r < 1).length; if (port === ks.length) axis = 'y'; else if (port === 0) axis = 'x'; }
+  // (since 2026-12-03, Grace) everything moves up / down, whatever the works' shape and however they are asked for (arrow, key, wheel,
+  // thumbnail, drag); from 2026-12-01 until then landscapes slid sideways
+  axis = 'y';
   first = current = f;
-  if (moving) slideTo(ks, d0, axis, preOut, byRow); else slots.forEach((s, i) => assign(s, ks[i]));
+  if (moving) slideTo(ks, d0, axis, preOut, byRow);
+  else { if (pendingOut) { slideSeq++; pendingOut.remove(); if (outRow === pendingOut) outRow = null; pendingOut = null; }   // a move still waiting is dropped: the works are put in place as they are
+    slots.forEach((s, i) => assign(s, ks[i])); }
   [...track.children].forEach((b, i) => { const on = ks.includes(i); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   $('capTitle').textContent = WORKS[f].t; capDx = 0; placeCaption();
   // the filmstrip moves only under the cursor on desktop: a new set no longer glides the strip along (touch screens, with no
