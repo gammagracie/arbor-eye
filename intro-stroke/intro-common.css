@@ -1,0 +1,57 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: #f3f1ed;
+  color: #1c1b19;
+  font: 13px/1.4 "Neuzeit Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  transition: background 1.6s ease;
+}
+body.dark { background: #0b0a09; }
+body.dark.lit { background: #f3f1ed; }
+
+.stage {
+  position: fixed; inset: 0 0 44px 0;
+  display: grid; place-items: center;
+  cursor: pointer;
+}
+.frame {
+  position: relative;
+  width: min(100vw, calc((100vh - 44px) * 1.768));
+  aspect-ratio: 1800 / 1018;
+  max-height: 100%;
+}
+.frame > img, .frame > canvas, .frame > video {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+.frame > video { object-fit: cover; }
+
+.wordmark {
+  position: absolute; left: 50%; top: 50%;
+  width: 48.5%;
+  transform: translate(-50%, -50%);
+  padding: 2.2% 3%;
+  background: rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  pointer-events: none;
+}
+.wordmark.on { opacity: 1; }
+.wordmark img { display: block; width: 100%; height: auto; }
+
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 44px;
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 16px;
+  background: #1c1b19; color: #e9e6df;
+  white-space: nowrap; overflow-x: auto;
+}
+.bar .name { font-weight: 600; letter-spacing: 0.04em; }
+.bar a { color: #e9e6df; text-underline-offset: 3px; }
+.bar label { display: inline-flex; align-items: center; gap: 6px; color: #b9b5ab; }
+.bar select, .bar button {
+  font: inherit; color: #1c1b19; background: #e9e6df;
+  border: 0; border-radius: 3px; padding: 5px 9px; cursor: pointer;
+}
+.bar button { margin-left: auto; padding: 5px 16px; font-weight: 600; }
+.bar select:focus-visible, .bar button:focus-visible, .bar a:focus-visible { outline: 2px solid #f0c24b; outline-offset: 2px; }
