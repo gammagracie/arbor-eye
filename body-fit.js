@@ -13,6 +13,19 @@
   const NAV = !!(me && me.getAttribute('data-nav') === 'home');
   let shift = 0;   // how far left of its old place the header moved CONTACT's last T (px)
 
+  // (since 2026-12-03, Grace) var(--header-h) as the stylesheet has it, not as the screen's grid rounds it: the rounding put the nav up to 1/64px off the
+  // homepage's (which works its margins out in its stylesheet), and its letters redrew going to and from Home. Measured 1000 times over.
+  let probe = null;
+  function headerH(bar) {
+    if (!probe) {   // made once and left in place (taking it in and out would set off the watcher below again and again)
+      probe = document.createElement('div'); probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:fixed;left:0;top:-10px;height:0;visibility:hidden;pointer-events:none;width:calc(var(--header-h) * 1000)';
+      root.appendChild(probe);
+    }
+    const w = probe.getBoundingClientRect().width / 1000;
+    return w > 0 ? w : bar.getBoundingClientRect().height;
+  }
+
   function navFit() {
     const bar = document.querySelector('header > div'), logo = bar && bar.querySelector('a'), c = document.querySelector('header a[data-t="Contact"]');
     const foot = document.querySelector('footer > div');
@@ -26,12 +39,12 @@
     bar.style.paddingLeft = bar.style.paddingRight = '';
     // (since 2026-12-02, Grace) the window's whole width, scrollbar or not, as the stylesheets' 100vw and size breakpoints: the header no longer
     // moved between pages that scroll and pages that don't where scrollbars take room (steady.js keeps that room on every page)
-    const W = innerWidth, H = innerHeight, hH = bar.getBoundingClientRect().height;   // var(--header-h)
+    const W = innerWidth, H = innerHeight, hH = headerH(bar);   // var(--header-h)
     // (since 2026-11-23, Grace, at 1280) 1280-1439px wide: the margins at 80%, as --nav-hp in nav-index.css
     const k = W < 1440 ? 0.8 : 1;
     // (since 2026-11-24, Grace) desktops 1024-1279px wide (the desktop layout since that day): never less than 11.1% of the width before the
     // 80%, as at 1280 x 720 (142px, 114px after it), where the painting's own sum leaves almost no margin
-    const pad = (k * Math.max(24, (W - 1.1 * (0.86 * (H - hH) - 32.9) * 1.7048) / 2, W < 1280 ? 0.111 * W : 0)).toFixed(2) + 'px';
+    const pad = (k * Math.max(24, (W - 1.1 * (0.86 * (H - hH) - 32.9) * 1.7048) / 2, W < 1280 ? 0.111 * W : 0)).toFixed(4) + 'px';   // (since 2026-12-03, Grace) four decimals, as the homepage's own stylesheet works it out: at two the nav sat 1/64px off the homepage's and its letters redrew
     bar.style.paddingLeft = bar.style.paddingRight = pad;
     shift = 0;
     if (foot && foot.style.paddingLeft !== pad) foot.style.paddingLeft = foot.style.paddingRight = pad;

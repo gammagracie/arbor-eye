@@ -2,7 +2,10 @@
    Home, About, Contact and the artwork page draw their header with the rest of the page once their script has loaded, so for a moment
    after a click the window showed no header at all. A click on a link to another page of the site now notes the header as it stands
    (each box's place, size and look, the page it goes to already in bold), and those pages paint that copy in their first frame, until
-   their own header is drawn on the same spot. Gallery and Index have their header in the page itself and only note it. */
+   their own header is drawn on the same spot. Gallery and Index have their header in the page itself and only note it.
+   (since 2026-12-03, Grace) Nothing in the header jumps or blinks on the way: Gallery and Index paint the copy too, the copy's logo is
+   carried inside it (the picture itself, not its address, so it does not have to arrive again), and the copy stays until the page's own
+   header is whole: in place, its logo drawn and the nav's font ready. */
 (function () {
   var KEY = 'ae-nav-hold', HOLD = document.currentScript && document.currentScript.hasAttribute('data-hold');
   var TEXT = ['font-family', 'font-size', 'font-weight', 'font-style', 'font-variant', 'font-feature-settings', 'font-kerning', 'letter-spacing', 'word-spacing',
@@ -31,8 +34,8 @@
     var r2 = el.getBoundingClientRect(), st = css(cs, TEXT) + css(cs, BOX) + tf(el);
     var sw = swap && swap.get(el); if (sw) st += 'font-weight:' + sw.weight + ';color:' + sw.color + ';';
     if (inLine) st += 'position:relative;margin:0;';
-    else st = 'position:absolute;box-sizing:border-box;margin:0;left:' + (r2.left - pr.left) + 'px;top:' + (r2.top - pr.top) + 'px;width:' + r2.width + 'px;height:' + r2.height + 'px;' + st.replace(/(^|;)display:inline[^;]*;/, '$1display:block;');
-    var a = ''; if (tag === 'img') a = ' src="' + esc(el.currentSrc || el.src) + '" alt=""';
+    else st = 'position:absolute;box-sizing:border-box;margin:0;left:' + (r2.left - pr.left) + 'px;top:' + (r2.top - pr.top) + 'px;width:' + r2.width + 'px;height:' + r2.height + 'px;' + st.replace(/(^|;)display:inline-(flex|grid);/, '$1display:$2;').replace(/(^|;)display:inline[^;]*;/, '$1display:block;');   // (since 2026-12-03) flex and grid kept, so a nav word stays centred in its box as on the page (it sat a fraction of a pixel left)
+    var a = ''; if (tag === 'img') a = ' src="' + esc(PICS[el.currentSrc || el.src] || el.currentSrc || el.src) + '" alt=""';
     var inner = '', cr = { left: r2.left + el.clientLeft, top: r2.top + el.clientTop };
     for (var n = el.firstChild; n; n = n.nextSibling) {
       if (n.nodeType === 3) inner += esc(n.nodeValue);
@@ -41,6 +44,21 @@
     var t = tag === 'img' ? 'img' : (tag === 'span' || tag === 'a' ? 'span' : 'div');
     return t === 'img' ? '<img' + a + ' style="' + esc(st) + '">' : '<' + t + ' style="' + esc(st) + '">' + inner + '</' + t + '>';
   }
+
+  // the header's pictures (the logo) kept as data, so the copy on the next page shows them in its first frame
+  var PICS = {}, PKEY = 'ae-nav-pics';
+  try { PICS = JSON.parse(sessionStorage.getItem(PKEY) || '{}') || {}; } catch (e) { PICS = {}; }
+  function keep() {
+    [].slice.call(document.querySelectorAll('header img')).forEach(function (im) {
+      var u = im.currentSrc || im.src; if (!u || PICS[u] || /^data:/.test(u) || !window.fetch || !window.FileReader) return;
+      PICS[u] = '';   // asked for
+      fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+        if (!b || b.size > 400000) return;
+        var fr = new FileReader(); fr.onload = function () { PICS[u] = fr.result; try { var o = {}; for (var k in PICS) if (PICS[k]) o[k] = PICS[k]; sessionStorage.setItem(PKEY, JSON.stringify(o)); } catch (e) {} }; fr.readAsDataURL(b);
+      }).catch(function () {});
+    });
+  }
+  addEventListener('load', function () { keep(); setTimeout(keep, 1500); });
 
   function note(to) {
     // desktop header only (over 1024px wide): at 1024 and below, Home's header is not the same as the other pages', so a copy would show the wrong one
@@ -72,19 +90,18 @@
     note(to);
   }, true);
 
-  if (!HOLD) return;
-  var d = null; try { d = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
-  if (!d || !matchMedia('(min-width: 1025px)').matches || Date.now() - d.t > 8000 || d.w !== innerWidth || d.to !== (file(location.href) || '')) return;
-  var box = document.createElement('div');
-  box.setAttribute('aria-hidden', 'true');
-  box.style.cssText = 'position:fixed;left:' + d.left + 'px;top:' + d.top + 'px;width:0;height:0;z-index:2147483000;pointer-events:none';
-  box.innerHTML = d.html;
-  (document.body || document.documentElement).appendChild(box);
-  var t0 = Date.now();
-  // gone once the page's own header is drawn where the copy is (or after 5 seconds whatever happens)
+  // the copy itself is painted by the short script at the top of each page's <head>, in the page's first frame; this takes it away
+  var held = window.__aeNavHold; if (!HOLD || !held) return;
+  var d = held.d, box = held.box, t0 = held.t0;
+  // gone once the page's own header is drawn where the copy is, with its logo and the nav's font (or after 5 seconds whatever happens)
+  function whole(h) {
+    var ims = h.querySelectorAll('img'); for (var i = 0; i < ims.length; i++) if (ims[i].offsetWidth && !(ims[i].complete && ims[i].naturalWidth)) return false;
+    try { if (document.fonts && !(document.fonts.check('400 12px "Neuzeit Grotesk"') && document.fonts.check('700 12px "Neuzeit Grotesk"'))) return false; } catch (e) {}
+    return true;
+  }
   (function wait() {
-    var h = document.querySelector('#dc-root header'), ok = false;
-    if (h && h.offsetWidth) {
+    var h = document.querySelector('header'), ok = false;
+    if (h && h.offsetWidth && whole(h)) {
       ok = true;
       [].slice.call(h.querySelectorAll('a[data-t]')).forEach(function (a) { var m = d.marks[a.getAttribute('data-t')]; if (!m || !a.offsetWidth) return; var r = a.getBoundingClientRect(); if (Math.abs(r.left - m[0]) > 0.6 || Math.abs(r.top - m[1]) > 0.6) ok = false; });
     }

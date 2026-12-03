@@ -14,7 +14,17 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/NeuzeitGro-Reg.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/NeuzeitGro-Bol.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/fonts/neuzeit.css?v=2">
+<link rel="stylesheet" href="assets/fonts/neuzeit.css?v=3">
+<script>/* (since 2026-12-03, Grace) first thing on the page, so the very first frame already has the header: the nav's font is asked for at once, and after a click from another page
+   of the site the copy of the header that nav-hold.js noted there is painted here, before anything else loads. nav-hold.js takes it away once the page's own header is whole. */
+(function () { try {
+  if (document.fonts) { document.fonts.load('400 12px "Neuzeit Grotesk"'); document.fonts.load('700 12px "Neuzeit Grotesk"'); }
+  var d = JSON.parse(sessionStorage.getItem('ae-nav-hold') || 'null'); sessionStorage.removeItem('ae-nav-hold');
+  if (!d || !matchMedia('(min-width: 1025px)').matches || Date.now() - d.t > 8000 || d.w !== innerWidth || d.to !== (location.pathname.split('/').pop() || 'index.html')) return;
+  var b = document.createElement('div'); b.setAttribute('aria-hidden', 'true');
+  b.style.cssText = 'position:fixed;left:' + d.left + 'px;top:' + d.top + 'px;width:0;height:0;z-index:2147483000;pointer-events:none';
+  b.innerHTML = d.html; document.documentElement.appendChild(b); window.__aeNavHold = { d: d, box: b, t0: Date.now() };
+} catch (e) {} })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -265,9 +275,9 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 </style>
 <script src="alt-text.js?v=7"></script>
 <script src="search-data.js?v=6" defer></script>
-<script src="steady.js?v=1"></script>
+<script src="steady.js?v=2"></script>
 <script src="search.js?v=10" defer></script>
-<link rel="stylesheet" href="sticky-nav.css?v=3">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
+<link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
@@ -278,7 +288,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
 <body>
-<script src="nav-hold.js?v=2"></script>
+<script src="nav-hold.js?v=3" data-hold></script>
 <script src="menu-line.js?v=1"></script>
 <div class="page index" id="page">
   <header>
@@ -1090,6 +1100,6 @@ addEventListener('wheel', () => { clearTimeout(revealT); revealT = setTimeout(re
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=5">
 <script src="zoom-view.js?v=6"></script>
-<script src="body-fit.js?v=11" data-nav="home"></script>
+<script src="body-fit.js?v=12" data-nav="home"></script>
 </body>
 </html>

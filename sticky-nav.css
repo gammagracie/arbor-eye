@@ -9,3 +9,7 @@ html { scroll-padding-top: var(--header-h, 80px); }   /* jump links (About, Cont
 @media (min-width: 1024px) {
   header [aria-label="Search"] svg, header [aria-label="Account"] svg, header [aria-label="Cart"] svg { transform: translateX(7.8125%); }
 }
+
+/* (since 2026-12-03, Grace) the green "Older pages" box is fixed to the window's right edge, so where scrollbars take room it sat 15px further right
+   on pages that don't scroll than on pages that do. It now keeps the scrollbar's room too (--steady-pad, from steady.js; 0 where scrollbars float). */
+.prev-box { right: calc(10px + var(--steady-pad, 0px)) !important; }
