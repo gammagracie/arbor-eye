@@ -2,7 +2,7 @@
 // reaches the bottom 20px of the window and rests there 1.5s it slides up (since 2026-11-26; 2.5s from 25 Nov, at once before); once the pointer moves off it, it slides back down. It also shows while
 // something in it has keyboard focus. Phones and touch screens keep the footer as before.
 (() => {
-  const MQ = '(min-width: 1000px) and (hover: hover) and (pointer: fine)';
+  const MQ = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
   const st = document.createElement('style');
   st.textContent = '@media ' + MQ + ' { html.fp footer { position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; margin: 0 !important; z-index: 60 !important; transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); } html.fp.fp-up footer { transform: none; } }';
   document.head.appendChild(st);

@@ -32,7 +32,7 @@
   const CALM = matchMedia('(prefers-reduced-motion: reduce)');
   let auto = false, move = null, nextT = 0, moveN = 0;
   const FLOW = /[?&]flow=1\b/.test(location.search);
-  const MQ = matchMedia('(max-width: 767px) and (orientation: portrait)');
+  const MQ = matchMedia('(max-width: 1023px)');   // (since 2026-12-03, Grace) every screen under 1024px wide, upright or not
   let cur = 0, swap = 0, arT = 0, x0 = null, y0 = null, warmed = false, started = false;
   const q = s => document.querySelector(s);
   const href = k => 'Gallery.dc.html#' + encodeURIComponent(W[k][0]);

@@ -3,7 +3,7 @@
    "View the work" link over it, and the four Home works as thumbnails along the bottom to change it. The header sits over the
    painting with a white logo and menu icon. Wider and landscape screens are untouched: everything here is inside the media query. */
 .hp { display: none; }
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1023px) {   /* (since 2026-12-03, Grace) every screen under 1024px wide, upright or not (was phones held upright) */
   main[data-screen-label="Home — Gallery"] { padding: 0 !important; }
   main[data-screen-label="Home — Gallery"] > section { display: none !important; }
   .hp { display: grid; place-items: center; position: relative; height: 100vh; height: 100svh; margin-top: calc(-1 * var(--header-h) - 1px); overflow: hidden; text-align: center; color: #fff; }

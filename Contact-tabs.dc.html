@@ -27,13 +27,14 @@
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
-<script src="footer-peek.js?v=3"></script>
-<link rel="stylesheet" href="nav-index.css?v=21">
+<script src="footer-peek.js?v=4"></script>
+<link rel="stylesheet" href="nav-index.css?v=22">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
 <body>
 <script src="nav-hold.js?v=2" data-hold></script>
+<script src="menu-line.js?v=1"></script>
 <x-dc>
 <helmet>
 <link rel="preload" href="assets/fonts/NeuzeitGro-Reg.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/NeuzeitGro-Bol.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/fonts/neuzeit.css?v=2">
@@ -53,11 +54,11 @@ a:hover { color: #6E6B66; }
 p, h1, h2, h3, li { text-wrap: pretty; }
 /* Header and footer grow with the viewport from 1280px (72px / 43px) to 1920px (80px / 54px) */
 :root { --header-h: clamp(72px, 57px + 1.172vw, 80px); --footer-h: clamp(30.1px, 13.3px + 1.3013vw, 37.8px);   /* (since 2026-10-28) 70% of the earlier 43 - 54px */ }
-@media (min-width: 1000px) { :root { --header-h: calc(clamp(72px, 57px + 1.172vw, 80px) - 8px); } }   /* (since 2026-11-13, Grace) desktop: 4px less above and below the logo and nav */
+@media (min-width: 1024px) { :root { --header-h: calc(clamp(72px, 57px + 1.172vw, 80px) - 8px); } }   /* (since 2026-11-13, Grace) desktop: 4px less above and below the logo and nav */
 @media (min-width: 2501px) { :root { --header-h: 102px; } }   /* (since 2026-11-06, Grace; every page) screens over 2500px: the header 30px taller, 15px more above and below the logo and nav (80px before; 96px for part of the day) */
 /* Side padding, shared by header, main and footer on every page: 24px phone, 48px tablet, 10% from 1024px up */
 :root { --side-pad: 24px; }
-@media (min-width: 768px) { :root { --side-pad: 48px; } }
+@media (min-width: 1024px) { :root { --side-pad: 48px; } }
 @media (min-width: 1024px) { :root { --side-pad: 10vw; } }
 /* (since 2026-11-05; Home, About and Contact only) screens over 2500px: the header's side margins 8% of the width (10% below that; 12% for part of 2026-11-05) */
 @media (min-width: 2501px) { :root { --side-pad: 8vw; } }
@@ -90,7 +91,7 @@ html { scrollbar-gutter: stable; }
 /* (since 2026-11-22, Grace, 1920 notes) desktops up to 2000px wide: the photo and the two coloured boxes the same height and place as
    About's Biography portrait (top on the same line, 15px further down at the bottom), so nothing jumps between the tabs and pages;
    the tab bar stays put */
-@media (min-width: 1000px) and (max-width: 2000px) {
+@media (min-width: 1024px) and (max-width: 2000px) {
   .ct-photo { height: calc(var(--ct-h) + 15px) !important; margin-bottom: 13px !important; }
   .ct-box { margin-top: 10px !important; min-height: calc(var(--ct-h) + 5px) !important; margin-bottom: 13px !important; }
 }
@@ -110,13 +111,13 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 1024px) and (max-width: 1440px) { .bt p:not(.lbl), .bt li { font-size: 12px; line-height: 19px; } .bt + img { height: 0 !important; min-height: 100%; } }
 .bt p.lbl ~ p.lbl { padding-top: calc(clamp(15px, 0.9vw, 44px) * 1.1); } @media (min-width: 2001px) { .bt p.lbl ~ p.lbl { padding-top: calc((14.5px * var(--fs) + 6px) * 1.1); } }   /* (since 2026-10-24) Returns: each later subsection twice a paragraph's gap below the one before */
 /* TEMP: while G5 / G6 / G7 are in the nav, tighten it at tablet widths so the header stays on one line */
-@media (min-width: 768px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
-@media (min-width: 768px) and (max-width: 899px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
+@media (min-width: 1024px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
+@media (min-width: 1024px) and (max-width: 1023px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
 /* Phones in portrait: footer twice as tall */
-@media (max-width: 767px) and (orientation: portrait) { :root { --footer-h: 86px; } }
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 86px; } }
 /* (since 2026-10-29) from 768px up the footer sits just below the fold, as on the homepage: there when you scroll, seen only at the very bottom */
-@media (min-width: 768px) { .shell { min-height: calc(100vh + var(--footer-h)) !important; }
-@media (min-width: 1000px) and (hover: hover) and (pointer: fine) { .shell { min-height: 100vh !important; } }   /* (since 2026-11-13) desktop: the footer is hidden below the window (footer-peek.js), so no room is kept for it: nothing scrolls */ }
+@media (min-width: 1024px) { .shell { min-height: calc(100vh + var(--footer-h)) !important; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .shell { min-height: 100vh !important; } }   /* (since 2026-11-13) desktop: the footer is hidden below the window (footer-peek.js), so no room is kept for it: nothing scrolls */ }
 /* Solid CTA hover: a pale fill sweeps in from the left and the text darkens; on leaving it withdraws out through the right */
 .cta { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #141414 !important; transition: color 0.35s ease; }
 .cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FDFDFB; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1); }
@@ -366,7 +367,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   &quot;cartCount&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 0, &quot;min&quot;: 0, &quot;max&quot;: 9, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Header&quot;}
 }">
 class Component extends DCLogic {
-  state = { mobile: typeof window !== 'undefined' && window.innerWidth < 768, wide: typeof window !== 'undefined' && window.innerWidth >= 1100, menuOpen: false, tab: 'contact', deskTab: null, name: '', email: '', message: '', note: '', sent: false };
+  state = { mobile: typeof window !== 'undefined' && window.innerWidth < 1024, wide: typeof window !== 'undefined' && window.innerWidth >= 1100, menuOpen: false, tab: 'contact', deskTab: null, name: '', email: '', message: '', note: '', sent: false };
   goTab(tab) { this.setMenu(false); this.setState({ tab, deskTab: tab }); }
   // Open menu: page scroll locked at the top, menu fixed below the header, footer pinned to the bottom of the screen
   setMenu(open) {
@@ -380,7 +381,7 @@ class Component extends DCLogic {
     if (h === 'shipping') this.setState({ tab: h, deskTab: h });
     if (h === 'contact') this.setState({ deskTab: 'contact' });
     this.mqB = window.matchMedia('(max-width: 1024px)'); this.onMqB = () => this.setState({ burger: this.mqB.matches, menuOpen: this.mqB.matches && this.state.menuOpen }); this.mqB.addEventListener('change', this.onMqB); this.onMqB();   // (since 2026-12-01, Grace) the hamburger header at 1024px wide and narrower
-    this.mq = window.matchMedia('(max-width: 767px)');
+    this.mq = window.matchMedia('(max-width: 1023px)');
     this.onMq = () => { document.body.style.overflow = ''; this.setState({ mobile: this.mq.matches, menuOpen: false }); };
     this.mq.addEventListener('change', this.onMq);
     this.setState({ mobile: this.mq.matches });

@@ -25,10 +25,10 @@
 
 /* Shared site tokens: header/footer heights and side padding match the other pages */
 :root { --header-h: clamp(72px, 57px + 1.172vw, 80px); --footer-h: clamp(30.1px, 13.3px + 1.3013vw, 37.8px);   /* (since 2026-10-28) 70% of the earlier 43 - 54px */ --side-pad: 24px; --thumb-h: 25px; --step-w: clamp(32px, 5.8vw, 84px); }
-@media (min-width: 1000px) { :root { --header-h: calc(clamp(72px, 57px + 1.172vw, 80px) - 8px); } }   /* (since 2026-11-13, Grace) desktop: 4px less above and below the logo and nav */
+@media (min-width: 1024px) { :root { --header-h: calc(clamp(72px, 57px + 1.172vw, 80px) - 8px); } }   /* (since 2026-11-13, Grace) desktop: 4px less above and below the logo and nav */
 @media (min-width: 2501px) { :root { --header-h: 102px; } }   /* (since 2026-11-06, Grace; every page) screens over 2500px: the header 30px taller, 15px more above and below the logo and nav (80px before; 96px for part of the day) */
-@media (min-width: 768px) { :root { --thumb-h: 30px; } }
-@media (min-width: 768px) { :root { --side-pad: 48px; } }
+@media (min-width: 1024px) { :root { --thumb-h: 30px; } }
+@media (min-width: 1024px) { :root { --side-pad: 48px; } }
 @media (min-width: 1024px) { :root { --side-pad: 10vw; } }
 /* (since 2026-11-06, every page) screens over 2500px: the header's side margins 8% of the width, as on Home, About and Contact, so the
    header never moves between pages. The footer's content runs from the same distance in as the last letter of CONTACT over 2500px
@@ -47,7 +47,7 @@ button { font-family: inherit; }
 /* header + work + thumbnails fill the screen exactly; the footer sits below the fold and is reached by scrolling */
 .page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 /* Phones in portrait: footer twice as tall and kept on screen (header, work and filmstrip share the rest of the height) */
-@media (max-width: 767px) and (orientation: portrait) { :root { --footer-h: 86px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 86px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
 
 /* header */
 header { flex: none; border-bottom: 1px solid #E7E4DE; background: #FDFDFB; position: relative; z-index: 30; }
@@ -93,15 +93,15 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .fm-btn.chosen span { font-weight: 600; }
 .fm-list .fm-note { padding: 8px 32px 2px; font-size: calc(11px * var(--fs)); letter-spacing: 0.1em; color: #ADA9A2; }
 @media (min-width: 1024px) { #fmSeries .fm-list { left: 0; right: auto; } .fm-list { width: calc(144px * var(--fs)); } .fm-list button { padding-left: 18px; padding-right: 18px; } .fm-list .fm-note { padding-left: 18px; padding-right: 18px; } }   /* (since 2026-11-02, desktop) the open list 60% of its old 240px, the options 18px in from its sides; the SERIES list's left edge on the SERIES arrow (since 2026-11-02) */
-@media (max-width: 767px) { .tools { display: none; } }
+@media (max-width: 1023px) { .tools { display: none; } }
 .count { border: none; background: transparent; padding: 2px; cursor: pointer; display: flex; color: #C9C5BD; transition: color 0.2s ease; }
 .count:hover { color: #6E6B66; } .count.on { color: #141414; }
 .count svg { width: 17px; height: 17px; fill: currentColor; display: block; }
 .stage { flex: 1; min-height: 0; position: relative; margin: 10px var(--side-pad) 0; overflow: hidden; }
-@media (min-width: 768px) { .stage { margin: 10px max(24px, 3vw) 0; } }
+@media (min-width: 1024px) { .stage { margin: 10px max(24px, 3vw) 0; } }
 /* the arrows, locked in every view from the first paint: the left chevron's point on the logo's left edge, the right one's on
    the bag icon's right edge (side padding, less the stage's margin, less the point's 1/22 of the chevron's width) */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .step.prev { left: calc(var(--side-pad) - max(24px, 3vw) - clamp(9.75px, 1.31625vw, 19.0125px) / 22); }
   .step.next { right: calc(var(--side-pad) - max(24px, 3vw) - clamp(9.75px, 1.31625vw, 19.0125px) / 22); }
 }
@@ -146,8 +146,8 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 .social a { display: flex; opacity: 0.85; } .social a:hover { opacity: 1; }
 .social img { display: block; width: 27.5px; height: 27.5px; }
 /* TEMP: while G5 / G6 / G7 are in the nav, tighten it at tablet widths so the header stays on one line */
-@media (min-width: 768px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
-@media (min-width: 768px) and (max-width: 899px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
+@media (min-width: 1024px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
+@media (min-width: 1024px) and (max-width: 1023px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
 
 /* ---- Index: every work as a small thumbnail, one row per series in Ned's deck order (Series 1, Ascent to Series 8, Tonal,
    then the Outliers); the thumbnails touch, each at its own shape and one height, and the rows sit directly on one another.
@@ -196,7 +196,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 .index .tools { padding-top: 14px; }
 /* (since 2026-12-01, Grace) desktop: the SERIES / YEAR menus exactly where they sit on the Gallery, so nothing moves between the two
    pages (the Gallery's toolbar is 2px taller); the series name sits on their baseline (liftLabel) */
-@media (min-width: 768px) { .index .filters { position: relative; top: 1px; } }
+@media (min-width: 1024px) { .index .filters { position: relative; top: 1px; } }
 @media (min-width: 2001px) { .index .filters { top: 0; } }
 /* (since 2026-11-17, Grace) desktop: the menus' line, where the hovered series' name also shows, stays on screen under the header;
    the thumbnails slide under it as the page scrolls. The band reaches 14px below that line (--band-ext, set by the script) on the
@@ -237,7 +237,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 .idx.m-v.hovering .idx-row { opacity: 1; }
 .idx.m-v .idx-item.hot, .idx.m-s .idx-item.hot { transform: scale(var(--hz, 1.075)); }   /* --hz: a series' own hover size (since 2026-11-02, set by layout()) */   /* (1.03 until 2026-10-29; one series too since 2026-11-02, in place of the genie, as G5's grid) */
 .idx.m-s .idx-item.lastrow { transform-origin: center bottom; }   /* its last row grows upward, so the titles under it stay on screen */
-@media (min-width: 768px) and (max-width: 2000px) { .idx-title { font-size: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs) * 0.54 + 2px); } }   /* (since 2026-10-29) desktop up to 2000px: hover titles 2px larger */
+@media (min-width: 1024px) and (max-width: 2000px) { .idx-title { font-size: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs) * 0.54 + 2px); } }   /* (since 2026-10-29) desktop up to 2000px: hover titles 2px larger */
 /* (since 2026-11-04) the header nav: each link as wide as its bold self (a hidden bold copy under it), so the current page's bold
    link never pushes its neighbours and the nav sits identically on every page */
 a[data-t] { display: inline-flex; flex-direction: column; align-items: center; }
@@ -272,13 +272,14 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
-<script src="footer-peek.js?v=3"></script>
-<link rel="stylesheet" href="nav-index.css?v=21">
+<script src="footer-peek.js?v=4"></script>
+<link rel="stylesheet" href="nav-index.css?v=22">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
 <body>
 <script src="nav-hold.js?v=2"></script>
+<script src="menu-line.js?v=1"></script>
 <div class="page index" id="page">
   <header>
     <div class="bar">
@@ -624,7 +625,7 @@ const thumbH = () => Math.min(197, Math.max(42, innerWidth * 0.05133));   // --i
 // first row's genie (150%, growing upward) stays 12px clear of it
 function liftLabel() {   // (Horizontal and Vertical: the name on the menus' line too, the rows then closing up under it)
   label.style.transform = label.style.marginBottom = '';
-  if (innerWidth < 768) return;
+  if (innerWidth < 1024) return;
   // (since 2026-11-19, Grace) the name's baseline on the menus' baseline, in every mode (a single series too: it used to stay below
   // the menus there), so it always shows in the same place
   const base = el => { const m = document.createElement('span'); m.style.cssText = 'display: inline-block; width: 0; height: 0; vertical-align: baseline'; el.appendChild(m); const y = m.getBoundingClientRect().top; m.remove(); return y; };
@@ -657,7 +658,7 @@ const FIRST_LINE = { 'Ascent': 10 };   // (since 2026-11-25, Grace) Ascent's fir
 const ROLL = { 'Ascent': 11, 'Core': 7 }, rollAt = {}, ROLL_MS = 700;
 // (since 2026-12-01, Grace) phones and upright tablets: Ascent, Core and Select show as many works as fit in 70% of the screen's width,
 // in groups the arrow (20px right of the last work) steps through, the last group pointing back to the first
-const PHONE_ROLL = ['Ascent', 'Core', 'Select'], phoneIdx = () => innerWidth < 768;
+const PHONE_ROLL = ['Ascent', 'Core', 'Select'], phoneIdx = () => innerWidth < 1024;
 function rollN(row, items) {
   if (!phoneIdx()) return ROLL[row.dataset.s] || 0;
   if (!PHONE_ROLL.includes(row.dataset.s)) return 0;

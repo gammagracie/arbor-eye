@@ -5,14 +5,14 @@
 header nav { align-items: baseline; }
 /* (since 2026-11-18, Grace) the header icons (search, account, bag: the 19px icons) centred on the middle of the nav's capitals; they
    sat with their foot on the text's baseline, 5px too high at 1920 and 4px at 2560 and up (the nav letters grow with --fs) */
-@media (min-width: 768px) { header svg[width="19"] { transform: translateY(calc(9.5px - 0.339 * 13px * var(--fs, 1))); } }
-@media (max-width: 767px) { header a.nav-index { display: none !important; } }
+@media (min-width: 1024px) { header svg[width="19"] { transform: translateY(calc(9.5px - 0.339 * 13px * var(--fs, 1))); } }
+@media (max-width: 1023px) { header a.nav-index { display: none !important; } }
 /* (since 2026-11-22, Grace, from 1728; every size since 2026-11-23) the links further apart than the old tightening rules had them;
    CONTACT ends the nav, the header's 40px before the search icon. Per size band: 1920 and up 46px apart (was 40); 900-1919 32px
    (was 16); 768-899 28px (was 9). */
 @media (min-width: 1920px) { html header nav { gap: 46px !important; } }
-@media (min-width: 900px) and (max-width: 1919px) { html header nav { gap: 32px !important; } }
-@media (min-width: 768px) and (max-width: 899px) { html header nav { gap: 28px !important; } }
+@media (min-width: 1024px) and (max-width: 1919px) { html header nav { gap: 32px !important; } }
+@media (min-width: 1024px) and (max-width: 1023px) { html header nav { gap: 28px !important; } }
 /* (since 2026-11-23, Grace, at 1440) the header logo at 85% (216 x 59px becomes 184 x 50) on 1440-class screens, 1280-1511px wide;
    scaled from its left edge and vertical middle, so it keeps its line and stays centred on the nav. 1512px and up unchanged. */
 @media (min-width: 1024px) and (max-width: 1511px) { html header a[aria-label="Arbor & Eye"] { transform: scale(0.85); transform-origin: 0 50%; } }
@@ -29,11 +29,11 @@ header nav { align-items: baseline; }
 /* (since 2026-11-25, Grace) the word INDEX in the top nav carries a soft drop shadow, a little down and to the right (the hidden bold copy under it too, so its width is unchanged) */
 header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20, 20, 20, 0.35); }
 /* (since 2026-11-25, Grace, trial) INDEX22 after INDEX in the header nav (works-index22.html); phones leave it out, as they do INDEX */
-@media (max-width: 767px) { header a.nav-index22 { display: none !important; } }
+@media (max-width: 1023px) { header a.nav-index22 { display: none !important; } }
 /* (since 2026-11-28, Grace, global) the nav reads GALLERY · ABOUT · CONTACT · INDEX: INDEX ends the line-up at the usual link gap
    (from 2026-11-28 for a few hours 25px further; saved as tag nav-index-25px-2026-11-28), 2px smaller than the other links, and lowered so the foot of its letters sits on the foot of the header icons
    (the 19px icons are centred on the capitals' middle, 0.339 x 13px x --fs above the baseline, so their foot is 9.5px below that) */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   header a.nav-index { font-size: calc(1em - 2px); transform: translateY(calc(7.5px - (0.339 * 13px + 2px) * var(--fs, 1))); }
 }
 /* (since 2026-11-28, Grace: "all top nav items should always be in the same exact position") (1) the header row aligned on the
@@ -41,7 +41,7 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
    placeholder until the script runs, so the nav and icons showed 10px high for a frame or two, then dropped; the page's own
    value replaces this as soon as it is set, and it is the same. (2) 1024-1439px wide: the homepage's header on the same 80% side
    margins as every other page (--nav-hp above); the homepage's painting keeps its own margins. */
-@media (min-width: 768px) { header > div { align-items: baseline; } }
+@media (min-width: 1024px) { header > div { align-items: baseline; } }
 @media (min-width: 1024px) and (max-width: 1439px) { html header > div { padding-left: var(--nav-hp) !important; padding-right: var(--nav-hp) !important; } }
 /* (since 2026-11-28, Grace) PHONES (under 768px), every page:
    - the logo 7px lower;
@@ -50,7 +50,7 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
      templated pages' at 36.00px, so each moves its own distance; both grow about that bar;
    - the open menu: see the dark menu below;
    - the footer without the copyright line, and the Instagram icon followed by arbor.eye (since later on 2026-11-28; for an hour the address instagram.com/arbor.eye/ in place of the icon) */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   header a[aria-label="Arbor & Eye"] { translate: 0 7px; }
   header button.burger { scale: 1.25; translate: 0 12.07px; }
   header button[aria-label="Menu"]:not(.burger) { scale: 1.25; translate: 0 16.82px; }
@@ -62,7 +62,7 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
 /* (since 2026-11-28, Grace) PHONES, the open menu goes dark: the header black with the white logo and a white X, the menu over the
    page on 85% black with white words, icons and fine white rules (earlier that day 80%, then 90%, white). The open menu is
    body.menu-open on the static pages and the visible "Mobile menu" nav on the templated ones (Home, About, Contact, the artwork page) */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   body.menu-open header, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header { background: #000 !important; border-bottom-color: #000 !important; }
   body.menu-open header a[aria-label="Arbor & Eye"] img, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) !important; }
   body.menu-open header button.burger span, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header button[aria-label="Menu"] span { background: #fff !important; }
@@ -73,7 +73,7 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
   body.menu-open .menu img, nav[data-screen-label="Mobile menu"] img { filter: brightness(0) invert(1); }
 }
 /* (since 2026-12-01, Grace) phones: no green "older pages" box; search sits level with the menu button, beside it */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .prev-box { display: none !important; }
   header :has(> [data-search-open]):has(> button[aria-label="Menu"]) { align-items: center !important; }
   header :has(> button.burger) > [data-search-open] { translate: 0 12.07px; scale: 1.15; }   /* level with the menu button (moved by the same distance) */
