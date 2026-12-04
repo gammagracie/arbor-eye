@@ -126,6 +126,15 @@
   }
 
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-search-open]'); if (b) { e.preventDefault(); open(b); } });
+  // (since 2026-12-04, Grace: long result lists would not scroll) while the panel is open it takes the wheel itself, in the
+  // capture phase, ahead of pages that glide or hijack scrolling underneath (the Index's whole-page glide preventDefaults every
+  // wheel) and of the browser latching onto the hidden page scroller; ctrl+wheel (pinch zoom) is left to the browser
+  window.addEventListener('wheel', e => {
+    if (!box || !box.classList.contains('open') || e.ctrlKey) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? box.clientHeight : 1;
+    box.scrollTop += e.deltaY * unit;
+  }, { capture: true, passive: false });
   // the panel's keys come first, so the page's own arrow-key carousels do not move underneath it
   window.addEventListener('keydown', e => {
     const isOpen = box && box.classList.contains('open');
