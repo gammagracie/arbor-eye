@@ -263,36 +263,36 @@ window.SEARCH_DATA = {
 "y": "2025"
 },
 {
-"t": "Structure No. 1",
+"t": "Equilibrium",
 "s": "Structure",
-"d": "",
+"d": "Geometry and color coexist with suspended harmony.",
 "m": "",
 "f": "structure_no-1.jpg",
 "v": true,
 "y": "2025"
 },
 {
-"t": "Structure No. 2",
+"t": "Period",
 "s": "Structure",
-"d": "",
+"d": "The recurrence of form establishes a measure of time and space.",
 "m": "",
 "f": "structure_no-2.jpg",
 "v": true,
 "y": "2025"
 },
 {
-"t": "Structure No. 3",
+"t": "Divergence",
 "s": "Structure",
-"d": "",
+"d": "Distinct forms follow separate paths from a shared origin.",
 "m": "",
 "f": "structure_no-3.jpg",
 "v": true,
 "y": "2025"
 },
 {
-"t": "Structure No. 4",
+"t": "Reciprocity",
 "s": "Structure",
-"d": "",
+"d": "The original relationship between form and framework is reversed, challenging the distinction between the two.",
 "m": "",
 "f": "structure_no-4.jpg",
 "v": true,
