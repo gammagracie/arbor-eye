@@ -709,10 +709,14 @@ function buildPages() {
 }
 const pageIdx = k => { const i = PAGES.findIndex(p => p[0] === k); return i >= 0 ? i : Math.max(0, PAGES.findIndex(p => p.includes(k))); };
 const sets = () => (view === 3 || isGrid()) && PAGES.length > 0;
-// whether the arrows, keys, swipes or wheel can move on (one-up wraps round; wider windows stop at the ends)
-// (since 2026-11-06, Grace) every view loops: back from the first set goes to the last, on from the last to the first (wider
-// windows used to stop at the ends); only a list that fits in one window has nowhere to go
-function canStep(d) { if (count === 1) return WORKS.length > 1; if (sets()) return PAGES.length > 1; return WORKS.length > count; }
+// whether the arrows, keys, swipes or wheel can move on in that direction
+// (since 2026-12-04, Grace) no view loops any more: at the end of the list (a series or the whole gallery) there is no
+// next arrow, and at the beginning no previous arrow (from 2026-11-06 to 12-04 every view wrapped round)
+function canStep(d) {
+  if (count === 1) return d > 0 ? first < WORKS.length - 1 : first > 0;
+  if (sets()) { const i = pageIdx(first); return d > 0 ? i < PAGES.length - 1 : i > 0; }
+  return d > 0 ? first + count < WORKS.length : first > 0;
+}
 function setWindow(f, scrollIntoView, dir, axis) {
   let ks;
   // (since 2026-11-06, Grace) moving to a page with a different number of works (the grid's 9 then 6, say) slides like any other
@@ -734,16 +738,16 @@ function setWindow(f, scrollIntoView, dir, axis) {
   const q = new URLSearchParams(); if (!phone.matches) q.set('view', tab.matches ? tabView : deskView);
   if (fSeries !== 'All') q.set('series', fSeries); else if (fYear !== 'All') q.set('year', fYear);
   history.replaceState(null, '', location.pathname + '?' + q.toString() + '#' + encodeURIComponent(WORKS[f].f));
-  // (since 2026-12-01, Grace) nothing more to see (every work of the list on screen, as Spectrum in the 9 view): no arrows
-  $('prev').style.visibility = $('next').style.visibility = canStep(1) ? '' : 'hidden';
+  // (since 2026-12-01, Grace) nothing more to see: no arrow; (since 2026-12-04, Grace) each end hides its own arrow
+  $('prev').style.visibility = canStep(-1) ? '' : 'hidden'; $('next').style.visibility = canStep(1) ? '' : 'hidden';
 }
-// arrows, keys and swipes move by a whole window (one-up wraps round at the ends; wider windows stop at them)
+// arrows, keys and swipes move by a whole window, stopping at the ends (no wrap since 2026-12-04, Grace)
 function stepBy(d, axis) {
   if (!canStep(d)) return;
   const L = WORKS.length;
-  const to = count === 1 ? (first + d + L) % L
-    : sets() ? PAGES[(pageIdx(first) + d + PAGES.length) % PAGES.length][0]
-    : d > 0 ? (first + count >= L ? 0 : first + count) : (first <= 0 ? L - count : Math.max(0, first - count));
+  const to = count === 1 ? Math.max(0, Math.min(L - 1, first + d))
+    : sets() ? PAGES[Math.max(0, Math.min(PAGES.length - 1, pageIdx(first) + d))][0]
+    : d > 0 ? Math.min(first + count, L - count) : Math.max(0, first - count);
   setWindow(to, true, d, axis);
 }
 // change how many works show at once, keeping the current first work ("extend from current")
