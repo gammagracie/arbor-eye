@@ -199,7 +199,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 /* (since 2026-10-21) the hovered work's title to the right of its row, 24px past the row's last thumbnail and centred on the row
    (EB Garamond italic capitals, as the galleries' hover titles); placed by the script below, kept within the page's side padding */
 .idx { position: relative; }
-.idx-title { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs) * 0.54); letter-spacing: 0.1em; text-transform: uppercase; color: #141414; opacity: 0; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); pointer-events: none; }
+.idx-title { position: absolute; left: 0; top: 0; margin: 0; white-space: pre; text-align: center;   /* pre since 2026-12-04: a roll row's long title holds its two lines (it never wraps on its own) */ font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs) * 0.54); letter-spacing: 0.1em; text-transform: uppercase; color: #141414; opacity: 0; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); pointer-events: none; }
 .idx-title.show { opacity: 1; }
 /* (since 2026-10-28) Series and Year menus at the top right, on the bag icon's line, as on G5: a series shows only its row,
    Horizontal / Vertical and a year only the matching works, each remaining row still on its own line */
@@ -462,6 +462,20 @@ function capMid() {
   const m = capCtx.measureText('H'), content = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
   return (title.offsetHeight - content) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2;
 }
+// (since 2026-12-04, Grace) in the two rows with roll arrows (Ascent, Core) a title over 14 characters breaks onto
+// two lines, as even as the words allow, at least two words on the second
+function twoLine(t, max) {
+  if (!t || t.length <= max) return t;
+  const w = t.split(' ');
+  if (w.length < 3) return t;
+  let best = t, bd = Infinity;
+  for (let i = 1; i <= w.length - 2; i++) {
+    const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), d = Math.abs(a.length - b.length);
+    if (d < bd) { bd = d; best = a + '\n' + b; }
+  }
+  return best;
+}
+const idxTitleText = (row, alt) => mode === 'all' && ROLL[row.dataset.s] ? twoLine(alt, 14) : alt;
 const TGAP = 25, HOV_S = 1.3, HOV_ALL = 1.3;   // (the peak of the genie in All series and Horizontal since 2026-11-30)
 // HOV_ALL: the hovered work's size in all series and Horizontal (the CSS's .hot scale)
 // HOV_S: a work's hover size in one series (since 2026-10-30; Vertical's is 1.075). TGAP: a hover title's gap under its work, in the spread-out layouts (4px, then 7px more since 2026-10-29)
@@ -560,7 +574,7 @@ document.querySelectorAll('.idx-row').forEach(row => {
     row.classList.add('on'); idx.classList.add('hovering');
     label.textContent = row.getAttribute('aria-label'); label.classList.add('show');
     row._hot = item;
-    const showIt = () => { title._for = item; title.textContent = item.querySelector('img').alt; placeTitle(row); title.classList.add('show'); };
+    const showIt = () => { title._for = item; title.textContent = idxTitleText(row, item.querySelector('img').alt); placeTitle(row); title.classList.add('show'); };
     // (since 2026-10-29) under the works the title never slides from one to the next: it fades out (0.25s), then fades in at the new one
     clearTimeout(titleSwap); titleSwap = 0;
     if (mode !== 'all' && title.classList.contains('show') && title._for !== item) {
@@ -681,7 +695,7 @@ const rollStart = (p, len, n) => phoneIdx() ? Math.min(p * n, len - n) : (p ? le
 // (since 2026-12-01, Grace) desktop: the arrow sits clear of the hover titles (shown right of the line's last work), whichever is hovered
 function titleClear(row, last) {
   const m = title.cloneNode(false); m.removeAttribute('id'); m.style.cssText = 'visibility: hidden; transform: none; transition: none;'; idx.appendChild(m);
-  let tw = 0; row.querySelectorAll('.idx-item img').forEach(i => { m.textContent = i.alt; tw = Math.max(tw, m.offsetWidth); }); m.remove();
+  let tw = 0; row.querySelectorAll('.idx-item img').forEach(i => { m.textContent = idxTitleText(row, i.alt); tw = Math.max(tw, m.offsetWidth); }); m.remove();
   return Math.max(95, last.offsetWidth * (HOV_ALL - 1) / 2 + 39 + tw + 30);
 }
 let rolling = false;

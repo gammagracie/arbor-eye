@@ -255,6 +255,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
 /* TEMP: while G5 / G6 / G7 are in the nav, tighten it at tablet widths so the header stays on one line */
 @media (min-width: 1024px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
 @media (min-width: 1024px) and (max-width: 1023px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
+#capTitle { white-space: pre-line; text-align: center; }   /* (since 2026-12-04) a long title's two lines, centred */
 @media (min-width: 1024px) and (max-width: 2000px) { #capTitle { font-size: calc(1em + 2px); } }   /* (since 2026-10-29) desktop up to 2000px: the hover title 2px larger */
 /* (since 2026-11-04) the header nav: each link as wide as its bold self (a hidden bold copy under it), so the current page's bold
    link never pushes its neighbours and the nav sits identically on every page */
@@ -511,6 +512,18 @@ const seriesLayout = () => isGrid() && !phone.matches && (!tab.matches && SERIES
 const viewCount = () => { const L = seriesLayout(); return L ? L.per : countOf(view); };
 const cols = () => seriesLayout() ? seriesLayout().cols : view === 9 ? 3 : view === 2 ? 2 : count, rows = () => Math.ceil(count / cols());
 const slots = [];
+// (since 2026-12-04, Grace) a title over 35 characters breaks onto two lines, as even as the words allow, at least two words on the second
+function twoLine(t, max) {
+  if (t.length <= max) return t;
+  const w = t.split(' ');
+  if (w.length < 3) return t;
+  let best = t, bd = Infinity;
+  for (let i = 1; i <= w.length - 2; i++) {
+    const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), d = Math.abs(a.length - b.length);
+    if (d < bd) { bd = d; best = a + '\n' + b; }
+  }
+  return best;
+}
 function buildSlots(n) {
   row.innerHTML = ''; slots.length = 0; row.classList.toggle('grid', isGrid()); page.classList.toggle('multi', count > 1); page.classList.toggle('three', count === 3);
   for (let i = 0; i < n; i++) {
@@ -521,8 +534,8 @@ function buildSlots(n) {
     // it was, then moves and fades in under the new one (it never jumps across while still showing)
     a.addEventListener('mouseenter', () => {
       clearTimeout(capSwap); hoverSlot = slot;
-      const show = () => { if (hoverSlot !== slot) return; $('capTitle').textContent = WORKS[slot.idx].t; captionUnder(a); page.classList.add('hovering'); };
-      if (count > 1 && parseFloat(getComputedStyle(caption).opacity) > 0.05 && $('capTitle').textContent !== WORKS[slot.idx].t) capSwap = setTimeout(show, 500); else show();
+      const show = () => { if (hoverSlot !== slot) return; $('capTitle').textContent = twoLine(WORKS[slot.idx].t, 35); captionUnder(a); page.classList.add('hovering'); };
+      if (count > 1 && parseFloat(getComputedStyle(caption).opacity) > 0.05 && $('capTitle').textContent !== twoLine(WORKS[slot.idx].t, 35)) capSwap = setTimeout(show, 500); else show();
     });
     a.addEventListener('mouseleave', () => { clearTimeout(capSwap); hoverSlot = null; page.classList.remove('hovering'); });
     row.appendChild(a); slots.push(slot);
@@ -566,6 +579,8 @@ function fit() {
   // stage's edges where it needs to (not clipped)
   const big1 = count === 1 && !tab.matches && !phone.matches && innerWidth >= 1280 && innerWidth < 1440 && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].r >= 1;
   if (big1) h *= 1.15;
+  // (since 2026-12-04, Grace) one-up: Articulation at 80% of its usual size, so it keeps clear of the nav lines
+  if (count === 1 && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].f === 'core_articulation.jpg') h *= 0.8;
   // (since 2026-11-06, Grace) three-up: the works 90% of that size; portraits below are matched to the landscapes (their height
   // the landscapes' width)
   // (since 2026-11-19, Grace) desktop, YEAR 2024 picked: the three-up works 7% smaller, so the outer ones sit further in from the arrows
@@ -933,7 +948,7 @@ function setWindow(f, scrollIntoView, dir, axis) {
   first = current = f;
   if (moving) slideTo(ks, d0, axis, preOut, byRow); else slots.forEach((s, i) => assign(s, ks[i]));
   [...track.children].forEach((b, i) => { const on = ks.includes(i); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-  $('capTitle').textContent = WORKS[f].t; capDx = 0; placeCaption();
+  $('capTitle').textContent = twoLine(WORKS[f].t, 35); capDx = 0; placeCaption();
   // the filmstrip moves only under the cursor on desktop: a new set no longer glides the strip along (touch screens, with no
   // hover, still bring the featured thumbnails into view); on first load the strip is simply placed on the featured work
   // (since 2026-11-19, Grace) desktop as well: when the works now showing (their thumbnails and the pill under them) are off the
@@ -1199,11 +1214,18 @@ $('burger').addEventListener('click', () => document.body.classList.toggle('menu
 const ALL = WORKS.slice();
 let fSeries = 'All', fYear = 'All', gridWas = false;
 const SERIES_OPTS = [['All', 'All Series'], ['Ascent'], ['Convergence'], ['Core'], ['Select'],   // (Outliers left out of the menu since 2026-10-21; its works still show under All Series)
-  ['Spectrum'], ['Structure'], ['The Turning'], ['Tonal'], ['Horizontal'], ['Vertical']];
+  ['Spectrum'], ['Structure'], ['The Turning'], ['Tonal'], ['Limited Edition'], ['Horizontal'], ['Vertical']];   // (Limited Edition since 2026-12-04: works to be decided, the page shows nothing yet)
 function yearOpts() { return [['All', 'All Years']].concat([...new Set(ALL.map(w => w.y).filter(Boolean))].sort((a, b) => b - a).map(y => [String(y)])); }
 function applyFilter() {
   const list = ALL.filter(w => (fSeries === 'All' || w.s === fSeries || (fSeries === 'Horizontal' && w.r >= 1) || (fSeries === 'Vertical' && w.r < 1)) && (fYear === 'All' || String(w.y) === fYear));
-  if (!list.length) return;
+  if (!list.length) {   // a series with no works yet (Limited Edition): the page shows nothing under the menus
+    WORKS.length = 0; page.classList.remove('few', 'vert', 'four');
+    buildStrip(); pos = target = vel = 0; track.style.transform = 'translate3d(0px,0,0)';
+    first = current = 0; count = viewCount(); buildPages(); buildSlots(0);
+    $('capTitle').textContent = ''; $('prev').style.visibility = $('next').style.visibility = 'hidden';
+    if (phone.matches) buildList();
+    return;
+  }
   WORKS.length = 0; WORKS.push(...list);
   // (since 2026-10-21) 3 works or fewer: the 3 x 3 icon goes and a desktop grid becomes the 3-up row (back to the grid once the
   // filter shows more again, if it was the grid that was left)
