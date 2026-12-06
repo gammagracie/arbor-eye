@@ -220,6 +220,18 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
    over the header (the genie lifts thumbnails as high as z-index 150; the header was 30). The header keeps its own #FDFDFB background */
 .index header { z-index: 300 !important; }
 .idx-row[hidden], .idx-item[hidden] { display: none; }
+/* (since 2026-12-06, Grace, as martonperlaki.com/thumbnails) under 1024px: the same rows as desktop, each series on one line that runs off the
+   right of the screen and swipes sideways on its own; no arrows. The rows reach both edges of the screen (the first work still starts on the
+   page's margin); the padding above and below, taken back by the margins, keeps the works' shadows from being cut off */
+@media (max-width: 1023px) {
+  :root { --idx-h: 64px; }
+  .idx:not(.m-s):not(.m-v):not(.m-h) { --sh: 18px; padding-top: 24px; }
+  .idx:not(.m-s):not(.m-v):not(.m-h) .idx-series { display: none; }   /* (the hovered series' name: nothing hovers here) */
+  .idx:not(.m-s):not(.m-v):not(.m-h) > .idx-row { flex: none; flex-wrap: nowrap; margin: calc(-1 * var(--sh)) calc(-1 * var(--side-pad)); padding: var(--sh) var(--side-pad);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .idx:not(.m-s):not(.m-v):not(.m-h) > .idx-row::-webkit-scrollbar { display: none; }
+  .idx:not(.m-s):not(.m-v):not(.m-h) .idx-item.hot { transform: none; }
+}
 /* (since 2026-11-26, Ned via Grace) Ascent's roll arrow (all series): right of the 11th work, points left once rolled (see rollRows) */
 .roll-btn { position: absolute; z-index: 4; transform: translateY(-50%); padding: 10px 8px; border: none; background: none; cursor: pointer; color: #9A968F; display: flex; transition: color 0.2s ease, opacity 0.3s ease; }
 .roll-btn:hover { color: #141414; }
@@ -554,7 +566,7 @@ function settle(row) {   // (one series and Vertical keep their own CSS easing, 
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 document.querySelectorAll('.idx-row').forEach(row => {
   row.addEventListener('mousemove', e => {
-    if (!fine.matches || flipping) return;
+    if (!fine.matches || flipping || (mode === 'all' && phoneIdx())) return;   // (under 1024px the rows swipe: no swell, no hover titles)
     const it = e.target.closest('.idx-item'); if (!it) return;
     row._hot = it;
     // (since 2026-11-02) a work the pointer was already resting on when a series finished arriving gets no mouseenter: moving over it
@@ -569,7 +581,7 @@ document.querySelectorAll('.idx-row').forEach(row => {
   const inBlock = e => { const b = document.getElementById('idxYear'); return !!(b && row.parentElement === b && e.relatedTarget && b.contains(e.relatedTarget)); };
   row.addEventListener('mouseleave', e => { if (inBlock(e)) return; settle(row); row._titleShift = 0; });
   row.querySelectorAll('.idx-item').forEach(item => item.addEventListener('mouseenter', () => {
-    if (flipping) return;
+    if (flipping || (mode === 'all' && phoneIdx())) return;
     document.querySelectorAll('.idx-row.on').forEach(r => { if (r !== row) settle(r); r.classList.remove('on'); });
     row.classList.add('on'); idx.classList.add('hovering');
     label.textContent = row.getAttribute('aria-label'); label.classList.add('show');
@@ -680,18 +692,11 @@ const FIRST_LINE = { 'Ascent': 10 };   // (since 2026-11-25, Grace) Ascent's fir
 // work on the 11 shown as on any line. Where 11 do not fit on one line, the series wraps as before.
 // (since 2026-11-29, Grace) Core the same way: 7 of its 9 at a time, the arrow rolling to works 3-9 and back
 const ROLL = { 'Ascent': 11, 'Core': 7 }, rollAt = {}, ROLL_MS = 700;
-// (since 2026-12-01, Grace) phones and upright tablets: Ascent, Core and Select show as many works as fit in 70% of the screen's width,
-// in groups the arrow (20px right of the last work) steps through, the last group pointing back to the first
-const PHONE_ROLL = ['Ascent', 'Core', 'Select'], phoneIdx = () => innerWidth < 1024;
-function rollN(row, items) {
-  if (!phoneIdx()) return ROLL[row.dataset.s] || 0;
-  if (!PHONE_ROLL.includes(row.dataset.s)) return 0;
-  const gap = parseFloat(getComputedStyle(row).columnGap) || 0, max = innerWidth * 0.7; let w = 0, n = 0;
-  for (const a of items) { w += (n ? gap : 0) + a.offsetWidth; if (w > max) break; n++; }
-  return Math.max(1, n);
-}
-const rollPages = (len, n) => phoneIdx() ? Math.ceil(len / n) : 2;
-const rollStart = (p, len, n) => phoneIdx() ? Math.min(p * n, len - n) : (p ? len - n : 0);
+// (since 2026-12-06, Grace) under 1024px no arrows: every row swipes sideways instead (see the CSS); before, Ascent, Core and Select stepped in groups
+const phoneIdx = () => innerWidth < 1024;
+const rollN = row => phoneIdx() ? 0 : ROLL[row.dataset.s] || 0;
+const rollPages = () => 2;
+const rollStart = (p, len, n) => p ? len - n : 0;
 // (since 2026-12-01, Grace) desktop: the arrow sits clear of the hover titles (shown right of the line's last work), whichever is hovered
 function titleClear(row, last) {
   const m = title.cloneNode(false); m.removeAttribute('id'); m.style.cssText = 'visibility: hidden; transform: none; transition: none;'; idx.appendChild(m);
@@ -711,11 +716,11 @@ function rollBtn(row) {
 }
 function rollRows() {
   document.querySelectorAll('.idx-row').forEach(row => {
-    if (!ROLL[row.dataset.s] && !PHONE_ROLL.includes(row.dataset.s)) return;
+    if (!ROLL[row.dataset.s]) return;
     const b = rollBtn(row); if (rolling) return;
     unroll(row); row.style.maxWidth = ''; b.hidden = true;
     if (mode !== 'all' || row.hidden) return;
-    const items = [...row.querySelectorAll('.idx-item:not([hidden])')], n = rollN(row, items); if (!n) return;
+    const items = [...row.querySelectorAll('.idx-item:not([hidden])')], n = rollN(row); if (!n) return;
     if (items.length <= n || items[n - 1].offsetTop !== items[0].offsetTop) return;
     const P = rollPages(items.length, n), p = Math.min(rollAt[row.dataset.s] || 0, P - 1), at = rollStart(p, items.length, n);
     items.forEach((a, k) => { if (k < at || k >= at + n) { a.hidden = true; a.dataset.roll = '1'; } });
@@ -723,7 +728,7 @@ function rollRows() {
     b.hidden = false; b.classList.toggle('back', p === P - 1);
     b.setAttribute('aria-label', p === P - 1 ? 'Show the first ' + row.dataset.s + ' works' : 'Show more ' + row.dataset.s + ' works');
     const bx = idx.getBoundingClientRect(), lr = last.getBoundingClientRect();
-    b.style.left = (lr.right - bx.left + (phoneIdx() ? 20 : titleClear(row, last)) - 8).toFixed(1) + 'px';   // (since 2026-11-26 late, Grace) 95px clear between the last work and the arrow (40px earlier that day; less the button's 8px padding)
+    b.style.left = (lr.right - bx.left + titleClear(row, last) - 8).toFixed(1) + 'px';   // (since 2026-11-26 late, Grace) 95px clear between the last work and the arrow (40px earlier that day; less the button's 8px padding)
     b.style.top = (lr.top - bx.top + lr.height / 2).toFixed(1) + 'px';
     b.style.setProperty('--rh', (lr.height * 0.26).toFixed(1) + 'px');
   });
