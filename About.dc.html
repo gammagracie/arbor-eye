@@ -138,7 +138,19 @@
 /* (since 2026-10-21) each desktop tab (its box and the tab bar under it) centred top to bottom between the header and the footer,
    at least 32px from each */
 @media (min-width: 1024px) { .ab-main { display: flex; flex-direction: column; } }
-@media (max-width: 1023px) { .ab-main { display: flex; flex-direction: column; padding-top: 28px !important; } .ab-main > section[data-screen-label="About — Tabs"] { order: 1; } }   /* (since 2026-11-02) under 1000px the tab links sit below the tab's content */
+/* (since 2026-12-06, Grace) under 1024px the tab links sit just under the header and stay there while the page scrolls (they were below the
+   tab's content); photos in the carousels change by swipe, tap or their dots, with no arrows */
+@media (max-width: 1023px) {
+  .ab-main { display: flex; flex-direction: column; }
+  .ab-main > section[data-screen-label="About — Tabs"] { position: sticky !important; top: calc(var(--header-h) + 1px); bottom: auto !important; margin: 0 calc(-1 * var(--body-pad)); padding: 0 !important; border-bottom: 1px solid #ECE9E2; }
+  #tabs { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 22px !important; overflow-x: auto; padding: 16px var(--side-pad) 0; scrollbar-width: none; }
+  #tabs::-webkit-scrollbar { display: none; }
+  #tabs button { flex: none; padding: 0 0 12px !important; font-size: 11px !important; letter-spacing: 0.16em !important; border-bottom-width: 1.5px !important; white-space: nowrap; }
+  .ab-main > section button[aria-label^="Previous"], .ab-main > section button[aria-label^="Next"] { display: none !important; }
+  .ab-main > section[data-screen-label="About — Biography"] div[style*="aspect-ratio: 3 / 4"] { aspect-ratio: 4 / 5 !important; }
+  .ab-main .copy { font-size: 15px !important; }
+}
+@media (min-width: 648px) and (max-width: 1023px) { .ab-main > section[data-screen-label="About — Biography"] { padding-top: 28px !important; } }   /* (tablets: the photo is narrower than the screen there, so it stands clear of the tabs) */
 .ab-copy { display: grid; gap: calc(var(--ab-body) * 1.1); font-size: var(--ab-body); line-height: 1.75; text-align: left; }
 .ab-copy p { margin: 0; }
 .ab-copy.bt { display: block; }

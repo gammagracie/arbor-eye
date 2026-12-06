@@ -135,6 +135,25 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .list.c3 .li { gap: 6px; } .list.c3 .li span:last-child { font-size: calc(8px * var(--fs)); letter-spacing: 0.06em; }
   .list.c2 .li img, .list.c3 .li img { box-shadow: 5px 7px 16px -5px rgba(20,20,20,0.35); }
 }
+/* (since 2026-12-06, Grace) under 1024px: the toolbar stays under the header while the page scrolls; a row of series buttons under it, swiping
+   sideways; in one column each work's title at left and its series and year at right */
+.chips { display: none; }
+.li .li-meta { display: none; }
+@media (max-width: 1023px) {
+  .tools { position: sticky; top: calc(var(--header-h) + 1px); background: #FDFDFB; padding-top: 14px; padding-bottom: 12px; border-bottom: 1px solid #F0EDE7; }
+  .fm-btn { padding-bottom: 0; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 14px var(--side-pad) 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; border: 1px solid #D9D5CC; border-radius: 999px; background: transparent; padding: 9px 14px; font-family: inherit; font-size: 11px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #45423D; cursor: pointer; white-space: nowrap; }
+  .chips button.on { background: #141414; border-color: #141414; color: #FFFFFF; }
+  .li { scroll-margin-top: 70px; }
+  .li.v { width: min(100%, 48vh); margin-inline: auto; }   /* a portrait at most 72% of the screen tall, its caption as wide as it is; its place is held before it loads */
+  .li.v > span:first-child { width: 100% !important; } .li.v img { width: 100%; max-height: none; }
+  .list:not(.c2):not(.c3) .li-cap { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .list:not(.c2):not(.c3) .li-cap .li-title { text-align: left; }
+  .list:not(.c2):not(.c3) .li-cap .li-meta { display: block; flex: none; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: 10px; letter-spacing: 0.16em; color: #6E6A63; white-space: nowrap; }
+  .li-cap { text-align: center; }
+}
 .count { border: none; background: transparent; padding: 2px; cursor: pointer; display: flex; color: #C9C5BD; transition: color 0.2s ease; }
 .count:hover { color: #6E6B66; } .count.on { color: #141414; }
 .count svg { width: 17px; height: 17px; fill: currentColor; display: block; }
@@ -335,6 +354,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   </main>
   <p class="caption" id="caption" style="margin: 0"><span id="capTitle"></span></p>
 
+  <div class="chips" id="chips" role="group" aria-label="Series"></div>
   <section class="list" id="list" aria-label="All works"></section>
 
   <div class="strip-wrap" id="stripWrap">
@@ -1001,8 +1021,10 @@ function buildList() {
     const fr = document.createElement('span'); fr.style.cssText = 'position: relative; display: block; max-width: 100%; width: ' + (w.r >= 1 ? '100%' : 'auto'); fr.dataset.altBox = '';   // the image's own frame, for its alt text
     const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.src = workSrc() + w.f; im.loading = 'lazy'; im.style.aspectRatio = w.r >= 1 ? '3 / 2' : '2 / 3';
     fr.appendChild(im);
-    const t = document.createElement('span'); t.textContent = w.t;
-    a.append(fr, t); L.appendChild(a);
+    const t = document.createElement('span'); t.className = 'li-cap';
+    const n = document.createElement('span'); n.className = 'li-title'; n.textContent = w.t;
+    const m = document.createElement('span'); m.className = 'li-meta'; m.textContent = w.s + (w.y ? ' \u00B7 ' + w.y : '');
+    t.append(n, m); a.append(fr, t); L.appendChild(a);
   });
 }
 
@@ -1266,6 +1288,17 @@ menu('fmYear', 'Year', yearOpts, () => fYear, v => { fYear = v; if (v !== 'All')
 // (since 2026-12-01, Grace) phones and upright tablets: one menu, the series then the years (choosing one clears the other)
 menu('fmBoth', 'Series / Year', () => [['All', 'All Works'], ['-', 'Series']].concat(SERIES_OPTS.slice(1), yearOpts().length > 1 ? [['-', 'Year']].concat(yearOpts().slice(1).map(([y]) => ['y:' + y, y])) : []),
   () => fYear !== 'All' ? 'y:' + fYear : fSeries, v => { if (v.startsWith('y:')) { fYear = v.slice(2); fSeries = 'All'; } else { fSeries = v; fYear = 'All'; } });
+// (since 2026-12-06, Grace) under 1024px: the series as buttons under the toolbar, in step with the menu (which also has the years, Horizontal,
+// Vertical and Limited Edition); a series with no works yet gets no button
+(() => {
+  const C = $('chips'), opts = [['All', 'All Works']].concat(SERIES_OPTS.slice(1).filter(([k]) => ALL.some(w => w.s === k)));
+  opts.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l || v; b.dataset.v = v;
+    b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); }); C.appendChild(b); });
+  const render = () => C.querySelectorAll('button').forEach(b => { const on = fYear === 'All' && b.dataset.v === fSeries; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    if (on && C.clientWidth) C.scrollLeft = b.offsetLeft - C.offsetLeft - (C.clientWidth - b.offsetWidth) / 2; });
+  render(); menuRenders.push(render);
+  $('fmBoth').addEventListener('click', e => { if (phone.matches && e.target.closest('.fm-list button')) document.documentElement.scrollTop = 0; }, true);   // (the toolbar can be used part-way down: a new choice starts at its first work)
+})();
 // (since 2026-12-01, Grace) phones and upright tablets: the list in 1, 2 or 3 columns
 document.querySelectorAll('.pcol').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.pcol').forEach(x => x.classList.toggle('on', x === b)); $('list').className = 'list c' + b.dataset.c; }));
 document.addEventListener('click', e => { if (!e.target.closest('.filter-menu')) close(); });

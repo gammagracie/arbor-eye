@@ -126,6 +126,21 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 1024px) and (max-width: 1023px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
 /* Phones in portrait: footer twice as tall */
 @media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 86px; } }
+/* (since 2026-12-06, Grace) the stacked Contact page, under 1100px */
+.cm-top { margin: 0 calc(-1 * var(--body-pad)); }
+.cm-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 17px var(--body-pad); border-bottom: 1px solid #ECE9E2; font-size: 14px; color: #141414; }
+.cm-row span { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A63; }
+.cm-form { padding: 34px 0 0; }
+.cm-form h2 { margin: 0 0 10px; font-family: 'EB Garamond', serif; font-weight: 400; font-size: 30px; line-height: 1.1; }
+.cm-lead { margin: 0 0 26px; font-size: 14px; line-height: 1.6; color: #55524C; }
+.cm-send { display: block; width: 100%; height: 50px; margin: 26px 0 0; background: #141414; color: #FFFFFF; border: none; border-radius: 0; font-family: inherit; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+.cm-note { margin: 12px 0 0; min-height: 20px; font-size: 13px; line-height: 20px; color: #6E6A63; }
+.cm-ship { margin: 14px 0 56px; border-top: 1px solid #ECE9E2; border-bottom: 1px solid #ECE9E2; }
+.cm-acc { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 19px 0; border: none; background: transparent; font-family: inherit; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #141414; cursor: pointer; }
+.cm-acc span + span { font-size: 18px; line-height: 1; letter-spacing: 0; }
+.cm-ship-body { padding: 8px 0 30px; }
+.cm-ship-body > p { margin-bottom: 20px !important; }
+@media (min-width: 1024px) { .cm-top { margin: 0; padding-top: 48px; } .cm-top img { aspect-ratio: 2 / 1 !important; } .cm-row { padding-inline: 0; } .cm-form { max-width: 560px; margin-top: 34px; } }   /* (1024-1099px: the photograph within the nav's margins, as it was) */
 /* (since 2026-10-29) from 768px up the footer sits just below the fold, as on the homepage: there when you scroll, seen only at the very bottom */
 @media (min-width: 1024px) { .shell { min-height: calc(100vh + var(--footer-h)) !important; }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .shell { min-height: 100vh !important; } }   /* (since 2026-11-13) desktop: the footer is hidden below the window (footer-peek.js), so no room is kept for it: nothing scrolls */ }
@@ -208,55 +223,40 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <main class="ct-main" style="width: 100%; box-sizing: border-box; margin: 0 auto; padding: 0 var(--body-pad); flex: 1" data-screen-label="Contact (tabs)">
   <h1 class="sr-only">Contact</h1>   <!-- (since 2026-11-09) the page's heading for screen readers; the design shows no title -->
   <sc-if value="{{ narrowLayout }}" hint-placeholder-val="{{ false }}">
-  <section style="padding-top: 48px">
+  <!-- under 1100px (since 2026-12-06, Grace): the photograph edge to edge, Email and Instagram each on a line, the form always open, then
+       Shipping, which opens on a tap (before, the form and Shipping were both closed until their link was tapped) -->
+  <section class="cm-top">
     <picture>
-      <source media="(min-width: 2001px)" type="image/webp" srcset="assets/hero-3600.webp">
-      <source type="image/webp" srcset="assets/hero-1600.webp 1600w, assets/hero-2400.webp 2400w" sizes="(min-width: 1024px) 80vw, 100vw">
-      <img src="assets/hero-1600.webp" alt="Ned Church painting at his window overlooking the lake" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover">
+      <source type="image/webp" srcset="assets/hero-1600.webp 1600w, assets/hero-2400.webp 2400w" sizes="100vw">
+      <img src="assets/hero-1600.webp" alt="Ned Church painting at his window overlooking the lake" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
     </picture>
-    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 32px; padding: 20px 0; border-bottom: 1px solid #E7E4DE; font-size: calc(13px * var(--fs)); flex-wrap: wrap">
-      <div style="display: flex; gap: 16px 40px; color: #6E6B66; flex-wrap: wrap">
-        <span>Email &nbsp;<a href="mailto:NSChurch@gmail.com?subject=Website%20Inquiry" style="color: #141414; border-bottom: 1px solid #C9C5BD">NSChurch@gmail.com</a></span>
-        <span>Instagram &nbsp;<a href="https://www.instagram.com/arbor.eye/" target="_blank" rel="noopener" style="color: #141414; border-bottom: 1px solid #C9C5BD">@arbor.eye</a></span>
-      </div>
-    </div>
+    <a class="cm-row" href="mailto:NSChurch@gmail.com?subject=Website%20Inquiry"><span>Email</span>NSChurch@gmail.com</a>
+    <a class="cm-row" href="https://www.instagram.com/arbor.eye/" target="_blank" rel="noopener"><span>Instagram</span>@arbor.eye</a>
   </section>
-  <div id="ct-panel" aria-hidden="true"></div>
-
-  <sc-if value="{{ tabContact }}" hint-placeholder-val="{{ false }}">
-  <section style="display: grid; grid-template-columns: {{ formCols }}; gap: 28px {{ sectionGap }}; padding: {{ panelPad }}" data-screen-label="Contact form">
-    <div style="grid-column: 1; grid-row: 1; display: flex; flex-direction: column; min-width: 0">
-      <h2 style="margin: 0 0 16px; font-family: 'EB Garamond', serif; font-weight: 400; font-size: calc(40px * var(--fs)); line-height: 1.1">Get in touch</h2>
-      <p style="margin: 0 0 40px; font-size: calc(15px * var(--fs)); line-height: 1.7; color: #2A2A28; max-width: 52ch">Questions about a piece, a print, or a commission? Send a note and I will reply as soon as I can.</p>
+  <section class="cm-form" data-screen-label="Contact form">
+      <h2>Get in touch</h2>
+      <p class="cm-lead">Questions about a piece, a print, or a commission? Send a note and I will reply as soon as I can.</p>
       <sc-if value="{{ formSent }}" hint-placeholder-val="{{ false }}">
-      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 560px; min-height: 240px" data-screen-label="Contact — Thank you">
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: none; min-height: 240px" data-screen-label="Contact — Thank you">
         <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: calc(26px * var(--fs)); line-height: 1.4; color: #141414; text-wrap: balance">Thank you for reaching out. We will be in contact very soon.</p>
       </div>
       </sc-if>
       <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ true }}">
-      <div class="contact-form" style="flex: 1; display: flex; flex-direction: column; gap: 28px; max-width: 560px">
-        <label style="display: block"><span style="display: block; margin: 0 0 4px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6A63">Name</span><input type="text" name="name" autocomplete="name" value="{{ nameVal }}" onChange="{{ setName }}" style="width: 100%; box-sizing: border-box; border: none; border-bottom: 1px solid #C9C5BD; background: transparent; padding: 10px 0; font-family: inherit; font-size: calc(15px * var(--fs)); color: #141414; outline: none; border-radius: 0"></label>
-        <label style="display: block"><span style="display: block; margin: 0 0 4px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6A63">Email</span><input type="email" name="email" autocomplete="email" value="{{ emailVal }}" onChange="{{ setEmail }}" style="width: 100%; box-sizing: border-box; border: none; border-bottom: 1px solid #C9C5BD; background: transparent; padding: 10px 0; font-family: inherit; font-size: calc(15px * var(--fs)); color: #141414; outline: none; border-radius: 0"></label>
-        <label style="flex: 1; display: flex; flex-direction: column"><span style="display: block; margin: 0 0 4px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6A63">Message</span><textarea name="message" value="{{ messageVal }}" onChange="{{ setMessage }}" style="width: 100%; box-sizing: border-box; border: none; border-bottom: 1px solid #C9C5BD; background: transparent; padding: 10px 0; font-family: inherit; font-size: calc(15px * var(--fs)); color: #141414; outline: none; border-radius: 0; resize: none; line-height: 1.6; flex: {{ messageFlex }}; height: {{ messageH }}; min-height: 96px"></textarea><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0"></label>
+      <div class="contact-form" style="flex: 1; display: flex; flex-direction: column; gap: 22px; max-width: none">
+        <label style="display: block"><span style="display: block; margin: 0 0 4px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6A63">Name</span><input type="text" name="name" autocomplete="name" value="{{ nameVal }}" onChange="{{ setName }}" style="width: 100%; box-sizing: border-box; border: none; border-bottom: 1px solid #C9C5BD; background: transparent; padding: 10px 0; font-family: inherit; font-size: 16px; color: #141414; outline: none; border-radius: 0"></label>
+        <label style="display: block"><span style="display: block; margin: 0 0 4px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6A63">Email</span><input type="email" name="email" autocomplete="email" value="{{ emailVal }}" onChange="{{ setEmail }}" style="width: 100%; box-sizing: border-box; border: none; border-bottom: 1px solid #C9C5BD; background: transparent; padding: 10px 0; font-family: inherit; font-size: 16px; color: #141414; outline: none; border-radius: 0"></label>
+        <label style="flex: 1; display: flex; flex-direction: column"><span style="display: block; margin: 0 0 4px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6A63">Message</span><textarea name="message" value="{{ messageVal }}" onChange="{{ setMessage }}" style="width: 100%; box-sizing: border-box; border: none; border-bottom: 1px solid #C9C5BD; background: transparent; padding: 10px 0; font-family: inherit; font-size: 16px; color: #141414; outline: none; border-radius: 0; resize: none; line-height: 1.6; flex: {{ messageFlex }}; height: {{ messageH }}; min-height: 96px"></textarea><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0"></label>
       </div>
       </sc-if>
-    </div>
-    <div style="grid-column: 1; grid-row: 2; display: {{ sendDisplay }}">
-        <div style="position: relative; display: grid; justify-items: start">
-          <button class="cta" onClick="{{ send }}" style="background: #141414; color: #FFFFFF; border: none; padding: 16px 40px; font-family: inherit; font-size: calc(13px * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Send</button>
-          <p style="position: absolute; top: 100%; left: 0; margin: 14px 0 0; font-size: calc(13px * var(--fs)); color: #6E6A63">{{ formNote }}</p>
-        </div>
-    </div>
-    <div style="grid-column: {{ formImgCol }}; grid-row: {{ formImgRow }}; max-width: {{ formImgMax }}">
-      <img src="uploads/ampersand-sculpture.webp" alt="Arbor &amp; Eye ampersand sculpture" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover">
-    </div>
+      <div style="display: {{ sendDisplay }}">
+        <button class="cta cm-send" onClick="{{ send }}">Send</button>
+        <p class="cm-note" role="status">{{ formNote }}</p>
+      </div>
   </section>
-  </sc-if>
-
-  <sc-if value="{{ tabShipping }}" hint-placeholder-val="{{ false }}">
-  <section style="display: grid; grid-template-columns: {{ shippingCols }}; gap: {{ sectionGap }}; padding: {{ panelPad }}" data-screen-label="Shipping Policy">
-    <div>
-      <h2 style="margin: 0 0 28px; font-family: 'EB Garamond', serif; font-weight: 400; font-size: calc(40px * var(--fs)); line-height: 1.1">Shipping Policy</h2>
+  <section class="cm-ship" id="cm-ship" data-screen-label="Shipping Policy">
+    <button class="cm-acc" onClick="{{ toggleShip }}" aria-expanded="{{ shipExpanded }}"><span>Shipping</span><span aria-hidden="true">{{ shipSign }}</span></button>
+    <sc-if value="{{ tabShipping }}" hint-placeholder-val="{{ false }}">
+    <div class="cm-ship-body">
       <p style="margin: 0 0 36px; font-size: calc(15px * var(--fs)); line-height: 1.7; color: #2A2A28; max-width: 52ch">Our prints are dispatched within 2–3 business days.</p>
       <p style="margin: 0 0 40px; font-size: calc(15px * var(--fs)); line-height: 1.7; color: #2A2A28">Every order includes tracking. Tracking details will be sent to your email once your order ships.</p>
       <p style="margin: 0 0 20px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6A63">Good to know</p>
@@ -266,19 +266,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <p style="margin: 0">If your order shows as delivered but you have not received your parcel, please contact your local postal service first using the tracking number provided in your shipping notification. In many cases, parcels are held at your local post office for collection. If they are unable to locate your parcel, please contact Arbor &amp; Eye at <a href="mailto:hello@arboreye.com?subject=Website%20Inquiry" style="border-bottom: 1px solid #C9C5BD">hello@arboreye.com</a> so we can see if there is anything further we can do.</p>
       </div>
     </div>
-    <div>
-      <img src="uploads/tol-sculpture-square.webp" alt="Arbor &amp; Eye ampersand sculpture" style="display: block; width: 100%; aspect-ratio: 419 / 627; object-fit: cover; position: {{ imagePosition }}; top: 40px">
-    </div>
+    </sc-if>
   </section>
-
-  </sc-if>
-  <!-- (Returns & Exchanges removed 2026-11-13, Grace) -->
-  <!-- under 1100px (since 2026-11-02): the links below the section they open, none open at first -->
-    <div id="tabs" role="tablist" style="display: flex; gap: {{ tabGap }}; flex-wrap: wrap; padding: 32px 0 8px; scroll-margin-top: 40px">
-      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
-        <button onClick="{{ t.pick }}" role="tab" aria-selected="{{ t.selected }}" style="border: none; background: transparent; padding: 0 0 6px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; color: {{ t.color }}; font-weight: {{ t.weight }}; border-bottom: {{ t.border }}">{{ t.label }}</button>
-      </sc-for>
-    </div>
   </sc-if>
 
   <!-- DESKTOP (1100px and wider, since 2026-10-19): Ned's photograph from the logo's left edge to the bag icon's right (the nav's full
@@ -380,6 +369,9 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 class Component extends DCLogic {
   state = { mobile: typeof window !== 'undefined' && window.innerWidth < 1024, wide: typeof window !== 'undefined' && window.innerWidth >= 1100, menuOpen: false, tab: 'contact', deskTab: null, name: '', email: '', message: '', note: '', sent: false };
   goTab(tab) { this.setMenu(false); this.setState({ tab, deskTab: tab }); }
+  // under 1100px: brings the opened Shipping section up under the header
+  toShip() { setTimeout(() => { const a = document.getElementById('cm-ship'), hd = document.querySelector('header'), r = document.documentElement; if (!a) return;
+    r.style.scrollBehavior = 'auto'; r.scrollTop = a.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 0); r.style.scrollBehavior = ''; }, 60); }   // (scrollTop, not scrollTo({...}): a11y.js's wrapper sends that form to the top)
   // Open menu: page scroll locked at the top, menu fixed below the header, footer pinned to the bottom of the screen
   setMenu(open) {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -389,7 +381,7 @@ class Component extends DCLogic {
   componentDidMount() {
     // #shipping / #returns deep links open that tab
     const h = location.hash.slice(1);
-    if (h === 'shipping') this.setState({ tab: h, deskTab: h });
+    if (h === 'shipping') { this.setState({ tab: h, deskTab: h }); this.toShip(); }
     if (h === 'contact') this.setState({ deskTab: 'contact' });
     this.mqB = window.matchMedia('(max-width: 1024px)'); this.onMqB = () => this.setState({ burger: this.mqB.matches, menuOpen: this.mqB.matches && this.state.menuOpen }); this.mqB.addEventListener('change', this.onMqB); this.onMqB();   // (since 2026-12-01, Grace) the hamburger header at 1024px wide and narrower
     this.mq = window.matchMedia('(max-width: 1023px)');
@@ -439,17 +431,9 @@ class Component extends DCLogic {
       returnsImgOrder: m ? 2 : 0,
       panelPad: m ? '48px 0 88px' : '72px 0 140px',
       tabGap: m ? '24px' : '40px',
-      // tabs: Contact (default) | Shipping | Returns & Exchanges
-      tabs: [['contact', 'Get in touch'], ['shipping', 'Shipping']].map(([k, label]) => ({
-        label, selected: this.state.deskTab === k, pick: () => {   // under 1100px (since 2026-11-02): as on desktop, nothing opens until a link is tapped, and the open link again closes it; an opened section is scrolled to, under the header
-          const open = this.state.deskTab === k ? null : k; this.setState({ tab: open || 'contact', deskTab: open });
-          if (open) requestAnimationFrame(() => { const a = document.getElementById('ct-panel'), hd = document.querySelector('header'); if (a) window.scrollTo({ top: a.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 0) - 16, behavior: 'instant' }); });
-        },
-        // desktop: a link swaps the photograph for its section; the open link again brings the photograph back
-        toggle: () => this.setState({ deskTab: this.state.deskTab === k ? null : k }), deskSelected: this.state.deskTab === k,
-        deskWeight: this.state.deskTab === k ? 700 : 400, deskColor: this.state.deskTab === k ? '#141414' : '#6E6A63', deskBorder: this.state.deskTab === k ? '1px solid #141414' : '1px solid transparent',
-        weight: this.state.deskTab === k ? 600 : 400, color: this.state.deskTab === k ? '#141414' : '#6E6A63', border: this.state.deskTab === k ? '1px solid #141414' : '1px solid transparent'
-      })),
+      // under 1100px: Shipping opens and closes on a tap
+      toggleShip: () => this.setState({ deskTab: this.state.deskTab === 'shipping' ? null : 'shipping' }),
+      shipExpanded: this.state.deskTab === 'shipping' ? 'true' : 'false', shipSign: this.state.deskTab === 'shipping' ? '\u2212' : '+',
       // desktop links (since 2026-11-17, Grace): Email first, the page as it opens (Ned's photograph), underlined while nothing else is open,
       // as About opens on Biography; Get in touch and Shipping swap the photograph for their section, and the open one again brings it back
       deskTabs: [[null, 'Email'], ['contact', 'Get in touch'], ['shipping', 'Shipping']].map(([k, label]) => {
@@ -462,10 +446,10 @@ class Component extends DCLogic {
       tabReturns: this.state.deskTab === 'returns',
       narrowLayout: !wide, wideLayout: wide,   // desktop layout from 1100px (wide); tablets and phones keep the stacked one
       deskImage: !this.state.deskTab, deskContact: this.state.deskTab === 'contact', deskShipping: this.state.deskTab === 'shipping', deskReturns: this.state.deskTab === 'returns',
-      goContact: () => this.goTab('contact'),
+      goContact: e => { e.preventDefault(); this.setMenu(false); this.setState({ tab: 'contact', deskTab: null }); },
       // desktop nav's Contact (since 2026-11-01): back to Ned's photograph, whatever tab is open
       goPhoto: e => { e.preventDefault(); this.setState({ tab: 'contact', deskTab: null }); history.replaceState(null, '', location.pathname + location.search); window.scrollTo({ top: 0, behavior: 'instant' }); },
-      goShipping: () => this.goTab('shipping'),
+      goShipping: e => { e.preventDefault(); this.goTab('shipping'); this.toShip(); },
       goReturns: () => this.goTab('returns'),
       // contact form: opens the visitor's mail app with the message filled in (no server needed)
       nameVal: this.state.name,
