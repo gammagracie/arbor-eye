@@ -103,10 +103,11 @@ p, h1, h2, h3, li { text-wrap: pretty; }
 .print-mag { display: none; }
 /* (since 2026-12-06, Grace) the work's page: a 50px square with a gray border, far bottom right of the window, goes on to the next work's page, through all the works
    and round to the first. It rises with the footer; under 1024px it stays at the bottom right while the page scrolls and stops above the footer */
-.next-work { position: fixed; right: 24px; bottom: 24px; z-index: 15; box-sizing: border-box; width: 50px; height: 50px; padding: 0; border: 1px solid #A8A39A; border-radius: 0; background: #FDFDFB; color: #45423D; cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s ease, color 0.2s ease, bottom 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.work-nav { position: fixed; right: 24px; bottom: 24px; z-index: 15; display: flex; gap: 8px; transition: bottom 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); }   /* (since 2026-12-06, Grace: temporary) a back button beside the next one; to take it away, delete the .prev-work button */
+.next-work { box-sizing: border-box; width: 50px; height: 50px; padding: 0; border: 1px solid #A8A39A; border-radius: 0; background: #FDFDFB; color: #45423D; cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s ease, color 0.2s ease; }
 .next-work:hover { border-color: #141414; color: #141414; }
-html.fp-up .next-work { bottom: calc(24px + var(--footer-h)); }
-@media (max-width: 1023px) { .next-work { position: sticky; right: auto; bottom: 16px; justify-self: end; margin-right: -4px; } }
+html.fp-up .work-nav { bottom: calc(24px + var(--footer-h)); }
+@media (max-width: 1023px) { .work-nav { position: sticky; right: auto; bottom: 16px; justify-self: end; margin-right: -4px; flex-direction: column; } }   /* one above the other, clear of the text */
 .zoombox { touch-action: none; }
 @media (max-width: 1023px) {
   .mag-btn { width: 42px; height: 42px; } .mag-btn svg { width: 17px; height: 17px; }
@@ -174,7 +175,7 @@ html.dt-two .detail-text { grid-template-columns: minmax(0, 1fr) auto; column-ga
 html.dt-two .dt-left, html.dt-two .dt-right { display: grid; gap: 20px; align-content: start; justify-items: start; }
 html.dt-two .facts-cert { margin-top: 0; }
 html.dt-two .dt-left, html.dt-two .dt-right { align-self: end; align-self: last baseline; }   /* (later that day, Grace) the right block at the bottom: BUY THE PRINT on the same line as the size */
-html.dt-two .next-work { position: static; margin-right: 0; }   /* below the text, bottom right: floating, it would cover the links */
+html.dt-two .work-nav { position: static; margin-right: 0; flex-direction: row; }   /* below the text, bottom right: floating, it would cover the links */
 /* Grid-size switcher is hidden on phones only */
 @media (max-width: 1023px) { .layout-switch { display: none !important; } }
 /* TEMP: while G5 / G6 / G7 are in the nav, tighten it at tablet widths so the header stays on one line */
@@ -378,7 +379,10 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           </div>
         </div>
       </div>
-      <button class="next-work" onClick="{{ nextWork }}" aria-label="Next work" title="Next work"><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 7h23M17 1l6 6-6 6"></path></svg></button>
+      <div class="work-nav">
+        <button class="next-work prev-work" onClick="{{ prevWork }}" aria-label="Previous work" title="Previous work"><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 7H1M7 1 1 7l6 6"></path></svg></button>
+        <button class="next-work" onClick="{{ nextWork }}" aria-label="Next work" title="Next work"><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 7h23M17 1l6 6-6 6"></path></svg></button>
+      </div>
       <sc-if value="{{ zoomOpen }}" hint-placeholder-val="{{ false }}">
         <div class="zoombox" style="position: fixed; inset: 0; z-index: 40; background: #FFFFFF; overflow: auto; display: flex; align-items: safe center; justify-content: safe center; padding: 56px 32px 200px; box-sizing: border-box">   <!-- (bottom 200px since 2026-11-23, room for the scale; 160 before) -->
           {{ zoomImg }}
@@ -661,8 +665,8 @@ class Component extends DCLogic {
       () => { window.scrollTo(0, 0); this.zoomCentre(); });
   }
   // (since 2026-12-06, Grace) the square button at the bottom right: the next work's page, its picture loaded first so nothing jumps
-  nextWork() {
-    const after = k => { const n = this.arts.length; do k = (k + 1) % n; while (this.arts[k].hidden); return k; };   // (works hidden from the gallery are passed over)
+  nextWork(d = 1) {   // d = -1: the work before
+    const after = k => { const n = this.arts.length; do k = (k + d + n) % n; while (this.arts[k].hidden); return k; };   // (works hidden from the gallery are passed over)
     const to = after(this.nextTo != null ? this.nextTo : this.state.sel || 0), im = new Image();
     this.nextTo = to; im.src = this.arts[to].src;
     const show = () => { if (this.nextTo !== to) return; this.nextTo = null;
@@ -1126,6 +1130,7 @@ const nearArt = (e, pad = 20) => {
       zoomNext: () => zGo((zI + 1) % nPc),
       // (since 2026-12-03, Grace) the magnified view's outer chevrons: the previous / next work's large image (all the works, wrapping)
       nextWork: () => this.nextWork(),
+      prevWork: () => this.nextWork(-1),
       zoomWorkPrev: () => this.zoomWorkStep(-1),
       zoomWorkNext: () => this.zoomWorkStep(1),
       closeLightbox: () => this.setState({ lightbox: false }),
