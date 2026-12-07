@@ -15,7 +15,7 @@
   /* the type shows on a tap of the painting and fades after 2s (home-panel.js); it comes back while its link has keyboard focus */
   .hp.tx-on .hp-tx, .hp-tx:focus-within { opacity: 1; }
   .hp.tx-on .hp-tx a { pointer-events: auto; }
-  .hp { cursor: pointer; }   /* a tap on the painting shows its title and link (home-panel.js) */
+  .hp { cursor: pointer; touch-action: pan-y; }   /* a tap on the painting shows its title and link (home-panel.js) */
   /* arrows either side of the title: shown for a second when the page opens and after each swipe, then fade */
   .hp-arr { position: absolute; top: 50%; z-index: 2; transform: translateY(-50%); padding: 14px 10px; border: none; background: none; color: #fff; cursor: pointer; opacity: 0; transition: opacity 0.5s ease; filter: drop-shadow(0 1px 6px rgba(0,0,0,0.45)); display: flex; }
   .hp-arr.prev { left: max(8px, 2vw); } .hp-arr.next { right: max(8px, 2vw); }

@@ -127,7 +127,7 @@
   document.addEventListener('keydown', () => setTimeout(menu, 30));
   addEventListener('resize', () => setTimeout(menu, 30), { passive: true });
   document.addEventListener('touchstart', e => {
-    const inside = e.target.closest && e.target.closest('.hp') && !e.target.closest('.hp-strip, .hp-arr');
+    const inside = e.target.closest && e.target.closest('.hp');   // (since 2026-12-07, Grace) from anywhere on it, the thumbnails too
     x0 = inside ? e.touches[0].clientX : null; y0 = inside ? e.touches[0].clientY : null; warm();
   }, { passive: true });
   document.addEventListener('touchend', e => {

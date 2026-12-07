@@ -44,6 +44,7 @@
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
 <script src="menu-line.js?v=1"></script>
+<script src="swipe.js?v=1"></script>
 <x-dc>
 <helmet>
 
@@ -162,6 +163,7 @@
   .ab-main { overflow-x: clip; }   /* (that clear space never widens the page) */
   .st-tol { width: calc((100% + 4px) / 0.951) !important; max-width: none; }
 }
+@media (min-width: 648px) and (max-width: 1023px) { .st-tolcar { width: 600px; max-width: 100%; margin: 0 auto; } .st-tolcar .st-wide { margin: 0; } }   /* (tablets: as wide as Biography's photo) */
 @media (min-width: 648px) and (max-width: 1023px) { .st-studio > div { aspect-ratio: 4 / 3; } }
 @media (min-width: 648px) and (max-width: 1023px) { .ab-main > section[data-screen-label="About — Biography"] { padding-top: 28px !important; } }   /* (tablets: the photo is narrower than the screen there, so it stands clear of the tabs) */
 .ab-copy { display: grid; gap: calc(var(--ab-body) * 1.1); font-size: var(--ab-body); line-height: 1.75; text-align: left; }
@@ -308,8 +310,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   <a href="gallery-option-2.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery Option 2</a>
   <a href="works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
   <a href="About.dc.html" style="font-weight: 700; color: #141414; padding: 28px 0; border-bottom: 1px solid #F0EDE7">About</a>
-  <a href="Contact-tabs.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact</a>
-  <a href="Contact-tabs.dc.html#shipping" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Shipping</a>
+  <a href="Contact-tabs.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact + Shipping</a>
   <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
     <a href="#" style="padding: 28px 0; border-top: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px">
       <span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg><span style="position: absolute; top: -6px; right: -8px; display: {{ badgeDisplay }}; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #141414; color: #FDFDFB; font-size: calc(9px * var(--fs))">{{ cartCount }}</span></span>
@@ -333,7 +334,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   <section data-screen-label="About — Biography" style="margin: 0 calc(50% - 50vw); padding: {{ sectionPadFirst }}; min-height: {{ bioMinH }}; display: grid; grid-template-columns: {{ bioCols }}; grid-template-rows: {{ bioRows }}; gap: {{ bioGap }}; align-items: {{ bioAlign }}; align-content: {{ bioAlign }}">
     <div style="display: {{ bioSideDisplay }}; grid-column: {{ col1 }}"></div>
     <div style="grid-column: {{ col2 }}; grid-row: {{ row1 }}; display: grid; gap: 16px; align-self: {{ bioPair }}; padding-top: {{ bioTop }}; width: {{ bioPhotoW }}; justify-self: {{ bioPhotoJustify }}; margin-left: {{ bioPhotoNudge }}">
-      <div onClick="{{ bioTap }}" onTouchStart="{{ bioTouchStart }}" onTouchEnd="{{ bioTouchEnd }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
+      <div data-car="bio" onClick="{{ bioTap }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
         <div style="grid-area: 1 / 1; opacity: {{ bioD0 }}; transition: opacity 0.7s ease; aspect-ratio: 3 / 4"><img src="uploads/about/ned-portrait.webp" alt="Ned Church beside his plexiglass painting easel" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
         <div style="grid-area: 1 / 1; opacity: {{ bioD1 }}; transition: opacity 0.7s ease; aspect-ratio: 3 / 4"><img src="uploads/about/ned-window.webp" alt="Ned Church painting with a mouth-held brush at his window" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
       </div>
@@ -373,13 +374,28 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <p style="margin: 0">The original pin was designed and fabricated by Sharon Church shortly after her nephew Ned was injured in a car accident. Over time, the insignia evolved into the foundation for the name Arbor &amp; Eye and its broader visual identity, gradually coming to embody endurance, renewal, and continuity within Ned Church’s work.</p>
       </div>
     </div>
+    <!-- (since 2026-12-07, Grace) the Index's five Tree of Life pictures, at the end of the page -->
+    <div class="st-tolcar" style="display: grid; gap: 16px; min-width: 0">
+      <div class="st-wide" data-car="tol" onClick="{{ tolTap }}" style="display: grid; overflow: hidden; cursor: pointer">
+        <div style="grid-area: 1 / 1; opacity: {{ tolD0 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_1.jpg" alt="The steel Tree of Life sculpture, its leaves and the ampersand round its stem" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ tolD1 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_2.jpg" alt="The sculpture close up: its leaves and the top of the ampersand" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ tolD2 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_3.jpg" alt="The original Tree of Life pin" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ tolD3 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_4.jpg" alt="The Tree of Life sculpture, whole" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ tolD4 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_5.jpg" alt="The sculpture and the pin side by side" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center">
+        <sc-for list="{{ tolDots }}" as="d" hint-placeholder-count="5">
+          <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
+        </sc-for>
+      </div>
+    </div>
   </section>
   </sc-if>
 
   <sc-if value="{{ tabProcess }}" hint-placeholder-val="{{ false }}">
   <section data-screen-label="About — Process" style="padding: {{ sectionPad }}; display: grid; grid-template-columns: {{ twoCols }}; gap: {{ twoColGap }}; align-items: center">
     <div style="display: grid; gap: 16px; order: {{ procImgOrder }}">
-      <div class="st-wide" onClick="{{ procTap }}" onTouchStart="{{ procTouchStart }}" onTouchEnd="{{ procTouchEnd }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
+      <div class="st-wide" data-car="proc" onClick="{{ procTap }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
         <div style="grid-area: 1 / 1; opacity: {{ procD0 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
         <div style="grid-area: 1 / 1; opacity: {{ procD1 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><img src="uploads/about/watercolors.webp" alt="Watercolor palettes and finished postcards laid out on the table" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
         <div style="grid-area: 1 / 1; opacity: {{ procD2 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><video class="ab-film" data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
@@ -409,29 +425,34 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   <sc-if value="{{ tabStudio }}" hint-placeholder-val="{{ false }}">
   <section data-screen-label="About — Studio" style="padding: {{ studioTopPad }}">
     <h2 style="margin: 0 0 40px; font-family: 'EB Garamond', serif; font-weight: 400; font-size: calc({{ headingSize }} * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; text-align: center">Studio</h2>
-    <!-- (since 2026-12-06, Grace) five slides, one picture each, the full width of the screen: the three studio photos (side by side on one slide before), the film, the room -->
+    <!-- (since 2026-12-06, Grace) one picture a slide, the full width of the screen: the three studio photos (side by side on one slide before), the room (the film went below on 2026-12-07) -->
     <div style="display: grid; gap: 16px">
-      <div class="st-wide st-studio" onClick="{{ stuTap }}" onTouchStart="{{ stuTouchStart }}" onTouchEnd="{{ stuTouchEnd }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
+      <div class="st-wide st-studio" data-car="stu" onClick="{{ stuTap }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
         <div style="grid-area: 1 / 1; opacity: {{ stuD0 }}; transition: opacity 0.7s ease"><img src="uploads/about/studio.webp" alt="Ned Church at his desk with postcards and paints, seen through the studio window" style="object-position: left top"></div>
         <div style="grid-area: 1 / 1; opacity: {{ stuD1 }}; transition: opacity 0.7s ease"><img src="uploads/about/watercolors.webp" alt="Watercolor palettes and postcards on the work table" style="object-position: 50% 50%"></div>
         <div style="grid-area: 1 / 1; opacity: {{ stuD2 }}; transition: opacity 0.7s ease"><img src="uploads/about/tools.webp" alt="Brush roll and watercolor pans on the desk" style="object-position: 50% 50%"></div>
-        <div style="grid-area: 1 / 1; opacity: {{ stuD3 }}; transition: opacity 0.7s ease; position: relative"><img src="uploads/about/video_still.webp" alt="Film still — a painter at an easel in the studio" style="object-position: 55% 50%">
-          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none">
-            <span style="width: 76px; height: 76px; border-radius: 50%; background: rgba(253,253,251,0.82); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 24px rgba(20,20,20,0.18)">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="#141414"><path d="M8 5.5v13l11-6.5z"></path></svg>
-            </span>
-          </div>
-        </div>
-        <div style="grid-area: 1 / 1; opacity: {{ stuD4 }}; transition: opacity 0.7s ease"><img src="uploads/about/studio-room.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="object-position: 40% 50%"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ stuD3 }}; transition: opacity 0.7s ease"><img src="uploads/about/studio-room.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="object-position: 40% 50%"></div>
       </div>
       <div style="display: flex; align-items: center; justify-content: center; gap: 12px">
         <button onClick="{{ stuPrev }}" aria-label="Previous slide" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
         <div style="display: flex; gap: 0; align-items: center">   <!-- (since 2026-11-25, Grace) Studio's dots -->
-          <sc-for list="{{ stuDots }}" as="d" hint-placeholder-count="5">
+          <sc-for list="{{ stuDots }}" as="d" hint-placeholder-count="4">
             <button onClick="{{ d.go }}" aria-label="Go to slide" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
           </sc-for>
         </div>
         <button onClick="{{ stuNext }}" aria-label="Next slide" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 1 21 30.66 1 59"></polyline></svg></button>
+      </div>
+    </div>
+    <!-- (since 2026-12-07, Grace) the text (a draft, for Ned to approve), then the film, out of the carousel; its picture stands in until there is a film -->
+    <div class="copy" style="display: grid; font-size: calc(14px * var(--fs)); line-height: 1.75; text-align: left; max-width: 620px; margin: 28px auto 40px">
+      <p style="margin: 0">My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
+      <p style="margin: 0">The table holds what the work needs: a leather roll of brushes, pans of watercolor, and <span style="white-space: nowrap">4 x 6–inch</span> paintings laid out side by side. Seeing them together, I begin to notice how one leads to the next. When a painting is finished, it is photographed in a light box on the same&nbsp;table.</p>
+    </div>
+    <div class="st-wide st-film" style="position: relative"><img src="uploads/about/video_still.webp" alt="Film still — a painter at an easel in the studio" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none">
+        <span style="width: 76px; height: 76px; border-radius: 50%; background: rgba(253,253,251,0.82); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 24px rgba(20,20,20,0.18)">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#141414"><path d="M8 5.5v13l11-6.5z"></path></svg>
+        </span>
       </div>
     </div>
   </section>
@@ -604,7 +625,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   &quot;cartCount&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 0, &quot;min&quot;: 0, &quot;max&quot;: 9, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Header&quot;}
 }">
 class Component extends DCLogic {
-  state = { mobile: typeof window !== 'undefined' && window.innerWidth < 1024, stack: typeof window !== 'undefined' && window.innerWidth < 1024, menuOpen: false, tab: 'bio', bio: 0, proc: 0, procDesk: 0, stu: 0, stuDesk: 0, bioFits: true, filmsPaused: typeof window !== 'undefined' && !!window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches };   // the films stay still for anyone who asks for less motion (since 2026-11-09)
+  state = { mobile: typeof window !== 'undefined' && window.innerWidth < 1024, stack: typeof window !== 'undefined' && window.innerWidth < 1024, menuOpen: false, tab: 'bio', bio: 0, proc: 0, procDesk: 0, tol: 0, stu: 0, stuDesk: 0, bioFits: true, filmsPaused: typeof window !== 'undefined' && !!window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches };   // the films stay still for anyone who asks for less motion (since 2026-11-09)
   // Open menu: page scroll locked at the top, menu fixed below the header, footer pinned to the bottom of the screen
   setMenu(open) {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -632,7 +653,9 @@ class Component extends DCLogic {
     const step = (tab, d) => { const [key, n] = strips[tab]; this.setState(s => ({ [key]: Math.max(0, Math.min(n - 1, s[key] + d)) })); };
     // (since 2026-11-02) under 1000px the arrow keys step the open tab's crossfade carousel too (Biography, Process, Studio), round
     // and round as its own arrows do
-    const fades = { bio: ['bio', 2], process: ['proc', 4], studio: ['stu', 5] };
+    const fades = { bio: ['bio', 2], tree: ['tol', 5], process: ['proc', 4], studio: ['stu', 4] };
+    const cars = { bio: 2, tol: 5, proc: 4, stu: 4 };
+    if (window.Swipe) window.Swipe.add('[data-car]', { go: (d, el) => { const key = el.dataset.car, n = cars[key]; this.setState(s => ({ [key]: (s[key] + d + n) % n })); } });   // (since 2026-12-07, Grace) the photo follows the finger (swipe.js)
     this.onKey = e => {
       if (this.state.lb) {   // the lightbox: arrows step round, escape closes
         if (e.key === 'Escape') this.setState({ lb: null });
@@ -666,7 +689,7 @@ class Component extends DCLogic {
     const key = [run, st.proc, st.procDesk].join();
     if (key === this.autoKey) return; this.autoKey = key; clearTimeout(this.autoT);
     if (!run) return;
-    const tick = () => { if (document.querySelector('.zv:not([hidden])') || document.hidden) { this.autoT = setTimeout(tick, 7000); return; } this.setState(s => ({ proc: (s.proc + 1) % 4, procDesk: (s.procDesk + 1) % 4 })); };
+    const tick = () => { if (document.querySelector('.zv:not([hidden]), .sw-drag') || document.hidden) { this.autoT = setTimeout(tick, 7000); return; } this.setState(s => ({ proc: (s.proc + 1) % 4, procDesk: (s.procDesk + 1) % 4 })); };
     this.autoT = setTimeout(tick, 7000);
   }
   // (since 2026-11-02) the Process films: muted (so they may play on their own), looping
@@ -807,14 +830,15 @@ class Component extends DCLogic {
       ...this.car('bio', 2),
       ...this.car('proc', 4),
       ...this.car('procDesk', 4),   // the desktop Process strip (the stacked layout keeps its 'proc' crossfade carousel; both since 2026-11-02 end with the two films)
-      ...this.car('stu', 5),   // the stacked layout's Studio carousel
+      ...this.car('tol', 5),   // the stacked layout's Tree of Life pictures (since 2026-12-07)
+      ...this.car('stu', 4),   // the stacked layout's Studio carousel
       ...this.car('stuDesk', 3)   // the desktop Studio strip (a third slide, the room, since 2026-11-28)
     };
   }
 }
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=6">
-<script src="zoom-view.js?v=7"></script>
+<script src="zoom-view.js?v=8"></script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
 <script>
 // (since 2026-11-23, Grace, Ned's screen) over 2000px wide: the Tree of Life text starts exactly under the nav's GALLERY. The text's place

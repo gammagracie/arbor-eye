@@ -10,6 +10,7 @@
   let box, bar, scale, dotsEl, xEl, useDots = false, startAt = 1, noScale = false, range, val, items = [], i = 0, level = 1, ratio = 1, back = null, pan = null, pinch = null, gBase = 1, mt = 0;
   const btn = (cls, label, ic) => '<button class="zv-btn ' + cls + '" aria-label="' + label + '"><span class="zv-ic">' + ic + '</span></button>';
   function build() {
+    if (window.Swipe) window.Swipe.add('.zv', { media: () => media(), noTouch: true, can: () => level <= 1.01 && items.length > 1 && !pinch, go: d => step(d) });   // (since 2026-12-07, Grace) under 1024px, at 1x, a swipe steps between the pictures
     box = document.createElement('div'); box.className = 'zv'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
     bar = document.createElement('div'); bar.className = 'zv-bar'; bar.hidden = true;
     // (since 2026-11-25, Grace) - and + either side of the X in place of previous / next: seven even zoom steps from 1x to 5x (the arrow keys still step between pictures)
@@ -72,6 +73,7 @@
     else { el = document.createElement('img'); el.alt = it.alt || ''; el.draggable = false; scale.hidden = noScale; if (it.style) Object.assign(el.style, it.style);
       el.onload = () => { ratio = el.naturalWidth / el.naturalHeight; size(); centre(); }; el.src = it.src; }
     box.append(el); size(); centre();
+    [1, items.length - 1].forEach(d => { const n = items[(i + d) % items.length]; if (n && !n.video) new Image().src = n.src; });   // (the neighbours ready for a swipe)
     bar.querySelector('.zout').style.visibility = bar.querySelector('.zin').style.visibility = it.video ? 'hidden' : '';   // (a film does not zoom)
     if (useDots) { const pill = dotsEl.firstChild; pill.textContent = '';
       const ar = (d, lab, svg) => { const b = document.createElement('button'); b.className = 'dot-arrow'; b.setAttribute('aria-label', lab); b.innerHTML = svg; b.onclick = () => step(d); return b; };   // (since 2026-11-25) a thin chevron either side of the dots
