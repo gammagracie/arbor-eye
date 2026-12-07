@@ -212,7 +212,7 @@ html:not(.touch) .art:hover { transform: scale(1.075); z-index: 2; box-shadow: 1
    the stage's edge, so the works have all but vanished before they are cut off; the straight 90px fade left them faintly showing there */
 .edge-fade.t { height: 174px; background: linear-gradient(#FDFDFB 24px, rgba(253,253,251,0.82) 54px, rgba(253,253,251,0.5) 84px, rgba(253,253,251,0.2) 114px, rgba(253,253,251,0.05) 144px, rgba(253,253,251,0) 174px); }
 .edge-fade.b { bottom: -62px; height: 236px; background: linear-gradient(rgba(253,253,251,0), rgba(253,253,251,0.05) 30px, rgba(253,253,251,0.2) 60px, rgba(253,253,251,0.5) 90px, rgba(253,253,251,0.82) 120px, #FDFDFB 150px); }
-.edge-fade.l, .edge-fade.r { top: 0; bottom: 0; width: 90px; }
+.edge-fade.l, .edge-fade.r { top: min(0px, var(--fade-top, 0px)); bottom: -62px; width: 90px; }   /* (since 2026-12-06) as tall as the works may be drawn: portraits slide sideways too */
 .edge-fade.l { left: 0; background: linear-gradient(to right, #FDFDFB, rgba(253, 253, 251, 0)); }
 .edge-fade.r { right: 0; background: linear-gradient(to left, #FDFDFB, rgba(253, 253, 251, 0)); }
 .page.slide-y .edge-fade.t, .page.slide-y .edge-fade.b, .page.slide-x .edge-fade.l, .page.slide-x .edge-fade.r { opacity: 1; }
@@ -878,8 +878,7 @@ async function slideTo(ks, d, axis, preOut, byRow) {
     s.a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f);
   });
   fit();
-  // arrows and arrow keys move vertically: next set rises from the bottom (right arrow), previous drops in from the top (left arrow);
-  // thumbnail clicks and drags move sideways
+  // (since 2026-12-06, Grace) always sideways (setWindow); the up / down slide below is no longer used
   const vert = axis === 'y', outH = out.getBoundingClientRect().height;
   // (since 2026-11-06, Grace) up / down: 150px between the set leaving and the set arriving (was 28px), so a hovered work's growth
   // and the shadows never bring them together
@@ -964,10 +963,8 @@ function setWindow(f, scrollIntoView, dir, axis) {
   else { f = Math.max(0, Math.min(WORKS.length - slots.length, f)); ks = slots.map((s, i) => f + i); }
   const moving = (preOut || slots[0].idx >= 0) && f !== first;
   const d0 = dir || (f > (slots[0].idx >= 0 ? slots[0].idx : first) ? 1 : -1);
-  const SLs = seriesLayout(), byRow = !!(SLs && SLs.step && sets() && axis === 'y' && f - first === d0 * SLs.step);   // a layout paged one row at a time, moving to the next (or previous) page: slide by one row
-  // (since 2026-12-01, Grace) the works coming in set the direction, whether by arrow, key or thumbnail: landscapes slide sideways,
-  // portraits up / down (a mixed set, or a layout paged a row at a time, keeps the old rule)
-  if (!byRow) { const port = ks.filter(k => WORKS[k].r < 1).length; if (port === ks.length) axis = 'y'; else if (port === 0) axis = 'x'; }
+  const byRow = false;   // (a layout paged one row at a time used to slide up by one row)
+  axis = 'x';   // (since 2026-12-06, Grace) every set slides sideways, however it was asked for; never up / down (portraits did from 2026-12-01, and layouts paged a row at a time)
   first = current = f;
   if (moving) slideTo(ks, d0, axis, preOut, byRow); else slots.forEach((s, i) => assign(s, ks[i]));
   [...track.children].forEach((b, i) => { const on = ks.includes(i); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });

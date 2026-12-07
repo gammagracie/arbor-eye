@@ -146,7 +146,7 @@ html:not(.touch) .art:hover { transform: scale(1.075); z-index: 2; box-shadow: 0
 /* (since 2026-11-29, Grace) longer, eased fades with 24px solid at the stage's edge, as on gallery.html, so no hard line shows */
 .edge-fade.t { height: 174px; background: linear-gradient(#FDFDFB 24px, rgba(253,253,251,0.82) 54px, rgba(253,253,251,0.5) 84px, rgba(253,253,251,0.2) 114px, rgba(253,253,251,0.05) 144px, rgba(253,253,251,0) 174px); }
 .edge-fade.b { height: 174px; background: linear-gradient(rgba(253,253,251,0), rgba(253,253,251,0.05) 30px, rgba(253,253,251,0.2) 60px, rgba(253,253,251,0.5) 90px, rgba(253,253,251,0.82) 120px, #FDFDFB 150px); }
-.edge-fade.l, .edge-fade.r { top: 0; bottom: 0; width: 90px; }
+.edge-fade.l, .edge-fade.r { top: min(0px, var(--fade-top, 0px)); bottom: -62px; width: 90px; }   /* (since 2026-12-06) as tall as the works may be drawn: portraits slide sideways too */
 .edge-fade.l { left: 0; background: linear-gradient(to right, #FDFDFB, rgba(253, 253, 251, 0)); }
 .edge-fade.r { right: 0; background: linear-gradient(to left, #FDFDFB, rgba(253, 253, 251, 0)); }
 .page.slide-y .edge-fade.t, .page.slide-y .edge-fade.b, .page.slide-x .edge-fade.l, .page.slide-x .edge-fade.r { opacity: 1; }
@@ -650,12 +650,11 @@ async function slideTo(ks, d, axis, preOut) {
     s.a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f);
   });
   fit();
-  // arrows and arrow keys move vertically: next set rises from the bottom (right arrow), previous drops in from the top (left arrow);
-  // thumbnail clicks and drags move sideways
+  // (since 2026-12-06, Grace) always sideways (setWindow); the up / down slide below is no longer used
   const vert = axis === 'y', outH = out.getBoundingClientRect().height;
   // (since 2026-11-06, Grace) up / down: 150px between the set leaving and the set arriving (was 28px), so a hovered work's growth
   // and the shadows never bring them together
-  const dist = vert ? outH / 2 + 150 + row.getBoundingClientRect().height / 2 : outW / 2 + 28 + row.getBoundingClientRect().width / 2;
+  const dist = vert ? outH / 2 + 150 + row.getBoundingClientRect().height / 2 : outW / 2 + 150 + row.getBoundingClientRect().width / 2;
   const from = vert ? 'translateY(' + (d * dist) + 'px)' : 'translateX(' + (-d * dist) + 'px)', to = vert ? 'translateY(' + (-d * dist) + 'px)' : 'translateX(' + (d * dist) + 'px)';
   row.style.transition = 'none'; row.style.transform = 'translate(-50%, -50%) ' + from;
   void row.offsetWidth;
@@ -663,6 +662,7 @@ async function slideTo(ks, d, axis, preOut) {
   const T = vert ? 1.3 : 0.8;
   const ease = 'transform ' + T + 's cubic-bezier(0.45, 0.05, 0.25, 1)';   // soft: eases in gently, glides, and settles slowly
   row.style.transition = ease; out.style.transition = ease;
+  if (!vert) { out.style.transition = 'transform 0.5s cubic-bezier(0.45, 0.05, 0.55, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.6, 1)'; out.style.opacity = '0'; }   // (since 2026-12-06) the works leaving go off as on gallery.html
   // (since 2026-11-06, Grace) up / down: the set leaving fades out quickly as it starts to move (0.5s), so it never cuts off at the stage's edge
   if (vert) { out.style.transition = ease + ', opacity 0.5s cubic-bezier(0.4, 0, 0.6, 1)'; out.style.opacity = '0'; }
   row.style.transform = 'translate(-50%, -50%)'; out.style.transform = 'translate(-50%, -50%) ' + to;
@@ -727,6 +727,7 @@ function setWindow(f, scrollIntoView, dir, axis) {
   else { f = Math.max(0, Math.min(WORKS.length - slots.length, f)); ks = slots.map((s, i) => f + i); }
   const moving = (preOut || slots[0].idx >= 0) && f !== first;
   const d0 = dir || (f > (slots[0].idx >= 0 ? slots[0].idx : first) ? 1 : -1);
+  axis = 'x';   // (since 2026-12-06, Grace) every set slides sideways, as on gallery.html; never up / down
   first = current = f;
   if (moving) slideTo(ks, d0, axis, preOut); else slots.forEach((s, i) => assign(s, ks[i]));
   [...track.children].forEach((b, i) => { const on = ks.includes(i); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
