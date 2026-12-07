@@ -18,7 +18,7 @@
 (function () { var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
   function fit() { var s = Math.min(screen.width, screen.height), o = screen.orientation && screen.orientation.type,
       up = o ? o.indexOf('portrait') === 0 : (typeof orientation === 'number' ? Math.abs(orientation) !== 90 : screen.height > screen.width);
-    var c = s >= 768 && s <= 1024 && up ? 'width=767' : 'width=device-width, initial-scale=1'; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }
+    var c = s >= 768 && s <= 1024 && up ? 'width=767' : s < 350 && up ? 'width=350, initial-scale=1' /* (since 2026-12-06, Grace) no page narrower than 350px: smaller screens scroll sideways */ : 'width=device-width, initial-scale=1'; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }
   fit(); addEventListener('orientationchange', fit); if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fit);
 })();</script>
 <title>Arbor &amp; Eye | Gallery</title>
@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=24">
+<link rel="stylesheet" href="nav-index.css?v=25">
 <style>/* (since 2026-11-19, Grace) "Go back to gallery": its clickable area larger on every side (the link itself, and its underline, unmoved);
    (since 2026-12-01, Grace, global: detail and buy views) 15px on every side, and above the work, so a click near it never opens the magnify view */
 .detail-img img, .detail-img video, .print-stage img, .print-stage video { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.2%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6F9FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E3ECFA%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%220.45%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.7%22/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22170%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222.5%22%20stdDeviation%3D%222.5%22%20flood-color%3D%22%23141414%22%20flood-opacity%3D%220.2%22/%3E%3C/filter%3E%3C/defs%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%2216%22%20fill%3D%22url%28%23g%29%22%20filter%3D%22url%28%23s%29%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%2215.6%22%20fill%3D%22none%22%20stroke%3D%22url%28%23r%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M20%2012.5v13M13.5%2019h13%22%20stroke%3D%22%231C1C1C%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E") 15 14, zoom-in; }   /* (since 2026-12-01) the zoom-in cursor only over the work; (later on 2026-12-01, Grace) drawn as the + in a circle of the magnify button beside the work; (since 2026-12-04, Grace) at 75% of its first size */
@@ -165,8 +165,14 @@ body.zoom-moving .zoom-bar, body.zoom-moving .zoom-scale { opacity: 0; pointer-e
 :root { --body-pad: var(--side-pad); }
 @media (min-width: 2501px) { :root { --body-pad: calc(var(--side-pad) + 140px); } }
 html { scrollbar-gutter: stable; }
-/* Tablet portrait (single-column layout, 600-767px): edition facts left, set + certificate lines on the right */
-@media (min-width: 600px) and (max-width: 1023px) { .facts { grid-template-columns: 1fr auto; } .facts-cert { justify-self: end; } }
+/* (since 2026-12-06, Grace) the text under the work (below 1024px) in two columns where there is room for both and a clear gutter: the edition and
+   certificate lines and the two links on the right, the longest of them ending on the work's right edge. html.dt-two, --dt-w and --dt-x come from
+   place(), at the end of the page. Everywhere else the two wrappers are not there (display: contents) and the text is one column */
+.dt-left, .dt-right { display: contents; }
+.facts-cert { margin-top: -12px; }   /* 8px under the size, as the lines above it */
+html.dt-two .detail-text { grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px !important; width: var(--dt-w) !important; margin-left: var(--dt-x); justify-self: start !important; }
+html.dt-two .dt-left, html.dt-two .dt-right { display: grid; gap: 20px; align-content: start; justify-items: start; }
+html.dt-two .facts-cert { margin-top: 0; }
 /* Grid-size switcher is hidden on phones only */
 @media (max-width: 1023px) { .layout-switch { display: none !important; } }
 /* TEMP: while G5 / G6 / G7 are in the nav, tighten it at tablet widths so the header stays on one line */
@@ -341,6 +347,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <div class="detail-text" style="grid-column: {{ detailInfoCol }}; grid-row: {{ detailInfoRow }}; display: grid; gap: 20px; align-content: start; justify-items: start; transform: {{ detailTextShift }}; width: {{ detailTextW }}; max-width: {{ detailTextMax }}; justify-self: {{ detailTextJustify }}">
           <!-- (since 2026-10-22) in this order: ORIGINAL, the title, the description in quotation marks, the series (a link to G5
                showing that series), medium and size, the edition and certificate lines, then the two links -->
+          <div class="dt-left">
           <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Original</p>
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
           <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: pretty; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
@@ -355,14 +362,17 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
               <p style="margin: 0">{{ detailMedium }}</p>
               <p style="margin: 0">Size: {{ detailSize }}</p>
             </div>
-            <div class="facts-cert" style="display: grid; gap: 8px">
+          </div>
+          </div>
+          <div class="dt-right">
+            <div class="facts-cert" style="display: grid; gap: 8px; font-size: calc(14px * var(--fs)); color: #6E6B66">
               <p style="margin: 0; display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M5.688 6.00002L9.047 2.24402L12.314 6.00002H15V15H3V6.00002H5.688ZM7.03 6.00002H10.988L9.036 3.75602L7.03 6.00002ZM4 7.00002V14H14V7.00002H4ZM6 9.00002V12H12V9.00002H6ZM5 8.00002H13V13H5V8.00002Z"></path></svg><span style="text-box: trim-both cap alphabetic">Part of a limited edition set</span></p>
               <p style="margin: 0; display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M9.001 4.45002C9.70182 4.4501 10.3884 4.64762 10.9822 5.01995C11.5759 5.39227 12.0527 5.92433 12.358 6.55516C12.6633 7.18598 12.7847 7.89006 12.7083 8.5867C12.6319 9.28334 12.3608 9.94436 11.926 10.494V15.841L9 14.281L6.076 15.841V10.494C5.64118 9.94429 5.37004 9.28318 5.29367 8.58645C5.21729 7.88972 5.33878 7.18557 5.64419 6.55471C5.9496 5.92384 6.42658 5.39179 7.02046 5.01955C7.61435 4.6473 8.3001 4.44991 9.001 4.45002ZM11.028 14.346V11.31C10.4247 11.7019 9.72044 11.91 9.001 11.909C8.254 11.909 7.557 11.689 6.974 11.31V14.346L9.001 13.263L11.028 14.346ZM14.658 2.00002C15.4 2.00002 16.003 2.60202 16.003 3.34502V11.857C16.003 12.601 15.4 13.203 14.657 13.203L12.864 13.202V12.305H14.657C14.905 12.305 15.106 12.105 15.106 11.857V3.34502C15.106 3.09802 14.905 2.89702 14.657 2.89702H3.345C3.098 2.89702 2.897 3.09702 2.897 3.34502V11.857C2.897 12.105 3.097 12.306 3.345 12.306L5.137 12.305V13.202H3.345C2.98846 13.202 2.6465 13.0604 2.39429 12.8084C2.14209 12.5564 2.00027 12.2146 2 11.858V3.34502C2 2.60202 2.602 2.00002 3.345 2.00002H14.657H14.658ZM9 5.34702C8.62355 5.33994 8.24947 5.40798 7.89962 5.54715C7.54977 5.68632 7.23117 5.89383 6.96245 6.15755C6.69372 6.42128 6.48026 6.73592 6.33455 7.08309C6.18883 7.43026 6.11378 7.803 6.11378 8.17952C6.11378 8.55603 6.18883 8.92877 6.33455 9.27594C6.48026 9.62311 6.69372 9.93776 6.96245 10.2015C7.23117 10.4652 7.54977 10.6727 7.89962 10.8119C8.24947 10.9511 8.62355 11.0191 9 11.012C9.74201 10.9981 10.4489 10.6935 10.9687 10.1638C11.4886 9.63416 11.7798 8.92166 11.7798 8.17952C11.7798 7.43738 11.4886 6.72487 10.9687 6.19519C10.4489 5.66551 9.74201 5.36096 9 5.34702Z"></path></svg><span style="text-box: trim-both cap alphabetic">Includes a Certificate of Authenticity</span></p>
             </div>
-          </div>
-          <div style="display: grid; gap: 22px; justify-items: start; padding-top: 40px; font-size: calc(11px * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase">
+          <div class="dt-links" style="display: grid; gap: 22px; justify-items: start; padding-top: 40px; font-size: calc(11px * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase">
             <a href="{{ enquireHref }}" style="border-bottom: 1px solid #141414; padding-bottom: 3px; font-weight: 600">Email to enquire about this piece</a>
             <button onClick="{{ openPrint }}" style="border: none; background: transparent; cursor: pointer; padding: 0 0 3px; font-family: inherit; font-size: calc(11px * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; color: #141414; border-bottom: 1px solid #141414; font-weight: 600" style-hover="color: #6E6B66">Buy the print</button>
+          </div>
           </div>
         </div>
       </div>
@@ -1207,6 +1217,15 @@ const nearArt = (e, pad = 20) => {
   if (hd && bk) { const hb = hd.getBoundingClientRect().bottom, gp = bk.getBoundingClientRect().bottom + scrollY - hb, rs = document.documentElement.style;
     if (scrollY === 0 && rs.getPropertyValue('--v-gap') !== gp.toFixed(1) + 'px') { rs.setProperty('--v-hb', hb.toFixed(1) + 'px'); rs.setProperty('--v-gap', gp.toFixed(1) + 'px'); } }
   const dock = document.querySelector('.zoom-dock'), img = document.querySelector('.detail-img img'), text = document.querySelector('.detail-text');
+  // (since 2026-12-06, Grace) below 1024px: two columns of text where 510px fit between the page's left margin and the work's right edge. They run
+  // the work's width; under a narrower work they start further left, still ending on its right edge
+  const de = document.documentElement; let two = false;
+  if (img && text && innerWidth < 1024 && img.offsetWidth) {
+    const pr = text.parentElement.getBoundingClientRect(), r = img.getBoundingClientRect(), end = r.right - pr.left, w = Math.max(r.width, 510);
+    two = end >= 510;
+    if (two) { de.style.setProperty('--dt-w', w.toFixed(1) + 'px'); de.style.setProperty('--dt-x', (end - w).toFixed(1) + 'px'); }
+  }
+  if (two !== de.classList.contains('dt-two')) de.classList.toggle('dt-two', two);
   if (dock && img && text) {
     const box = dock.parentElement.getBoundingClientRect(), ir = img.getBoundingClientRect(), tr = text.getBoundingClientRect(), svg = dock.querySelector('svg');
     if (svg && tr.left > ir.right && ir.height) {

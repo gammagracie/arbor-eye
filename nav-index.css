@@ -104,3 +104,9 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
   header div:has(> [data-search-open]) > a[aria-label="Account"], header div:has(> [data-search-open]) > a[aria-label="Cart"] { display: none !important; }
   header :has(> [data-search-open]):has(> button[aria-label="Menu"]) { align-items: center !important; }
 }
+/* (since 2026-12-06, Grace) no page is ever narrower than 350px: on anything smaller it scrolls left and right. Phones get it from the viewport tag's script in each
+   page (laid out 350px wide); this is for a browser window that small */
+@media (max-width: 349px) {
+  html:root { overflow-x: auto; --logo-w: 210px; }
+  body { min-width: 350px; overflow-x: clip !important; }
+}
