@@ -238,7 +238,7 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
   .idx:not(.m-s):not(.m-v):not(.m-h) .idx-item.hot { transform: none; }
 }
 /* (since 2026-11-26, Ned via Grace) Ascent's roll arrow (all series): right of the 11th work, points left once rolled (see rollRows) */
-.roll-btn { position: absolute; z-index: 4; transform: translateY(-50%); padding: 10px 8px; border: none; background: none; cursor: pointer; color: #9A968F; display: flex; transition: color 0.2s ease, opacity 0.3s ease; }
+.roll-btn { position: absolute; z-index: 4; transform: translate(var(--nudge, 0px), -50%); padding: 10px 8px; border: none; background: none; cursor: pointer; color: #9A968F; display: flex; transition: color 0.2s ease, opacity 0.3s ease, transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }
 .roll-btn:hover { color: #141414; }
 .roll-btn[hidden] { display: none; }
 .roll-btn svg { height: var(--rh, 30px); width: auto; transition: transform 0.4s ease; }
@@ -511,6 +511,13 @@ function placeTitle(row) {
     const mid = true;
     y = (mid ? last.offsetTop + h / 2 : last.offsetTop + h - h * sc / 2) - capMid();   // its capitals centred on the work
     x = Math.min(last.offsetLeft + last.offsetWidth / 2 + (last._dx || 0) + last.offsetWidth * sc / 2 + 24 + 15, box.width - pad - title.offsetWidth);   // never past the bag icon's line   // (since 2026-11-25, Grace) 39px past the line's last thumbnail (was 24)
+    // (since 2026-12-07, Grace: no crashing) beside an arrow (Ascent, Core) the title sits on the arrow's far side, 24px from it; the arrow
+    // gives way only as far as it must to stay 20px clear of the swelling works
+    const b = ROLL[row.dataset.s] && idx.querySelector('.roll-btn[data-s="' + row.dataset.s + '"]:not([hidden])');
+    if (b && !rolling) {
+      const rest = parseFloat(b.style.left) + 8, edge = last.offsetLeft + last.offsetWidth / 2 + (last._dx || 0) + last.offsetWidth * sc / 2, at = Math.max(rest, edge + 20);
+      b.style.setProperty('--nudge', (at - rest).toFixed(1) + 'px'); x = at + b.offsetWidth - 16 + 24;
+    }
   } else {   // under the hovered work, centred on it (following it where the genie nudges it)
     const it = title._for; if (!it) return;   // (the work it names: it never slides on to the next one, see below)
     x = Math.max(pad, Math.min(it.offsetLeft + it.offsetWidth / 2 + (it._dx || 0) - title.offsetWidth / 2, box.width - pad - title.offsetWidth));
@@ -565,7 +572,8 @@ function genie(row, x, item, peak = PEAK) {
   row._titleShift = line.includes(all[all.length - 1]) ? total - pivot + fit : 0;
   placeTitle(row);
 }
-function settle(row) {   // (one series and Vertical keep their own CSS easing, so every hover there grows the same way)
+function settle(row) {   const rb = idx.querySelector('.roll-btn[data-s="' + row.dataset.s + '"]'); if (rb) rb.style.setProperty('--nudge', '0px');   // (its arrow back to its place)
+  // (one series and Vertical keep their own CSS easing, so every hover there grows the same way)
   row.querySelectorAll('.idx-item').forEach(it => { it._dx = 0; it._sc = 1; it.style.transition = ''; it.style.transform = ''; it.style.zIndex = ''; it.classList.remove('hot'); });
 }
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -710,12 +718,6 @@ nameFirst(); addEventListener('resize', nameFirst);
 const rollN = row => phoneIdx() ? 0 : ROLL[row.dataset.s] || 0;
 const rollPages = () => 2;
 const rollStart = (p, len, n) => p ? len - n : 0;
-// (since 2026-12-01, Grace) desktop: the arrow sits clear of the hover titles (shown right of the line's last work), whichever is hovered
-function titleClear(row, last) {
-  const m = title.cloneNode(false); m.removeAttribute('id'); m.style.cssText = 'visibility: hidden; transform: none; transition: none;'; idx.appendChild(m);
-  let tw = 0; row.querySelectorAll('.idx-item img').forEach(i => { m.textContent = idxTitleText(row, i.alt); tw = Math.max(tw, m.offsetWidth); }); m.remove();
-  return Math.max(95, last.offsetWidth * (HOV_ALL - 1) / 2 + 39 + tw + 30);
-}
 let rolling = false;
 const unroll = row => (row || document).querySelectorAll('.idx-item[data-roll]').forEach(a => { a.hidden = false; a.removeAttribute('data-roll'); });
 function rollBtn(row) {
@@ -741,7 +743,7 @@ function rollRows() {
     b.hidden = false; b.classList.toggle('back', p === P - 1);
     b.setAttribute('aria-label', p === P - 1 ? 'Show the first ' + row.dataset.s + ' works' : 'Show more ' + row.dataset.s + ' works');
     const bx = idx.getBoundingClientRect(), lr = last.getBoundingClientRect();
-    b.style.left = (lr.right - bx.left + titleClear(row, last) - 8).toFixed(1) + 'px';   // (since 2026-11-26 late, Grace) 95px clear between the last work and the arrow (40px earlier that day; less the button's 8px padding)
+    b.style.left = (lr.right - bx.left + 50 - 8).toFixed(1) + 'px';   // (since 2026-12-07, Grace) 50px right of the last work (less the button's 8px padding); the titles show beyond it (placeTitle)
     b.style.top = (lr.top - bx.top + lr.height / 2).toFixed(1) + 'px';
     b.style.setProperty('--rh', (lr.height * 0.26).toFixed(1) + 'px');
   });
@@ -764,7 +766,7 @@ function roll(row) {
   Object.assign(row.style, { flexWrap: 'nowrap', overflowX: 'clip', maxWidth: (w + 1 + FEATHER).toFixed(1) + 'px', webkitMaskImage: fm, maskImage: fm });
   // (since 2026-12-01, Grace) while it slides the arrow steps right, 20px clear of the sliding line's feathered edge, and goes back once it stops
   const rb = rollBtn(row), bx0 = idx.getBoundingClientRect(), rl = row.getBoundingClientRect().left - bx0.left, away = rl + w + 1 + FEATHER + 20 - 8;
-  rb.style.transition = 'left 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, opacity 0.3s ease';
+  rb.style.transition = 'left 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, opacity 0.3s ease';
   if (away > parseFloat(rb.style.left)) rb.style.left = away.toFixed(1) + 'px';
   const d0 = items[a0].offsetLeft - items[0].offsetLeft, d1 = items[a1].offsetLeft - items[0].offsetLeft, f = items[0];
   f.style.transition = 'none'; f.style.marginLeft = -d0 + 'px'; void f.offsetWidth;

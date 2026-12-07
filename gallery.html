@@ -129,10 +129,21 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   #fmBoth .fm-list button { padding: 9px 24px; }
   #fmBoth .fm-list .fm-note { padding: 12px 24px 3px; }
   .page.listmode .list { padding-top: 22px; }
-  .page.listmode .list.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; align-items: start; }
-  .page.listmode .list.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 10px; align-items: start; }
-  .list.c2 .li { gap: 9px; } .list.c2 .li span:last-child { font-size: calc(10.5px * var(--fs)); letter-spacing: 0.08em; }
-  .list.c3 .li { gap: 6px; } .list.c3 .li span:last-child { font-size: calc(8px * var(--fs)); letter-spacing: 0.06em; }
+  /* (since 2026-12-07, Grace) two half-columns a work, so a work alone on its row, or two in a row of three, can sit in the middle (.at-*, set by buildList) */
+  .page.listmode .list.c2 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 16px; align-items: start; }
+  .page.listmode .list.c3 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 10px; align-items: start; }
+  .list.c2 .li, .list.c3 .li { grid-column: span 2; }
+  .list.c2 .li.at2-mid { grid-column: 2 / span 2; }
+  .list.c3 .li.at3-mid { grid-column: 3 / span 2; } .list.c3 .li.at3-l { grid-column: 2 / span 2; } .list.c3 .li.at3-r { grid-column: 4 / span 2; }
+  /* a long title never widens its work (in three columns they grew and overlapped) */
+  .li { grid-template-columns: minmax(0, 1fr); }
+  .list.c2 .li { gap: 9px; } .list.c2 .li .li-title { font-size: 15px; }   /* (1px smaller) */
+  .list.c3 .li { gap: 6px; } .list.c3 .li .li-title { font-size: min(13.5px, 3.46vw); letter-spacing: 0.03em; }   /* (2.5px smaller, closer set, so the longest word fits its work) */
+  .list.c3 .li-cap { width: calc(100% + 8px); margin: 0 -4px; line-height: 1.2; }
+  /* the words shown while a picture loads, sized to the small pictures */
+  .list.c2 .alt-cap, .list.c3 .alt-cap { padding: 0 4%; overflow: hidden; font-size: 9px; line-height: 1.25; } .list.c2 .alt-cap em { font-size: 11px; } .list.c3 .alt-cap { font-size: 0; } .list.c3 .alt-cap em { font-size: 9px; letter-spacing: 0.02em; }
+  /* a faint gray line between the series */
+  .li-rule { grid-column: 1 / -1; height: 1px; margin: 0; border: none; background: #E2DFD8; }
   .list.c2 .li img, .list.c3 .li img { box-shadow: 5px 7px 16px -5px rgba(20,20,20,0.35); }
 }
 /* (since 2026-12-06, Grace) under 1024px: the toolbar stays under the header while the page scrolls; a row of series buttons under it, swiping
@@ -150,11 +161,11 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .chips button.on { background: #141414; border-color: #141414; color: #FFFFFF; }
   .li { scroll-margin-top: calc(var(--header-h) + var(--tools-h, 44px) + 70px); }
   .li.v { width: min(100%, 48vh); margin-inline: auto; }   /* a portrait at most 72% of the screen tall, its caption as wide as it is; its place is held before it loads */
-  .li.v > span:first-child { width: 100% !important; } .li.v img { width: 100%; max-height: none; }
+  .li.v > span:first-child { width: 100% !important; } .list .li.v img { width: 100%; max-height: none; }   /* (.list: it lost to the rule below, so nothing held the place) */
   .list:not(.c2):not(.c3) .li-cap { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .list:not(.c2):not(.c3) .li-cap .li-title { text-align: left; }
   .list:not(.c2):not(.c3) .li-cap .li-meta { display: block; flex: none; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: 10px; letter-spacing: 0.16em; color: #6E6A63; white-space: nowrap; }
-  .li-cap { text-align: center; }
+  .li-cap { text-align: center; } .list.c2 .li-title, .list.c3 .li-title { display: block; text-wrap: balance; }
 }
 .count { border: none; background: transparent; padding: 2px; cursor: pointer; display: flex; color: #C9C5BD; transition: color 0.2s ease; }
 .count:hover { color: #6E6B66; } .count.on { color: #141414; }
@@ -1015,15 +1026,25 @@ function show(k, scrollIntoView) { setWindow(k, scrollIntoView, k > first ? 1 : 
 // phones: the one-column list (rebuilt when a filter changes the list); each work opens its detail view
 function buildList() {
   const L = $('list'); L.innerHTML = '';
-  WORKS.forEach(w => {
-    const a = document.createElement('a'); a.className = 'li' + (w.r < 1 ? ' v' : ''); a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f); a.id = 'li-' + w.f;
+  // (since 2026-12-07, Grace) each series together, in the order they first appear (The Turning where Character is), a line between them
+  const by = new Map(), lead = { 'The Turning': 'Structure' };
+  WORKS.forEach(w => { if (!by.has(w.s)) by.set(w.s, []); by.get(w.s).push(w); });
+  let names = [...by.keys()];
+  Object.keys(lead).forEach(n => { if (by.has(n) && by.has(lead[n])) { names = names.filter(x => x !== n); names.splice(names.indexOf(lead[n]) + 1, 0, n); } });
+  if (names.length > 1 && by.has('The Turning')) by.get('The Turning').sort((a, b) => (a.t === 'Passage') - (b.t === 'Passage'));   // (it opened the series; Character does)
+  names.forEach((name, g) => {
+   const set = by.get(name), N = set.length, solo = name === 'The Turning' && names.length > 1 && set[0].t === 'Character' ? 1 : 0;   // two across: Character alone in the middle, under The Geometry of Time
+   if (g) { const r = document.createElement('hr'); r.className = 'li-rule'; L.appendChild(r); }
+   set.forEach((w, i) => {
+    const a = document.createElement('a'); a.className = 'li' + (w.r < 1 ? ' v' : '') + ((solo && !i) || (i === N - 1 && (N - solo) % 2) ? ' at2-mid' : '') + (N % 3 === 1 && i === N - 1 ? ' at3-mid' : N % 3 === 2 && i === N - 2 ? ' at3-l' : N % 3 === 2 && i === N - 1 ? ' at3-r' : ''); a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f); a.id = 'li-' + w.f;
     const fr = document.createElement('span'); fr.style.cssText = 'position: relative; display: block; max-width: 100%; width: ' + (w.r >= 1 ? '100%' : 'auto'); fr.dataset.altBox = '';   // the image's own frame, for its alt text
-    const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.src = workSrc() + w.f; im.loading = 'lazy'; im.style.aspectRatio = w.r >= 1 ? 'auto 3 / 2' : 'auto 2 / 3';   // (its place until it loads, then its own shape: Articulation, 2.1 to 1, was stretched to 3:2)
+    const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.loading = 'lazy'; im.src = workSrc() + (w.f === 'core_articulation.jpg' ? 'core_articulation-3x2.jpg' : w.f); im.style.aspectRatio = w.r >= 1 ? '3 / 2' : '2 / 3'; im.style.objectFit = 'cover';   // (since 2026-12-07, Grace: all one size; Articulation, a 2.1 to 1 sheet, has a copy with more paper above and below. The others are within a pixel of these shapes)
     fr.appendChild(im);
     const t = document.createElement('span'); t.className = 'li-cap';
     const n = document.createElement('span'); n.className = 'li-title'; n.textContent = w.t;
     const m = document.createElement('span'); m.className = 'li-meta'; m.textContent = w.s + (w.y ? ' \u00B7 ' + w.y : '');
     t.append(n, m); a.append(fr, t); L.appendChild(a);
+   });
   });
 }
 
