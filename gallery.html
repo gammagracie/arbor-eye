@@ -1028,7 +1028,8 @@ function buildList() {
   const L = $('list'); L.innerHTML = '';
   // (since 2026-12-07, Grace) each series together, in the order they first appear (The Turning where Character is), a line between them
   const by = new Map(), lead = { 'The Turning': 'Structure' };
-  WORKS.forEach(w => { if (!by.has(w.s)) by.set(w.s, []); by.get(w.s).push(w); });
+  const of = w => curSeries() === 'Limited Edition' ? 'Limited Edition' : w.s;   // (one group, no lines)
+  WORKS.forEach(w => { const s = of(w); if (!by.has(s)) by.set(s, []); by.get(s).push(w); });
   let names = [...by.keys()];
   Object.keys(lead).forEach(n => { if (by.has(n) && by.has(lead[n])) { names = names.filter(x => x !== n); names.splice(names.indexOf(lead[n]) + 1, 0, n); } });
   if (names.length > 1 && by.has('The Turning')) by.get('The Turning').sort((a, b) => (a.t === 'Passage') - (b.t === 'Passage'));   // (it opened the series; Character does)
@@ -1256,11 +1257,17 @@ $('burger').addEventListener('click', () => document.body.classList.toggle('menu
 const ALL = WORKS.slice();
 let fSeries = 'All', fYear = 'All', gridWas = false;
 const SERIES_OPTS = [['All', 'All Series'], ['Ascent'], ['Convergence'], ['Core'], ['Select'],   // (Outliers left out of the menu since 2026-10-21; its works still show under All Series)
-  ['Spectrum'], ['Structure'], ['The Turning'], ['Tonal'], ['Limited Edition'], ['Horizontal'], ['Vertical']];   // (Limited Edition since 2026-12-04: works to be decided, the page shows nothing yet)
+  ['Spectrum'], ['Structure'], ['The Turning'], ['Tonal'], ['Limited Edition'], ['Horizontal'], ['Vertical']];
+// (since 2026-12-07, Grace) Limited Edition: these fourteen, which stay in their own series too; in her order, by series, with Cadence (her tenth)
+// after the other uprights, so the six uprights and the eight wide works each fill their own rows
+const LIMITED = ['ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'ascent_no-5.jpg', 'ascent_no-4.jpg', 'ascent_no-6.jpg', 'structure_cadence.jpg',
+  'core_script.jpg', 'core_chamber.jpg', 'select_brilliance.jpg', 'select_meridian.jpg', 'the-turning_revelation.jpg', 'the-turning_the-calling.jpg', 'the-turning_passage.jpg', 'tonal_firelight.jpg'];
+const inSeries = (w, s) => w.s === s || (s === 'Limited Edition' && LIMITED.includes(w.f));
 function yearOpts() { return [['All', 'All Years']].concat([...new Set(ALL.map(w => w.y).filter(Boolean))].sort((a, b) => b - a).map(y => [String(y)])); }
 function applyFilter() {
-  const list = ALL.filter(w => (fSeries === 'All' || w.s === fSeries || (fSeries === 'Horizontal' && w.r >= 1) || (fSeries === 'Vertical' && w.r < 1)) && (fYear === 'All' || String(w.y) === fYear));
-  if (!list.length) {   // a series with no works yet (Limited Edition): the page shows nothing under the menus
+  const list = ALL.filter(w => (fSeries === 'All' || inSeries(w, fSeries) || (fSeries === 'Horizontal' && w.r >= 1) || (fSeries === 'Vertical' && w.r < 1)) && (fYear === 'All' || String(w.y) === fYear));
+  if (fSeries === 'Limited Edition') list.sort((a, b) => LIMITED.indexOf(a.f) - LIMITED.indexOf(b.f));
+  if (!list.length) {   // a series with no works yet: the page shows nothing under the menus
     WORKS.length = 0; page.classList.remove('few', 'vert', 'four');
     buildStrip(); pos = target = vel = 0; track.style.transform = 'translate3d(0px,0,0)';
     first = current = 0; count = viewCount(); buildPages(); buildSlots(0);
@@ -1308,10 +1315,10 @@ menu('fmYear', 'Year', yearOpts, () => fYear, v => { fYear = v; if (v !== 'All')
 // (since 2026-12-01, Grace) phones and upright tablets: one menu, the series then the years (choosing one clears the other)
 menu('fmBoth', 'Series / Year', () => [['All', 'All Works'], ['-', 'Series']].concat(SERIES_OPTS.slice(1), yearOpts().length > 1 ? [['-', 'Year']].concat(yearOpts().slice(1).map(([y]) => ['y:' + y, y])) : []),
   () => fYear !== 'All' ? 'y:' + fYear : fSeries, v => { if (v.startsWith('y:')) { fYear = v.slice(2); fSeries = 'All'; } else { fSeries = v; fYear = 'All'; } });
-// (since 2026-12-06, Grace) under 1024px: the series as buttons under the toolbar, in step with the menu (which also has the years, Horizontal,
-// Vertical and Limited Edition); a series with no works yet gets no button
+// (since 2026-12-06, Grace) under 1024px: the series as buttons under the toolbar, in step with the menu (which also has the years, Horizontal
+// and Vertical); a series with no works yet gets no button
 (() => {
-  const C = $('chips'), opts = [['All', 'All Works']].concat(SERIES_OPTS.slice(1).filter(([k]) => ALL.some(w => w.s === k)));
+  const C = $('chips'), opts = [['All', 'All Works']].concat(SERIES_OPTS.slice(1).filter(([k]) => ALL.some(w => inSeries(w, k))));
   opts.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l || v; b.dataset.v = v;
     b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); document.documentElement.scrollTop = 0; }); C.appendChild(b); });
   const T = document.querySelector('.tools'), th = () => document.documentElement.style.setProperty('--tools-h', T.offsetHeight + 'px'); th(); if (window.ResizeObserver) new ResizeObserver(th).observe(T);

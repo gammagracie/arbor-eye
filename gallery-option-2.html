@@ -371,13 +371,15 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 </footer>
 <script>
 (() => {
-  const SER = ['Ascent', 'Convergence', 'Core', 'Select', 'Spectrum', 'Structure', 'The Turning', 'Tonal'];
+  const SER = ['Ascent', 'Convergence', 'Core', 'Select', 'Spectrum', 'Structure', 'The Turning', 'Tonal', 'Limited Edition'];
+  const LIMITED = ['ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'ascent_no-5.jpg', 'ascent_no-4.jpg', 'ascent_no-6.jpg', 'structure_cadence.jpg',
+  'core_script.jpg', 'core_chamber.jpg', 'select_brilliance.jpg', 'select_meridian.jpg', 'the-turning_revelation.jpg', 'the-turning_the-calling.jpg', 'the-turning_passage.jpg', 'tonal_firelight.jpg'];   // (since 2026-12-07, Grace) as in gallery.html; they stay in their own series too
   const ALL = window.SEARCH_DATA.works, M = document.getElementById('o2'), C = document.getElementById('chips'), root = document.documentElement, KEY = 'ae-gallery-o2';
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.getElementById('burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
   const rows = SER.map((s, n) => {
-    const W = ALL.filter(w => w.s === s), name = 'Series ' + (n + 1) + ', ' + s; let at = 0;
+    const lim = s === 'Limited Edition', W = lim ? LIMITED.map(f => ALL.find(w => w.f === f)).filter(Boolean) : ALL.filter(w => w.s === s), name = lim ? s : 'Series ' + (n + 1) + ', ' + s; let at = 0;
     const sec = el('section', 'o2-s'); sec.setAttribute('aria-label', name);
     const h = el('h2', 'o2-h'), num = el('span', 'o2-n'); h.append(el('span', '', name), num);
     const x = el('div', 'o2-x'), d = el('div', 'o2-d'), t = el('p', 'o2-t');
