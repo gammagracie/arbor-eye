@@ -78,6 +78,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .bar { align-items: center; }
   nav.main, .icons a { display: none; }
   .burger { display: grid; }
+  .icons { position: relative; top: 4.8px; }   /* (since 2026-12-06, as gallery.html) phones: the search icon and menu button where every other page has them */
 }
 
 /* stage: the selected work, as large as the space allows */
@@ -224,9 +225,9 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
-<script src="a11y.js?v=2"></script>
+<script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=23">
+<link rel="stylesheet" href="nav-index.css?v=24">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>

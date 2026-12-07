@@ -6,7 +6,7 @@
   function strip(fn) {
     return function (a, b) {
       if (window.AE_REDUCED() && a && typeof a === 'object' && a.behavior === 'smooth') a = Object.assign({}, a, { behavior: 'auto' });
-      return fn.call(this, a, b);
+      return arguments.length < 2 ? fn.call(this, a) : fn.call(this, a, b);   // (since 2026-12-06: always passing two sent scrollTo({ top }) to the top of the page, so the artwork page would not scroll by wheel or trackpad)
     };
   }
   [Element.prototype, window].forEach(function (o) {
