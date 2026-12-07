@@ -310,7 +310,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 .o2-x { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; }
 .o2-x::-webkit-scrollbar { display: none; }
 .o2-x.drag { scroll-snap-type: none; cursor: grabbing; }
-.o2-x a { flex: 0 0 100%; box-sizing: border-box; padding: 18px var(--side-pad) 26px; scroll-snap-align: center; scroll-snap-stop: always; display: flex; justify-content: center; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+.o2-x a { flex: 0 0 100%; box-sizing: border-box; padding: 32px var(--side-pad) 26px; scroll-snap-align: center; scroll-snap-stop: always; display: flex; justify-content: center; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .o2-x img { display: block; width: min(100%, 96vh); height: auto; aspect-ratio: auto 3 / 2; box-shadow: 10px 12px 24px -8px rgba(20, 20, 20, 0.42); -webkit-user-drag: none; }
 .o2-x .v img { width: min(100%, 41vh); aspect-ratio: auto 2 / 3; }
 .o2-x.mix .v img { width: min(44.444%, 42.667vh); }   /* (since 2026-12-07, Grace) an upright work among wide ones (Limited Edition) as tall as they are, so the space between the series name and the work is the same everywhere */
