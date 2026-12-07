@@ -220,7 +220,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script src="alt-text.js?v=7"></script>
 <script src="search-data.js?v=7" defer></script>
 <script src="steady.js?v=2"></script>
-<script src="search.js?v=11" defer></script>
+<script src="search.js?v=12" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
 <link rel="stylesheet" href="nav-match.css?v=4">
@@ -778,7 +778,7 @@ function buildList() {
     const fr = document.createElement('span'); fr.style.cssText = 'position: relative; display: block; max-width: 100%; width: ' + (w.r >= 1 ? '100%' : 'auto'); fr.dataset.altBox = '';   // the image's own frame, for its alt text
     const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.src = workSrc() + w.f; im.loading = 'lazy'; im.style.aspectRatio = w.r >= 1 ? '3 / 2' : '2 / 3';
     fr.appendChild(im);
-    const t = document.createElement('span'); t.textContent = w.t;
+    const t = document.createElement('span'); t.textContent = w.t.replace(/ (\S+)$/, '\u00A0$1');
     a.append(fr, t); L.appendChild(a);
   });
 }

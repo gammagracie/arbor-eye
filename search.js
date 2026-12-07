@@ -41,6 +41,7 @@
 .srch li img { flex: none; width: 72px; height: 48px; object-fit: contain; }
 .srch li img.v { width: 48px; height: 72px; margin: 0 12px; }
 .srch .t { display: block; font-family: 'EB Garamond', serif; font-size: calc(17px * var(--fs, 1)); letter-spacing: 0.1em; text-transform: uppercase; }
+@media (max-width: 400px) { .srch .t { font-size: min(17px, 4.4vw); letter-spacing: 0.06em; } }
 .srch .d { display: block; margin-top: 3px; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: calc(13px * var(--fs, 1)); color: #5E5B56; }
 .srch mark { background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .srch-empty { margin: 28px 0 0; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: calc(14px * var(--fs, 1)); color: #5E5B56; }
@@ -84,6 +85,8 @@
   }
   const mark = (text, words) => { let h = esc(text); words.forEach(w => { if (w.length > 1) h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return h; };
 
+  const pair = t => (t || '').replace(/ (\S+)$/, '\u00a0$1');   // (since 2026-12-07, Grace) a title's last two words stay together, never one alone on the last line
+
   function run() {
     const D = window.SEARCH_DATA || { works: [], pages: [] };
     const words = fold(input.value).split(/\s+/).filter(Boolean);
@@ -94,8 +97,8 @@
     const pages = D.pages.map(p => ({ p, s: score(p, words, [[p.t, 10], [p.k, 2]]) })).filter(x => x.s).sort((a, b) => b.s - a.s);
     let html = '';
     if (works.length) html += '<h2>Works</h2><ul role="listbox" aria-label="Works">' + works.map(({ w }) =>
-      `<li><a role="option" href="Gallery.dc.html#${encodeURIComponent(w.f)}"><img class="${w.v ? 'v' : ''}" src="assets/thumbs-m70/${esc(w.f)}" alt="" loading="lazy"><span><span class="t">${mark(w.t, words)}</span><span class="d">${mark(w.s, words)}${w.y ? ' · ' + mark(w.y, words) : ''}${w.d ? ' · ' + mark(w.d, words) : ''}</span></span></a></li>`).join('') + '</ul>';
-    if (pages.length) html += '<h2>Pages</h2><ul role="listbox" aria-label="Pages">' + pages.map(({ p }) => `<li><a role="option" href="${esc(p.u)}"><span><span class="t">${mark(p.t, words)}</span></span></a></li>`).join('') + '</ul>';
+      `<li><a role="option" href="Gallery.dc.html#${encodeURIComponent(w.f)}"><img class="${w.v ? 'v' : ''}" src="assets/thumbs-m70/${esc(w.f)}" alt="" loading="lazy"><span><span class="t">${mark(pair(w.t), words)}</span><span class="d">${mark(w.s, words)}${w.y ? ' · ' + mark(w.y, words) : ''}${w.d ? ' · ' + mark(w.d, words) : ''}</span></span></a></li>`).join('') + '</ul>';
+    if (pages.length) html += '<h2>Pages</h2><ul role="listbox" aria-label="Pages">' + pages.map(({ p }) => `<li><a role="option" href="${esc(p.u)}"><span><span class="t">${mark(pair(p.t), words)}</span></span></a></li>`).join('') + '</ul>';
     list.innerHTML = html || '';
     const n = works.length + pages.length;
     count.textContent = n ? n + (n === 1 ? ' result' : ' results') : '';

@@ -29,7 +29,7 @@
 <script src="alt-text.js?v=7"></script>
 <script src="search-data.js?v=7" defer></script>
 <script src="steady.js?v=2"></script>
-<script src="search.js?v=11" defer></script>
+<script src="search.js?v=12" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
 <link rel="stylesheet" href="nav-match.css?v=4">
@@ -1052,7 +1052,7 @@ const nearArt = (e, pad = 20) => {
     const cols = baseCols === 1 ? 1 : baseCols + (vertical ? 1 : 0);
     const filtered = this.arts.map((a, k) => ({ a, k })).filter(({ a }) => this.shows(a, this.state));
     const quoteOf = d => { const t = keepEnd((d.desc || 'Description text goes here').trim()), n = t.indexOf('\n'); return n < 0 ? '\u201c' + t + '\u201d' : '\u201c' + t.slice(0, n) + '\u201d' + t.slice(n); };
-    if (!window.dtWorks) window.dtWorks = this.arts.filter(a => !a.hidden).map(a => ({ src: a.src, v: a.orient === 'Vertical' && !/core_untitled/.test(a.src) /* Recurrence: listed vertical, its picture is wide */, t: twoLine(a.title), q: quoteOf(a), long: longTag(a), open: /\n/.test(a.desc || '') }));   // for headRoom(), at the end of the page
+    if (!window.dtWorks) window.dtWorks = this.arts.filter(a => !a.hidden).map(a => ({ src: a.src, v: a.orient === 'Vertical' && !/core_untitled/.test(a.src) /* Recurrence: listed vertical, its picture is wide */, t: keepEnd(twoLine(a.title)), q: quoteOf(a), long: longTag(a), open: /\n/.test(a.desc || '') }));   // for headRoom(), at the end of the page
     return {
       cartCount,
       showCartBadge: cartCount > 0,
@@ -1224,7 +1224,7 @@ const nearArt = (e, pad = 20) => {
       detailRight: !oneCol && this.state.detailRatio < 1 && window.innerWidth >= 1280 ? '35px' : '0px',   // (since 2026-12-01, Grace, global) side by side, a vertical work and its text 35px further right (a visual offset: the measuring above is unaffected); not below 1280, where the text would pass the bag icon's edge
       detailLift: this.state.tablet ? '0px' : '-1.0905vh',   // (since 2026-11-23, Grace) desktop: the artwork and its text 20px higher on Ned's 3840 x 1834, the same share of the height on other desktops (about 8px at 1280 x 720)   // (2026-11-15 to 11-17 verticals sat 15px higher to keep the magnify icon on screen; undone once the icon moved beside the work)   // (since 2026-11-09) verticals over 2500px sit 32px higher, see --vert-gap
       detailInfoPad: m ? '0' : '48px',
-      detailTitleSize: m ? '34px' : '46px',   // (since 2026-11-01) the title on the detail and buy pages alike: 85% of this, less 4px (the buy page's was the full size)
+      detailTitleSize: m ? 'min(34px, 9.4vw)' : '46px',   // (since 2026-11-01) the title on the detail and buy pages alike: 85% of this, less 4px (the buy page's was the full size)
       // never taller than the screen: the framed box is capped at 84vh below the header (about 8% of the screen clear above and below), so vertical works stop at the viewport instead of running off it
       detailImg: d && React.createElement('img', { src: d.src, alt: d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ detailRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
         style: Object.assign({ width: this.state.detailGrow ? 'calc(' + detailW + ' + ' + this.state.detailGrow.toFixed(1) + 'px)' : detailW, height: 'auto', display: 'block', boxSizing: 'border-box', /* stacked (since 2026-12-06, Grace): a work wider than 3:2 keeps a 3:2 work's height, so its text starts where the others' do */ margin: oneCol ? '0 auto' + (this.state.detailRatio > 1.55 ? ' calc(' + detailW + ' * ' + (1 / 1.5002 - 1 / this.state.detailRatio).toFixed(5) + ')' : '') : (this.state.detailRatio < 1 ? VCLEAR + ' 0 0 ' : '0 0 0 ') + this.state.detailImgOff.toFixed(1) + 'px' }, framed((views[this.state.detailView] || views[0])[0], detailShadow)) }),   // desktop / tablet: 88% of the largest that fits, starting on the logo's line
@@ -1235,7 +1235,7 @@ const nearArt = (e, pad = 20) => {
       detailSeries: d && SERIES_NO[d.series] ? 'Series ' + SERIES_NO[d.series] + ', ' + d.series : d ? d.series : '',   // the series line (Outliers has no number)
       hasSeries: !!(d && d.series),
       seriesHref: d ? 'gallery.html?view=9&series=' + encodeURIComponent(d.series) : '#',   // (since 2026-11-13) GALLERY's (GX3's) grid, filtered to that series
-      detailTitle: d ? twoLine(d.title) : '',
+      detailTitle: d ? keepEnd(twoLine(d.title)) : '',   // (since 2026-12-07, Grace) at least two words on the last line
       detailYear: d ? d.year : '',
       detailYearLine: d && d.year ? d.year : '\u00a0',   // (since 2026-12-06, Grace: nothing jumps) a work without a year keeps the line's room on the detail page
       limitedVis: d && LIMITED.includes(d.src.split('/').pop()) ? 'visible' : 'hidden',
