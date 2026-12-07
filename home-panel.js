@@ -1,6 +1,6 @@
 // (since 2026-11-26, Grace) Home on phones held upright (under 768px) (see home-panel.css):
 //  - on load, the intro as on desktop: the Tree of Life, then the wordmark; then a slideshow (since 2026-11-26 late, Grace): each
-//    painting zooms and pans (never showing its edges) for 8s, fades, and the next comes up, round all nine, for as long as the page
+//    painting opens at its full height, then grows and pans (never showing its paper) for 8s, fades, and the next comes up, round all nine, for as long as the page
 //    is open (since 2026-12-06, Grace; a tap or swipe used to end it). The first one moves all through the intro. A swipe, thumbnail
 //    or arrow goes on from the work it brings up; a tap on the painting only holds it while the title shows
 //  - five thumbnails along the bottom, as on desktop: the current work in the middle, two either side, from all nine Home works
@@ -14,23 +14,31 @@
 // Panels Flow (trial; index.html?flow=1, linked from the mobile menu): the painting drifts, slowly growing, shrinking and panning,
 // until the visitor first touches, scrolls or presses a key; then it holds still where it is
 (() => {
-  // title, file, series line, tagline (not shown on phones), and the painting's place in its thumbnail (for Home's thumbnail crop)
+  // title, file, series line, tagline (not shown on phones), the painting's place in its thumbnail (for Home's thumbnail crop),
+  // and the paint in the full scan, just inside its ragged edge (left, right, top, bottom), for the full-screen view
   const W = [
-    ['Brilliance', 'select_brilliance', 'Series 4 · Select', 'Light reveals what was always there.', [0.118, 0.878, 0.170, 0.830]],
-    ['Symbiosis', 'core_symbiosis', 'Series 3 · Core', 'Distinct forms exist through mutual relationships.', [0.120, 0.883, 0.188, 0.818]],
-    ['Emergence', 'core_emergence-no-dedication', 'Series 3 · Core', 'Variation gives rise to complexity.', [0.117, 0.882, 0.172, 0.828]],
-    ['Script', 'core_script', 'Series 3 · Core', 'Repeated strokes form a visual language.', [0.118, 0.882, 0.177, 0.828]],
-    ['Habitat', 'core_habitat', 'Series 3 · Core', 'Living forms establish a shared environment.', [0.122, 0.882, 0.177, 0.823]],
-    ['Chamber', 'core_chamber', 'Series 3 · Core', 'Defined spaces establish internal relationships.', [0.122, 0.877, 0.185, 0.823]],
-    ['Affinity', 'core_affinity', 'Series 3 · Core', 'Related forms create a unified field.', [0.117, 0.880, 0.175, 0.833]],
-    ['Conduit', 'core_conduit', 'Series 3 · Core', 'Pathways connect a shared structure.', [0.108, 0.892, 0.163, 0.823]],
-    ['Upwelling', 'core_upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', null]];
+    ['Brilliance', 'select_brilliance', 'Series 4 · Select', 'Light reveals what was always there.', [0.118, 0.878, 0.170, 0.830], [0.124, 0.871, 0.176, 0.826]],
+    ['Symbiosis', 'core_symbiosis', 'Series 3 · Core', 'Distinct forms exist through mutual relationships.', [0.120, 0.883, 0.188, 0.818], [0.125, 0.878, 0.192, 0.812]],
+    ['Emergence', 'core_emergence-no-dedication', 'Series 3 · Core', 'Variation gives rise to complexity.', [0.117, 0.882, 0.172, 0.828], [0.125, 0.875, 0.178, 0.823]],
+    ['Script', 'core_script', 'Series 3 · Core', 'Repeated strokes form a visual language.', [0.118, 0.882, 0.177, 0.828], [0.124, 0.872, 0.184, 0.817]],
+    ['Habitat', 'core_habitat', 'Series 3 · Core', 'Living forms establish a shared environment.', [0.122, 0.882, 0.177, 0.823], [0.127, 0.877, 0.181, 0.817]],
+    ['Chamber', 'core_chamber', 'Series 3 · Core', 'Defined spaces establish internal relationships.', [0.122, 0.877, 0.185, 0.823], [0.126, 0.873, 0.191, 0.815]],
+    ['Affinity', 'core_affinity', 'Series 3 · Core', 'Related forms create a unified field.', [0.117, 0.880, 0.175, 0.833], [0.125, 0.872, 0.180, 0.823]],
+    ['Conduit', 'core_conduit', 'Series 3 · Core', 'Pathways connect a shared structure.', [0.108, 0.892, 0.163, 0.823], [0.115, 0.885, 0.173, 0.817]],
+    ['Upwelling', 'core_upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', null, [0.082, 0.920, 0.108, 0.899]]];
   const ARROWS_MS = 1000, TAP_MS = 2000, ARROW_LAG = 350, FOOT_HOLD = 1500, MOVE_MS = 8000, INTRO_MS = 13000, FADE_MS = 500;   // (since 2026-12-06, Grace: 8s a work; it was 11s)
-  // each painting's movement, turn by turn round the list: out, in, out, in, panning across as it goes (since 2026-12-06, Grace; before,
-  // always out and hardly panning). The paper above and below a painting is 17% of the scan each, so the scale never goes below 1.68 and
-  // the up-and-down drift never past 0.315 - 1 / (2 x scale); sideways, an upright screen has twice the room (PAN)
-  const MOVES = [[2.0, 1.68, [-1.8, 1.2], [5, -0.6]], [1.68, 2.12, [4, 0.6], [-4, -4]], [2.15, 1.68, [-4, -4], [4, 0.6]], [1.68, 2.12, [-5, -0.6], [4, 4]]];
-  const PAN = () => innerHeight > innerWidth ? 2 : 1;
+  // each painting's movement (since 2026-12-07, Grace): it opens with its full height on the screen, top edge to bottom edge, so as much of
+  // it shows as a narrow screen allows, then slowly grows (GROW) while it pans one screen's width across, to the right and to the left by
+  // turns. Never past the paint, so no paper shows. On a screen wider than the painting it opens at its full width instead
+  const GROW = 1.18, EASE = 'cubic-bezier(0.3, 0.12, 0.7, 0.88)';
+  function poses(bg, n) {
+    const [l, r, t, b] = W[cur][5], w = bg.offsetWidth, h = bg.offsetHeight, p = bg.parentElement, sw = p.clientWidth, sh = p.clientHeight;
+    const s0 = Math.max(sh / ((b - t) * h), sw / ((r - l) * w)), d = n % 2 ? -1 : 1;
+    return [[s0, d], [s0 * GROW, -d]].map(([s, side]) => {
+      const x = side * Math.min(sw / 2, Math.max(0, ((r - l) * w * s - sw) / 2)) / w + (0.5 - (l + r) / 2) * s, y = (0.5 - (t + b) / 2) * s;
+      return 'translate(' + (x * 100).toFixed(3) + '%, ' + (y * 100).toFixed(3) + '%) scale(' + s.toFixed(4) + ')';
+    });
+  }
   const CALM = matchMedia('(prefers-reduced-motion: reduce)');
   let auto = false, held = false, move = null, nextT = 0, moveN = 0;
   const FLOW = /[?&]flow=1\b/.test(location.search);
@@ -54,7 +62,7 @@
     const p = q('.hp'); if (!p) return;
     p.classList.add('arr-on'); clearTimeout(arT); arT = setTimeout(() => p.classList.remove('arr-on'), ms || ARROWS_MS);
   }
-  function pick(k, glide) {   // glide (since 2026-11-29, Grace): a thumbnail tap, an arrow or a swipe brings the work in with the slideshow's soft zoom-out, then it holds
+  function pick(k, glide) {   // glide (since 2026-11-29, Grace): a thumbnail tap, an arrow or a swipe brings the work in with the slideshow's movement
     const bg = q('.hp-bg'); if (!bg) return;
     k = mod(k); if (k === cur) return; cur = k; const w = W[k];
     strip(); bg.style.opacity = 0; clearTimeout(swap); clearTimeout(nextT);
@@ -69,15 +77,17 @@
   // the slideshow: the painting moves for 8s, fades, and the next one comes up and moves in turn
   function play(once, ms = MOVE_MS) {   // once: one move only, with no next work after it (Panels Flow); ms: how long (longer for the first, under the intro)
     const bg = q('.hp-bg'); if (!bg || (!auto && !once)) return;
-    const [s0, s1, a, b] = MOVES[moveN++ % MOVES.length];
+    const [a, b] = poses(bg, moveN++);
     if (move) move.cancel();
     // the first painting starts from where it already sits (its resting pose, the first move's start), so nothing jumps; the later ones start their own move as they fade in
-    const pose = (s, t) => 'scale(' + s + ') translate(' + t[0] * PAN() + '%, ' + t[1] + '%)';
-    const from = moveN === 1 && !once ? getComputedStyle(bg).transform : pose(s0, a);
-    if (!CALM.matches && bg.animate) move = bg.animate([{ transform: from }, { transform: pose(s1, b) }], { duration: ms, easing: 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', fill: 'forwards' });
+    const from = moveN === 1 && !once ? getComputedStyle(bg).transform : a;
+    bg.style.transform = a;   // where it stays with Reduce Motion on
+    if (!CALM.matches && bg.animate) move = bg.animate([{ transform: from, easing: EASE }, { transform: b }], { duration: ms, fill: 'forwards' });
     endsAt = performance.now() + ms; clearTimeout(nextT); if (once) return;
     if (held) { left = ms; if (move) move.pause(); } else queue(ms);
   }
+  // the phone turned, or the window resized: the same move, fitted to the new shape
+  addEventListener('resize', () => { const bg = q('.hp-bg'); if (!bg || !moveN || !MQ.matches || !bg.offsetWidth) return; const [a, b] = poses(bg, moveN - 1); bg.style.transform = a; if (move) move.effect.setKeyframes([{ transform: a, easing: EASE }, { transform: b }]); }, { passive: true });
   // the next work, once this one's move has ms left to run (the fade out ends as the move does)
   let endsAt = 0, left = 0;
   const queue = ms => { endsAt = performance.now() + ms; clearTimeout(nextT); nextT = setTimeout(() => { if (auto) pick(cur + 1); }, Math.max(0, ms - FADE_MS)); };

@@ -7,7 +7,10 @@
   main[data-screen-label="Home — Gallery"] { padding: 0 !important; }
   main[data-screen-label="Home — Gallery"] > section { display: none !important; }
   .hp { display: grid; place-items: center; position: relative; height: 100vh; height: 100svh; margin-top: calc(-1 * var(--header-h) - 1px); overflow: hidden; text-align: center; color: #fff; }
-  .hp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(2) translate(-1.8%, 1.2%); transition: opacity 0.5s ease; will-change: transform; }   /* (26 Nov late) at rest in the slideshow's first pose, so its movement starts without a jump */
+  /* (since 2026-12-07, Grace) the whole scan, as wide as it is at the screen's height, so it can pan right across; at rest where the slideshow's
+     first move starts (Brilliance at its full height, its left part showing: home-panel.js), so nothing jumps */
+  .hp-bg { position: absolute; left: 50%; top: 50%; width: max(100%, 150vh); width: max(100%, 150svh); height: max(100%, 66.667vw); max-width: none; object-fit: cover; translate: -50% -50%; transform: translate(calc(max(0px, min(50vw, 86vh - 50vw)) + 0.385%), -0.154%) scale(1.5385); transition: opacity 0.5s ease; will-change: transform; }
+  @supports (height: 1svh) { .hp-bg { transform: translate(calc(max(0px, min(50vw, 86svh - 50vw)) + 0.385%), -0.154%) scale(1.5385); } }
   /* faint shading: 30% black at the top fading out behind the logo and menu, the same flipped behind the thumbnails, and a light
      overall tint so the white type reads */
   .hp::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(10,10,10,0.16); }   /* (since 2026-11-28) the light overall tint only: the top and bottom shading moved onto the header and the thumbnails (below), so it stays behind them when the page slides up for the footer */
