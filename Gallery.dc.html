@@ -101,6 +101,12 @@ p, h1, h2, h3, li { text-wrap: pretty; }
 /* (since 2026-12-06, Grace) under 1024px: the magnify icon on the work's page (under the work) and on Buy the Print (right, on the dots' line), larger for a
    finger; a tap on the work opens the zoom too. In the zoom, one finger moves the work and two pinch it */
 .print-mag { display: none; }
+/* (since 2026-12-06, Grace) the work's page: a 50px square with a gray border, far bottom right of the window, goes on to the next work's page, through all the works
+   and round to the first. It rises with the footer; under 1024px it stays at the bottom right while the page scrolls and stops above the footer */
+.next-work { position: fixed; right: 24px; bottom: 24px; z-index: 15; box-sizing: border-box; width: 50px; height: 50px; padding: 0; border: 1px solid #A8A39A; border-radius: 0; background: #FDFDFB; color: #45423D; cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s ease, color 0.2s ease, bottom 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.next-work:hover { border-color: #141414; color: #141414; }
+html.fp-up .next-work { bottom: calc(24px + var(--footer-h)); }
+@media (max-width: 1023px) { .next-work { position: sticky; right: auto; bottom: 16px; justify-self: end; margin-right: -4px; } }
 .zoombox { touch-action: none; }
 @media (max-width: 1023px) {
   .mag-btn { width: 42px; height: 42px; } .mag-btn svg { width: 17px; height: 17px; }
@@ -359,6 +365,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           </div>
         </div>
       </div>
+      <button class="next-work" onClick="{{ nextWork }}" aria-label="Next work" title="Next work"><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 7h23M17 1l6 6-6 6"></path></svg></button>
       <sc-if value="{{ zoomOpen }}" hint-placeholder-val="{{ false }}">
         <div class="zoombox" style="position: fixed; inset: 0; z-index: 40; background: #FFFFFF; overflow: auto; display: flex; align-items: safe center; justify-content: safe center; padding: 56px 32px 200px; box-sizing: border-box">   <!-- (bottom 200px since 2026-11-23, room for the scale; 160 before) -->
           {{ zoomImg }}
@@ -592,7 +599,7 @@ class Component extends DCLogic {
     ['convergence_counterpart.jpg', 'Convergence', 'Counterpart', 'Corresponding forms mirror across a shared divide.', false],
     ['convergence_counterpoint.jpg', 'Convergence', 'Counterpoint', 'Independent gestures create a shared rhythm.', false],
     ['convergence_convergence-7.jpg', 'Convergence', 'Convergence 7', '', false],
-    ['ascent_ascent-1.jpg', 'Ascent', 'Ascent 1', '', true],
+    ['ascent_ascent-1.jpg', 'Ascent', 'Ascent 1', '', true, true],   // (hidden since 2026-12-06: it is not in the Gallery, so the next-work button passes it over)
     ['ascent_canyons.jpg', 'Ascent', 'Canyons', 'Ancient channels carve the landscape, exposing a terrain shaped from within.', true],
     ['ascent_verdance.jpg', 'Ascent', 'Verdance', 'Layers of green and violet gather into a landscape alive with quiet renewal.', true],
     ['ascent_living-current.jpg', 'Ascent', 'Living Current', 'Movement gathers, divides, and begins again, revealing a form that is never fixed.', true],
@@ -639,6 +646,15 @@ class Component extends DCLogic {
     cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null;
     this.setState(s => ({ sel: ((s.sel || 0) + d + this.arts.length) % this.arts.length, detailView: 0, zoomVid: false, zoomLevel: 1 }),
       () => { window.scrollTo(0, 0); this.zoomCentre(); });
+  }
+  // (since 2026-12-06, Grace) the square button at the bottom right: the next work's page, its picture loaded first so nothing jumps
+  nextWork() {
+    const after = k => { const n = this.arts.length; do k = (k + 1) % n; while (this.arts[k].hidden); return k; };   // (works hidden from the gallery are passed over)
+    const to = after(this.nextTo != null ? this.nextTo : this.state.sel || 0), im = new Image();
+    this.nextTo = to; im.src = this.arts[to].src;
+    const show = () => { if (this.nextTo !== to) return; this.nextTo = null;
+      this.setState(Object.assign({ sel: to, detailView: 0, zoomVid: false }, im.naturalWidth ? { detailRatio: im.naturalWidth / im.naturalHeight } : {}), () => { window.scrollTo(0, 0); new Image().src = this.arts[after(to)].src; }); };
+    Promise.race([im.decode(), new Promise(r => setTimeout(r, 2500))]).then(show, show);
   }
   zoomCentre() {
     let n = 0; const go = () => { const box = document.querySelector('.zoombox'), img = box && box.querySelector('img');
@@ -1095,6 +1111,7 @@ const nearArt = (e, pad = 20) => {
       zoomPrev: () => zGo((zI + nPc - 1) % nPc),
       zoomNext: () => zGo((zI + 1) % nPc),
       // (since 2026-12-03, Grace) the magnified view's outer chevrons: the previous / next work's large image (all the works, wrapping)
+      nextWork: () => this.nextWork(),
       zoomWorkPrev: () => this.zoomWorkStep(-1),
       zoomWorkNext: () => this.zoomWorkStep(1),
       closeLightbox: () => this.setState({ lightbox: false }),

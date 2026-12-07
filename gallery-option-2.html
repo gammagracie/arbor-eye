@@ -383,7 +383,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
       const im = el('img'); im.alt = w.t; im.draggable = false; im.loading = 'lazy'; im.src = 'assets/works-m70-2000/' + w.f; a.append(im); x.append(a);
       const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', w.t + ', ' + (i + 1) + ' of ' + W.length); b.append(el('i')); b.addEventListener('click', () => go(i)); d.append(b);
     });
-    x.classList.toggle('mix', W.some(w => w.v) && W.some(w => !w.v));
+    const mix = () => { const v = x.querySelectorAll('a.v').length; x.classList.toggle('mix', v > 0 && v < W.length); }; mix();
+    x.querySelectorAll('img').forEach(im => im.addEventListener('load', () => { im.parentElement.classList.toggle('v', im.naturalHeight > im.naturalWidth); mix(); }));   // (the picture's own shape decides: Recurrence is listed as upright but its picture is wide)
     const mark = i => { at = i; num.textContent = (i + 1) + ' / ' + W.length; t.textContent = W[i].t; [...d.children].forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
       [i - 1, i + 1].forEach(k => { const a = x.children[k]; if (a) a.firstChild.loading = 'eager'; }); };   // (the works either side are ready before the swipe)
     const go = (i, now) => { x.style.scrollBehavior = now || calm.matches ? 'auto' : 'smooth'; x.scrollLeft = i * x.clientWidth; x.style.scrollBehavior = ''; if (now) mark(i); };
