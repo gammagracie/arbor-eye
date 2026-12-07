@@ -361,7 +361,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Original</p>
           <div class="dt-head">
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
-          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: pretty; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
           </div>
           <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
           <a href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
@@ -438,7 +438,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
           <!-- (since 2026-10-24) under the title, as on the detail page: the description in quotation marks, then the series (a link to
                G5 showing that series), then the price -->
-          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: pretty; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
           <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
           <a href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
           </sc-if>
@@ -677,7 +677,7 @@ class Component extends DCLogic {
     const to = after(this.nextTo != null ? this.nextTo : this.state.sel || 0), im = new Image();
     this.nextTo = to; im.src = this.arts[to].src;
     const show = () => { if (this.nextTo !== to) return; this.nextTo = null;
-      this.setState(Object.assign({ sel: to, detailView: 0, zoomVid: false }, im.naturalWidth ? { detailRatio: im.naturalWidth / im.naturalHeight } : {}), () => { window.scrollTo(0, 0); new Image().src = this.arts[after(to)].src; }); };
+      this.setState(Object.assign({ sel: to, detailView: 0, zoomVid: false }, im.naturalWidth ? { detailRatio: im.naturalWidth / im.naturalHeight } : {}), () => { const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); top(); requestAnimationFrame(() => { top(); requestAnimationFrame(top); }); /* at once, not gliding (since 2026-12-06, Grace: the work slid into place); again for two frames, past a scroll still under way */ new Image().src = this.arts[after(to)].src; }); };
     Promise.race([im.decode(), new Promise(r => setTimeout(r, 2500))]).then(show, show);
   }
   zoomCentre() {
@@ -979,8 +979,10 @@ class Component extends DCLogic {
     // (since 2026-12-01, Grace, global) a click opens the magnified view / framing views only on the work and 20px round it, never the
     // white (or wall) space beside it; with no event (a keyboard call) it always counts
     // (since 2026-12-01, Grace) a long description (over 60 characters) breaks onto a second line after the comma nearest its middle
-const splitAtComma = t => { if (t.length <= 60) return t; let best = -1; t.replace(/, /g, (m, i) => { if (best < 0 || Math.abs(i - t.length / 2) < Math.abs(best - t.length / 2)) best = i; return m; });
-  return best > 15 && best < t.length - 15 ? t.slice(0, best + 1) + '\n' + t.slice(best + 2) : t; };
+// (since 2026-12-06, Grace) taglines break naturally: no forced break after a comma any more (splitAtComma, removed), lines of even length (text-wrap: balance),
+// and each paragraph's last two words stay together, so no last line holds a single word
+const keepEnd = t => t.replace(/ +(\S+)(?=\s*(\n|$))/g, '\u00a0$1');
+const longTag = d => (d.desc || '').length > 60;   // side by side these may run wider (30em), so they take two lines
 const nearArt = (e, pad = 20) => {
       if (!e || e.clientX == null || !e.currentTarget) return true;
       if (e.detail === 0) return true;
@@ -1040,8 +1042,8 @@ const nearArt = (e, pad = 20) => {
     const baseCols = m ? (L === 'g3' ? 2 : 1) : L === 'g3' ? (this.state.narrowGrid ? 2 : 3) : L === 'g2' ? 2 : 1;
     const cols = baseCols === 1 ? 1 : baseCols + (vertical ? 1 : 0);
     const filtered = this.arts.map((a, k) => ({ a, k })).filter(({ a }) => this.shows(a, this.state));
-    const quoteOf = d => (d.desc && d.desc.includes('\n') ? '\u201c' + d.desc.split('\n')[0] + '\u201d' + d.desc.slice(d.desc.indexOf('\n')) : '\u201c' + (d.desc ? splitAtComma(d.desc.replace(/\s+$/, '')) : 'Description text goes here') + '\u201d');
-    if (!window.dtWorks) window.dtWorks = this.arts.filter(a => !a.hidden).map(a => ({ src: a.src, v: a.orient === 'Vertical' && !/core_untitled/.test(a.src) /* Recurrence: listed vertical, its picture is wide */, t: twoLine(a.title), q: quoteOf(a), open: /\n/.test(splitAtComma(a.desc || '')) }));   // for headRoom(), at the end of the page
+    const quoteOf = d => { const t = keepEnd((d.desc || 'Description text goes here').trim()), n = t.indexOf('\n'); return n < 0 ? '\u201c' + t + '\u201d' : '\u201c' + t.slice(0, n) + '\u201d' + t.slice(n); };
+    if (!window.dtWorks) window.dtWorks = this.arts.filter(a => !a.hidden).map(a => ({ src: a.src, v: a.orient === 'Vertical' && !/core_untitled/.test(a.src) /* Recurrence: listed vertical, its picture is wide */, t: twoLine(a.title), q: quoteOf(a), long: longTag(a), open: /\n/.test(a.desc || '') }));   // for headRoom(), at the end of the page
     return {
       cartCount,
       showCartBadge: cartCount > 0,
@@ -1203,13 +1205,13 @@ const nearArt = (e, pad = 20) => {
       detailTextW: m ? 'auto' : pinV ? (vPos[1] || 367) + 'px' : pinH ? 'calc(367px * var(--fs))' : this.state.detailTextW,
       detailTextJustify: !m && oneCol ? 'center' : pinV ? 'start' : 'stretch',
       detailTextMax: oneCol ? 'none' : this.state.detailTextMax,
-      detailDescMax: pinV && d && /\n/.test(splitAtComma(d.desc || '')) ? 'none' : !oneCol ? 'max(24em, calc(' + (this.state.detailTitleW || 0) + 'px - 0.444em))' : 'none',   // side by side: a long tagline breaks onto a second line (Overlook: after "landscape"); landscapes too since 2026-12-01 (Grace), so a long one no longer widens the text and shrinks the work
+      detailDescMax: pinV && d && /\n/.test(d.desc || '') ? 'none' : !oneCol ? 'max(' + (pinV && d && longTag(d) ? 30 : 24) + 'em, calc(' + (this.state.detailTitleW || 0) + 'px - 0.444em))' : 'none',   // side by side: a long tagline breaks onto a second line (Overlook: after "landscape"); landscapes too since 2026-12-01 (Grace), so a long one no longer widens the text and shrinks the work
       zoomDisplay: 'flex',   // (since 2026-12-06, Grace) phones too
       // framing views carousel (dots below the image)
       viewTouchStart: (e) => this.viewTouchStart(e),
       enquireHref: 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + (d ? d.title : '')),
       detailGap: !m && this.state.detailRatio < 1 ? (oneCol ? 'var(--vert-gap)' : '0px') : '32px',   // (since 2026-11-17) side by side, verticals start right on the underline
-      detailAlign: !m && !oneCol && this.state.detailRatio < 1 ? 'start' : 'center',
+      detailAlign: oneCol || this.state.detailRatio < 1 ? 'start' : 'center',   // (since 2026-12-06, Grace) stacked: always from the top; centred in a tall window, a work with a longer text started higher
       detailRight: !oneCol && this.state.detailRatio < 1 && window.innerWidth >= 1280 ? '35px' : '0px',   // (since 2026-12-01, Grace, global) side by side, a vertical work and its text 35px further right (a visual offset: the measuring above is unaffected); not below 1280, where the text would pass the bag icon's edge
       detailLift: this.state.tablet ? '0px' : '-1.0905vh',   // (since 2026-11-23, Grace) desktop: the artwork and its text 20px higher on Ned's 3840 x 1834, the same share of the height on other desktops (about 8px at 1280 x 720)   // (2026-11-15 to 11-17 verticals sat 15px higher to keep the magnify icon on screen; undone once the icon moved beside the work)   // (since 2026-11-09) verticals over 2500px sit 32px higher, see --vert-gap
       detailInfoPad: m ? '0' : '48px',
@@ -1258,7 +1260,7 @@ function headRoom(text, vert) {
     box.setAttribute('aria-hidden', 'true');
     const all = W.filter(w => w.v === vert).map(w => { const c = head.cloneNode(true); c.style.minHeight = '0'; c.querySelector('h1').textContent = w.t; c.querySelector('p').textContent = w.q; box.appendChild(c); return [w, c]; });
     head.parentElement.parentElement.appendChild(box);
-    if (side) all.map(([w, c]) => [w, c, Math.ceil(c.querySelector('h1').getBoundingClientRect().width)]).forEach(([w, c, t]) => { c.querySelector('p').style.maxWidth = vert && w.open ? 'none' : 'max(24em, calc(' + t + 'px - 0.444em))'; });
+    if (side) all.map(([w, c]) => [w, c, Math.ceil(c.querySelector('h1').getBoundingClientRect().width)]).forEach(([w, c, t]) => { c.querySelector('p').style.maxWidth = vert && w.open ? 'none' : 'max(' + (vert && w.long ? 30 : 24) + 'em, calc(' + t + 'px - 0.444em))'; });
     const hs = all.map(([, c]) => c.offsetHeight).sort((a, b) => a - b), mid = hs[hs.length >> 1];
     headRooms[key] = Math.max(...hs.filter(h => h <= mid + 50)); box.remove();
   }
