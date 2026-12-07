@@ -61,3 +61,4 @@ body.zv-moving .zv-bar, body.zv-moving .zv-scale, body.zv-moving .zv-dots, body.
 .zv-pill .dot-arrow { width: 24px; height: 24px; border: none; background: transparent; padding: 0; display: grid; place-items: center; cursor: pointer; color: #A8A39A; transition: color 0.2s ease; }
 .zv-pill .dot-arrow:hover { color: #6E6B66; }
 .zv-pill .dot-arrow svg { display: block; }
+@media (max-width: 1023px) { .zv { touch-action: none; } }   /* (since 2026-12-06, Grace) a pinch anywhere in the view zooms the picture, not the page */

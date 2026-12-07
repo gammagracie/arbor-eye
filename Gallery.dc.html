@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
-<script src="footer-peek.js?v=4"></script>
-<link rel="stylesheet" href="nav-index.css?v=22">
+<script src="footer-peek.js?v=5"></script>
+<link rel="stylesheet" href="nav-index.css?v=23">
 <style>/* (since 2026-11-19, Grace) "Go back to gallery": its clickable area larger on every side (the link itself, and its underline, unmoved);
    (since 2026-12-01, Grace, global: detail and buy views) 15px on every side, and above the work, so a click near it never opens the magnify view */
 .detail-img img, .detail-img video, .print-stage img, .print-stage video { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.2%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6F9FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E3ECFA%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%220.45%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.7%22/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22170%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222.5%22%20stdDeviation%3D%222.5%22%20flood-color%3D%22%23141414%22%20flood-opacity%3D%220.2%22/%3E%3C/filter%3E%3C/defs%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%2216%22%20fill%3D%22url%28%23g%29%22%20filter%3D%22url%28%23s%29%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%2215.6%22%20fill%3D%22none%22%20stroke%3D%22url%28%23r%29%22%20stroke-width%3D%220.8%22/%3E%3Cpath%20d%3D%22M20%2012.5v13M13.5%2019h13%22%20stroke%3D%22%231C1C1C%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E") 15 14, zoom-in; }   /* (since 2026-12-01) the zoom-in cursor only over the work; (later on 2026-12-01, Grace) drawn as the + in a circle of the magnify button beside the work; (since 2026-12-04, Grace) at 75% of its first size */
@@ -98,6 +98,19 @@ p, h1, h2, h3, li { text-wrap: pretty; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .mag-btn:hover { transform: scale(1.06); } .mag-btn:active { transform: scale(0.94); transition-duration: 0.12s; }
 .mag-btn svg { display: block; }
+/* (since 2026-12-06, Grace) under 1024px: the magnify icon on the work's page (under the work) and on Buy the Print (right, on the dots' line), larger for a
+   finger; a tap on the work opens the zoom too. In the zoom, one finger moves the work and two pinch it */
+.print-mag { display: none; }
+.zoombox { touch-action: none; }
+@media (max-width: 1023px) {
+  .mag-btn { width: 42px; height: 42px; } .mag-btn svg { width: 17px; height: 17px; }
+  .zoom-dock { margin-top: 26px !important; }
+  .print-mag { display: flex; position: absolute; right: calc(var(--side-pad) - 4px); top: calc(100% + 8px); }
+  /* Buy the Print: the gray wall reaches both edges of the screen, the print running from the logo's left edge to the menu icon's right edge */
+  .print-car { margin: 0 calc(-1 * var(--side-pad)) 34px; }
+  .print-stage { min-height: 0 !important; padding: 36px calc(var(--side-pad) - 4px) 36px var(--side-pad) !important; }
+  .print-stage img, .print-stage video { max-height: 78vh !important; max-height: 78svh !important; }
+}
 .zoom-bar .tp-btn { position: relative; }
 .zoom-bar .tp-btn, .zoom-scale { --gx: 30%; --gy: 0%; isolation: isolate; box-sizing: border-box; border: none;
   background: linear-gradient(170deg, rgba(236, 244, 255, 0.40), rgba(214, 228, 250, 0.28));   /* (later) a slight blue tint */
@@ -232,6 +245,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 </header>
 <nav style="position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0; z-index: 20; background: #FDFDFB; transform: {{ menuTransform }}; visibility: {{ menuVis }}; transition: transform 0.3s ease, visibility 0.3s; display: grid; align-content: start; padding: 8px 24px 20px; font-size: calc(13px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase" data-screen-label="Mobile menu">
   <a href="gallery.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery</a>
+  <a href="gallery-option-2.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery Option 2</a>
   <a href="works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
   <a href="About.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">About</a>
   <a href="Contact-tabs.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact</a>
@@ -386,6 +400,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
             </sc-for>
             <button class="dot-arrow" onClick="{{ pcNext }}" aria-label="Next view"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
           </div>
+          <button class="mag-btn print-mag" onClick="{{ openLightbox }}" aria-label="Enlarge print"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"></path></svg></button>
         </div>
         <div style="order: {{ printInfoOrder }}; display: grid; gap: 20px; align-content: start; justify-items: start; padding-top: {{ printInfoPad }}">
           <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Print</p>
@@ -860,16 +875,22 @@ class Component extends DCLogic {
       }
     };
     window.addEventListener('wheel', this.onZoomWheel, { passive: false });
-    this.onGestureStart = (e) => { if (this.state.zoom) { e.preventDefault(); this.gestureBase = this.state.zoomLevel; } };
+    this.onGestureStart = (e) => { if (this.pinch) { e.preventDefault(); return; } if (this.state.zoom) { e.preventDefault(); this.gestureBase = this.state.zoomLevel; } };
     this.onGestureChange = (e) => {
+      if (this.pinch) { e.preventDefault(); return; }
       if (this.state.zoom) { e.preventDefault(); this.zoomTo((this.gestureBase || 1) * e.scale, e.clientX, e.clientY); }
-      else if (e.scale > 1.08 && !this.state.mobile && e.target.closest && e.target.closest('.detail-img')) { e.preventDefault(); this.setZoom(true); }
+      else if (e.scale > 1.08 && e.target.closest && e.target.closest('.detail-img')) { e.preventDefault(); this.setZoom(true); }
     };
     window.addEventListener('gesturestart', this.onGestureStart, { passive: false });
     window.addEventListener('gesturechange', this.onGestureChange, { passive: false });
+    // (since 2026-12-06, Grace) two fingers on a touch screen pinch the work (every phone; Safari's own gesture events stand aside)
+    const two = t => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+    window.addEventListener('touchstart', (e) => { if (!this.state.zoom || e.touches.length !== 2 || !e.target.closest('.zoombox')) return; e.preventDefault(); cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null; this.pan = null; this.pinch = { d: two(e.touches).d, l: this.state.zoomLevel }; }, { passive: false });
+    window.addEventListener('touchmove', (e) => { if (!this.pinch || e.touches.length < 2) return; e.preventDefault(); this.pan = null; const c = two(e.touches); this.zoomTo(this.pinch.l * c.d / this.pinch.d, c.x, c.y); }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(ev => window.addEventListener(ev, (e) => { if (e.touches.length < 2) { this.pinch = null; this.pan = null; } }));
     this.onPanDown = (e) => {
       const box = e.target.closest && e.target.closest('.zoombox');
-      if (!box || e.button !== 0 || this.state.zoomLevel <= 1) return;
+      if (!box || this.pinch || e.isPrimary === false || e.button !== 0 || this.state.zoomLevel <= 1) return;
       this.pan = { box, x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop };
     };
     this.onPanMove = (e) => { if (!this.pan) return; e.preventDefault(); this.pan.box.scrollLeft = this.pan.l - (e.clientX - this.pan.x); this.pan.box.scrollTop = this.pan.t - (e.clientY - this.pan.y); };
@@ -1065,7 +1086,7 @@ const nearArt = (e, pad = 20) => {
       // lightbox carousel of the framing views
       lightboxOpen: this.state.lightbox,
       // (since 2026-11-25, Grace) the print opens in the shared zoom view (zoom-view.js), the original's slider zoom, not the plain lightbox
-      openLightbox: (e) => nearArt(e) && window.ZoomView.open(views.map(([f, label]) => mockOf(f) ? { src: mockOf(f), alt: mockAlt(f) } : { src: d.src, alt: d.title + ', ' + label.toLowerCase(), style: framed(f, '0 6px 24px rgba(20,20,20,0.20)') }).concat(vid ? [{ src: d.video + '.mp4', poster: d.video + '.jpg', video: true, alt: d.title + ', framed, in a room' }] : []), pcI),
+      openLightbox: (e) => nearArt(e) && window.ZoomView.open(views.map(([f, label]) => mockOf(f) ? { src: mockOf(f), alt: mockAlt(f) } : { src: printSrc(d), alt: d.title + ', ' + label.toLowerCase(), style: framed(f, '0 6px 24px rgba(20,20,20,0.20)') }).concat(vid ? [{ src: d.video + '.mp4', poster: d.video + '.jpg', video: true, alt: d.title + ', framed, in a room' }] : []), pcI),
       // the buy page's print: arrows and dots step through the framing views (the frame colour choice follows)
       pcPrev: (e) => { e.stopPropagation(); pcGo((pcI + nPc - 1) % nPc); },
       pcNext: (e) => { e.stopPropagation(); pcGo((pcI + 1) % nPc); },
@@ -1092,7 +1113,7 @@ const nearArt = (e, pad = 20) => {
       addToCart: () => this.setState(s => ({ added: s.added + 1 })),
       toggleZoom: () => this.setZoom(true),
       // double-clicking the artwork opens the magnified view too (desktop and tablet, where the zoom button shows)
-      detailDblClick: (e) => { if (!this.state.mobile && nearArt(e)) this.setZoom(true); },   // (since 2026-12-01, Grace, global) only on the work and 20px round it (the + icon has its own button), never the white space beside it   // (since 2026-11-06) a single click on the work opens the magnified view, as the magnify icon does (it took a double click)
+      detailDblClick: (e) => { if (nearArt(e) && !e.target.closest('.mag-btn')) this.setZoom(true); },   // (since 2026-12-01, Grace, global) only on the work and 20px round it (the + icon has its own button), never the white space beside it   // (since 2026-11-06) a single click on the work opens the magnified view, as the magnify icon does (it took a double click)
       detailCursor: 'default',   // (since 2026-12-01) the zoom-in cursor only over the work itself (.detail-img img / video)
       zoomLabel: 'Enlarge artwork',
       // magnified view: white lightbox with the framing dots; opens at 1x; the scale on the right, the wheel or a pinch zoom it (1x-5x)
@@ -1113,14 +1134,14 @@ const nearArt = (e, pad = 20) => {
 
         style: Object.assign({ width: 'calc(min(90vw, (100vh - 256px) * ' + this.state.lbRatio + ') * ' + this.state.zoomLevel + ')', height: 'auto', display: 'block', flex: 'none', touchAction: 'manipulation', cursor: this.state.zoomLevel > 1 ? 'grab' : 'default' }, mockOf((views[this.state.detailView] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.detailView] || views[0])[0])) })),
       detailCols: oneCol ? '1fr' : 'minmax(0, 1fr) auto',
-      detailRowGap: m ? '68px' : oneCol ? '116px' : '0', // room below the image for the zoom button when the text stacks underneath (the framing dots live on the buy page only since 2026-10-13)
+      detailRowGap: m ? '96px' : oneCol ? '116px' : '0', // room below the image for the zoom button when the text stacks underneath (the framing dots live on the buy page only since 2026-10-13)
       detailInfoCol: oneCol ? '1' : '2',
       detailInfoRow: oneCol ? '2' : '1',
       detailTextW: m ? 'auto' : this.state.detailTextW,
       detailTextJustify: !m && oneCol ? 'center' : 'stretch',
       detailTextMax: oneCol ? 'none' : this.state.detailTextMax,
       detailDescMax: !oneCol ? 'max(24em, calc(' + (this.state.detailTitleW || 0) + 'px - 0.444em))' : 'none',   // side by side: a long tagline breaks onto a second line (Overlook: after "landscape"); landscapes too since 2026-12-01 (Grace), so a long one no longer widens the text and shrinks the work
-      zoomDisplay: m ? 'none' : 'flex',
+      zoomDisplay: 'flex',   // (since 2026-12-06, Grace) phones too
       // framing views carousel (dots below the image)
       viewTouchStart: (e) => this.viewTouchStart(e),
       enquireHref: 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + (d ? d.title : '')),
@@ -1154,8 +1175,8 @@ const nearArt = (e, pad = 20) => {
   }
 }
 </script>
-<link rel="stylesheet" href="zoom-view.css?v=5">
-<script src="zoom-view.js?v=6"></script>
+<link rel="stylesheet" href="zoom-view.css?v=6">
+<script src="zoom-view.js?v=7"></script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
 <script>
 // (since 2026-11-17, Grace) side by side (desktop): the magnify icon sits right of the work, its ink left-aligned with the text above it

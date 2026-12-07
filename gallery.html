@@ -142,11 +142,13 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 @media (max-width: 1023px) {
   .tools { position: sticky; top: calc(var(--header-h) + 1px); background: #FDFDFB; padding-top: 14px; padding-bottom: 12px; border-bottom: 1px solid #F0EDE7; }
   .fm-btn { padding-bottom: 0; }
-  .chips { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 14px var(--side-pad) 4px; scrollbar-width: none; }
+  /* (since 2026-12-06, Grace) the series buttons stay on screen too, under the toolbar (--tools-h, set by the script) */
+  .tools { border-bottom-color: transparent; padding-bottom: 8px; }
+  .chips { flex: none; display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 4px var(--side-pad) 12px; scrollbar-width: none; position: sticky; top: calc(var(--header-h) + 1px + var(--tools-h, 44px)); z-index: 5; background: #FDFDFB; border-bottom: 1px solid #F0EDE7; }
   .chips::-webkit-scrollbar { display: none; }
   .chips button { flex: none; border: 1px solid #D9D5CC; border-radius: 999px; background: transparent; padding: 9px 14px; font-family: inherit; font-size: 11px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #45423D; cursor: pointer; white-space: nowrap; }
   .chips button.on { background: #141414; border-color: #141414; color: #FFFFFF; }
-  .li { scroll-margin-top: 70px; }
+  .li { scroll-margin-top: calc(var(--header-h) + var(--tools-h, 44px) + 70px); }
   .li.v { width: min(100%, 48vh); margin-inline: auto; }   /* a portrait at most 72% of the screen tall, its caption as wide as it is; its place is held before it loads */
   .li.v > span:first-child { width: 100% !important; } .li.v img { width: 100%; max-height: none; }
   .list:not(.c2):not(.c3) .li-cap { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
@@ -295,8 +297,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
-<script src="footer-peek.js?v=4"></script>
-<link rel="stylesheet" href="nav-index.css?v=22">
+<script src="footer-peek.js?v=5"></script>
+<link rel="stylesheet" href="nav-index.css?v=23">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
@@ -325,6 +327,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   </header>
   <nav class="menu" aria-label="Mobile menu">
     <a href="gallery.html" style="font-weight: 700; color: #141414">Gallery</a>
+    <a href="gallery-option-2.html">Gallery Option 2</a>
     <a href="works-index.html">Index</a>
     <a href="About.dc.html">About</a>
     <a href="Contact-tabs.dc.html">Contact</a>
@@ -1019,7 +1022,7 @@ function buildList() {
   WORKS.forEach(w => {
     const a = document.createElement('a'); a.className = 'li' + (w.r < 1 ? ' v' : ''); a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f); a.id = 'li-' + w.f;
     const fr = document.createElement('span'); fr.style.cssText = 'position: relative; display: block; max-width: 100%; width: ' + (w.r >= 1 ? '100%' : 'auto'); fr.dataset.altBox = '';   // the image's own frame, for its alt text
-    const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.src = workSrc() + w.f; im.loading = 'lazy'; im.style.aspectRatio = w.r >= 1 ? '3 / 2' : '2 / 3';
+    const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.src = workSrc() + w.f; im.loading = 'lazy'; im.style.aspectRatio = w.r >= 1 ? 'auto 3 / 2' : 'auto 2 / 3';   // (its place until it loads, then its own shape: Articulation, 2.1 to 1, was stretched to 3:2)
     fr.appendChild(im);
     const t = document.createElement('span'); t.className = 'li-cap';
     const n = document.createElement('span'); n.className = 'li-title'; n.textContent = w.t;
@@ -1293,7 +1296,8 @@ menu('fmBoth', 'Series / Year', () => [['All', 'All Works'], ['-', 'Series']].co
 (() => {
   const C = $('chips'), opts = [['All', 'All Works']].concat(SERIES_OPTS.slice(1).filter(([k]) => ALL.some(w => w.s === k)));
   opts.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l || v; b.dataset.v = v;
-    b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); }); C.appendChild(b); });
+    b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); document.documentElement.scrollTop = 0; }); C.appendChild(b); });
+  const T = document.querySelector('.tools'), th = () => document.documentElement.style.setProperty('--tools-h', T.offsetHeight + 'px'); th(); if (window.ResizeObserver) new ResizeObserver(th).observe(T);
   const render = () => C.querySelectorAll('button').forEach(b => { const on = fYear === 'All' && b.dataset.v === fSeries; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     if (on && C.clientWidth) C.scrollLeft = b.offsetLeft - C.offsetLeft - (C.clientWidth - b.offsetWidth) / 2; });
   render(); menuRenders.push(render);

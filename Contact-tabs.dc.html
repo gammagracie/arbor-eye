@@ -38,8 +38,10 @@
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
-<script src="footer-peek.js?v=4"></script>
-<link rel="stylesheet" href="nav-index.css?v=22">
+<script src="footer-peek.js?v=5"></script>
+<link rel="stylesheet" href="nav-index.css?v=23">
+<style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
+@media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
@@ -139,6 +141,7 @@ html { scrollbar-gutter: stable; }
 .cm-acc { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 19px 0; border: none; background: transparent; font-family: inherit; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #141414; cursor: pointer; }
 .cm-acc span + span { font-size: 18px; line-height: 1; letter-spacing: 0; }
 .cm-ship-body { padding: 8px 0 30px; }
+.cm-ship-img { display: block; width: 100%; aspect-ratio: 419 / 627; max-height: 80vh; object-fit: cover; margin: 8px 0 30px; }   /* (since 2026-12-06, Grace) the Tree of Life sculpture back at the top of Shipping */
 .cm-ship-body > p { margin-bottom: 20px !important; }
 @media (min-width: 1024px) { .cm-top { margin: 0; padding-top: 48px; } .cm-top img { aspect-ratio: 2 / 1 !important; } .cm-row { padding-inline: 0; } .cm-form { max-width: 560px; margin-top: 34px; } }   /* (1024-1099px: the photograph within the nav's margins, as it was) */
 /* (since 2026-10-29) from 768px up the footer sits just below the fold, as on the homepage: there when you scroll, seen only at the very bottom */
@@ -208,6 +211,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 </header>
 <nav style="position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0; z-index: 20; background: #FDFDFB; transform: {{ menuTransform }}; visibility: {{ menuVis }}; transition: transform 0.3s ease, visibility 0.3s; display: grid; align-content: start; padding: 8px 24px 20px; font-size: calc(13px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase" data-screen-label="Mobile menu">
   <a href="gallery.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery</a>
+  <a href="gallery-option-2.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery Option 2</a>
   <a href="works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
   <a href="About.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">About</a>
   <a href="#tabs" onClick="{{ goContact }}" style="font-weight: 700; color: #141414; padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact</a>
@@ -257,6 +261,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
     <button class="cm-acc" onClick="{{ toggleShip }}" aria-expanded="{{ shipExpanded }}"><span>Shipping</span><span aria-hidden="true">{{ shipSign }}</span></button>
     <sc-if value="{{ tabShipping }}" hint-placeholder-val="{{ false }}">
     <div class="cm-ship-body">
+      <img class="cm-ship-img" src="uploads/tol-sculpture-square.webp" alt="Arbor &amp; Eye ampersand sculpture" loading="lazy">
       <p style="margin: 0 0 36px; font-size: calc(15px * var(--fs)); line-height: 1.7; color: #2A2A28; max-width: 52ch">Our prints are dispatched within 2–3 business days.</p>
       <p style="margin: 0 0 40px; font-size: calc(15px * var(--fs)); line-height: 1.7; color: #2A2A28">Every order includes tracking. Tracking details will be sent to your email once your order ships.</p>
       <p style="margin: 0 0 20px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6A63">Good to know</p>

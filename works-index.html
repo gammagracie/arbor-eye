@@ -225,8 +225,13 @@ footer { flex: none; height: var(--footer-h); box-sizing: border-box; border-top
    page's margin); the padding above and below, taken back by the margins, keeps the works' shadows from being cut off */
 @media (max-width: 1023px) {
   :root { --idx-h: 64px; }
-  .idx:not(.m-s):not(.m-v):not(.m-h) { --sh: 18px; padding-top: 24px; }
-  .idx:not(.m-s):not(.m-v):not(.m-h) .idx-series { display: none; }   /* (the hovered series' name: nothing hovers here) */
+  .idx:not(.m-s):not(.m-v):not(.m-h) { --sh: 18px; padding-top: 0; }
+  /* (since 2026-12-06, Grace) the series' name above the top row: the first series to begin with, then whichever row is touched, swiped or
+     pointed at; it stays under the header as the page scrolls */
+  .idx:not(.m-s):not(.m-v):not(.m-h) .idx-series { position: sticky; top: calc(var(--header-h) + 1px) !important; z-index: 20; height: auto; margin: 0 calc(-1 * var(--side-pad)) !important; padding: 16px var(--side-pad) 12px; line-height: 20px;
+    background: #FDFDFB; text-align: left; font-size: 12px; letter-spacing: 0.2em; opacity: 1; transform: none !important; pointer-events: none; }
+  .idx:not(.m-s):not(.m-v):not(.m-h) .idx-series span { display: inline-block; animation: idx-name 0.35s ease; }
+  @keyframes idx-name { from { opacity: 0; } }
   .idx:not(.m-s):not(.m-v):not(.m-h) > .idx-row { flex: none; flex-wrap: nowrap; margin: calc(-1 * var(--sh)) calc(-1 * var(--side-pad)); padding: var(--sh) var(--side-pad);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .idx:not(.m-s):not(.m-v):not(.m-h) > .idx-row::-webkit-scrollbar { display: none; }
@@ -294,8 +299,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=2"></script>
-<script src="footer-peek.js?v=4"></script>
-<link rel="stylesheet" href="nav-index.css?v=22">
+<script src="footer-peek.js?v=5"></script>
+<link rel="stylesheet" href="nav-index.css?v=23">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 </head>
@@ -324,6 +329,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   </header>
   <nav class="menu" aria-label="Mobile menu">
     <a href="gallery.html">Gallery</a>
+    <a href="gallery-option-2.html">Gallery Option 2</a>
     <a href="works-index.html" style="font-weight: 700; color: #141414">Index</a>
     <a href="About.dc.html">About</a>
     <a href="Contact-tabs.dc.html">Contact</a>
@@ -694,6 +700,14 @@ const FIRST_LINE = { 'Ascent': 10 };   // (since 2026-11-25, Grace) Ascent's fir
 const ROLL = { 'Ascent': 11, 'Core': 7 }, rollAt = {}, ROLL_MS = 700;
 // (since 2026-12-06, Grace) under 1024px no arrows: every row swipes sideways instead (see the CSS); before, Ascent, Core and Select stepped in groups
 const phoneIdx = () => innerWidth < 1024;
+// (since 2026-12-06, Grace) under 1024px: the name above the top row follows the row being used
+const nameRow = row => { const n = row && row.getAttribute('aria-label'); if (!n || !phoneIdx() || mode !== 'all' || (label.textContent === n && label.firstElementChild)) return; const s = document.createElement('span'); s.textContent = n; label.replaceChildren(s); };
+document.querySelectorAll('.idx-row').forEach(row => {
+  ['pointerdown', 'pointermove', 'focusin'].forEach(ev => row.addEventListener(ev, () => nameRow(row), { passive: true }));
+  row.addEventListener('scroll', () => nameRow(row), { passive: true });
+});
+const nameFirst = () => { if (phoneIdx()) { if (!label.firstElementChild) nameRow([...document.querySelectorAll('.idx-row')].find(r => !r.hidden)); } else if (label.firstElementChild) label.textContent = ''; };
+nameFirst(); addEventListener('resize', nameFirst);
 const rollN = row => phoneIdx() ? 0 : ROLL[row.dataset.s] || 0;
 const rollPages = () => 2;
 const rollStart = (p, len, n) => p ? len - n : 0;
@@ -1019,6 +1033,7 @@ function glide() {
 }
 addEventListener('wheel', e => {
   if (e.ctrlKey || maxY() <= 0) return;   // (pinch zoom; nothing to scroll)
+  if (phoneIdx() && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // (a sideways swipe on a trackpad moves the row)
   e.preventDefault();
   const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
   if (!gliding) tY = se.scrollTop;
@@ -1117,8 +1132,8 @@ addEventListener('wheel', () => { clearTimeout(revealT); revealT = setTimeout(re
   srcs.forEach(u => { const p = new Image(); p.src = u; });
 })();
 </script>
-<link rel="stylesheet" href="zoom-view.css?v=5">
-<script src="zoom-view.js?v=6"></script>
+<link rel="stylesheet" href="zoom-view.css?v=6">
+<script src="zoom-view.js?v=7"></script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
     minus: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14" stroke="currentColor"></path></svg>',
     plus: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor"></path></svg>',
     close: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m1 1 14 14M1 15 15 1" stroke="currentColor"></path></svg>' };
-  let box, bar, scale, dotsEl, xEl, useDots = false, startAt = 1, noScale = false, range, val, items = [], i = 0, level = 1, ratio = 1, back = null, pan = null, gBase = 1, mt = 0;
+  let box, bar, scale, dotsEl, xEl, useDots = false, startAt = 1, noScale = false, range, val, items = [], i = 0, level = 1, ratio = 1, back = null, pan = null, pinch = null, gBase = 1, mt = 0;
   const btn = (cls, label, ic) => '<button class="zv-btn ' + cls + '" aria-label="' + label + '"><span class="zv-ic">' + ic + '</span></button>';
   function build() {
     box = document.createElement('div'); box.className = 'zv'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
@@ -30,14 +30,19 @@
     bar.querySelector('.zin').onclick = () => zoomMid(Math.min(5, 1 + (Math.floor((level - 1) / ST + 0.001) + 1) * ST)); bar.querySelector('.xl').onclick = close;
     range.oninput = () => zoomMid(parseFloat(range.value));
     scale.querySelectorAll('.zv-sb').forEach(b => b.onclick = () => zoomMid(b.dataset.z > 0 ? Math.min(5, Math.floor(level * 2 + 0.001) / 2 + 0.5) : Math.max(1, Math.ceil(level * 2 - 0.001) / 2 - 0.5)));
-    box.addEventListener('pointerdown', e => { if (e.button !== 0 || level <= 1 || !e.target.closest('img')) return; e.preventDefault(); pan = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop }; box.classList.add('zv-drag'); });
+    box.addEventListener('pointerdown', e => { if (pinch || e.isPrimary === false || e.button !== 0 || level <= 1 || !e.target.closest('img')) return; e.preventDefault(); pan = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop }; box.classList.add('zv-drag'); });
     addEventListener('pointermove', e => { if (pan) { box.scrollLeft = pan.l - (e.clientX - pan.x); box.scrollTop = pan.t - (e.clientY - pan.y); moving(); } glint(e); }, { passive: true });
     addEventListener('pointerup', () => { pan = null; box.classList.remove('zv-drag'); still(); });
     addEventListener('wheel', e => { if (box.hidden || !(e.target.closest('.zv') || e.target.closest('.zv-scale'))) return; const el = media(); if (!el || el.tagName !== 'IMG') return;
       e.preventDefault(); const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1), to = level * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002));
       if (e.target.closest('.zv-scale')) zoomMid(to); else { zoomTo(to, e.clientX, e.clientY); moving(); } }, { passive: false });
+    // (since 2026-12-06, Grace) two fingers on a touch screen pinch the picture (every phone; Safari's own gesture events stand aside)
+    const two = t => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+    box.addEventListener('touchstart', e => { if (e.touches.length !== 2) return; e.preventDefault(); pan = null; pinch = { d: two(e.touches).d, l: level }; }, { passive: false });
+    addEventListener('touchmove', e => { if (!pinch || e.touches.length < 2) return; e.preventDefault(); pan = null; const c = two(e.touches); zoomTo(pinch.l * c.d / pinch.d, c.x, c.y); moving(); }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(ev => addEventListener(ev, e => { if (e.touches.length < 2) { pinch = null; pan = null; } }));
     addEventListener('gesturestart', e => { if (!box.hidden) { e.preventDefault(); gBase = level; } }, { passive: false });
-    addEventListener('gesturechange', e => { if (!box.hidden) { e.preventDefault(); zoomTo(gBase * e.scale, e.clientX, e.clientY); moving(); } }, { passive: false });
+    addEventListener('gesturechange', e => { if (!box.hidden) { e.preventDefault(); if (pinch) return; zoomTo(gBase * e.scale, e.clientX, e.clientY); moving(); } }, { passive: false });
     box.addEventListener('scroll', () => { if (!pan) return; moving(); }, { passive: true });
     addEventListener('keydown', e => { if (box.hidden) return; if (['Escape', 'ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); }
       if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); }, true);

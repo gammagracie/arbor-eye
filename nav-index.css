@@ -82,3 +82,5 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
   header div:not(.icons) > [data-search-open] { translate: 0 16.82px; scale: 1.15; }
   header div:has(> [data-search-open]) > a[aria-label="Account"], header div:has(> [data-search-open]) > a[aria-label="Cart"] { display: none !important; }
 }
+/* (since 2026-12-06, Grace) phones: the search icon a little bolder (white over the homepage's painting: home-panel.css) */
+@media (max-width: 1023px) { header [data-search-open] svg, header [data-search-open] svg * { stroke-width: 1.8; } }

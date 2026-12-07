@@ -1,7 +1,8 @@
 // (since 2026-11-26, Grace) Home on phones held upright (under 768px) (see home-panel.css):
 //  - on load, the intro as on desktop: the Tree of Life, then the wordmark; then a slideshow (since 2026-11-26 late, Grace): each
-//    painting moves slowly, easing out from close up (never showing its edges) for 11s, fades, and the next comes up, round all
-//    nine, until the visitor taps the painting (or swipes, or taps a thumbnail or arrow); then it holds still where it is
+//    painting zooms and pans (never showing its edges) for 8s, fades, and the next comes up, round all nine, for as long as the page
+//    is open (since 2026-12-06, Grace; a tap or swipe used to end it). The first one moves all through the intro. A swipe, thumbnail
+//    or arrow goes on from the work it brings up; a tap on the painting only holds it while the title shows
 //  - five thumbnails along the bottom, as on desktop: the current work in the middle, two either side, from all nine Home works
 //    (in Home's order, Articulation left out as there); a thumbnail tap loads that work
 //  - a swipe left or right moves to the next or previous work (the arrows show for 1s)
@@ -24,13 +25,14 @@
     ['Affinity', 'core_affinity', 'Series 3 · Core', 'Related forms create a unified field.', [0.117, 0.880, 0.175, 0.833]],
     ['Conduit', 'core_conduit', 'Series 3 · Core', 'Pathways connect a shared structure.', [0.108, 0.892, 0.163, 0.823]],
     ['Upwelling', 'core_upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', null]];
-  const ARROWS_MS = 1000, TAP_MS = 2000, ARROW_LAG = 350, FOOT_HOLD = 1500, MOVE_MS = 11000, FADE_MS = 500;   // (Grace, 26 Nov late: 11s a work, was 3.5s)
-  // each painting's movement: from close up to a little further out, drifting a little; scale never below 1.45 and the drift never more
-  // than the room the scale leaves, so no edge of the painting shows. Turn by turn round the list
-  // (Grace, 26 Nov late) moving at 20% of its first speed: over 11s about 0.38 in scale and 3% of drift (it was 0.6 and 5% in 3.5s)
-  const MOVES = [[2.0, 1.62, [-1.8, 1.2], [1.2, -0.6]], [1.95, 1.57, [1.8, 1.8], [-1.2, 0]], [2.05, 1.67, [0, -1.8], [0.6, 1.2]], [1.9, 1.52, [-1.2, -1.2], [1.8, 0.6]]];
+  const ARROWS_MS = 1000, TAP_MS = 2000, ARROW_LAG = 350, FOOT_HOLD = 1500, MOVE_MS = 8000, INTRO_MS = 13000, FADE_MS = 500;   // (since 2026-12-06, Grace: 8s a work; it was 11s)
+  // each painting's movement, turn by turn round the list: out, in, out, in, panning across as it goes (since 2026-12-06, Grace; before,
+  // always out and hardly panning). The paper above and below a painting is 17% of the scan each, so the scale never goes below 1.68 and
+  // the up-and-down drift never past 0.315 - 1 / (2 x scale); sideways, an upright screen has twice the room (PAN)
+  const MOVES = [[2.0, 1.68, [-1.8, 1.2], [5, -0.6]], [1.68, 2.12, [4, 0.6], [-4, -4]], [2.15, 1.68, [-4, -4], [4, 0.6]], [1.68, 2.12, [-5, -0.6], [4, 4]]];
+  const PAN = () => innerHeight > innerWidth ? 2 : 1;
   const CALM = matchMedia('(prefers-reduced-motion: reduce)');
-  let auto = false, move = null, nextT = 0, moveN = 0;
+  let auto = false, held = false, move = null, nextT = 0, moveN = 0;
   const FLOW = /[?&]flow=1\b/.test(location.search);
   const MQ = matchMedia('(max-width: 1023px)');   // (since 2026-12-03, Grace) every screen under 1024px wide, upright or not
   let cur = 0, swap = 0, arT = 0, x0 = null, y0 = null, warmed = false, started = false;
@@ -55,34 +57,41 @@
   function pick(k, glide) {   // glide (since 2026-11-29, Grace): a thumbnail tap, an arrow or a swipe brings the work in with the slideshow's soft zoom-out, then it holds
     const bg = q('.hp-bg'); if (!bg) return;
     k = mod(k); if (k === cur) return; cur = k; const w = W[k];
-    strip(); bg.style.opacity = 0; clearTimeout(swap);
+    strip(); bg.style.opacity = 0; clearTimeout(swap); clearTimeout(nextT);
     swap = setTimeout(() => {
       bg.onload = () => { bg.style.opacity = 1; if (auto) play(); else if (glide) play(true); };
+      bg.onerror = () => { if (auto) { clearTimeout(nextT); nextT = setTimeout(() => pick(cur + 1), MOVE_MS); } };
       if (!auto && move) { move.cancel(); move = null; }
       bg.src = 'assets/works/' + w[1] + '.jpg'; bg.alt = w[0];
       q('.hp-k').textContent = w[2]; q('.hp-t').textContent = w[0]; q('.hp-d').textContent = w[3]; q('.hp-btn').href = href(k);
     }, FADE_MS);   // (26 Nov late) the new painting goes in only once the old one has faded right out, so nothing pops
   }
-  // the slideshow: the painting moves for 3.5s, fades, and the next one comes up and moves in turn
-  function play(once) {   // once: one move only (a tapped thumbnail's), with no next work after it
+  // the slideshow: the painting moves for 8s, fades, and the next one comes up and moves in turn
+  function play(once, ms = MOVE_MS) {   // once: one move only, with no next work after it (Panels Flow); ms: how long (longer for the first, under the intro)
     const bg = q('.hp-bg'); if (!bg || (!auto && !once)) return;
     const [s0, s1, a, b] = MOVES[moveN++ % MOVES.length];
     if (move) move.cancel();
-    // the first painting starts from where it already sits (its resting pose, the first move's start), so nothing jumps when the
-    // wordmark fades; the later ones start their own move as they fade in
-    const from = moveN === 1 && !once ? getComputedStyle(bg).transform : 'scale(' + s0 + ') translate(' + a[0] + '%, ' + a[1] + '%)';
-    if (!CALM.matches && bg.animate) move = bg.animate([{ transform: from }, { transform: 'scale(' + s1 + ') translate(' + b[0] + '%, ' + b[1] + '%)' }], { duration: MOVE_MS, easing: 'cubic-bezier(0.37, 0, 0.63, 1)', fill: 'forwards' });
-    clearTimeout(nextT); if (once) return; nextT = setTimeout(() => { if (auto) pick(cur + 1); }, MOVE_MS - FADE_MS);   // the fade out ends as the move does
+    // the first painting starts from where it already sits (its resting pose, the first move's start), so nothing jumps; the later ones start their own move as they fade in
+    const pose = (s, t) => 'scale(' + s + ') translate(' + t[0] * PAN() + '%, ' + t[1] + '%)';
+    const from = moveN === 1 && !once ? getComputedStyle(bg).transform : pose(s0, a);
+    if (!CALM.matches && bg.animate) move = bg.animate([{ transform: from }, { transform: pose(s1, b) }], { duration: ms, easing: 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', fill: 'forwards' });
+    endsAt = performance.now() + ms; clearTimeout(nextT); if (once) return;
+    if (held) { left = ms; if (move) move.pause(); } else queue(ms);
   }
-  function stop() { stopped = true; if (!auto) return; auto = false; clearTimeout(nextT); if (move) move.pause(); }
+  // the next work, once this one's move has ms left to run (the fade out ends as the move does)
+  let endsAt = 0, left = 0;
+  const queue = ms => { endsAt = performance.now() + ms; clearTimeout(nextT); nextT = setTimeout(() => { if (auto) pick(cur + 1); }, Math.max(0, ms - FADE_MS)); };
+  // a tap on the painting holds it while its title shows, then it goes on from there
+  function hold() { if (!auto || held) return; held = true; clearTimeout(nextT); left = Math.max(FADE_MS, endsAt - performance.now()); if (move) move.pause(); }
+  function go() { if (!held) return; held = false; const bg = q('.hp-bg'); if (!auto || !bg || bg.style.opacity === '0') return; if (move && move.playState === 'paused') move.play(); queue(left); }
   // the intro, timed as on desktop (index.html): the tree in from 0.15s, away from 3.55s, the wordmark in from 5.15s, away from
   // 11.15s. A tap, swipe or key cuts it short (a quicker fade)
-  let iT = [], inIntro = false, stopped = false;
+  let iT = [], inIntro = false;
   function intro() {
-    if (!q('.hp')) return; inIntro = true;
+    if (!q('.hp')) return; inIntro = true; if (!FLOW) { auto = true; play(false, INTRO_MS); }
     const at = (ms, f) => iT.push(setTimeout(() => { const n = q('.hp'); if (n) f(n); }, ms));
     at(150, n => n.classList.add('i-tree')); at(3550, n => n.classList.remove('i-tree'));
-    at(5150, n => n.classList.add('i-mark')); at(11150, n => { n.classList.remove('i-mark'); if (!FLOW && !stopped) { auto = true; play(); } }); at(13000, () => { inIntro = false; });
+    at(5150, n => n.classList.add('i-mark')); at(11150, n => n.classList.remove('i-mark')); at(13000, () => { inIntro = false; });
   }
   function endIntro() {
     if (!inIntro) return; inIntro = false; iT.forEach(clearTimeout); iT = [];
@@ -92,8 +101,8 @@
   let rvT = [];
   function reveal() {
     const p = q('.hp'); if (!p) return; endIntro(); rvT.forEach(clearTimeout); clearTimeout(arT);
-    p.classList.add('tx-on');
-    rvT = [setTimeout(() => p.classList.add('arr-on'), ARROW_LAG), setTimeout(() => p.classList.remove('tx-on', 'arr-on'), TAP_MS)];
+    p.classList.add('tx-on'); hold();
+    rvT = [setTimeout(() => p.classList.add('arr-on'), ARROW_LAG), setTimeout(() => { p.classList.remove('tx-on', 'arr-on'); go(); }, TAP_MS)];
   }
   // first showing: once the painting is in. The page rebuilds its markup after it loads, so this looks for the panel afresh
   // every 100ms (for up to 15s) rather than holding on to the first copy it finds
@@ -109,11 +118,11 @@
   document.addEventListener('click', e => {
     setTimeout(menu, 30);
     const t = e.target.closest ? e.target : null; if (!t || !t.closest('.hp')) return;
-    const b = t.closest('.hp-strip button'); if (b) { stop(); endIntro(); return pick(cur + +b.dataset.slot, true); }
+    const b = t.closest('.hp-strip button'); if (b) { endIntro(); return pick(cur + +b.dataset.slot, true); }
     if (t.closest('.hp-strip')) return;
-    const a = t.closest('.hp-arr'); if (a) { stop(); pick(cur + (a.classList.contains('next') ? 1 : -1), true); return reveal(); }
+    const a = t.closest('.hp-arr'); if (a) { pick(cur + (a.classList.contains('next') ? 1 : -1), true); return reveal(); }
     if (t.closest('a')) return;   // the "View this work" link goes there itself
-    stop(); reveal();
+    reveal();
   });
   document.addEventListener('keydown', () => setTimeout(menu, 30));
   addEventListener('resize', () => setTimeout(menu, 30), { passive: true });
@@ -123,16 +132,18 @@
   }, { passive: true });
   document.addEventListener('touchend', e => {
     if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { stop(); endIntro(); pick(cur + (dx < 0 ? 1 : -1), true); showArrows(); }
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { endIntro(); pick(cur + (dx < 0 ? 1 : -1), true); showArrows(); }
   }, { passive: true });
   // the footer, with a mouse: as footer-peek.js does on desktop, but the page itself slides up (so the thumbnails rise with the
   // footer) after the pointer rests in the bottom 20px for 1.5s, and back down once it moves above the footer
+  // (since 2026-12-06) by scrollTop: a11y.js's scrollTo drops the { top } form, so the page never moved
   let fT = 0, fUp = false;
+  const slide = y => { const r = document.documentElement; r.style.scrollBehavior = CALM.matches ? 'auto' : 'smooth'; r.scrollTop = y; };
   addEventListener('mousemove', e => {
     if (!MQ.matches || !q('.hp')) return;
     const max = document.documentElement.scrollHeight - innerHeight, f = q('footer'); if (max < 10 || !f) return;
-    if (e.clientY >= innerHeight - 20) { if (!fUp && !fT) fT = setTimeout(() => { fT = 0; fUp = true; scrollTo({ top: max, behavior: 'smooth' }); }, FOOT_HOLD); }
-    else { clearTimeout(fT); fT = 0; if (fUp && e.clientY < innerHeight - f.offsetHeight - 10) { fUp = false; scrollTo({ top: 0, behavior: 'smooth' }); } }
+    if (e.clientY >= innerHeight - 20) { if (!fUp && !fT) fT = setTimeout(() => { fT = 0; fUp = true; slide(max); }, FOOT_HOLD); }
+    else { clearTimeout(fT); fT = 0; if (fUp && e.clientY < innerHeight - f.offsetHeight - 10) { fUp = false; slide(0); } }
   }, { passive: true });
   document.addEventListener('mouseleave', () => { clearTimeout(fT); fT = 0; });
   // Flow: the first touch, click, scroll or key press stops the drift for good
