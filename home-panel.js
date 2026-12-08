@@ -1,6 +1,6 @@
 // (since 2026-11-26, Grace) Home on phones held upright (under 768px) (see home-panel.css):
 //  - on load, the intro as on desktop: the Tree of Life, then the wordmark; then a slideshow (since 2026-11-26 late, Grace): each
-//    painting opens at its full height, then grows and pans (never showing its paper) for 8s, fades, and the next comes up, round all nine, for as long as the page
+//    painting opens at its full height, then grows and pans (never showing its paper) for 16s, fades, and the next comes up, round all nine, for as long as the page
 //    is open (since 2026-12-06, Grace; a tap or swipe used to end it). The first one moves all through the intro. A swipe, thumbnail
 //    or arrow goes on from the work it brings up; a tap on the painting only holds it while the title shows
 //  - five thumbnails along the bottom, as on desktop: the current work in the middle, two either side, from all nine Home works
@@ -26,7 +26,9 @@
     ['Affinity', 'core_affinity', 'Series 3 · Core', 'Related forms create a unified field.', [0.117, 0.880, 0.175, 0.833], [0.125, 0.872, 0.180, 0.823]],
     ['Conduit', 'core_conduit', 'Series 3 · Core', 'Pathways connect a shared structure.', [0.108, 0.892, 0.163, 0.823], [0.115, 0.885, 0.173, 0.817]],
     ['Upwelling', 'core_upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', null, [0.082, 0.920, 0.108, 0.899]]];
-  const ARROWS_MS = 1000, TAP_MS = 2000, ARROW_LAG = 350, FOOT_HOLD = 1500, MOVE_MS = 8000, INTRO_MS = 13000, FADE_MS = 500;   // (since 2026-12-06, Grace: 8s a work; it was 11s)
+  const ARROWS_MS = 1000, TAP_MS = 2000, ARROW_LAG = 350, FOOT_HOLD = 1500, FADE_MS = 500;
+  // (since 2026-12-07, Grace) half the speed: 16s a work (it was 8s). The first stays up 15s before it fades, moving at half its old speed too (the whole move would take 26s; it was 13s)
+  const MOVE_MS = 16000, FIRST_MS = 15000 + FADE_MS, FIRST_MOVE = 26000;
   // each painting's movement (since 2026-12-07, Grace): it opens with its full height on the screen, top edge to bottom edge, so as much of
   // it shows as a narrow screen allows, then slowly grows (GROW) while it pans one screen's width across, to the right and to the left by
   // turns. Never past the paint, so no paper shows. On a screen wider than the painting it opens at its full width instead
@@ -68,21 +70,21 @@
     strip(); bg.style.opacity = 0; clearTimeout(swap); clearTimeout(nextT);
     swap = setTimeout(() => {
       bg.onload = () => { bg.style.opacity = 1; if (auto) play(); else if (glide) play(true); };
-      bg.onerror = () => { if (auto) { clearTimeout(nextT); nextT = setTimeout(() => pick(cur + 1), MOVE_MS); } };
+      bg.onerror = () => { if (auto) { clearTimeout(nextT); nextT = setTimeout(() => pick(cur + 1), 8000); } };
       if (!auto && move) { move.cancel(); move = null; }
       bg.src = 'assets/works/' + w[1] + '.jpg'; bg.alt = w[0];
       q('.hp-k').textContent = w[2]; q('.hp-t').textContent = w[0]; q('.hp-d').textContent = w[3]; q('.hp-btn').href = href(k);
     }, FADE_MS);   // (26 Nov late) the new painting goes in only once the old one has faded right out, so nothing pops
   }
-  // the slideshow: the painting moves for 8s, fades, and the next one comes up and moves in turn
-  function play(once, ms = MOVE_MS) {   // once: one move only, with no next work after it (Panels Flow); ms: how long (longer for the first, under the intro)
+  // the slideshow: the painting moves for 16s, fades, and the next one comes up and moves in turn
+  function play(once, ms = MOVE_MS, full = ms) {   // once: one move only, with no next work after it (Panels Flow); ms: how long it is up; full: how long the whole move would take (the first fades part-way through)
     const bg = q('.hp-bg'); if (!bg || (!auto && !once)) return;
     const [a, b] = poses(bg, moveN++);
     if (move) move.cancel();
     // the first painting starts from where it already sits (its resting pose, the first move's start), so nothing jumps; the later ones start their own move as they fade in
     const from = moveN === 1 && !once ? getComputedStyle(bg).transform : a;
     bg.style.transform = a;   // where it stays with Reduce Motion on
-    if (!CALM.matches && bg.animate) move = bg.animate([{ transform: from, easing: EASE }, { transform: b }], { duration: ms, fill: 'forwards' });
+    if (!CALM.matches && bg.animate) move = bg.animate([{ transform: from, easing: EASE }, { transform: b }], { duration: full, fill: 'forwards' });
     endsAt = performance.now() + ms; clearTimeout(nextT); if (once) return;
     if (held) { left = ms; if (move) move.pause(); } else queue(ms);
   }
@@ -98,7 +100,7 @@
   // 11.15s. A tap, swipe or key cuts it short (a quicker fade)
   let iT = [], inIntro = false;
   function intro() {
-    if (!q('.hp')) return; inIntro = true; if (!FLOW) { auto = true; play(false, INTRO_MS); }
+    if (!q('.hp')) return; inIntro = true; if (!FLOW) { auto = true; play(false, FIRST_MS, FIRST_MOVE); }
     const at = (ms, f) => iT.push(setTimeout(() => { const n = q('.hp'); if (n) f(n); }, ms));
     at(150, n => n.classList.add('i-tree')); at(3550, n => n.classList.remove('i-tree'));
     at(5150, n => n.classList.add('i-mark')); at(11150, n => n.classList.remove('i-mark')); at(13000, () => { inIntro = false; });
