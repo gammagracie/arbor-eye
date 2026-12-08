@@ -565,8 +565,8 @@ const twoLine = t => {
   }
   return best;
 };
-// (trial, 2026-12-08, Grace, for Ned) ?paper=1 to 4: Brilliance on a darker paper, linked from paper-tones.html; the arrows step through the four. To end it: delete PAPER and the lines that use it
-const PAPER = (/[?&]paper=([1-4])\b/.exec(location.search) || [])[1];
+// (trial, 2026-12-08, Grace, for Ned) ?paper=0 to 3: Brilliance on today's paper (0) or a darker one, linked from paper-tones.html; the arrows step through the four. To end it: delete PAPER and the lines that use it
+const PAPER = (/[?&]paper=([0-3])\b/.exec(location.search) || [])[1];
 class Component extends DCLogic {
   state = { mobile: typeof window !== 'undefined' && window.innerWidth < 1024, tablet: typeof window !== 'undefined' && window.innerWidth < 1024, stackDetail: typeof window !== 'undefined' && window.innerWidth < 1024, narrowGrid: typeof window !== 'undefined' && window.innerWidth < 1024, menuOpen: false, layout: 'g3', series: 'All', avail: 'All', sel: null, zoom: false, zoomLevel: 1, printView: false, openMenu: null, size: 0, added: 0, frame: 'white', lightbox: false, lbIndex: 0, lbRatio: 1.5, detailRatio: 1.5, detailShift: 0, detailDotsW: '100%', detailImgOff: 0, detailTextW: 'auto', detailTextMax: 'none', detailView: 0 };
   // [file in assets/works (2400px; the grid shows the 600px copy in assets/thumbs), series, title, tagline, vertical, hidden]
@@ -651,7 +651,7 @@ class Component extends DCLogic {
   ].map(([f, s, t, tag, vertical, hidden]) => ({
     hidden: !!hidden || s === 'Outliers',   // (since 2026-10-24 the Outliers are hidden from the site for now)
     orient: vertical ? 'Vertical' : 'Horizontal',
-    src: (PAPER && f === 'select_brilliance.jpg' ? 'assets/paper-trial/' + PAPER + '/' : 'assets/works-m70/') + f,
+    src: (PAPER > 0 && f === 'select_brilliance.jpg' ? 'assets/paper-trial/' + PAPER + '/' : 'assets/works-m70/') + f,
     video: VIDEOS.includes(f) ? 'assets/videos/' + f.replace('.jpg', '') : null,   // (+ .mp4 / .jpg poster)
     mock: MOCKUPS[f] || null,   // (since 2026-11-08) photographs of the framed print, by frame
     title: t,
@@ -678,7 +678,7 @@ class Component extends DCLogic {
   }
   // (since 2026-12-06, Grace) the square button at the bottom right: the next work's page, its picture loaded first so nothing jumps
   nextWork(d = 1) {   // d = -1: the work before
-    if (PAPER) { location.replace('Gallery.dc.html?paper=' + ((+PAPER - 1 + d + 4) % 4 + 1) + '#select_brilliance.jpg'); return; }
+    if (PAPER) { location.replace('Gallery.dc.html?paper=' + ((+PAPER + d + 4) % 4) + '#select_brilliance.jpg'); return; }
     const after = k => { const n = this.arts.length; do k = (k + d + n) % n; while (this.arts[k].hidden); return k; };   // (works hidden from the gallery are passed over)
     const to = after(this.nextTo != null ? this.nextTo : this.state.sel || 0), im = new Image();
     this.nextTo = to; im.src = this.arts[to].src;
