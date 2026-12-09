@@ -48,6 +48,7 @@
 <script src="nav-hold.js?v=3" data-hold></script>
 <script src="menu-line.js?v=1"></script>
 <script src="swipe.js?v=1"></script>
+<script src="touch-zoom.js?v=1"></script>
 <x-dc>
 <helmet>
 
@@ -664,10 +665,10 @@ class Component extends DCLogic {
   }));
   // (since 2026-11-28, Grace) the zoom view opens at its smallest (1x; it was 2x from 2026-11-23), centred on the work; the scale on the right, the wheel or a
   // pinch change it (1x to 5x) and a drag moves the work; clicks on the work do nothing (the double-click steps are gone)
-  setZoom(open) {
+  setZoom(open, then) {
     cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null;
     document.body.style.overflow = open ? 'hidden' : '';
-    this.setState({ zoom: open, zoomLevel: 1, zoomVid: false }, () => { if (open) this.zoomCentre(); });
+    this.setState({ zoom: open, zoomLevel: 1, zoomVid: false }, () => { if (open) this.zoomCentre(); if (then) then(); });
   }
   // (since 2026-12-03, Grace) in the magnified view: step to the previous / next work's large image, through all the works,
   // wrapping; it opens unframed at 1x, centred, and the page behind moves to that work too
@@ -687,6 +688,7 @@ class Component extends DCLogic {
     Promise.race([im.decode(), new Promise(r => setTimeout(r, 2500))]).then(show, show);
   }
   zoomCentre() {
+    if (this.tz) { this.tz.reset(); return; }   // (since 2026-12-08, Grace) touch screens: touch-zoom.js does all the zooming and moving
     let n = 0; const go = () => { const box = document.querySelector('.zoombox'), img = box && box.querySelector('img');
       if (img && img.complete && img.naturalWidth) { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = (box.scrollHeight - box.clientHeight) / 2; }
       if (++n < 12) requestAnimationFrame(go); };
@@ -707,11 +709,12 @@ class Component extends DCLogic {
       F.box.scrollTop = F.img.offsetTop + F.fy * F.img.offsetHeight - F.cy;
     });
   }
-  zoomMid(level) { this.zoomAt(level, this.zoomFocus()); }
+  zoomMid(level) { if (this.tz) { const b = document.querySelector('.zoombox'); if (b) this.tz.to(level, b.clientWidth / 2, (b.clientHeight - 104) / 2); return; } this.zoomAt(level, this.zoomFocus()); }
   // (since 2026-11-26, Ned via Grace) the + and - glide to the next level, passing through every size in between (about 0.45s,
   // eased), about the point that was in the middle when the glide began; a further click while it glides heads on from the level it
   // was heading for, about the same point
   zoomGlide(to) {
+    if (this.tz) { this.tz.glide(to); return; }
     cancelAnimationFrame(this.zgRaf);
     const F = (this.zgTo != null && this.zgF) || this.zoomFocus(); if (!F) return;
     this.zgF = F; this.zgTo = to = Math.max(1, Math.min(5, to));
@@ -723,7 +726,7 @@ class Component extends DCLogic {
     };
     this.zgRaf = requestAnimationFrame(tick);
   }
-  zoomAim() { return this.zgTo != null ? this.zgTo : this.state.zoomLevel; }
+  zoomAim() { if (this.tz) return this.tz.aim; return this.zgTo != null ? this.zgTo : this.state.zoomLevel; }
   // step the zoom level, then scroll the lightbox so the point that was clicked stays in view
   zoomStep(e, level) {
     const r = e.currentTarget.getBoundingClientRect();
@@ -911,15 +914,19 @@ class Component extends DCLogic {
     };
     window.addEventListener('keydown', this.onKey);
     // (since 2026-12-07, Grace) under 1024px a swipe (swipe.js) steps the buy page's print, and at 1x the magnified view's works
+    this.tz = window.TouchZoom && window.TouchZoom({ box: '.zoombox', range: '.zs-range', val: '.zs-val', bars: '.zoom-bar, .zoom-scale' });
+    if (this.tz) this.tz.pinchFrom('.detail-img', then => this.setZoom(true, then));
+    if (this.tz) { const buy = () => window.ZoomView.pinch('.print-stage', () => { const b = document.querySelector('.print-mag'); if (b) b.click(); }); if (window.ZoomView) buy(); else window.addEventListener('load', buy, { once: true }); }   // (since 2026-12-08, Grace) two fingers on the work open it and go on enlarging it
     if (window.Swipe) {
       const media = el => el.querySelector('img, video');
       window.Swipe.add('.print-stage', { media, go: d => { const a = this.arts[this.state.sel], fs = frameViews(a).map(v => v[0]), n = fs.length + (a.video ? 1 : 0), i = a.video && this.state.printVid ? fs.length : Math.max(0, fs.indexOf(this.state.frame)), j = (i + d + n) % n; this.setState(j === fs.length ? { printVid: true } : { frame: fs[j], printVid: false }); } });
-      window.Swipe.add('.zoombox', { media, noTouch: true, can: () => this.state.zoomLevel <= 1.01 && !this.pinch, go: d => this.zoomWorkStep(d) });
+      window.Swipe.add('.zoombox', { media, noTouch: true, can: () => this.tz ? this.tz.level <= 1.01 && !this.tz.busy : this.state.zoomLevel <= 1.01 && !this.pinch, go: d => this.zoomWorkStep(d) });
     }
     // (since 2026-10-21) magnifying by trackpad pinch (and Safari's pinch gesture) and by the mouse wheel: in the zoom view the
     // wheel or a pinch zooms smoothly between 1x and 5x about the point under the pointer, and a drag pans the enlarged work;
     // pinching out over the original's image on the detail page opens the zoom view
     this.zoomTo = (level, cx, cy) => {
+      if (this.tz) { this.tz.to(level, cx, cy); return; }
       const box = document.querySelector('.zoombox'), img = box && box.querySelector('img'); if (!img) return;
       const r = img.getBoundingClientRect(), fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height, b = box.getBoundingClientRect();
       level = Math.max(1, Math.min(5, level));   // (the most 5x since 2026-11-23, Grace: 25% more than the 4x it was)
@@ -933,15 +940,16 @@ class Component extends DCLogic {
       const inZoom = this.state.zoom && e.target.closest && (e.target.closest('.zoombox') || e.target.closest('.zoom-scale'));
       if (inZoom) {
         e.preventDefault();
-        const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1), to = this.state.zoomLevel * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002));
+        const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1), to = (this.tz ? this.tz.level : this.state.zoomLevel) * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002));
         if (e.target.closest('.zoom-scale')) this.zoomMid(to); else this.zoomTo(to, e.clientX, e.clientY);
       } else if (e.ctrlKey && e.deltaY < 0 && !this.state.zoom && !this.state.mobile && e.target.closest && e.target.closest('.detail-img')) {
         e.preventDefault(); this.setZoom(true);
       }
     };
     window.addEventListener('wheel', this.onZoomWheel, { passive: false });
-    this.onGestureStart = (e) => { if (this.pinch) { e.preventDefault(); return; } if (this.state.zoom) { e.preventDefault(); this.gestureBase = this.state.zoomLevel; } };
+    this.onGestureStart = (e) => { if (this.tz) return; if (this.pinch) { e.preventDefault(); return; } if (this.state.zoom) { e.preventDefault(); this.gestureBase = this.state.zoomLevel; } };
     this.onGestureChange = (e) => {
+      if (this.tz) return;
       if (this.pinch) { e.preventDefault(); return; }
       if (this.state.zoom) { e.preventDefault(); this.zoomTo((this.gestureBase || 1) * e.scale, e.clientX, e.clientY); }
       else if (e.scale > 1.08 && e.target.closest && e.target.closest('.detail-img')) { e.preventDefault(); this.setZoom(true); }
@@ -950,7 +958,7 @@ class Component extends DCLogic {
     window.addEventListener('gesturechange', this.onGestureChange, { passive: false });
     // (since 2026-12-06, Grace) two fingers on a touch screen pinch the work (every phone; Safari's own gesture events stand aside)
     const two = t => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
-    window.addEventListener('touchstart', (e) => { if (!this.state.zoom || e.touches.length !== 2 || !e.target.closest('.zoombox')) return; e.preventDefault(); cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null; this.pan = null; this.pinch = { d: two(e.touches).d, l: this.state.zoomLevel }; }, { passive: false });
+    window.addEventListener('touchstart', (e) => { if (this.tz || !this.state.zoom || e.touches.length !== 2 || !e.target.closest('.zoombox')) return; e.preventDefault(); cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null; this.pan = null; this.pinch = { d: two(e.touches).d, l: this.state.zoomLevel }; }, { passive: false });
     window.addEventListener('touchmove', (e) => { if (!this.pinch || e.touches.length < 2) return; e.preventDefault(); this.pan = null; const c = two(e.touches); this.zoomTo(this.pinch.l * c.d / this.pinch.d, c.x, c.y); }, { passive: false });
     ['touchend', 'touchcancel'].forEach(ev => window.addEventListener(ev, (e) => { if (e.touches.length < 2) { this.pinch = null; this.pan = null; } }));
     this.onPanDown = (e) => {
@@ -1194,8 +1202,8 @@ const nearArt = (e, pad = 20) => {
       closeZoom: () => this.setZoom(false),
       zoomHint: vid && this.state.zoomVid ? 'esc to close' : 'scroll, pinch or use the scale to zoom \u00b7 drag to move \u00b7 esc to close',
       zoomScaleDisplay: vid && this.state.zoomVid ? 'none' : 'grid',
-      zoomScaleVal: String(Math.round(this.state.zoomLevel * 100) / 100),
-      zoomScaleLabel: (Math.round(this.state.zoomLevel * 10) / 10) + 'x',
+      zoomScaleVal: String(Math.round((this.tz ? Math.max(1, Math.min(5, this.tz.level)) : this.state.zoomLevel) * 100) / 100),
+      zoomScaleLabel: (Math.round((this.tz ? Math.max(1, Math.min(5, this.tz.level)) : this.state.zoomLevel) * 10) / 10) + 'x',
       zoomScaleInput: (e) => { cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null; this.zoomMid(parseFloat(e.target.value)); },
       // the seven zoom levels the - and + beside the X step between, evenly from 1x to 5x: 1, 1.7, 2.3, 3, 3.7, 4.3, 5
       zoomStepIn: () => { const st = 4 / 6, z = this.zoomAim(); this.zoomGlide(Math.min(5, 1 + (Math.floor((z - 1) / st + 0.001) + 1) * st)); },
@@ -1205,7 +1213,7 @@ const nearArt = (e, pad = 20) => {
       zoomImg: d && (vid && this.state.zoomVid ? film({ height: 'calc(100vh - 256px)', width: 'auto', maxWidth: '90vw', flex: 'none', boxShadow: '0 6px 24px rgba(20,20,20,0.20)' }) : React.createElement('img', { src: mockOf((views[this.state.detailView] || views[0])[0]) || (this.state.printView ? printSrc(d) : d.src), alt: mockOf((views[this.state.detailView] || views[0])[0]) ? mockAlt(views[this.state.detailView][0]) : d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ lbRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
         draggable: false,
 
-        style: Object.assign({ width: 'calc(min(90vw, (100vh - 256px) * ' + this.state.lbRatio + ') * ' + this.state.zoomLevel + ')', height: 'auto', display: 'block', flex: 'none', touchAction: 'manipulation', cursor: this.state.zoomLevel > 1 ? 'grab' : 'default' }, mockOf((views[this.state.detailView] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.detailView] || views[0])[0])) })),
+        style: Object.assign(this.tz ? { height: 'auto', display: 'block' } : { width: 'calc(min(90vw, (100vh - 256px) * ' + this.state.lbRatio + ') * ' + this.state.zoomLevel + ')', height: 'auto', display: 'block', flex: 'none', touchAction: 'manipulation', cursor: this.state.zoomLevel > 1 ? 'grab' : 'default' }, mockOf((views[this.state.detailView] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.detailView] || views[0])[0])) })),
       detailCols: oneCol || pinV ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
       detailFoot: pinV ? '40px' : '72px',   // (verticals: 72px made the page 15px taller than the screen)
       detailItems: oneCol ? 'center' : 'start',
@@ -1256,7 +1264,7 @@ const nearArt = (e, pad = 20) => {
 }
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=6">
-<script src="zoom-view.js?v=8"></script>
+<script src="zoom-view.js?v=9"></script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
 <script>
 // (since 2026-11-17, Grace) side by side (desktop): the magnify icon sits right of the work, its ink left-aligned with the text above it
@@ -1316,7 +1324,7 @@ function headRoom(text, vert) {
 (function () {
   let t = 0;
   const moving = e => {
-    if (!document.querySelector('.zoombox') || (e.target.closest && e.target.closest('.zoom-bar, .zoom-scale'))) return;
+    if (window.TouchZoom || !document.querySelector('.zoombox') || (e.target.closest && e.target.closest('.zoom-bar, .zoom-scale'))) return;
     if (e.type === 'pointermove' && !e.buttons) return;
     document.body.classList.add('zoom-moving'); clearTimeout(t); t = setTimeout(() => document.body.classList.remove('zoom-moving'), 140);
   };
