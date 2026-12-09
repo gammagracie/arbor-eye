@@ -292,7 +292,6 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
             <span style="position: absolute; top: -6px; right: -8px; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #141414; color: #FDFDFB; font-size: calc(9px * var(--fs))">{{ cartCount }}</span>
           </sc-if>
         </a>
-        <a class="prev-box" href="old-pages.html" aria-label="Older pages" title="Older pages" style="position: fixed; top: 10px; right: 10px; z-index: 999; display: block; width: 28px; height: 28px; background: #5E7A5A"></a>
         </div>
         <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
           <button onClick="{{ toggleMenu }}" aria-label="Menu" style="border: none; background: transparent; padding: 8px 0 8px 8px; cursor: pointer; display: grid; gap: 5px">
