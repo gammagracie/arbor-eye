@@ -305,6 +305,16 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 <style>/* (since 2026-12-09, Grace: "remove year dropdown everywhere") the YEAR menu hidden; it keeps its place so nothing else moves */ #fmYear { visibility: hidden !important; pointer-events: none !important; }</style>
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
+<style>@media (min-width: 1024px) { #fmSeries { transform: translateX(var(--sx, 0px)); } }</style>
+<script>(function () {   // (since 2026-12-09, Grace) desktop: the S of SERIES right under the X of INDEX in the nav
+  function ink(e) { var g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().right - (parseFloat(getComputedStyle(e).letterSpacing) || 0); }
+  function set() { var x = document.querySelector('header a.nav-index'), s = document.querySelector('#fmSeries .fm-btn span'), m = document.getElementById('fmSeries'); if (!x || !s || !m) return;
+    if (innerWidth < 1024) { m.style.removeProperty('--sx'); return; }
+    var cur = parseFloat(m.style.getPropertyValue('--sx')) || 0; m.style.setProperty('--sx', (cur + ink(x) - ink(s)).toFixed(1) + 'px'); }
+  addEventListener('resize', set); addEventListener('load', set); document.addEventListener('DOMContentLoaded', function () { set(); setTimeout(set, 400); setTimeout(set, 1500); });
+  if (document.fonts) document.fonts.ready.then(set);
+  new MutationObserver(function () { requestAnimationFrame(set); }).observe(document.documentElement, { subtree: true, characterData: true, childList: true, attributeFilter: ['class'] });
+})();</script>
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
