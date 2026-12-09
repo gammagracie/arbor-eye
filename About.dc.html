@@ -241,7 +241,7 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 1024px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
 @media (min-width: 1024px) and (max-width: 1023px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
 /* Phones in portrait: footer twice as tall */
-@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 56px; } }
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 42px; } }
 /* (since 2026-10-29) from 768px up the footer sits just below the fold, as on the homepage: there when you scroll, seen only at the very bottom */
 @media (min-width: 1024px) { .shell { min-height: calc(100vh + var(--footer-h)) !important; }
 .ab-pin > :first-child { align-self: start; }   /* (since 2026-11-13, Grace) the picture's top always on the homepage painting's top, whatever the copy's height; the copy stays centred on the row */

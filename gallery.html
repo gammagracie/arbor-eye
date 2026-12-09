@@ -68,7 +68,7 @@ button { font-family: inherit; }
 .page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 /* (since 2026-10-29) over 2000px as well, the footer sits just below the fold, reached by scrolling (from 2026-10-21 it was always on screen there) */
 /* Phones in portrait: footer twice as tall and kept on screen (header, work and filmstrip share the rest of the height) */
-@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 56px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 42px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
 
 /* header */
 header { flex: none; border-bottom: 1px solid #E7E4DE; background: #FDFDFB; position: relative; z-index: 30; }
