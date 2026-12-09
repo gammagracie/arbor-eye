@@ -65,6 +65,7 @@
     var d = document.documentElement; d.style.setProperty('--bio-l', Math.round(l.getBoundingClientRect().left) + 'px'); d.style.setProperty('--bio-r', Math.round(d.clientWidth - m.getBoundingClientRect().right) + 'px'); }
   addEventListener('resize', set); addEventListener('load', set); document.addEventListener('DOMContentLoaded', function () { set(); setTimeout(set, 300); setTimeout(set, 1200); });
 })();</script>
+<style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
