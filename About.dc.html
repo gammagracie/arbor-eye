@@ -46,7 +46,12 @@
   [data-car="bio"] { margin: 0 var(--bio-r, 20px) 0 var(--bio-l, 24px); pointer-events: none; cursor: default !important; }
   [data-car="bio"] > div:first-child { opacity: 1 !important; }
   [data-car="bio"] > div:nth-child(n+2), [data-car="bio"] + div { display: none !important; }
-}@media (max-width: 1023px) { [data-car="tol"] img[src$="tree-of-life_3.jpg"] { transform: scale(1.25); } }   /* (since 2026-12-09, Grace) phones: the pin 125% of its size */
+}@media (max-width: 1023px) {   /* (since 2026-12-09, Grace) phones: no Biography, Process or Studio heading; Tree of Life's on the left; every tab's first picture 24px under the tabs */
+  section[data-screen-label="About — Biography"] h2, section[data-screen-label="About — Process"] h2, section[data-screen-label="About — Studio"] > h2 { display: none !important; }
+  section[data-screen-label="About — Tree of Life"] h2 { text-align: left !important; }
+  section[data-screen-label="About — Biography"], section[data-screen-label="About — Tree of Life"], section[data-screen-label="About — Process"], section[data-screen-label="About — Studio"] { padding-top: 24px !important; }
+}
+@media (max-width: 1023px) { [data-car="tol"] img[src$="tree-of-life_3.jpg"] { transform: scale(1.25); } }   /* (since 2026-12-09, Grace) phones: the pin 125% of its size */
 </style>
 <script>(function () {   // the photo's edges: the logo's left, the menu icon's right
   function set() { var l = document.querySelector('header a[aria-label] img'), m = document.querySelector('header button[aria-label="Menu"] span'); if (!l || !m) return;
@@ -161,7 +166,7 @@
   .ab-main > section[data-screen-label="About — Tabs"] { position: sticky !important; top: calc(var(--header-h) + 1px); bottom: auto !important; margin: 0 calc(-1 * var(--body-pad)); padding: 0 !important; border-bottom: 1px solid #ECE9E2; }
   #tabs { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 22px !important; overflow-x: auto; padding: 16px var(--side-pad) 0; scrollbar-width: none; }
   #tabs::-webkit-scrollbar { display: none; }
-  #tabs button { flex: none; padding: 0 0 12px !important; font-size: 11px !important; letter-spacing: 0.16em !important; border-bottom-width: 1.5px !important; white-space: nowrap; }
+  #tabs button { flex: none; padding: 0 0 6px !important; font-size: 11px !important; letter-spacing: 0.16em !important; border-bottom-width: 1.5px !important; white-space: nowrap; }
   .ab-main > section button[aria-label^="Previous"], .ab-main > section button[aria-label^="Next"] { display: none !important; }
   .ab-main > section[data-screen-label="About — Biography"] div[style*="aspect-ratio: 3 / 4"] { aspect-ratio: 4 / 5 !important; }
   .ab-main .copy { font-size: 15px !important; }
@@ -320,13 +325,12 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <nav style="position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0; z-index: 20; background: #FDFDFB; transform: {{ menuTransform }}; visibility: {{ menuVis }}; transition: transform 0.3s ease, visibility 0.3s; display: grid; align-content: start; padding: 8px 24px 20px; font-size: calc(13px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase" data-screen-label="Mobile menu">
   <a href="gallery.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery</a>
   <a href="gallery-option-2.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery Option 2</a>
-  <a href="works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
   <a href="About.dc.html" style="font-weight: 700; color: #141414; padding: 28px 0; border-bottom: 1px solid #F0EDE7">About</a>
-  <a href="Contact-tabs.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact + Shipping</a>
+  <a href="Contact-tabs.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact</a>
+  <a href="works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
   <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-    <a href="#" style="padding: 28px 0; border-top: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px">
+    <a href="#" aria-label="Cart" style="padding: 28px 0; border-top: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px">
       <span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg><span style="position: absolute; top: -6px; right: -8px; display: {{ badgeDisplay }}; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #141414; color: #FDFDFB; font-size: calc(9px * var(--fs))">{{ cartCount }}</span></span>
-      Shopping Cart
     </a>
   </sc-if>
 </nav>

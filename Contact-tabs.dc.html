@@ -211,13 +211,12 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <nav style="position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0; z-index: 20; background: #FDFDFB; transform: {{ menuTransform }}; visibility: {{ menuVis }}; transition: transform 0.3s ease, visibility 0.3s; display: grid; align-content: start; padding: 8px 24px 20px; font-size: calc(13px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase" data-screen-label="Mobile menu">
   <a href="gallery.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery</a>
   <a href="gallery-option-2.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery Option 2</a>
-  <a href="works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
   <a href="About.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">About</a>
-  <a href="#tabs" onClick="{{ goContact }}" style="font-weight: 700; color: #141414; padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact + Shipping</a>
+  <a href="#tabs" onClick="{{ goContact }}" style="font-weight: 700; color: #141414; padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact</a>
+  <a href="works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
   <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-    <a href="#" style="padding: 28px 0; border-top: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px">
+    <a href="#" aria-label="Cart" style="padding: 28px 0; border-top: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px">
       <span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg><span style="position: absolute; top: -6px; right: -8px; display: {{ badgeDisplay }}; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #141414; color: #FDFDFB; font-size: calc(9px * var(--fs))">{{ cartCount }}</span></span>
-      Shopping Cart
     </a>
   </sc-if>
 </nav>
@@ -233,7 +232,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
       <img src="assets/hero-1600.webp" alt="Ned Church painting at his window overlooking the lake" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
     </picture>
     <a class="cm-row" href="mailto:NSChurch@gmail.com?subject=Website%20Inquiry"><span>Email</span>NSChurch@gmail.com</a>
-    <a class="cm-row" href="https://www.instagram.com/arbor.eye/" target="_blank" rel="noopener"><span>Instagram</span>@arbor.eye</a>
+    <!-- (since 2026-12-09, Grace) Instagram only in the footer -->
   </section>
   <section class="cm-form" data-screen-label="Contact form">
       <h2>Get in touch</h2>
