@@ -150,6 +150,13 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
    sideways; in one column each work's title at left and its series and year at right */
 .chips { display: none; }
 .li .li-meta { display: none; }
+.li-head { display: none; }
+@media (max-width: 1023px) {   /* (since 2026-12-09, Grace) the series heading, held at the top; one-up: the title centred under its work */
+  .page.listmode .li-head { display: block; grid-column: 1 / -1; position: sticky; top: var(--li-stick, 177px); z-index: 4; background: #FDFDFB; margin: 0 calc(-1 * var(--side-pad)) -24px; padding: 12px var(--side-pad) 11px; text-align: center; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #141414; }
+  .page.listmode .list:not(.c2):not(.c3) .li-cap { justify-content: center !important; }
+  .page.listmode .list:not(.c2):not(.c3) .li-cap .li-title { text-align: center !important; }
+  .page.listmode .list:not(.c2):not(.c3) .li-cap .li-meta { display: none !important; }
+}
 @media (max-width: 1023px) {
   .tools { position: sticky; top: calc(var(--header-h) + 1px); background: #FDFDFB; padding-top: 14px; padding-bottom: 12px; border-bottom: 1px solid #F0EDE7; }
   .fm-btn { padding-bottom: 0; }
@@ -302,7 +309,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 :where(button[aria-label^="Previous"], a[aria-label^="Previous"], button[aria-label^="Next"], a[aria-label^="Next"])::before { content: ""; position: absolute; inset: -5px; }
 </style>
 <script src="alt-text.js?v=7"></script>
-<script src="search-data.js?v=7" defer></script>
+<script src="search-data.js?v=8" defer></script>
 <script src="steady.js?v=2"></script>
 <script src="search.js?v=12" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
@@ -426,7 +433,7 @@ const WORKS = [
   {"f": "structure_crossings.jpg", "s": "Structure", "y": 2025, "t": "Crossings", "r": 0.667, "g": "Color settles where forms overlap and diverge."},
   {"f": "structure_framework.jpg", "s": "Structure", "y": 2025, "t": "Framework", "r": 0.667, "g": "Color settles within a framework of line and form."},
   {"f": "structure_no-1.jpg", "s": "Structure", "y": 2025, "t": "Equilibrium", "r": 0.667, "g": "Geometry and color coexist with suspended harmony."},
-  {"f": "structure_no-2.jpg", "s": "Structure", "y": 2025, "t": "Period", "r": 0.667, "g": "The recurrence of form establishes a measure of time and space."},
+  {"f": "structure_no-2.jpg", "s": "Structure", "y": 2025, "t": "Periodicity", "r": 0.667, "g": "The recurrence of form establishes a measure of time and space."},
   {"f": "structure_no-3.jpg", "s": "Structure", "y": 2025, "t": "Divergence", "r": 0.667, "g": "Distinct forms follow separate paths from a shared origin."},
   {"f": "structure_no-4.jpg", "s": "Structure", "y": 2025, "t": "Reciprocity", "r": 0.667, "g": "The original relationship between form and framework is reversed, challenging the distinction between the two."},
   {"f": "structure_still-point.jpg", "s": "Structure", "y": 2025, "t": "Still Point", "r": 0.667, "g": "A vivid concentration of color, anchored within a composition defined by movement."},
@@ -532,9 +539,11 @@ const SERIES_LAYOUT = { 'Ascent': { cols: 2, per: 4, grow: 1.1 }, 'Convergence':
 // 20% larger than a plain 4 x 2 would be, as far as the height allows (grow); Tonal 15% larger again (0.88 x 1.15)
 // k (since 2026-11-19, Grace, desktop): the works that much of the size worked out (Tonal 12% smaller; Structure 5% smaller; Vertical
 // 7% smaller, then later that day 10% larger than that, 0.93 x 1.1; Ascent the same size as Vertical, its 30% cap (cap30) dropped)
-const SERIES_DESK = { 'Vertical': { cols: 4, per: 8, step: 4, below: true, grow: 1.2, gc: 0.6 }, 'Tonal': { cols: 3, per: 5, below: true, k: 0.88 * 1.15 }, 'Ascent': { cols: 5, per: 9, below: true, grow: 1.15, gc: 0.6, k: 0.85 },   // (since 2026-11-19, later, Grace) all nine on one page, 5 over 4, as on the Index (was one row, pages of 3); then 15% smaller (k)
+const SERIES_DESK = { 'Vertical': { cols: 4, per: 8, step: 4, below: true, grow: 1.2, gc: 0.6 },
+  // (since 2026-12-09, Grace: "verticals always display 4 across on 3rd icon view") Structure and Ascent, all portraits, as Vertical: 4 x 2, a row on per page
+  'Structure': { cols: 4, per: 8, step: 4, below: true, grow: 1.2, gc: 0.6 }, 'Ascent': { cols: 4, per: 8, step: 4, below: true, grow: 1.2, gc: 0.6 }, 'Tonal': { cols: 3, per: 5, below: true, k: 0.88 * 1.15 }, /* Ascent: see above (was 5 over 4) */   // (since 2026-11-19, later, Grace) all nine on one page, 5 over 4, as on the Index (was one row, pages of 3); then 15% smaller (k)
  
-  'Structure': { cols: 6, per: 11, below: true, grow: 1.15, gc: 0.6 },   // (since 2026-11-30, Grace: Structure No. 1-4 added, eleven works) all on one page, 6 over 5 (was 4 over 3)
+  /* Structure: see above (was 6 over 5) */   // (since 2026-11-30, Grace: Structure No. 1-4 added, eleven works) all on one page, 6 over 5 (was 4 over 3)
   // (since 2026-11-30, Grace: Discovery moved from The Turning to Spectrum) The Turning's six 3 over 3 and Spectrum's five 3 over 2,
   // all on one page, laid out as Tonal's 3 over 2 (they were 2 x 2 pages)
   'The Turning': { cols: 3, per: 6, below: true }, 'Spectrum': { cols: 3, per: 5, below: true },   // (as wide as the arrows allow: 380 x 253 at 1920, was 437 x 291 in the 2 x 2)
@@ -542,7 +551,10 @@ const SERIES_DESK = { 'Vertical': { cols: 4, per: 8, step: 4, below: true, grow:
   'year:2025': { cols: 4, per: 8, step: 4, below: true, grow: 1.15, gc: 0.6 } };
 const layoutKey = () => fSeries !== 'All' ? fSeries : fYear !== 'All' ? 'year:' + fYear : 'All';
 const curSeries = () => { try { return layoutKey(); } catch (e) { return 'All'; } };   // (the filters' state is declared further down)
-const seriesLayout = () => isGrid() && !phone.matches && (!tab.matches && SERIES_DESK[curSeries()] || SERIES_LAYOUT[curSeries()]) || null;
+// (since 2026-12-09, Grace) desktop grid, any other list (All Series, a year): a page of portraits is four across in two rows, as Vertical
+const VPAGE = { cols: 4, per: 8, below: true, grow: 1.2, gc: 0.6 };
+const portraitPage = () => { try { const p = PAGES[pageIdx(first)]; return !!(p && p.length && p.every(k => WORKS[k].r < 1)); } catch (e) { return false; } };
+const seriesLayout = () => isGrid() && !phone.matches && (!tab.matches && (SERIES_DESK[curSeries()] || view === 9 && !SERIES_LAYOUT[curSeries()] && portraitPage() && VPAGE) || SERIES_LAYOUT[curSeries()]) || null;
 const viewCount = () => { const L = seriesLayout(); return L ? L.per : countOf(view); };
 const cols = () => seriesLayout() ? seriesLayout().cols : view === 9 ? 3 : view === 2 ? 2 : count, rows = () => Math.ceil(count / cols());
 const slots = [];
@@ -670,7 +682,7 @@ function fit() {
   // right, on the bag icon's line; only if it still reaches them do the works shrink to clear them.
   if (grid && !phone.matches) {
     const st = stage.getBoundingClientRect(), iconTop = $('tools').querySelector('.count svg').getBoundingClientRect().top;
-    const SL = seriesLayout(), boxR = SL && WORKS.every(w => w.r < 1) ? 0.667 : 1.5;   // the column box: portrait for an all-portrait series
+    const SL = seriesLayout(), boxR = SL && (WORKS.every(w => w.r < 1) || SL === VPAGE) ? 0.667 : 1.5;   // the column box: portrait for an all-portrait series
     // (since 2026-10-22) a series in pages of 2 x 2: the top row starts level with the bottom of the view icons, not their top
     gridTop = (SL && SL.cols === 2 && SL.per === 4 ? $('tools').querySelector('.count svg').getBoundingClientRect().bottom : iconTop) - st.top;
     // (since 2026-11-20, Grace) the plain grid on desktop: the top row starts below the view icons, not level with their top, so it
@@ -767,7 +779,7 @@ function fit() {
     // them closes (never below 52px, so a hovered work's title stays clear of the row below) and the grid runs a little lower
     const key = curSeries(), midDesk = !tab.matches && document.documentElement.clientWidth <= 2000;
     let gMid = null;
-    if (midDesk && !['Structure', 'Tonal', 'year:2025', 'year:1994', 'Vertical'].includes(key)) {
+    if (midDesk && SL !== VPAGE && !['Structure', 'Ascent', 'Tonal', 'year:2025', 'year:1994', 'Vertical'].includes(key)) {
       const gc = GC(a), aW = (inner - (gc + EX) * (nc - 1)) / (boxR * nc);
       a = Math.min(a * 1.1, aW); gcFix = gc;
       if (!(SL && SL.grow) && used > 1 && units * a + (G(a) + EX) * (used - 1) > V) { gMid = Math.max(52 + EX, (V - units * a) / (used - 1));   // (the plain grid: at least 67px since 2026-11-23)
@@ -795,7 +807,7 @@ function fit() {
     }
     // (since 2026-11-24, Grace) desktop: more room between the rows for the hover titles. A series in 2 x 2: its top row 20px higher and
     // its bottom row 20px lower; Tonal's 3 over 2: its second row 30px lower
-    const two2 = !tab.matches && SL && SL.cols === 2 && SL.per === 4, XG = !tab.matches ? (two2 ? 40 + (midDesk ? 25 : 0) : key === 'Tonal' ? 30 : key === 'Spectrum' ? 25 : 0) : 0;   // (2 x 2 up to 2000px wide: its bottom row 25px lower again, Grace at 1920; since 2026-11-30, Grace: Spectrum's 3 over 2, its bottom row 25px lower)
+    const two2 = !tab.matches && SL && SL.cols === 2 && SL.per === 4 && key !== 'Convergence', XG = !tab.matches ? (two2 ? 40 + (midDesk ? 25 : 0) : key === 'Tonal' ? 30 : key === 'Spectrum' ? 25 : 0) : 0;   // (2 x 2 up to 2000px wide: its bottom row 25px lower again, Grace at 1920; since 2026-11-30, Grace: Spectrum's 3 over 2, its bottom row 25px lower)
     row.style.columnGap = (GC(a) + EX).toFixed(1) + 'px'; row.style.rowGap = (gRowX + XG).toFixed(1) + 'px';
     const up = s => !SL && WORKS[s.idx] && WORKS[s.idx].r < 1;   // a portrait in the plain grid: the landscape box turned upright
     const wide = s => WORKS[s.idx] && WORKS[s.idx].r > 1.6;   // (since 2026-12-01) a sheet wider than 3:2 (Articulation): the box as wide as the others, only as tall as the sheet, centred on its row, so no empty band shows
@@ -807,7 +819,7 @@ function fit() {
     // (since 2026-10-21) the arrows level with the grid's middle (the middle row of a 3 x 3), the same on every page of it
     // (since 2026-11-22, Grace) desktops up to 2000px wide: Vertical and 2025 the same size, the grid 20px lower; the same for every
     // series in 2 x 2 (Convergence, Core, Outliers, Select, The Turning, Spectrum) and for Structure (its 3 over 2)
-    if (midDesk && (key === 'Vertical' || key === 'year:2025' || key === 'Structure' || SL && SL.cols === 2 && SL.per === 4)) gridTop += 20;
+    if (midDesk && (key === 'Vertical' || key === 'year:2025' || key === 'Structure' || key === 'Ascent' || SL === VPAGE || SL && SL.cols === 2 && SL.per === 4)) gridTop += 20;
     // (since 2026-11-26, Ned via Grace) the arrows no longer follow the grid: they stay at the three-up height, the same in every view
     $('prev').style.top = $('next').style.top = '';
     if (V - rowH > 2) gridTop += (V - rowH) / 2;
@@ -937,6 +949,16 @@ function buildPages() {
   // (since 2026-11-04) every work the same size on every page: a page takes rows of three in gallery order while they fit the
   // height of three landscape rows (a row holding a portrait, which stands upright, counts as 1.5), so a page with portraits
   // holds two rows instead of three rather than shrinking its works
+  // (since 2026-12-09, Grace) desktop: the portraits are paged apart, eight at a time (4 x 2); the landscapes as before
+  if (view === 9 && !tab.matches && !phone.matches && WORKS.some(w => w.r < 1)) {
+    const runs = []; WORKS.forEach((w, k) => { const p = w.r < 1; if (runs.length && runs[runs.length - 1].p === p) runs[runs.length - 1].ks.push(k); else runs.push({ p, ks: [k] }); });
+    runs.forEach(({ p, ks }) => {
+      if (p) { for (let j = 0; j < ks.length; j += 8) PAGES.push(ks.slice(j, j + 8)); return; }
+      let pg = []; for (let j = 0; j < ks.length; j += 3) { const r = ks.slice(j, j + 3); if (pg.length >= 9) { PAGES.push(pg); pg = []; } pg = pg.concat(r); }
+      if (pg.length) PAGES.push(pg);
+    });
+    return;
+  }
   if (isGrid() && !phone.matches && WORKS.length > count) {
     const nc = Math.round(Math.sqrt(count));
     let pg = [], u = 0;
@@ -1037,6 +1059,9 @@ function buildList() {
   names.forEach((name, g) => {
    const set = by.get(name), N = set.length, solo = name === 'The Turning' && names.length > 1 && set[0].t === 'Character' ? 1 : 0;   // two across: Character alone in the middle, under The Geometry of Time
    if (g) { const r = document.createElement('hr'); r.className = 'li-rule'; L.appendChild(r); }
+   // (since 2026-12-09, Grace) each series opens with its name and year(s), held at the top under the menus while its works scroll past
+   { const ys = [...new Set(set.map(w => w.y).filter(Boolean))].sort(), h = document.createElement('div'); h.className = 'li-head';
+     h.textContent = name + (ys.length ? '\u2002' + (ys.length > 1 ? ys[0] + '\u2013' + ys[ys.length - 1] : ys[0]) : ''); L.appendChild(h); }
    set.forEach((w, i) => {
     const a = document.createElement('a'); a.className = 'li' + (w.r < 1 ? ' v' : '') + ((solo && !i) || (i === N - 1 && (N - solo) % 2) ? ' at2-mid' : '') + (N % 3 === 1 && i === N - 1 ? ' at3-mid' : N % 3 === 2 && i === N - 2 ? ' at3-l' : N % 3 === 2 && i === N - 1 ? ' at3-r' : ''); a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f); a.id = 'li-' + w.f;
     const fr = document.createElement('span'); fr.style.cssText = 'position: relative; display: block; max-width: 100%; width: ' + (w.r >= 1 ? '100%' : 'auto'); fr.dataset.altBox = '';   // the image's own frame, for its alt text
@@ -1048,8 +1073,11 @@ function buildList() {
     t.append(n, m); a.append(fr, t); L.appendChild(a);
    });
   });
-  fitTitles();
+  fitTitles(); stickTop();
 }
+// the series headings stop just under whatever is held at the top (the header, the view icons, the series chips)
+function stickTop() { if (!phone.matches) return; const b = Math.max(0, ...['header', '.tools', '.chips'].map(s => { const e = document.querySelector(s); return e && getComputedStyle(e).position === 'sticky' && e.offsetHeight ? parseFloat(getComputedStyle(e).top) + e.offsetHeight : 0; })); document.documentElement.style.setProperty('--li-stick', b + 'px'); }
+addEventListener('resize', stickTop);
 // (since 2026-12-07, Grace: at least two words on a title's last line, always) two words wider than their column are set a little smaller, so they stay on one line
 function fitTitles() {
   if (!phone.matches) return;

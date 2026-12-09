@@ -272,7 +272,7 @@ window.SEARCH_DATA = {
 "y": "2025"
 },
 {
-"t": "Period",
+"t": "Periodicity",
 "s": "Structure",
 "d": "The recurrence of form establishes a measure of time and space.",
 "m": "",

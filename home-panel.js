@@ -44,6 +44,9 @@
   const CALM = matchMedia('(prefers-reduced-motion: reduce)');
   let auto = false, held = false, move = null, nextT = 0, moveN = 0;
   const FLOW = /[?&]flow=1\b/.test(location.search);
+  // (trial, 2026-12-09, Grace) how the thumbnails move on to the new work: ?tx=fade, they fade out and back in with the new set;
+  // ?tx=slide, they glide sideways by one place (the one coming in fades in at the end); without it they change at once
+  const TX = (location.search.match(/[?&]tx=(fade|slide)\b/) || [])[1];
   const MQ = matchMedia('(max-width: 1023px)');   // (since 2026-12-03, Grace) every screen under 1024px wide, upright or not
   let cur = 0, swap = 0, arT = 0, x0 = null, y0 = null, warmed = false, started = false;
   const q = s => document.querySelector(s);
@@ -53,7 +56,28 @@
   const zoom = f => { if (!f) return ''; const [x0, x1, y0, y1] = f, k = Math.min(0.852 / (x1 - x0), 0.82 / (y1 - y0)), at = (lo, hi) => Math.min(0, Math.max(1 - k, 0.5 - (lo + hi) / 2 * k)) * 100; return 'translate(' + at(x0, x1).toFixed(2) + '%, ' + at(y0, y1).toFixed(2) + '%) scale(' + k.toFixed(4) + ')'; };
   const warm = () => { if (warmed || !MQ.matches) return; warmed = true; W.forEach(w => { new Image().src = 'assets/works/' + w[1] + '.jpg'; }); };
   // the five thumbnails: slots -2..2 around the current work
+  let lastCur = 0, txT = 0;   // (the page opens on work 0)
   function strip() {
+    const prev = lastCur; lastCur = cur;
+    if (TX && prev !== null && prev !== cur) {
+      let d = mod(cur - prev); if (d > W.length / 2) d -= W.length;   // the shortest way round: + forward, - back
+      const bs = [...document.querySelectorAll('.hp-strip button')];
+      if (TX === 'fade') {
+        bs.forEach(b => b.animate([{ opacity: getComputedStyle(b).opacity }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' }));
+        clearTimeout(txT); txT = setTimeout(() => { draw(); bs.forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: b.dataset.slot === '0' ? 1 : 0.75 }], { duration: 450, easing: 'ease-out' }); }); }, 320);
+        return;
+      }
+      // slide: the set drawn in its new places, then each thumbnail glides in from where its work was
+      draw();
+      const step = bs[1].getBoundingClientRect().left - bs[0].getBoundingClientRect().left, n = Math.max(-2, Math.min(2, d));
+      bs.forEach(b => { b.getAnimations().forEach(a => a.cancel());
+        const s = +b.dataset.slot, from = s + n, edge = from > 2 || from < -2;
+        b.animate([{ transform: 'translateX(' + (n * step) + 'px)', opacity: edge ? 0 : getComputedStyle(b).opacity }, { transform: 'none', opacity: s === 0 ? 1 : 0.75 }], { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }); });
+      return;
+    }
+    draw();
+  }
+  function draw() {
     document.querySelectorAll('.hp-strip button').forEach(b => {
       const k = mod(cur + +b.dataset.slot), w = W[k], im = b.querySelector('img');
       if (b.dataset.k !== String(k)) { b.dataset.k = k; im.src = 'assets/thumbs/' + w[1] + '.jpg'; im.style.transform = zoom(w[4]); b.setAttribute('aria-label', w[0]); }
