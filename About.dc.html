@@ -46,9 +46,16 @@
   [data-car="bio"] { margin: 0 var(--bio-r, 20px) 0 var(--bio-l, 24px); pointer-events: none; cursor: default !important; }
   [data-car="bio"] > div:first-child { opacity: 1 !important; }
   [data-car="bio"] > div:nth-child(n+2), [data-car="bio"] + div { display: none !important; }
+  /* (since 2026-12-09, Grace) Process and Studio's pictures the same width as Biography's; the four tabs spread so STUDIO ends on the pictures' right edge */
+  section[data-screen-label="About — Process"] .st-wide, section[data-screen-label="About — Studio"] .st-wide { margin: 0 calc(var(--bio-r, 20px) - var(--body-pad)) 0 calc(var(--bio-l, 24px) - var(--body-pad)) !important; }
+  /* (since 2026-12-09, Grace: the old tab's line stayed faintly on the phone) the line drawn as a background on the chosen tab only, no border to repaint; no tap highlight */
+  #tabs#tabs button { border-bottom: none !important; padding-bottom: 7.5px !important; background: none !important; -webkit-tap-highlight-color: transparent; outline: none; }
+  #tabs#tabs button[aria-selected="true"] { background: linear-gradient(#141414, #141414) left bottom / 100% 1.5px no-repeat !important; }
+  #tabs#tabs > :last-child { margin-right: -0.16em; }   /* (the letter-spacing after the last letter: the O of STUDIO itself on the menu icon's right edge) */
+  #tabs#tabs { justify-content: space-between !important; gap: 12px !important; padding-left: var(--bio-l, 24px); padding-right: var(--bio-r, 20px); }
 }@media (max-width: 1023px) {   /* (since 2026-12-09, Grace) phones: no Biography, Process or Studio heading; Tree of Life's on the left; every tab's first picture 24px under the tabs */
   section[data-screen-label="About — Biography"] h2, section[data-screen-label="About — Process"] h2, section[data-screen-label="About — Studio"] > h2 { display: none !important; }
-  section[data-screen-label="About — Tree of Life"] h2 { text-align: left !important; }
+  section[data-screen-label="About — Tree of Life"] h2 { text-align: center !important; }
   section[data-screen-label="About — Biography"], section[data-screen-label="About — Tree of Life"], section[data-screen-label="About — Process"], section[data-screen-label="About — Studio"] { padding-top: 24px !important; }
 }
 @media (max-width: 1023px) { [data-car="tol"] img[src$="tree-of-life_3.jpg"] { transform: scale(1.25); } }   /* (since 2026-12-09, Grace) phones: the pin 125% of its size */
