@@ -64,7 +64,7 @@ button { font-family: inherit; }
 .page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 /* (since 2026-10-29) over 2000px as well, the footer sits just below the fold, reached by scrolling (from 2026-10-21 it was always on screen there) */
 /* Phones in portrait: footer twice as tall and kept on screen (header, work and filmstrip share the rest of the height) */
-@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 86px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 56px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
 
 /* header */
 header { flex: none; border-bottom: 1px solid #E7E4DE; background: #FDFDFB; position: relative; z-index: 30; }
@@ -323,6 +323,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 .o2-t { margin: 0 0 10px; padding: 0 var(--side-pad); text-align: center; font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #141414; }
 .o2-t { line-height: 25px; } .o2-t.long { font-size: min(19px, 4.3vw); letter-spacing: 0.05em; white-space: nowrap; }   /* (a long title stays on one line, so the dots never move) */
 </style>
+<style>/* (since 2026-12-09, Grace: "remove year dropdown everywhere") the YEAR menu hidden; it keeps its place so nothing else moves */ #fmYear { visibility: hidden !important; pointer-events: none !important; }</style>
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>

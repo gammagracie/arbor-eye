@@ -68,7 +68,7 @@ button { font-family: inherit; }
 .page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 /* (since 2026-10-29) over 2000px as well, the footer sits just below the fold, reached by scrolling (from 2026-10-21 it was always on screen there) */
 /* Phones in portrait: footer twice as tall and kept on screen (header, work and filmstrip share the rest of the height) */
-@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 86px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 56px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
 
 /* header */
 header { flex: none; border-bottom: 1px solid #E7E4DE; background: #FDFDFB; position: relative; z-index: 30; }
@@ -128,6 +128,10 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   #fmBoth .fm-list { width: 220px; max-height: 70vh; overflow-y: auto; padding: 10px 0; }
   #fmBoth .fm-list button { padding: 9px 24px; }
   #fmBoth .fm-list .fm-note { padding: 12px 24px 3px; }
+  #fmBoth .fm-list { margin-top: 0; padding-top: 0; border-top: none; }
+  #fmBoth .fm-list .fm-top { padding: 14px 24px 10px; font-weight: inherit; letter-spacing: 0.16em; font-size: calc(12px * var(--fs)); border-bottom: 1.5px solid #141414; margin-bottom: 6px; }
+  #fmBoth .fm-list .fm-top svg { transform: rotate(180deg); }
+  #fmBoth .fm-list button:not(.fm-top) { padding-left: 41px; }   /* (24px + the arrow, 9px, and its 8px gap: in line with SERIES) */
   .page.listmode .list { padding-top: 22px; }
   /* (since 2026-12-07, Grace) two half-columns a work, so a work alone on its row, or two in a row of three, can sit in the middle (.at-*, set by buildList) */
   .page.listmode .list.c2 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 16px; align-items: start; }
@@ -321,6 +325,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="nav-index.css?v=25">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
+<style>/* (since 2026-12-09, Grace: "remove year dropdown everywhere") the YEAR menu hidden; it keeps its place so nothing else moves */ #fmYear { visibility: hidden !important; pointer-events: none !important; }</style>
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -362,7 +367,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
     <div class="filters">
       <div class="filter-menu" id="fmSeries"><button class="fm-btn" aria-haspopup="listbox" aria-expanded="false"><svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="#141414" stroke-width="1.2"><path d="m1 1 3.5 4L8 1"></path></svg><span>Series</span></button><div class="fm-list" role="listbox" aria-label="Series"></div></div>
       <div class="filter-menu" id="fmYear"><button class="fm-btn" aria-haspopup="listbox" aria-expanded="false"><svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="#141414" stroke-width="1.2"><path d="m1 1 3.5 4L8 1"></path></svg><span>Year</span></button><div class="fm-list" role="listbox" aria-label="Year"></div></div>
-      <div class="filter-menu" id="fmBoth"><button class="fm-btn" aria-haspopup="listbox" aria-expanded="false"><svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="#141414" stroke-width="1.2"><path d="m1 1 3.5 4L8 1"></path></svg><span>Series / Year</span></button><div class="fm-list" role="listbox" aria-label="Series and year"></div></div>
+      <div class="filter-menu" id="fmBoth"><button class="fm-btn" aria-haspopup="listbox" aria-expanded="false"><svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="#141414" stroke-width="1.2"><path d="m1 1 3.5 4L8 1"></path></svg><span>Series / Year</span></button><div class="fm-list" role="listbox" aria-label="Series"></div></div>
     </div>
   </div>
 
@@ -1347,9 +1352,12 @@ function menu(id, label, opts, get, set) {
     opts().forEach(([v, l]) => { if (v === '-') { const h = document.createElement('p'); h.className = 'fm-note'; h.style.margin = '0'; h.textContent = l; list.appendChild(h); return; }
       const o = document.createElement('button'); o.setAttribute('role', 'option'); o.textContent = l || v; o.classList.toggle('on', get() === v); o.setAttribute('aria-selected', get() === v);
       o.addEventListener('click', e => { e.stopPropagation(); set(v); close(); menuRenders.forEach(r => r()); applyFilter(); }); list.appendChild(o); });
+    // (since 2026-12-09, Grace) phones: the open list covers its button, the arrow and the name at its top left, every series name lined up with that name
+    if (id === 'fmBoth') { const t = btn.cloneNode(true); t.className = 'fm-btn fm-top'; t.removeAttribute('aria-haspopup'); t.setAttribute('aria-label', 'Close'); t.addEventListener('click', e => { e.stopPropagation(); close(); }); list.prepend(t); }
     if (id === 'fmYear' && opts().length === 1) { const n = document.createElement('p'); n.className = 'fm-note'; n.style.margin = '0'; n.textContent = 'Years to be added'; list.appendChild(n); }
   };
-  btn.addEventListener('click', e => { e.stopPropagation(); const open = !m.classList.contains('open'); close(); m.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); });
+  btn.addEventListener('click', e => { e.stopPropagation(); const open = !m.classList.contains('open'); close(); m.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    const t = open && list.querySelector('.fm-top'); if (t) { list.style.top = '0px'; list.style.top = (btn.getBoundingClientRect().top - t.getBoundingClientRect().top) + 'px'; } });
   render(); menuRenders.push(render);
 }
 function close() { document.querySelectorAll('.filter-menu.open').forEach(x => { x.classList.remove('open'); x.querySelector('.fm-btn').setAttribute('aria-expanded', 'false'); }); }
@@ -1358,7 +1366,7 @@ function close() { document.querySelectorAll('.filter-menu.open').forEach(x => {
 menu('fmSeries', 'Series', () => SERIES_OPTS, () => fSeries, v => { fSeries = v; if (v !== 'All') fYear = 'All'; });
 menu('fmYear', 'Year', yearOpts, () => fYear, v => { fYear = v; if (v !== 'All') fSeries = 'All'; });
 // (since 2026-12-01, Grace) phones and upright tablets: one menu, the series then the years (choosing one clears the other)
-menu('fmBoth', 'Series / Year', () => [['All', 'All Works'], ['-', 'Series']].concat(SERIES_OPTS.slice(1), yearOpts().length > 1 ? [['-', 'Year']].concat(yearOpts().slice(1).map(([y]) => ['y:' + y, y])) : []),
+menu('fmBoth', 'Series', () => [['All', 'All Works']].concat(SERIES_OPTS.slice(1)),   // (since 2026-12-09, Grace) no years
   () => fYear !== 'All' ? 'y:' + fYear : fSeries, v => { if (v.startsWith('y:')) { fYear = v.slice(2); fSeries = 'All'; } else { fSeries = v; fYear = 'All'; } });
 // (since 2026-12-06, Grace) under 1024px: the series as buttons under the toolbar, in step with the menu (which also has the years, Horizontal
 // and Vertical); a series with no works yet gets no button
@@ -1388,7 +1396,7 @@ if (askedSeries && SERIES_OPTS.some(o => o[0] === askedSeries && o[0] !== 'All')
 }
 // (since 2026-11-19) ?year=<year> opens with that year chosen (the address keeps it, see setWindow)
 const askedYear = new URLSearchParams(location.search).get('year');
-if (askedYear && fSeries === 'All' && ALL.some(w => String(w.y) === askedYear)) { fYear = askedYear; menuRenders.forEach(r => r()); applyFilter(); }
+if (false && askedYear && fSeries === 'All' && ALL.some(w => String(w.y) === askedYear)) { fYear = askedYear; menuRenders.forEach(r => r()); applyFilter(); }
 // start on the work named in the URL, else the first work
 /* (since 2026-11-15, Grace) "Back" from a work's detail page lands on the gallery as it was left: the same view (1, 3 or 3 x 3),
    the same Series / Year filter and the same works showing. The state is kept per page in sessionStorage whenever the page is
@@ -1409,7 +1417,7 @@ if (restored) {
   if ([1, 3, 9].includes(restored.v)) deskView = restored.v;
   if ([1, 2].includes(restored.tv)) tabView = restored.tv;
   view = modeView(); count = countOf(view);
-  fSeries = restored.s || 'All'; fYear = restored.y || 'All'; menuRenders.forEach(r => r()); applyFilter();
+  fSeries = restored.s || 'All'; fYear = 'All'; menuRenders.forEach(r => r()); applyFilter();
   document.querySelectorAll('.filter-menu.open').forEach(m => { m.classList.remove('open'); const b = m.querySelector('.fm-btn'); if (b) b.setAttribute('aria-expanded', 'false'); });
 }
 let want = restored && restored.f ? restored.f : decodeURIComponent(location.hash.slice(1));

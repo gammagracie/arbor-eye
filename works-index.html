@@ -57,7 +57,7 @@ button { font-family: inherit; }
 /* header + work + thumbnails fill the screen exactly; the footer sits below the fold and is reached by scrolling */
 .page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 /* Phones in portrait: footer twice as tall and kept on screen (header, work and filmstrip share the rest of the height) */
-@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 86px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 56px; } .page { height: calc(100vh - var(--footer-h)); height: calc(100dvh - var(--footer-h)); } }
 
 /* header */
 header { flex: none; border-bottom: 1px solid #E7E4DE; background: #FDFDFB; position: relative; z-index: 30; }
@@ -303,6 +303,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="nav-index.css?v=25">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
+<style>/* (since 2026-12-09, Grace: "remove year dropdown everywhere") the YEAR menu hidden; it keeps its place so nothing else moves */ #fmYear { visibility: hidden !important; pointer-events: none !important; }</style>
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -1089,7 +1090,7 @@ addEventListener('wheel', () => { clearTimeout(revealT); revealT = setTimeout(re
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const okS = v => v === 'All' || SERIES_OPTS.some(o => o[0] === v), okY = v => v === 'All' || yearOpts().some(o => o[0] === v);
   if ((r.s !== 'All' && okS(r.s)) || (r.y !== 'All' && okY(r.y))) {
-    fSeries = okS(r.s) ? r.s : 'All'; fYear = okY(r.y) ? r.y : 'All';
+    fSeries = okS(r.s) ? r.s : 'All'; fYear = 'All';
     menuRenders.forEach(f => f());
     const rows = [...document.querySelectorAll('.idx-row')];
     rows.forEach(row => {
