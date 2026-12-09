@@ -46,6 +46,7 @@
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
 <style>/* (since 2026-12-09, Grace) the series and year: one under the other on desktop as before, side by side on phones */
 .dt-sy { display: contents; }
+@media (max-width: 767px) { .dt-ms { display: flex !important; flex-wrap: wrap; column-gap: 18px; } }   /* (since 2026-12-09, Grace) phones: the size beside the medium */
 @media (max-width: 767px) { .dt-sy { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 18px; row-gap: 8px; } }</style>
 </head>
 <body>
@@ -374,7 +375,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <p class="dt-year" style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">{{ detailYearLine }}</p>
           </div>
           <div class="facts" style="width: 100%; display: grid; column-gap: 32px; row-gap: 8px; font-size: calc(14px * var(--fs)); color: #6E6B66; padding-top: 8px">
-            <div style="display: grid; gap: 8px">
+            <div class="dt-ms" style="display: grid; gap: 8px">
               <p style="margin: 0">{{ detailMedium }}</p>
               <p style="margin: 0">Size: {{ detailSize }}</p>
             </div>
