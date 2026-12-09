@@ -46,7 +46,7 @@
   const FLOW = /[?&]flow=1\b/.test(location.search);
   // (trial, 2026-12-09, Grace) how the thumbnails move on to the new work: ?tx=fade, they fade out and back in with the new set;
   // ?tx=slide, they glide sideways by one place (the one coming in fades in at the end); without it they change at once
-  const TX = (location.search.match(/[?&]tx=(fade|slide)\b/) || [])[1];
+  const TX = (location.search.match(/[?&]tx=(fade|slide|none)\b/) || [])[1] || 'fade';   // (since 2026-12-09, Grace) the thumbnails fade by default; ?tx=slide to glide, ?tx=none to change at once
   const MQ = matchMedia('(max-width: 1023px)');   // (since 2026-12-03, Grace) every screen under 1024px wide, upright or not
   let cur = 0, swap = 0, arT = 0, x0 = null, y0 = null, warmed = false, started = false;
   const q = s => document.querySelector(s);
@@ -59,7 +59,7 @@
   let lastCur = 0, txT = 0;   // (the page opens on work 0)
   function strip() {
     const prev = lastCur; lastCur = cur;
-    if (TX && prev !== null && prev !== cur) {
+    if (TX && TX !== 'none' && prev !== null && prev !== cur) {
       let d = mod(cur - prev); if (d > W.length / 2) d -= W.length;   // the shortest way round: + forward, - back
       const bs = [...document.querySelectorAll('.hp-strip button')];
       if (TX === 'fade') {
