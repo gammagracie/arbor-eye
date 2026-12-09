@@ -69,7 +69,7 @@
       }
       // slide: the set drawn in its new places, then each thumbnail glides in from where its work was
       draw();
-      const step = bs[1].getBoundingClientRect().left - bs[0].getBoundingClientRect().left, n = Math.max(-2, Math.min(2, d));
+      const step = bs[2].getBoundingClientRect().left - bs[1].getBoundingClientRect().left, n = Math.max(-2, Math.min(2, d));
       bs.forEach(b => { b.getAnimations().forEach(a => a.cancel());
         const s = +b.dataset.slot, from = s + n, edge = from > 2 || from < -2;
         b.animate([{ transform: 'translateX(' + (n * step) + 'px)', opacity: edge ? 0 : getComputedStyle(b).opacity }, { transform: 'none', opacity: s === 0 ? 1 : 0.75 }], { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }); });
