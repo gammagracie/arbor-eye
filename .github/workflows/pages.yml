@@ -21,6 +21,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # (2026-12-09, Grace) newScans/ (the finished-image sources, 283 MB) stays in git but is not published: no page uses it
+      - run: rm -rf newScans
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
