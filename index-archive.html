@@ -477,6 +477,9 @@ function fit() {
   h = Math.min(h, (inner - gap * (nc - 1)) / sumR);   // never under the arrows
   const lift = count === 1 ? 14 : grid ? 15 : 0;   // three-up: centred on the stage, so the works' middle is level with the arrows (it sat 5% lower for part of 2026-10-20)   // one-up sits 14px above centre, so the title below it has more room; nine-up 15px (10px clear above, 40px below)
   if (count === 1) h = Math.min(h, H - 2 * lift - 40);   // and keeps 40px for the title under it
+  // (since 2026-12-09, Ned via Grace, as gallery.html since 2026-12-04) one-up: Articulation at 80% of its usual size, so it keeps
+  // clear of the nav lines the arrows sit on
+  if (count === 1 && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].f === 'core_articulation.jpg') h *= 0.8;
   // (since 2026-11-06, Grace) three-up: the works 90% of that size; portraits below are matched to the landscapes (their height
   // the landscapes' width)
   const K3 = count === 3 && !grid ? 0.9 : 1;
