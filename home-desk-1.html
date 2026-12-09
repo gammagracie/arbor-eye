@@ -265,7 +265,8 @@ class Component extends DCLogic {
   // neighbours less along a wide bell curve, each growing up from its own base and nudged sideways so they never overlap,
   // the thumbnail under the cursor staying under it; it tracks the cursor softly (0.45s) and settles back in 0.5s.
   dockBase(strip) {
-    this.dock = Array.from(strip.children).map(b => { const r = b.getBoundingClientRect(); return { cx: r.left + r.width / 2, w: r.width }; });
+    // (since 2026-12-09) from the layout, not the drawn boxes, so a thumbnail still swelling or settling is measured where it rests
+    const sr = strip.getBoundingClientRect(); this.dock = Array.from(strip.children).map(b => ({ cx: sr.left + b.offsetLeft + b.offsetWidth / 2, w: b.offsetWidth }));
   }
   dockMove(e) {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;   // mouse only: a tap must not leave thumbnails magnified
@@ -332,12 +333,13 @@ class Component extends DCLogic {
   // the magnification put down at once (before a glide), and taken up again from the cursor's last place once the tray settles
   relaxDock() {
     if (this.state.dockOutL || this.state.dockOutR) this.setState({ dockOutL: 0, dockOutR: 0 });
-    if (this.dockStrip) Array.from(this.dockStrip.children).forEach(btn => { btn.style.transition = 'none'; btn.style.transform = ''; btn.style.zIndex = ''; });
+    if (this.dockStrip) Array.from(this.dockStrip.children).forEach(btn => { btn.style.transition = 'transform 1.6s cubic-bezier(0.45, 0.05, 0.25, 1), opacity 0.35s ease, border-color 0.35s ease'; btn.style.transform = ''; btn.style.zIndex = ''; });   // (since 2026-12-09, Grace: no jumping) settles with the glide instead of at once
     this.dock = null;
   }
   redock() {
-    this.relaxDock();
-    if (this.dockStrip && this.dockX != null) { void this.dockStrip.offsetWidth; this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX }); }
+    this.dock = null;   // (since 2026-12-09) no settling first: the swell moves softly from where it is to where the cursor now wants it
+    if (this.dockStrip && this.dockX != null) this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX });
+    else this.relaxDock();
   }
   dockOut(l, r) {   // (since 2026-11-21) how far the arrows stand out for the swell; only re-set when it changes by a pixel
     if (!isFinite(l)) l = 0; if (!isFinite(r)) r = 0;
