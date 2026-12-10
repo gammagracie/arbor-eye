@@ -46,7 +46,7 @@
   const FLOW = /[?&]flow=1\b/.test(location.search);
   // (trial, 2026-12-09, Grace) how the thumbnails move on to the new work: ?tx=fade, they fade out and back in with the new set;
   // ?tx=slide, they glide sideways by one place (the one coming in fades in at the end); without it they change at once
-  const TX = (location.search.match(/[?&]tx=(fade|slide|none)\b/) || [])[1] || 'fade';   // (since 2026-12-09, Grace) the thumbnails fade by default; ?tx=slide to glide, ?tx=none to change at once
+  const TX = (location.search.match(/[?&]tx=(fade|slide|none)\b/) || [])[1] || 'slide';   // (since 2026-12-10, Grace) the thumbnails slide by default, eased like the Gallery strip, no blink; ?tx=fade for the old fade, ?tx=none to change at once
   const MQ = matchMedia('(max-width: 1023px)');   // (since 2026-12-03, Grace) every screen under 1024px wide, upright or not
   let cur = 0, swap = 0, arT = 0, x0 = null, y0 = null, warmed = false, started = false;
   const q = s => document.querySelector(s);
@@ -61,24 +61,36 @@
     const prev = lastCur; lastCur = cur;
     if (TX && TX !== 'none' && prev !== null && prev !== cur) {
       let d = mod(cur - prev); if (d > W.length / 2) d -= W.length;   // the shortest way round: + forward, - back
-      const bs = [...document.querySelectorAll('.hp-strip button')];
+      const bs = [...document.querySelectorAll('.hp-strip button[data-slot]')];
       if (TX === 'fade') {
         bs.forEach(b => b.animate([{ opacity: getComputedStyle(b).opacity }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' }));
         clearTimeout(txT); txT = setTimeout(() => { draw(); bs.forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: b.dataset.slot === '0' ? 1 : 0.75 }], { duration: 450, easing: 'ease-out' }); }); }, 320);
         return;
       }
-      // slide: the set drawn in its new places, then each thumbnail glides in from where its work was
+      // slide (since 2026-12-10, Grace): the whole row glides one way like the Gallery strip; the work leaving slides off and fades,
+      // the one arriving slides in from beyond the edge; thumbnails are preloaded, so nothing blinks
+      const r1 = bs[1].getBoundingClientRect(), step = bs[2].getBoundingClientRect().left - r1.left, n = Math.max(-2, Math.min(2, d));
+      const vis = bs.filter(b => getComputedStyle(b).display !== 'none').map(b => +b.dataset.slot), lo = Math.min(...vis), hi = Math.max(...vis);
+      const host = bs[0].parentNode, hr = host.getBoundingClientRect(), EASE = 'cubic-bezier(0.3, 0.05, 0.15, 1)', MS = 1100;
+      host.querySelectorAll('.hp-ghost').forEach(g => g.remove());
+      bs.forEach(b => { const s = +b.dataset.slot; if (vis.indexOf(s) < 0 || (s - n >= lo && s - n <= hi)) return;
+        const r = b.getBoundingClientRect(), g = b.cloneNode(true);
+        g.className = 'hp-ghost'; g.removeAttribute('data-slot'); g.removeAttribute('aria-current'); g.setAttribute('aria-hidden', 'true'); g.tabIndex = -1;
+        Object.assign(g.style, { position: 'absolute', left: (r.left - hr.left) + 'px', top: (r.top - hr.top) + 'px', width: r.width + 'px', height: r.height + 'px', margin: 0, pointerEvents: 'none' });
+        host.appendChild(g);
+        g.animate([{ transform: 'none', opacity: getComputedStyle(b).opacity }, { transform: 'translateX(' + (-n * step) + 'px)', opacity: 0 }], { duration: MS, easing: EASE, fill: 'forwards' }).onfinish = () => g.remove(); });
       draw();
-      const step = bs[2].getBoundingClientRect().left - bs[1].getBoundingClientRect().left, n = Math.max(-2, Math.min(2, d));
       bs.forEach(b => { b.getAnimations().forEach(a => a.cancel());
-        const s = +b.dataset.slot, from = s + n, edge = from > 2 || from < -2;
-        b.animate([{ transform: 'translateX(' + (n * step) + 'px)', opacity: edge ? 0 : getComputedStyle(b).opacity }, { transform: 'none', opacity: s === 0 ? 1 : 0.75 }], { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }); });
+        const s = +b.dataset.slot, from = s + n, edge = from > hi || from < lo;
+        b.animate([{ transform: 'translateX(' + (n * step) + 'px)', opacity: edge ? 0 : (from === 0 ? 1 : 0.75) }, { transform: 'none', opacity: s === 0 ? 1 : 0.75 }], { duration: MS, easing: EASE }); });
       return;
     }
     draw();
   }
+  let thumbsWarm = false;
   function draw() {
-    document.querySelectorAll('.hp-strip button').forEach(b => {
+    if (!thumbsWarm) { thumbsWarm = true; W.forEach(w => { new Image().src = 'assets/thumbs/' + w[1] + '.jpg'; }); }   // (since 2026-12-10) every thumbnail loaded ahead, so a slide never shows an empty frame
+    document.querySelectorAll('.hp-strip button[data-slot]').forEach(b => {
       const k = mod(cur + +b.dataset.slot), w = W[k], im = b.querySelector('img');
       if (b.dataset.k !== String(k)) { b.dataset.k = k; im.src = 'assets/thumbs/' + w[1] + '.jpg'; im.style.transform = zoom(w[4]); b.setAttribute('aria-label', w[0]); }
       b.setAttribute('aria-current', String(b.dataset.slot === '0'));
