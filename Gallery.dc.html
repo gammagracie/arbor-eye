@@ -1190,8 +1190,8 @@ const nearArt = (e, pad = 20) => {
       // sized from the image's own ratio so it fills the overlay without distortion
       lightboxImg: d && (vid && this.state.lbIndex === views.length ? film({ height: 'calc(100vh - 152px)', width: 'auto', maxWidth: 'calc(100vw - 48px)', boxShadow: '0 6px 24px rgba(20,20,20,0.20)' }, (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + (this.side(e) === 1 ? 1 : nPc - 1)) % nPc })); }) : React.createElement('img', { src: mockOf((views[this.state.lbIndex] || views[0])[0]) || d.src, alt: mockOf((views[this.state.lbIndex] || views[0])[0]) ? mockAlt(views[this.state.lbIndex][0]) : d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onClick: (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + (this.side(e) === 1 ? 1 : nPc - 1)) % nPc })); }, onTouchStart: (e) => this.viewTouchStart(e), onTouchEnd: (e) => this.viewSwipe(e, d2 => this.setState(s => ({ lbIndex: (s.lbIndex + d2 + nPc) % nPc }))), onLoad: (e) => this.setState({ lbRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }), style: Object.assign({ width: 'min(calc(100vw - 48px), calc((100vh - 152px) * ' + this.state.lbRatio + '))', height: 'auto', display: 'block', cursor: 'default' }, mockOf((views[this.state.lbIndex] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.lbIndex] || views[0])[0])) })),
       hasDesc: !!(d && d.desc),
-      printPrice: ['$225', '$595', '$1,195'][this.state.size],
-      sizes: ['8x12\u2033', '16x24\u2033', '24x36\u2033'].map((label, idx) => ({
+      printPrice: ['$225', '$425', '$595'][this.state.size],   // (since 2026-12-10, Grace) 12 x 18 added at $425; 24 x 36 ($1,195) dropped
+      sizes: ['8 \u00d7 12\u2033', '12 \u00d7 18\u2033', '16 \u00d7 24\u2033'].map((label, idx) => ({
         label,
         bg: this.state.size === idx ? '#141414' : '#FFFFFF',
         color: this.state.size === idx ? '#FFFFFF' : '#141414',
