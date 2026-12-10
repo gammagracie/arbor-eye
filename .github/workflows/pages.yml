@@ -13,12 +13,11 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  # (2026-12-10) two jobs, as in GitHub's own Pages template: the deploy job starts only once the uploaded site is fully
+  # registered, which ends the "No artifacts named github-pages" failures that came when both steps ran in one job
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       # (2026-12-09, Grace) newScans/ (the finished-image sources, 283 MB) stays in git but is not published: no page uses it
@@ -27,6 +26,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
