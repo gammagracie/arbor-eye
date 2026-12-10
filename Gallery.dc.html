@@ -547,12 +547,13 @@ const DETAILS = {
   'Resonance': { medium: 'Acrylic and pastel on canvas', desc: 'Connection amplifies possibility.' }
 };
 // (since 2026-11-29, Grace) each work's year, shown under the series on the original's page and the buy page; the same years as
-// gallery.html's "y" (keep the two in step). Works not listed (Spectrum, the Outliers, Articulation, Ascent 1) have no year yet and show none
+// gallery.html's "y" (keep the two in step). Works not listed (Spectrum, the Outliers, Ascent 1) have no year yet and show none
 const YEARS = {};
 ['ascent_living-current.jpg', 'structure_cubicle.jpg', 'structure_within.jpg', 'structure_cadence.jpg', 'structure_crossings.jpg', 'structure_framework.jpg', 'structure_no-1.jpg', 'structure_no-2.jpg', 'structure_no-3.jpg', 'structure_no-4.jpg', 'structure_still-point.jpg', 'structure_the-geometry-of-time.jpg', 'ascent_canyons.jpg', 'ascent_verdance.jpg', 'ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'ascent_shared-orbit.jpg', 'ascent_inner-eclipse.jpg', 'ascent_origin.jpg', 'ascent_koi.jpg', 'ascent_overlook.jpg', 'ascent_no-1.jpg', 'ascent_no-2.jpg', 'ascent_no-3.jpg', 'ascent_no-4.jpg', 'ascent_no-5.jpg', 'ascent_no-6.jpg', 'ascent_no-7.jpg', 'ascent_no-8.jpg', 'ascent_no-9.jpg'].forEach(f => { YEARS[f] = '2025'; });
 ['select_brilliance.jpg', 'the-turning_passage.jpg', 'select_aurora.jpg', 'select_confluence.jpg', 'select_emanation.jpg', 'select_singularity.jpg', 'select_grove.jpg', 'select_meridian.jpg', 'select_resonance.jpg', 'the-turning_character.jpg', 'the-turning_discovery.jpg', 'the-turning_momentum.jpg', 'the-turning_the-calling.jpg', 'the-turning_horizon.jpg', 'the-turning_revelation.jpg', 'tonal_current.jpg', 'tonal_firelight.jpg', 'tonal_vesper-2.jpg', 'tonal_vesper-1.jpg', 'convergence_counterform.jpg', 'convergence_synthesis.jpg', 'convergence_counterline.jpg', 'convergence_counterpart.jpg', 'convergence_counterpoint.jpg', 'convergence_convergence-7.jpg', 'tonal_canopy.jpg'].forEach(f => { YEARS[f] = '2024'; });
 ['core_script.jpg', 'core_symbiosis.jpg', 'core_conduit.jpg', 'core_chamber.jpg', 'core_untitled.jpg', 'core_habitat.jpg', 'core_affinity.jpg', 'core_emergence.jpg'].forEach(f => { YEARS[f] = '2003'; });
 ['core_upwelling.jpg'].forEach(f => { YEARS[f] = '1994'; });
+YEARS['core_articulation.jpg'] = '2023';   // (since 2026-12-10, Grace)
 // (since 2026-12-02, Grace) paint bleeds and Overlook's straight edges on the Buy the Print page only: its cleaned copies in assets/print/;
 // the original's page, the galleries, Index and search show the works with their bleeds and rough edges
 // (since 2026-12-07, Grace) the Limited Edition works (the same list as gallery.html): only these say "Part of a limited edition set"
@@ -792,7 +793,13 @@ class Component extends DCLogic {
       // (later on 2026-12-06, Grace: the horizontals too) the text column is always 367px (every title and tagline fits), so the work's width and the text's left never
       // change; the tops are placed as if every work were 3:2 and every text 457px tall (506 over 2000px wide), the tallest, so Articulation and the longer texts start there as well
       const fs = parseFloat(getComputedStyle(text.querySelector('p')).fontSize) / 13 || 1, h = (iw + g) / 1.5, T = fs > 1 ? 506 : 457, H = Math.max(h, T);
-      vt = [(H - h) / 2, (H - T) / 2, H].map(v => v.toFixed(1)).join(' ');
+      // (since 2026-12-10, Grace) the work's top level with the top of the capitals of ORIGINAL above the title (it had sat about 20px higher)
+      const p0 = text.querySelector('p'), cs0 = getComputedStyle(p0), cx = this.capCtx || (this.capCtx = document.createElement('canvas').getContext('2d'));
+      cx.font = cs0.fontWeight + ' ' + cs0.fontSize + ' ' + cs0.fontFamily; const mt = cx.measureText('ORIGINAL');
+      const capOff = (p0.getBoundingClientRect().top - text.getBoundingClientRect().top) + (p0.getBoundingClientRect().height - mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2 + mt.fontBoundingBoxAscent - mt.actualBoundingBoxAscent;
+      const iw0 = img.parentElement, colGap = (iw0.getBoundingClientRect().top - parseFloat(getComputedStyle(iw0).marginTop)) - (text.getBoundingClientRect().top - parseFloat(cs0.marginTop && getComputedStyle(text).marginTop));   // (the work's column starts lower than the text's)
+      const tT = (H - T) / 2, iT = Math.max(0, tT + capOff - colGap), H2 = Math.max(H, iT + h);
+      vt = [iT, tT, H2].map(v => v.toFixed(1)).join(' ');
     }
     // (since 2026-11-23) sizes compared to the pixel, so a sub-pixel wobble (a scrollbar coming and going) cannot loop
     const diffPx = (a, b) => { const p = parseFloat(a), q = parseFloat(b); return isNaN(p) || isNaN(q) ? a !== b : Math.abs(p - q) > 1; };
