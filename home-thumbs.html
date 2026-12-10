@@ -270,9 +270,9 @@ class Component extends DCLogic {
   dockMove(e) {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;   // mouse only: a tap must not leave thumbnails magnified
     this.dockStrip = e.currentTarget; this.dockX = e.clientX;
-    if (this.state.animate) return;   // not while the tray glides
+    if (this.state.animate && !e.live) return;   // during a glide only the per-frame tracking (trackDock) moves the swell
     const strip = e.currentTarget; const btns = Array.from(strip.children);
-    if (!this.dock || this.dock.length !== btns.length) this.dockBase(strip);
+    if (e.live || !this.dock || this.dock.length !== btns.length) this.dockBase(strip);
     const base = this.dock; const slot = base.length > 1 ? base[1].cx - base[0].cx : 100;
     const scales = base.map(b => 1 + 0.5 * Math.exp(-Math.pow((e.clientX - b.cx) / (1.7 * slot), 2)));
     const extra = scales.map((sc, k) => (sc - 1) * base[k].w);
@@ -281,7 +281,7 @@ class Component extends DCLogic {
     let acc = 0;
     btns.forEach((btn, k) => {
       const shift = acc + extra[k] / 2 - total / 2; acc += extra[k];
-      btn.style.transition = 'transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.35s ease, border-color 0.35s ease';   // (since 2026-10-21) the swell follows the cursor softly (was 0.14s)
+      btn.style.transition = e.live ? 'none' : 'transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.35s ease, border-color 0.35s ease';   // (since 2026-10-21) the swell follows the cursor softly (was 0.14s)
       btn.style.transformOrigin = 'center bottom';
       btn.style.transform = 'translateX(' + shift.toFixed(1) + 'px) scale(' + scales[k].toFixed(3) + ')';
       btn.style.zIndex = String(Math.round(scales[k] * 100));
@@ -335,9 +335,16 @@ class Component extends DCLogic {
     if (this.dockStrip) Array.from(this.dockStrip.children).forEach(btn => { btn.style.transition = 'transform 1.6s cubic-bezier(0.45, 0.05, 0.25, 1), opacity 0.35s ease, border-color 0.35s ease'; btn.style.transform = ''; btn.style.zIndex = ''; });   // (since 2026-12-09, Grace: no jumping) settles with the glide instead of at once
     this.dock = null;
   }
-  redock() {
+  trackDock(ms) {
+    const end = performance.now() + ms;
+    const step = () => { if (!this.dockStrip || this.dockX == null || !this.dockStrip.isConnected) return;
+      this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX, live: true });
+      if (performance.now() < end) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  redock(live) {
     this.dock = null;   // (since 2026-12-09) no settling first: the swell moves softly from where it is to where the cursor now wants it
-    if (this.dockStrip && this.dockX != null) this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX });
+    if (this.dockStrip && this.dockX != null) this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX, live: !!live });
     else this.relaxDock();
   }
   dockOut(l, r) {   // (since 2026-11-21) how far the arrows stand out for the swell; only re-set when it changes by a pixel
@@ -363,9 +370,11 @@ class Component extends DCLogic {
     this.autoAt = Date.now();   // H0: any change of work restarts the 9s autoplay wait
     if (!this.state.mobile && !this.state.tablet) {   // H0 desktop: the strip slides the shortest way round to the new work, the tray glides with it
       const n = this.arts.length; let st = (k - this.state.index + n) % n; if (st > n / 2) st -= n;
-      this.relaxDock();
-      this.setState({ index: k, vpos: this.state.vpos + st, animate: true });
-      setTimeout(() => this.setState({ railBase: k, animate: false }, () => this.redock()), 1650);
+      // (since 2026-12-09, Grace) as on the Gallery pages: the swell stays on and follows the cursor while the row glides
+      // (re-measured each frame), and the glide eases off long and soft
+      if (this.dockX == null) this.relaxDock();
+      this.setState({ index: k, vpos: this.state.vpos + st, animate: true }, () => this.trackDock(1950));
+      setTimeout(() => this.setState({ railBase: k, animate: false }, () => this.redock(true)), 1950);
       return;
     }
     this.setState({ fade: true });
@@ -613,7 +622,7 @@ class Component extends DCLogic {
       // one slot = thumbnail width (about 1.5 x its height) + padding/border + gap
       railWidth: 'calc(' + (2 * half + 1) + ' * ' + slot + ' - 16px)',
       railShift: 'translateX(calc(' + (-(n + base + shift - half)) + ' * ' + slot + '))',   // the current work at the centre of the middle run (a glide past either end settles one run along: identical thumbnails, no visible step)
-      railTransition: this.state.animate ? 'transform 1.6s cubic-bezier(0.45, 0.05, 0.25, 1)' : 'none',   // a slow, soft glide
+      railTransition: this.state.animate ? (desk ? 'transform 1.9s cubic-bezier(0.3, 0.05, 0.15, 1)' : 'transform 1.6s cubic-bezier(0.45, 0.05, 0.25, 1)') : 'none',   /* (since 2026-12-09, Grace) desktop: a quick gentle start and a long soft settle, like the Gallery strip */   // a slow, soft glide
       railClip: 'inset(-20px 0 -20px 0)',   // (since 2026-10-29 the tray's box starts 110px higher, for G5's upward swell)   // (since 2026-10-20 the same at rest and while gliding, and the feathered mask below is always on, inside a 160px margin
       // either side of the thumbnails, so nothing is cut or uncut, and no shadow jumps, when a glide starts or ends)
       // while the tray slides, its thumbnails feather in and out over 64px at each side (the tray box reaches 64px past the
