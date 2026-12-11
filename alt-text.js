@@ -11,7 +11,8 @@
   css.textContent = '.alt-cap { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs, 1)); line-height: 1.5; color: #6E6B66; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }'
     + ' .alt-cap.on { opacity: 1; transition: opacity 0.4s ease; }'
     + ' .alt-cap em { font-family: "EB Garamond", serif; font-style: normal; font-size: calc(19px * var(--fs, 1)); letter-spacing: 0.1em; text-transform: uppercase; color: #141414; }'
-    + ' .alt-cap.s { padding: 0 6%; font-size: calc(10px * var(--fs, 1)); line-height: 1.3; } .alt-cap.s em { font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.06em; }';
+    + ' .alt-cap.s { padding: 0 6%; font-size: calc(10px * var(--fs, 1)); line-height: 1.3; } .alt-cap.s em { font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.06em; }'
+    + ' @media (max-width: 1023px) { .alt-cap:not(.s) { font-size: calc(12px * var(--fs, 1)); } .alt-cap:not(.s) em { font-size: calc(16px * var(--fs, 1)); } }';   // (since 2026-12-11, Grace) phones and tablets: 3px smaller (15 and 19px)
   document.head.appendChild(css);
   const auto = document.currentScript && document.currentScript.hasAttribute('data-auto');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

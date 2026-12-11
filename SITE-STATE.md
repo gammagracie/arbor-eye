@@ -679,3 +679,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 ## 2026-12-11: phone homepage, thumbnail tap smooth (Grace)
 - `home-panel.js?v=22`: after a tap the thumbnails slide at 0.75 throughout; the middle one no longer ends by snapping from full to 0.75.
 - `gallery.html` phones (later): the pill slide 1.2s, eased in and out; titles under the works 14px one-up (was 16), 13px two-up, 12px three-up; no series heading when one series is chosen (its pill names it).
+- Alt words over images, under 1024px wide: 3px smaller, 12px with the title 16px (`alt-text.js?v=9`).
