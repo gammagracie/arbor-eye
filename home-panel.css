@@ -80,7 +80,8 @@
 /* (since 2026-12-11, Grace) every thumbnail as translucent as the others, the current one too; the current one marked instead by a
    white line 3px high with rounded ends under the middle slot; and the paper's grain stronger on every thumbnail */
 @media (max-width: 1023px) {
-  .hp-strip button, .hp-strip button[aria-current="true"] { opacity: 1; position: relative; }   /* (later on 2026-12-11, Grace: no transparency at all) */
+  .hp-strip button, .hp-strip button[aria-current="true"] { opacity: 1; position: relative; }
+  .hp-strip button { box-shadow: 0 0 6px 6px rgba(0,0,0,0.33), 0 3px 12px rgba(0,0,0,0.385); }   /* (later on 2026-12-11, Grace) the glow 3px wider (its spread was 3px) */   /* (later on 2026-12-11, Grace: no transparency at all) */
   .hp-strip button { --th: calc(clamp(34px, 3.3vw + 21px, 50px) * 5 / 3 * 1.14 * 0.896 * 1.1); }   /* (later on 2026-12-11, Grace) 20% smaller, then 12% larger again, then 10% larger */
   .hp-strip::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: calc(var(--th, 66px) * 1.5); --th: calc(clamp(34px, 3.3vw + 21px, 50px) * 5 / 3 * 1.14 * 0.896 * 1.1); height: 0.5px; border-radius: 0.5px; background: #fff; transform: translateX(-50%); pointer-events: none; }
   .hp-strip button::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url(uploads/paper-grain-thumb.jpg) center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.3; }
