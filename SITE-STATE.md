@@ -703,3 +703,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Index big view on phones: the scroll to the work tapped is worked out by hand (header bottom + 15px), since Safari on iPhone can ignore the header allowance and put the work under the nav.
 - Index and Gallery lists: every title under a work 4px lower (`position: relative; top: 4px`, nothing else moves).
 - Gallery: Living Current, Beautiful Discord, Coastal Silence, Shared Orbit and Inner Eclipse always on two lines, one word each, in every view (`TWO_LINES` in `gallery.html`).
+- Gallery pills: the gap before the repeated All Works is sized so that, with Limited Edition chosen, All Works starts under the Series menu caret. Gallery titles 7.5px lower than they were (4px + 3.5px).

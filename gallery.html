@@ -202,7 +202,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .li { display: grid; justify-items: center; gap: 14px; color: #141414; }
 .li img { display: block; width: 100%; height: auto; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.392); }
 .li.v img { width: auto; max-width: 100%; max-height: 72vh; }   /* portraits: full width unless that would make them taller than 72% of the screen */
-.li > .li-cap, .li > span:last-child { position: relative; top: 4px; }   /* (since 2026-12-11, Grace) every title under a work 4px lower */
+.li > .li-cap, .li > span:last-child { position: relative; top: 7.5px; }   /* (since 2026-12-11, Grace) every title under a work lower: 4px, then 3.5px more */
 .li span { font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(16px * var(--fs)); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
 .stage { flex: 1; min-height: 0; position: relative; margin: 10px var(--side-pad) 0; overflow: hidden; }
 @media (min-width: 1024px) { .stage { margin: 10px max(24px, 3vw) 0; } }
@@ -1391,7 +1391,7 @@ menu('fmBoth', 'Series', () => [['All', 'All Works']].concat(SERIES_OPTS.slice(1
   const C = $('chips'), opts = [['All', 'All Works']].concat(SERIES_OPTS.slice(1).filter(([k]) => ALL.some(w => inSeries(w, k))));
   // (later on 2026-12-11, Grace) the row runs on: after Limited Edition a wider gap, then All Works and the rest again (the repeat is
   // for the eye: hidden from screen readers and the Tab key; a tap on it chooses that series as usual)
-  [0, 1].forEach(copy => { if (copy) { const g = document.createElement('span'); g.setAttribute('aria-hidden', 'true'); g.style.cssText = 'flex: none; width: 28px'; C.appendChild(g); }
+  [0, 1].forEach(copy => { if (copy) { const g = document.createElement('span'); g.className = 'chip-gap'; g.setAttribute('aria-hidden', 'true'); g.style.cssText = 'flex: none; width: 28px'; C.appendChild(g); }
     opts.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l || v; b.dataset.v = v;
       if (copy) { b.dataset.copy = '1'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
       b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); document.documentElement.scrollTop = 0; }); C.appendChild(b); }); });
@@ -1404,7 +1404,13 @@ menu('fmBoth', 'Series', () => [['All', 'All Works']].concat(SERIES_OPTS.slice(1
     if (!ease || Math.abs(d) < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) { C.scrollLeft = to; return; }
     const t0 = performance.now(), MS = 1200, f = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const step = now => { const t = Math.min(1, (now - t0) / MS); C.scrollLeft = from + d * f(t); if (t < 1) gl = requestAnimationFrame(step); }; gl = requestAnimationFrame(step); };
-  const render = () => { const bs = [...C.querySelectorAll('button')], pl = parseFloat(getComputedStyle(C).paddingLeft) || 0;
+  // (later on 2026-12-11, Grace) the gap before the repeat: wide enough that, with the last series chosen (at the left edge), the
+  // repeated All Works starts right under the Series menu's caret
+  const gapFit = () => { const g = C.querySelector('.chip-gap'), last = [...C.querySelectorAll('button:not([data-copy])')].pop(), car = document.querySelector('#fmBoth .fm-btn svg');
+    if (!g || !last || !car || !C.clientWidth) return; const cs = getComputedStyle(C), pl = parseFloat(cs.paddingLeft) || 0, cg = parseFloat(cs.columnGap) || 0;
+    g.style.width = Math.max(28, car.getBoundingClientRect().left - (C.getBoundingClientRect().left + pl + last.offsetWidth) - 2 * cg) + 'px'; };
+  gapFit(); addEventListener('resize', gapFit); if (document.fonts) document.fonts.ready.then(gapFit);
+  const render = () => { gapFit(); const bs = [...C.querySelectorAll('button')], pl = parseFloat(getComputedStyle(C).paddingLeft) || 0;
     bs.forEach(b => { const on = fYear === 'All' && b.dataset.v === fSeries; b.classList.toggle('on', on); if (!b.dataset.copy) b.setAttribute('aria-pressed', on);
       if (on && !b.dataset.copy && C.clientWidth) { const left = C.scrollLeft + b.getBoundingClientRect().left - C.getBoundingClientRect().left - pl; glide(left, drawn); } });
     if (C.clientWidth) drawn = true; };
