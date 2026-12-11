@@ -1058,6 +1058,7 @@ addEventListener('resize', () => { if (mode() !== lastMode) setMode(); else if (
 function show(k, scrollIntoView) { setWindow(k, scrollIntoView, k > first ? 1 : -1, 'y'); }   // thumbnail tap: vertical like the arrows (a later work: the row goes up; an earlier one: down)   // thumbnail click: a work to the right slides the row left (it arrives from the right); a work to the left slides it right
 
 // phones: the one-column list (rebuilt when a filter changes the list); each work opens its detail view
+const TWO_LINES = new Set(['living current', 'beautiful discord', 'coastal silence', 'shared orbit', 'inner eclipse']);
 function buildList() {
   const L = $('list'); L.innerHTML = '';
   // (since 2026-12-07, Grace) each series together, in the order they first appear (The Turning where Character is), a line between them
@@ -1081,6 +1082,7 @@ function buildList() {
     fr.appendChild(im);
     const t = document.createElement('span'); t.className = 'li-cap';
     const n = document.createElement('span'); n.className = 'li-title'; n.textContent = w.t.replace(/ (\S+)$/, '\u00A0$1');   // the last two words stay together: never one word alone on the last line
+    if (TWO_LINES.has(w.t.toLowerCase())) { n.textContent = w.t.replace(' ', '\n'); n.style.whiteSpace = 'pre-line'; n.style.display = 'block'; }   // (since 2026-12-11, Grace) these always on two lines, one word each
     const m = document.createElement('span'); m.className = 'li-meta'; m.textContent = w.s + (w.y ? ' \u00B7 ' + w.y : '');
     t.append(n, m); a.append(fr, t); L.appendChild(a);
    });

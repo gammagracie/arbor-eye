@@ -702,3 +702,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Desktop homepage trial 3 (`home-desk-3.html`, `home-drift.js` data-mode 3): the paper and the painting's rough edge stay still; only the paint inside moves (slow zoom and pan, 8s), through a mask cut from each scan (`assets/home-h4/paint-mask/`), then the next work fades in.
 - Index big view on phones: the scroll to the work tapped is worked out by hand (header bottom + 15px), since Safari on iPhone can ignore the header allowance and put the work under the nav.
 - Index and Gallery lists: every title under a work 4px lower (`position: relative; top: 4px`, nothing else moves).
+- Gallery: Living Current, Beautiful Discord, Coastal Silence, Shared Orbit and Inner Eclipse always on two lines, one word each, in every view (`TWO_LINES` in `gallery.html`).
