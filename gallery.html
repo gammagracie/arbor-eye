@@ -1376,8 +1376,15 @@ menu('fmBoth', 'Series', () => [['All', 'All Works']].concat(SERIES_OPTS.slice(1
   opts.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l || v; b.dataset.v = v;
     b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); document.documentElement.scrollTop = 0; }); C.appendChild(b); });
   const T = document.querySelector('.tools'), th = () => document.documentElement.style.setProperty('--tools-h', T.offsetHeight + 'px'); th(); if (window.ResizeObserver) new ResizeObserver(th).observe(T);
-  const render = () => C.querySelectorAll('button').forEach(b => { const on = fYear === 'All' && b.dataset.v === fSeries; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-    if (on && C.clientWidth) C.scrollLeft = b.offsetLeft - C.offsetLeft - (C.clientWidth - b.offsetWidth) / 2; });
+  // (since 2026-12-11, Grace) the chosen series slides to the left edge, lined up under the logo; a spacer after the last button lets
+  // the last ones get there too. The first draw jumps there; a choice glides
+  const sp = document.createElement('span'); sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = 'flex: none; height: 1px; margin-left: -8px'; C.appendChild(sp);
+  let drawn = false;
+  const render = () => { const bs = [...C.querySelectorAll('button')], last = bs[bs.length - 1], pl = parseFloat(getComputedStyle(C).paddingLeft) || 0;
+    if (C.clientWidth && last) sp.style.width = Math.max(0, C.clientWidth - pl - last.offsetWidth - pl) + 'px';
+    bs.forEach(b => { const on = fYear === 'All' && b.dataset.v === fSeries; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      if (on && C.clientWidth) { const left = C.scrollLeft + b.getBoundingClientRect().left - C.getBoundingClientRect().left - pl; C.scrollTo({ left, behavior: drawn ? 'smooth' : 'instant' }); } });
+    if (C.clientWidth) drawn = true; };
   render(); menuRenders.push(render);
   $('fmBoth').addEventListener('click', e => { if (phone.matches && e.target.closest('.fm-list button')) document.documentElement.scrollTop = 0; }, true);   // (the toolbar can be used part-way down: a new choice starts at its first work)
 })();

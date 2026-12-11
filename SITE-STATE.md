@@ -668,3 +668,7 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 ## 2026-12-11: detail text centred on the work again; phone menu trial link gone (Grace)
 - Desktop detail view (`Gallery.dc.html`, `measureDetail`): the text block's middle sits on the work's middle, horizontal and vertical, from both real heights (`textH`). Undoes 12-10's work-top-level-with-ORIGINAL.
 - Phone menu: the "Home: Panels Flow (test)" link above the bag icon removed (`index.html`, `home-slide.html`, `home-thumbs.html`, `home-desk-*.html`). `index.html?flow=1` still works if typed.
+
+## 2026-12-11: phone gallery pills, phone homepage thumbnails (Grace)
+- `gallery.html` phones: choosing a series pill slides the row so that pill sits at the left, under the logo (a spacer after the last pill lets the last ones get there). Not `gallery-option-2.html` (its pills follow the scroll).
+- Phone homepage (`home-panel.css?v=20`): every thumbnail at 75%, the current one too; a white 3px line with rounded ends under the middle (current) thumbnail; the paper grain stronger (uploads/paper-edge.jpg multiplied over each thumbnail).
