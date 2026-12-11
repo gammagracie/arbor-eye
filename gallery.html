@@ -170,7 +170,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .chips::-webkit-scrollbar { display: none; }
   .chips button { flex: none; border: 1px solid #D9D5CC; border-radius: 999px; background: transparent; padding: 9px 14px; font-family: inherit; font-size: 11px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #45423D; cursor: pointer; white-space: nowrap; }
   .chips button.on { background: #141414; border-color: #141414; color: #FFFFFF; }
-  .chips button { transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease; }   /* (since 2026-12-11, Grace) the old pill fades to white as the new one fades to black */
+  .chips button { transition: background-color 0.71s ease, color 0.71s ease, border-color 0.71s ease; }   /* (later: 70% of the speed, was 0.5s) */   /* (since 2026-12-11, Grace) the old pill fades to white as the new one fades to black */
   .li { scroll-margin-top: calc(var(--header-h) + var(--tools-h, 44px) + 70px); }
   .li.v { width: min(100%, 48vh); margin-inline: auto; }   /* a portrait at most 72% of the screen tall, its caption as wide as it is; its place is held before it loads */
   .li.v > span:first-child { width: 100% !important; } .list .li.v img { width: 100%; max-height: none; }   /* (.list: it lost to the rule below, so nothing held the place) */
@@ -1331,6 +1331,15 @@ const LIMITED = ['ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'asc
   'core_script.jpg', 'core_chamber.jpg', 'select_brilliance.jpg', 'select_meridian.jpg', 'the-turning_revelation.jpg', 'the-turning_the-calling.jpg', 'the-turning_passage.jpg', 'tonal_firelight.jpg'];
 const inSeries = (w, s) => w.s === s || (s === 'Limited Edition' && LIMITED.includes(w.f));
 function yearOpts() { return [['All', 'All Years']].concat([...new Set(ALL.map(w => w.y).filter(Boolean))].sort((a, b) => b - a).map(y => [String(y)])); }
+// (since 2026-12-11, Grace) choosing a series: the works on show fade out, the new series fades in (0.35s out, 0.5s in)
+let swapT = 0;
+function swapSeries(fn) {
+  const els = ['stage', 'caption', 'list', 'stripWrap'].map(id => $(id)).filter(Boolean);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+  clearTimeout(swapT);
+  els.forEach(e => { e.style.transition = 'opacity 0.35s ease'; e.style.opacity = '0'; });
+  swapT = setTimeout(() => { fn(); requestAnimationFrame(() => els.forEach(e => { e.style.transition = 'opacity 0.5s ease'; e.style.opacity = ''; })); }, 350);
+}
 function applyFilter() {
   const list = ALL.filter(w => (fSeries === 'All' || inSeries(w, fSeries) || (fSeries === 'Horizontal' && w.r >= 1) || (fSeries === 'Vertical' && w.r < 1)) && (fYear === 'All' || String(w.y) === fYear));
   if (fSeries === 'Limited Edition') list.sort((a, b) => LIMITED.indexOf(a.f) - LIMITED.indexOf(b.f));
@@ -1368,7 +1377,7 @@ function menu(id, label, opts, get, set) {
     list.innerHTML = '';
     opts().forEach(([v, l]) => { if (v === '-') { const h = document.createElement('p'); h.className = 'fm-note'; h.style.margin = '0'; h.textContent = l; list.appendChild(h); return; }
       const o = document.createElement('button'); o.setAttribute('role', 'option'); o.textContent = l || v; o.classList.toggle('on', get() === v); o.setAttribute('aria-selected', get() === v);
-      o.addEventListener('click', e => { e.stopPropagation(); set(v); close(); menuRenders.forEach(r => r()); applyFilter(); }); list.appendChild(o); });
+      o.addEventListener('click', e => { e.stopPropagation(); set(v); close(); menuRenders.forEach(r => r()); swapSeries(applyFilter); }); list.appendChild(o); });
     // (since 2026-12-09, Grace) phones: the open list covers its button, the arrow and the name at its top left, every series name lined up with that name
     if (id === 'fmBoth') { const t = btn.cloneNode(true); t.className = 'fm-btn fm-top'; t.removeAttribute('aria-haspopup'); t.setAttribute('aria-label', 'Close'); t.addEventListener('click', e => { e.stopPropagation(); close(); }); list.prepend(t); }
     if (id === 'fmYear' && opts().length === 1) { const n = document.createElement('p'); n.className = 'fm-note'; n.style.margin = '0'; n.textContent = 'Years to be added'; list.appendChild(n); }
@@ -1394,7 +1403,7 @@ menu('fmBoth', 'Series', () => [['All', 'All Works']].concat(SERIES_OPTS.slice(1
   [0, 1].forEach(copy => { if (copy) { const g = document.createElement('span'); g.className = 'chip-gap'; g.setAttribute('aria-hidden', 'true'); g.style.cssText = 'flex: none; width: 28px'; C.appendChild(g); }
     opts.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l || v; b.dataset.v = v;
       if (copy) { b.dataset.copy = '1'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
-      b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); document.documentElement.scrollTop = 0; }); C.appendChild(b); }); });
+      b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); swapSeries(() => { applyFilter(); document.documentElement.scrollTop = 0; }); }); C.appendChild(b); }); });
   const T = document.querySelector('.tools'), th = () => document.documentElement.style.setProperty('--tools-h', T.offsetHeight + 'px'); th(); if (window.ResizeObserver) new ResizeObserver(th).observe(T);
   // (since 2026-12-11, Grace) the chosen series slides to the left edge, lined up under the logo; a spacer after the last button lets
   // the last ones get there too. The first draw jumps there; a choice glides
