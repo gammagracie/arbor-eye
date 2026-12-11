@@ -1,16 +1,22 @@
-// (2026-12-09, Grace) Desktop homepage trials after the phone homepage: home-desk-1.html (data-mode="1") and home-desk-2.html (data-mode="2").
+// (2026-12-09, Grace) Desktop homepage trials after the phone homepage, each a copy of index.html plus this script (data-mode):
+//   home-desk-1.html (1), home-desk-1a.html (1a), home-desk-2.html (2), home-desk-2a.html (2a). Not linked; noindex.
 // Desktop only (1024px and wider, with a mouse); phones and tablets keep the homepage as it is.
 //  1: after the intro, the framed painting slowly zooms in and pans across for 8s, then fades to the next work in the thumbnail
 //     line-up (the tray moves on with it), round all nine, until the visitor uses a thumbnail, an arrow, a key or the scroll wheel.
 //     Hovering the painting holds it and shows its series, title and tagline; a click opens the work.
-//  2: (2026-12-11, Grace) opens straight on the full-screen painting under the header, the paint edge to edge (no paper, no frame),
-//     the intro over it and the thumbnails over its foot (lifted to sit fully on screen); a thumbnail or an arrow key brings that work up full screen. Moving the
-//     pointer over the painting slowly shrinks it into the homepage's framed painting, where it stays; moving off the painting and
-//     thumbnails (or the scroll wheel) grows it back to full screen and the cycle goes on from that work.
+//  1a: (2026-12-11, Grace) as 1, but the zoom spreads the painting out of its frame to the full width, from the line under the
+//     header to the foot of the screen: 1.5s framed, 2.2s spreading out, 8s panning, 2.2s back into the frame, then the next work.
+//  2: (2026-12-11, Grace) full screen under the header, the paint edge to edge (no paper, no frame), from the first moment: the
+//     intro over the first work, then each work moves for 8s and fades into the next. The thumbnails over its foot (lifted to sit
+//     on the screen); a thumbnail or an arrow key brings that work up. It never goes back into the framed painting. A click opens the work.
+//  2a: (2026-12-11, Grace) as 2, but the painting runs to the top of the screen behind the header, which is the phone's: white logo,
+//     white search icon, white menu icon (no nav words, no bag), a menu that opens under it; the thumbnails see-through, the
+//     movement at 75% of 2's speed.
 // Everything here is drawn in its own layer on top of the page (the homepage redraws its own painting link, so nothing is put inside it).
 (() => {
   if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return;
-  const MODE = document.currentScript.dataset.mode === '2' ? 2 : 1;
+  const MODE = (document.currentScript.dataset.mode || '1').toLowerCase();
+  const FULL = MODE === '2' || MODE === '2a', TOP = MODE === '2a', SPREAD = MODE === '1a';
   const ARTS = [
     ['Brilliance', 'brilliance', 'Series 4 · Select', 'Light reveals what was always there.', [0.118, 0.878, 0.170, 0.830]],
     ['Symbiosis', 'symbiosis', 'Series 3 · Core', 'Distinct forms exist through mutual relationships.', [0.120, 0.883, 0.188, 0.818]],
@@ -21,17 +27,19 @@
     ['Affinity', 'affinity', 'Series 3 · Core', 'Related forms create a unified field.', [0.117, 0.880, 0.175, 0.833]],
     ['Conduit', 'conduit', 'Series 3 · Core', 'Pathways connect a shared structure.', [0.108, 0.892, 0.163, 0.823]],
     ['Upwelling', 'upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', [0.075, 0.927, 0.090, 0.910]]];
-  const N = ARTS.length, HOLD = 8000, XFADE = 1200, MORPH = 2200, ZOOM = 1.6, GROW = 1.2, INSET = 0.012;
+  const SLOW = TOP ? 1 / 0.75 : 1;   // 2a: 75% of the speed
+  const N = ARTS.length, HOLD = 8000 * SLOW, XFADE = 1200, MORPH = 2200, FRAMED = 1500, INTRO = 13000, ZOOM = 1.6, GROW = 1.2, INSET = 0.012;
   const EASE = 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', SOFT = 'cubic-bezier(0.45, 0, 0.25, 1)';
   const src = k => 'assets/home-h4/' + ARTS[k][1] + '.jpg';
+  const root = document.documentElement;
+  root.classList.add('hd-m' + MODE);
   const css = document.createElement('style');
   css.textContent = `
   [data-rail] { z-index: 30; }
   html.hd-full [data-rail] { translate: 0 var(--hd-lift, 0px); }
   [data-rail] { transition: opacity 0.5s ease, translate 1s cubic-bezier(0.45, 0, 0.25, 1) !important; }
   .hd-fs { position: fixed; inset: 0; z-index: 25; pointer-events: none; }
-  .hd-hit { position: absolute; left: 0; right: 0; bottom: 0; cursor: pointer; pointer-events: none; }
-  .hd-fs.on .hd-hit { pointer-events: auto; }
+  .hd-hit { position: absolute; left: 0; right: 0; bottom: 0; cursor: pointer; pointer-events: auto; }
   .hd-ly { position: absolute; inset: 0; overflow: hidden; }
   .hd-ly img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; filter: saturate(1.12); will-change: transform; user-select: none; -webkit-user-drag: none; }
   .hd-info { position: absolute; z-index: 3; padding: 90px 4% 4%; box-sizing: border-box; background: linear-gradient(to top, rgba(10,10,10,0.55), rgba(10,10,10,0.28) 55%, rgba(10,10,10,0)); color: #FDFDFB; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; text-align: left; }
@@ -40,10 +48,38 @@
   .hd-info .t { margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: calc(34px * var(--fs)); line-height: 1.1; }
   .hd-info .d { margin: 8px 0 14px; font-size: calc(14px * var(--fs)); line-height: 1.45; opacity: 0.92; }
   .hd-info .v { display: inline-block; font-size: calc(11px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid rgba(253,253,251,0.7); padding-bottom: 3px; }
-`;
+  .hd-intro { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .hd-intro img { position: absolute; transition: opacity 3.2s cubic-bezier(0.4, 0, 0.6, 1); opacity: 0; }
+  .hd-intro .w { width: min(46vw, 900px); transition-duration: 1.8s; filter: drop-shadow(rgba(0,0,0,0.55) 0 0.1vw 0.35vw); }
+  /* 2 and 2a: only this script's intro (the homepage's own one stays hidden under it, so the Tree of Life is drawn once) */
+  html.hd-m2 main section > a > img[src*="arbor-mark-white"], html.hd-m2a main section > a > img[src*="arbor-mark-white"],
+  html.hd-m2 main section > a > span[aria-hidden], html.hd-m2a main section > a > span[aria-hidden] { display: none !important; }
+  /* 2a: the phone's header over the painting */
+  html.hd-m2a header nav, html.hd-m2a header a[aria-label="Cart"] { display: none !important; }
+  html.hd-m2a header { transition: background-color 0.3s ease; }
+  html.hd-m2a.hd-go:not(.hd-menu) header { background: transparent !important; border-bottom-color: transparent !important; }
+  html.hd-m2a.hd-go:not(.hd-menu) header::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 22vh; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.28) 40%, rgba(0,0,0,0.08) 75%, rgba(0,0,0,0)); }
+  html.hd-m2a.hd-go:not(.hd-menu) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
+  html.hd-m2a.hd-go:not(.hd-menu) header [data-search-open] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
+  .hd-burger { border: none; background: transparent; padding: 8px 0 8px 8px; cursor: pointer; display: grid; gap: 5px; position: relative; top: -2px; }
+  .hd-burger span { display: block; width: 22px; height: 1.5px; background: #141414; transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.3s ease; }
+  html.hd-go:not(.hd-menu) .hd-burger { filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
+  html.hd-go:not(.hd-menu) .hd-burger span { background: #fff; }
+  html.hd-menu .hd-burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  html.hd-menu .hd-burger span:nth-child(2) { opacity: 0; }
+  html.hd-menu .hd-burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .hd-menu-panel { position: fixed; left: 0; right: 0; top: var(--header-h); bottom: 0; z-index: 29; background: #FDFDFB; display: grid; align-content: start; padding: 8px var(--side-pad) 20px; font-size: calc(13px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
+  .hd-menu-panel a { padding: 28px 0; border-bottom: 1px solid #F0EDE7; }
+  html.hd-menu .hd-menu-panel { opacity: 1; visibility: visible; }
+  html.hd-menu header { border-bottom-color: #E7E4DE !important; }
+  html.hd-menu [data-rail] { opacity: 0 !important; pointer-events: none; }
+  /* 2a: the thumbnails see-through, the painting faintly moving behind them; whole on hover */
+  html.hd-m2a [data-rail] button img { opacity: 0.5; transition: opacity 0.35s ease; }
+  html.hd-m2a [data-rail] button:hover img, html.hd-m2a [data-rail] button[aria-current="true"] img { opacity: 0.8; }
+  html.hd-m2a [data-rail] button[aria-label$="artwork"] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.45)); }`;
   document.head.appendChild(css);
 
-  let fs, hit, infoEl, cur = 0, live = null, hoverHold = false, stopped = false, state = MODE === 2 ? 'full' : 'idle', cycleId = 0;
+  let fs, hit, infoEl, cur = 0, lives = [], hoverHold = false, stopped = false, cycleId = 0;
   const frameA = () => document.querySelector('main section > a');   // looked up each time: the homepage replaces it
   const box = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
   const dcIndex = () => { const a = frameA(), t = decodeURIComponent(((a && a.getAttribute('href')) || '').split('#')[1] || ''); const k = ARTS.findIndex(x => x[0] === t); return k < 0 ? cur : k; };
@@ -66,75 +102,87 @@
   const tf = p => `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
   const clipR = R => `inset(${R.y}px ${innerWidth - R.x - R.w}px ${innerHeight - R.y - R.h}px ${R.x}px)`;
   const clipF = F => `inset(${F.y}px 0px 0px 0px)`;
-  function geo() { const hb = document.querySelector('header').getBoundingClientRect().bottom;
+  function geo() { const hb = TOP ? 0 : document.querySelector('header').getBoundingClientRect().bottom;
     return { R: box(frameA()), F: { x: 0, y: hb, w: innerWidth, h: innerHeight - hb } }; }
 
-  function layer(k, R, pose, opacity) {
-    const ly = document.createElement('div'); ly.className = 'hd-ly'; ly.style.opacity = opacity;
-    ly.style.clipPath = MODE === 1 ? clipR(R) : clipF(geo().F);
+  // one work's movement: keyframes for the scan (transform) and its window (clip), and how long. lead: extra time at the start.
+  function moves(k, n, lead) {
+    const { R, F } = geo(), side = n % 2 ? -1 : 1;
+    if (FULL) { const d = HOLD + lead; return { d, t: [{ transform: tf(pFull(R, F, k, 1, -side)), easing: EASE }, { transform: tf(pFull(R, F, k, GROW, side)) }], c: [{ clipPath: clipF(F) }, { clipPath: clipF(F) }] }; }
+    if (!SPREAD) { const d = HOLD + lead; return { d, t: [{ transform: tf(pFrame(R)), easing: EASE }, { transform: tf(pZoom(R, k, side)) }], c: [{ clipPath: clipR(R) }, { clipPath: clipR(R) }] }; }
+    // 1a: framed, spreading out to the full width, panning, back into the frame
+    const a = FRAMED + lead, d = a + MORPH + HOLD + MORPH, o1 = a / d, o2 = (a + MORPH) / d, o3 = (a + MORPH + HOLD) / d;
+    const fr = tf(pFrame(R)), f0 = tf(pFull(R, F, k, 1, -side)), f1 = tf(pFull(R, F, k, GROW, side));
+    return { d,
+      t: [{ offset: 0, transform: fr }, { offset: o1, transform: fr, easing: SOFT }, { offset: o2, transform: f0, easing: EASE }, { offset: o3, transform: f1, easing: SOFT }, { offset: 1, transform: fr }],
+      c: [{ offset: 0, clipPath: clipR(R) }, { offset: o1, clipPath: clipR(R), easing: SOFT }, { offset: o2, clipPath: clipF(F) }, { offset: o3, clipPath: clipF(F), easing: SOFT }, { offset: 1, clipPath: clipR(R) }] };
+  }
+
+  function layer(k, n, opacity) {
+    const { R } = geo(), m = moves(k, n, 0);
+    const ly = document.createElement('div'); ly.className = 'hd-ly'; ly.style.opacity = opacity; ly.style.clipPath = m.c[0].clipPath;
     const im = document.createElement('img'); im.src = src(k); im.alt = ''; im.draggable = false;
-    im.style.width = R.w + 'px'; im.style.height = R.h + 'px'; im.style.transform = tf(pose);
+    im.style.width = R.w + 'px'; im.style.height = R.h + 'px'; im.style.transform = m.t[0].transform;
     ly.appendChild(im); fs.insertBefore(ly, hit); ly.k = k; return ly;
   }
   const decoded = ly => { const im = ly.querySelector('img'); return (im.decode ? im.decode() : Promise.resolve()).catch(() => {}); };
   const layers = () => [...fs.querySelectorAll('.hd-ly')];
   const current = () => layers().pop();
 
-  // ---------- the cycle (both modes): the current layer moves for 8s, then the next fades in over it ----------
-  function moveFor(k, n) { const { R, F } = geo(), side = n % 2 ? -1 : 1;
-    return MODE === 1 ? [pFrame(R), pZoom(R, k, side)] : [pFull(R, F, k, 1, -side), pFull(R, F, k, GROW, side)]; }
-  function play(ly, n, dur) {
-    const [a, b] = moveFor(ly.k, n), im = ly.querySelector('img');
-    if (live) live.cancel();
-    live = im.animate([{ transform: tf(a) }, { transform: tf(b) }], { duration: dur, easing: EASE, fill: 'forwards' });
-    if (hoverHold) live.pause();
-    const id = cycleId, me = live;
-    live.finished.then(() => { if (id === cycleId && !stopped) step(ly, n, (ly.k + 1) % N, true); }, () => {});
-    return me;
+  // ---------- the cycle: the current layer moves, then the next fades in over it ----------
+  function play(ly, n, lead) {
+    const m = moves(ly.k, n, lead), im = ly.querySelector('img');
+    lives.forEach(a => a.cancel());
+    const opt = { duration: m.d, fill: 'forwards' };
+    lives = [im.animate(m.t, opt), ly.animate(m.c, opt)];
+    if (hoverHold) lives.forEach(a => a.pause());
+    const id = cycleId;
+    lives[0].finished.then(() => { if (id === cycleId && !stopped) step(ly, n, (ly.k + 1) % N, true); }, () => {});
   }
   // bring work k up over the current one; tray: move the homepage's tray on with it
   function step(old, n, k, tray) {
-    const id = ++cycleId, { R } = geo(), ly = layer(k, R, moveFor(k, n + 1)[0], 0);
+    const id = ++cycleId, ly = layer(k, n + 1, 0);
     decoded(ly).then(() => {
       if (id !== cycleId) { ly.remove(); return; }
       cur = k; setInfo(k); if (tray) sync(k);
       layers().forEach(l => { if (l !== ly && l !== old) l.remove(); });
       ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: XFADE, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => { if (old && old.parentNode) old.remove(); }, () => {});
-      play(ly, n + 1, HOLD + XFADE);
+      play(ly, n + 1, XFADE);
     });
   }
 
-  // ---------- mode 1: over the framed painting ----------
+  // ---------- 1 and 1a: over the framed painting ----------
   function setInfo(k) {
-    if (MODE !== 1) return;
+    if (FULL) return;
     infoEl.innerHTML = `<p class="k">${ARTS[k][2]}</p><h2 class="t">${ARTS[k][0]}</h2><p class="d">${ARTS[k][3]}</p><span class="v">View this work</span>`;
   }
   function start1() {
+    hit.style.display = 'none';   // clicks go to the page's own painting link
     infoEl = document.createElement('div'); infoEl.className = 'hd-info'; infoEl.setAttribute('aria-hidden', 'true'); fs.appendChild(infoEl);
     const { R } = geo(); Object.assign(infoEl.style, { left: R.x + 'px', top: R.y + R.h / 2 + 'px', width: R.w + 'px', height: R.h / 2 + 'px' });
     cur = dcIndex(); setInfo(cur);
-    const ly = layer(cur, R, moveFor(cur, 0)[0], 0);
-    decoded(ly).then(() => { ly.style.opacity = 1; play(ly, 0, HOLD); });
-    addEventListener('mousemove', e => {   // hover: hold the movement and show the info (the page's own link still takes the click)
+    const ly = layer(cur, 0, 0);
+    decoded(ly).then(() => { ly.style.opacity = 1; play(ly, 0, 0); });
+    addEventListener('mousemove', e => {   // hover over the painting: hold the movement and show the info
       if (stopped) return; const a = frameA(), on = !!(a && a.contains(e.target));
       if (on === hoverHold) return; hoverHold = on; infoEl.classList.toggle('show', on);
-      if (live) on ? live.pause() : live.play();
+      lives.forEach(x => on ? x.pause() : x.play());
     });
-    const stop = e => { if (!e.isTrusted || stopped) return; stopped = true; cycleId++; if (live) live.pause();
+    const stop = e => { if (!e.isTrusted || stopped) return; stopped = true; cycleId++; lives.forEach(x => x.pause());
       fs.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease', fill: 'forwards' }).finished.then(() => fs.remove()); };
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-rail]')) stop(e); }, true);
     addEventListener('keydown', stop); addEventListener('wheel', stop, { passive: true });
     addEventListener('resize', () => { if (!stopped) { stopped = true; cycleId++; fs.remove(); } });
   }
 
-  // ---------- mode 2: full screen, shrinking into the frame on hover ----------
-  function lift(on) {   // full screen: the thumbnails lifted to sit 28px above the foot of the screen
-    const h = document.documentElement, rail = document.querySelector('[data-rail]');
-    if (on && rail) { const was = h.classList.contains('hd-full') ? parseFloat(h.style.getPropertyValue('--hd-lift')) || 0 : 0;
-      h.style.setProperty('--hd-lift', Math.min(0, innerHeight - 28 - (rail.getBoundingClientRect().bottom - was)) + 'px'); }
-    h.classList.toggle('hd-full', on);
+  // ---------- 2 and 2a: full screen ----------
+  function lift() {   // the thumbnails lifted to sit 28px above the foot of the screen
+    const rail = document.querySelector('[data-rail]'); if (!rail) return;
+    const was = root.classList.contains('hd-full') ? parseFloat(root.style.getPropertyValue('--hd-lift')) || 0 : 0;
+    root.style.setProperty('--hd-lift', Math.min(0, innerHeight - 28 - (rail.getBoundingClientRect().bottom - was)) + 'px');
+    root.classList.add('hd-full');
   }
-  let introEls = [], leaveT = 0;
+  let introEls = [];
   function intro() {
     const { F } = geo(), wrap = document.createElement('div'); wrap.className = 'hd-intro'; wrap.style.top = F.y + 'px'; wrap.style.height = F.h + 'px';
     wrap.innerHTML = '<img class="tr" src="uploads/arbor-mark-white.svg" alt="" style="height: 38%; transform: translateX(25px)"><img class="w" src="uploads/intro-logo-spaced.png" alt="">';
@@ -143,58 +191,33 @@
     T(150, () => tr.style.opacity = 1); T(3550, () => tr.style.opacity = 0); T(5150, () => w.style.opacity = 1); T(11150, () => w.style.opacity = 0);
     T(13200, () => wrap.remove());
   }
+  function menu() {   // 2a: the phone's menu icon and a menu under the header
+    const icons = document.querySelector('header [data-search-open]').parentElement;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'hd-burger'; b.setAttribute('aria-label', 'Menu'); b.innerHTML = '<span></span><span></span><span></span>';
+    icons.parentElement.appendChild(b);
+    const p = document.createElement('nav'); p.className = 'hd-menu-panel'; p.setAttribute('aria-label', 'Menu');
+    p.innerHTML = '<a href="gallery.html">Gallery</a><a href="About.dc.html">About</a><a href="Contact-tabs.dc.html">Contact</a><a href="works-index.html">Index</a>';
+    document.body.appendChild(p);
+    b.addEventListener('click', () => { const on = root.classList.toggle('hd-menu'); b.setAttribute('aria-expanded', on); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') root.classList.remove('hd-menu'); });
+  }
   function start2() {
-    fs.classList.add('on'); lift(true); setTimeout(() => { if (state === 'full') lift(true); }, 3500);   // again once the tray is in place
+    lift(); setTimeout(lift, 3500);   // again once the tray is in place
+    if (TOP) menu();
     cur = dcIndex();
-    const ly = layer(cur, geo().R, moveFor(cur, 0)[0], 0);
+    const ly = layer(cur, 0, 0);
     decoded(ly).then(() => {
-      if (state !== 'full' || !ly.parentNode) return;
+      if (!ly.parentNode) return;
       ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease', fill: 'forwards' });
-      document.documentElement.classList.add('hd-go');   // the framed painting may show from now on (it is under the full-screen one)
-      play(ly, 0, 13000 + HOLD / 2); intro();
+      root.classList.add('hd-go');   // the framed painting may show from now on (it is under the full-screen one)
+      play(ly, 0, INTRO * SLOW - HOLD / 2); intro();
     });
-    hit.addEventListener('mousemove', e => { if (e.isTrusted && state === 'full' && (Math.abs(e.movementX) + Math.abs(e.movementY)) > 2) shrink(); });
-    hit.addEventListener('click', () => { if (state === 'full') location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]); });
-    // a thumbnail or an arrow key while full screen: that work comes up full screen
-    const follow = () => setTimeout(() => { const k = dcIndex(); if (state === 'full' && k !== cur) { introEls.forEach(e => e.remove()); introEls = []; step(current(), 0, k, false); } }, 60);
+    hit.addEventListener('click', () => location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]));
+    // a thumbnail or an arrow key: that work comes up
+    const follow = () => setTimeout(() => { const k = dcIndex(); if (k !== cur) { introEls.forEach(e => e.remove()); introEls = []; step(current(), 0, k, false); } }, 60);
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-rail]')) follow(); }, true);
     addEventListener('keydown', e => { if (e.isTrusted && /^Arrow(Left|Right)$/.test(e.key)) follow(); });
-    // off the painting and thumbnails for 0.9s, or the scroll wheel: back to full screen
-    addEventListener('mousemove', e => {
-      if (state !== 'frame') return;
-      const a = frameA(), rail = document.querySelector('[data-rail]'), sec = a && a.parentElement;
-      if (sec && (sec.contains(e.target) || (rail && rail.contains(e.target)))) { clearTimeout(leaveT); leaveT = 0; }
-      else if (!leaveT) leaveT = setTimeout(() => { leaveT = 0; if (state === 'frame') grow(); }, 900);
-    });
-    addEventListener('wheel', () => { if (state === 'frame') grow(); }, { passive: true });
-  }
-  function shrink() {
-    state = 'morph'; cycleId++; lift(false);
-    introEls.forEach(e => e.remove()); introEls = [];
-    const ly = current(); layers().forEach(l => { if (l !== ly) l.remove(); });
-    ly.getAnimations().forEach(a => { a.commitStyles?.(); a.cancel(); }); ly.style.opacity = 1;
-    const im = ly.querySelector('img'); im.getAnimations().forEach(a => { a.commitStyles?.(); a.cancel(); }); live = null;
-    const from = im.style.transform;
-    sync(ly.k);   // keep the homepage on the same work
-    const { R, F } = geo();
-    const anim = [
-      im.animate([{ transform: from }, { transform: tf(pFrame(R)) }], { duration: MORPH, easing: SOFT, fill: 'forwards' }),
-      ly.animate([{ clipPath: clipF(F) }, { clipPath: clipR(R) }], { duration: MORPH, easing: SOFT, fill: 'forwards' })];
-    Promise.all(anim.map(a => a.finished)).then(() => { state = 'frame'; fs.classList.remove('on'); ly.remove(); }, () => {});
-  }
-  function grow() {
-    clearTimeout(leaveT); leaveT = 0; state = 'morph'; cur = dcIndex();
-    const { R, F } = geo(); fs.classList.add('on'); lift(true);
-    const ly = layer(cur, R, pFrame(R), 1), im = ly.querySelector('img'), to = moveFor(cur, 0)[0];
-    ly.style.clipPath = clipR(R);
-    const anim = [
-      im.animate([{ transform: tf(pFrame(R)) }, { transform: tf(to) }], { duration: MORPH, easing: SOFT, fill: 'forwards' }),
-      ly.animate([{ clipPath: clipR(R) }, { clipPath: clipF(F) }], { duration: MORPH, easing: SOFT, fill: 'forwards' })];
-    Promise.all(anim.map(a => a.finished)).then(() => {
-      if (state !== 'morph') return; state = 'full';
-      ly.getAnimations().forEach(a => { a.commitStyles?.(); a.cancel(); }); im.getAnimations().forEach(a => { a.commitStyles?.(); a.cancel(); });
-      cycleId++; play(ly, 0, HOLD);
-    }, () => {});
+    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { hit.style.top = geo().F.y + 'px'; lift(); step(current(), 0, cur, false); }, 200); });
   }
 
   function boot() {
@@ -202,7 +225,7 @@
     if (!a || !document.querySelector('[data-rail]') || a.getBoundingClientRect().width < 200) return setTimeout(boot, 60);
     fs = document.createElement('div'); fs.className = 'hd-fs'; document.body.appendChild(fs);
     hit = document.createElement('div'); hit.className = 'hd-hit'; hit.style.top = geo().F.y + 'px'; fs.appendChild(hit);
-    if (MODE === 1) setTimeout(start1, 13000); else start2();
+    if (FULL) start2(); else setTimeout(start1, INTRO);
   }
   if (document.readyState !== 'loading') boot(); else addEventListener('DOMContentLoaded', boot);   // not 'load': that waits for all nine paintings
 })();
