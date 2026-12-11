@@ -125,7 +125,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .tools { padding-top: 10px; }
   .tools .count, #fmSeries, #fmYear { display: none !important; }
   .pcols { display: flex; gap: 14px; } #fmBoth { display: block; }
-  #fmBoth .fm-list { width: 220px; max-height: 70vh; overflow-y: auto; padding: 10px 0; }
+  #fmBoth .fm-list { width: max-content; max-height: 70vh; overflow-y: auto; padding: 10px 0; }   /* (since 2026-12-11, Grace: far too wide) as wide as its longest line; it was 220px */
   #fmBoth .fm-list button { padding: 9px 24px; }
   #fmBoth .fm-list .fm-note { padding: 12px 24px 3px; }
   #fmBoth .fm-list { margin-top: 0; padding-top: 0; border-top: none; }
@@ -325,7 +325,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
 <link rel="stylesheet" href="nav-match.css?v=4">
-<link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
+<link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
 <link rel="stylesheet" href="nav-index.css?v=25">

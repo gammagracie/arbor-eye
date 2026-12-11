@@ -691,3 +691,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Desktop homepage (later): as on phones, the last work fades right out (0.5s), then the new one fades in (0.5s).
 - Alt words under 1024px: 3px smaller again, 9px with the title 13px (`alt-text.js?v=10`).
 - `gallery.html` phones (later): after Limited Edition a gap and the pills again from All Works; the pills fade between black and white (0.5s); one series chosen, its works centred up and down in the screen under the menus (`centerList`).
+- Every page: the footer 36.5px (the 27.5px Instagram icon, 4px above and below, its 1px rule), `a11y.css?v=3`. Phone gallery dropdown as wide as its longest line (was 220px). Phone homepage thumbnails 4px closer together (`home-panel.css?v=29`).

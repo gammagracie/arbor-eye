@@ -26,3 +26,8 @@ html:not(.kbd) :where(a, button, summary, [tabindex], [role="tab"], [role="butto
     transition-duration: 0.01ms !important; transition-delay: 0s !important;
   }
 }
+/* (since 2026-12-11, Grace, every page) the footer only as tall as its content (the 27.5px Instagram icon) with 4px above and below,
+   plus its 1px rule: 36.5px everywhere (it was 30-38px on desktop, 42px on phones, 86px on some phone pages). html:root outranks the
+   pages' own :root values */
+html:root { --footer-h: 36.5px; }
+footer .foot, footer > div { padding-top: 0; padding-bottom: 0; }
