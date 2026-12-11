@@ -708,3 +708,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Trial 3: in the desktop menu (grey "Trial 3"); movement 4x slower (zoom 1.04 to 1.14 over 8s); the window runs along the paint's own edge and the moving paint keeps the scan's colour, so it reads as paint on the paper. `home-drift.js?v=12`.
 - Every homepage: the dark Tree of Life behind the painting taken out; only the white one, in the opening.
 - Desktop homepage and trial 3: the opening twice as fast (the clear painting at about 6s, was 11s).
+- Trial 3: in the desktop menu (grey "Trial 3", on the homepage and on trial 3); the movement 4x slower (zoom 1.04 to 1.14 over 8s); the window now runs along the paint's own edge (no still rim) and the moving paint is the scan's own colour (no extra saturation), so it reads as paint on the paper, not a window. `home-drift.js?v=11`.
