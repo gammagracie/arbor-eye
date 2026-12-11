@@ -106,7 +106,9 @@
     k = mod(k); if (k === cur) return; cur = k; const w = W[k];
     strip(); bg.style.opacity = 0; clearTimeout(swap); clearTimeout(nextT);
     swap = setTimeout(() => {
-      bg.onload = () => { bg.style.opacity = 1; if (auto) play(); else if (glide) play(true); };
+      // (since 2026-12-11, Grace: a tap was jumpy on phones) the new painting is decoded in full before it shows, so the phone isn't
+      // still decoding it while it fades in and moves
+      bg.onload = () => { const src = bg.src; (bg.decode ? bg.decode() : Promise.resolve()).catch(() => {}).then(() => requestAnimationFrame(() => { if (bg.src !== src) return; if (auto) play(); else if (glide) play(true); bg.style.opacity = 1; })); };
       bg.onerror = () => { if (auto) { clearTimeout(nextT); nextT = setTimeout(() => pick(cur + 1), 8000); } };
       if (!auto && move) { move.cancel(); move = null; }
       bg.src = 'assets/works/' + w[1] + '.jpg'; bg.alt = w[0];

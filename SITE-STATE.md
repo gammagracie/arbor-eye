@@ -681,3 +681,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - `gallery.html` phones (later): the pill slide 1.2s, eased in and out; titles under the works 14px one-up (was 16), 13px two-up, 12px three-up; no series heading when one series is chosen (its pill names it).
 - Alt words over images, under 1024px wide: 3px smaller, 12px with the title 16px (`alt-text.js?v=9`).
 - Phone homepage thumbnails (later): 20% smaller, fully opaque (no transparency) (`home-panel.css?v=24`, `home-panel.js?v=23`).
+- Phone homepage tap (later): the new painting is decoded in full before it fades in (`home-panel.js?v=24`), so the phone is not decoding it mid-fade.
