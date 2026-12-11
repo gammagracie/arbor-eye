@@ -182,9 +182,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .li-cap { text-align: center; } .list.c2 .li-title, .list.c3 .li-title { display: block; text-wrap: balance; }
 }
 @media (max-width: 1023px) {   /* (since 2026-12-11, Grace) the titles under the works smaller: 14px one-up (was 16), 13px two-up (was 15), 12px three-up (was 13.5) */
-  .list .li .li-title { font-size: 14px; }
-  .list.c2 .li .li-title { font-size: 13px; }
-  .list.c3 .li .li-title { font-size: min(12px, 3.08vw); }
+  .list .li .li-title, .list.c2 .li .li-title, .list.c3 .li .li-title { font-size: calc(min(12px, 3.08vw) - 1px); }   /* (later on 2026-12-11, Grace) every view the same: 1px under the three-up size (about 10.5px on a 375px phone) */
 }
 .count { border: none; background: transparent; padding: 2px; cursor: pointer; display: flex; color: #C9C5BD; transition: color 0.2s ease; }
 .count:hover { color: #6E6B66; } .count.on { color: #141414; }

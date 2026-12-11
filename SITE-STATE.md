@@ -694,3 +694,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Every page: the footer 36.5px (the 27.5px Instagram icon, 4px above and below, its 1px rule), `a11y.css?v=3`. Phone gallery dropdown as wide as its longest line (was 220px). Phone homepage thumbnails 4px closer together (`home-panel.css?v=29`).
 - Alt captions under 1024px (later): 8px with the title 10px everywhere (three across: the title alone, 8px), line-height 150% (`alt-text.js?v=11`).
 - Carousel dots (About: Biography, Tree of Life, Process, Studio; the detail page views): the arrows' pale glass blue, #B4C4E0 (current filled, the others a ring); they were gray.
+- Phone gallery titles: one size on every view, 1px under the three-up size (`calc(min(12px, 3.08vw) - 1px)`, about 10.5px at 375px).
