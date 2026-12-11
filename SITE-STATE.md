@@ -705,3 +705,6 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Gallery: Living Current, Beautiful Discord, Coastal Silence, Shared Orbit and Inner Eclipse always on two lines, one word each, in every view (`TWO_LINES` in `gallery.html`).
 - Gallery pills: the gap before the repeated All Works is sized so that, with Limited Edition chosen, All Works starts under the Series menu caret. Gallery titles 7.5px lower than they were (4px + 3.5px).
 - Gallery: choosing a series (pill or menu) fades the works out (0.35s) and the new series in (0.5s) (`swapSeries`). Pill colour change at 70% of the speed (0.71s, was 0.5s).
+- Trial 3: in the desktop menu (grey "Trial 3"); movement 4x slower (zoom 1.04 to 1.14 over 8s); the window runs along the paint's own edge and the moving paint keeps the scan's colour, so it reads as paint on the paper. `home-drift.js?v=12`.
+- Every homepage: the dark Tree of Life behind the painting taken out; only the white one, in the opening.
+- Desktop homepage and trial 3: the opening twice as fast (the clear painting at about 6s, was 11s).

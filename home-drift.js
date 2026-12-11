@@ -43,6 +43,7 @@
   .hd-fs { position: fixed; inset: 0; z-index: 25; pointer-events: none; }
   .hd-hit { position: absolute; left: 0; right: 0; bottom: 0; cursor: pointer; pointer-events: auto; }
   .hd-ly { position: absolute; inset: 0; overflow: hidden; }
+  html.hd-m3 .hd-ly img { filter: none !important; }   /* 3: the moving paint exactly the scan's colour, so it reads as the same paint on the same paper */
   .hd-ly img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; filter: saturate(1.12); will-change: transform; user-select: none; -webkit-user-drag: none; }
   .hd-info { position: absolute; z-index: 3; padding: 90px 4% 4%; box-sizing: border-box; background: linear-gradient(to top, rgba(10,10,10,0.55), rgba(10,10,10,0.28) 55%, rgba(10,10,10,0)); color: #FDFDFB; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; text-align: left; }
   .hd-info.show { opacity: 1; }
@@ -103,7 +104,7 @@
   }
   // 3: the scan moved inside the paint only. Its window (clipP) is the paint, just inside its rough edge; the scan never shows
   // anything past the paint's edge through it, at any scale
-  const PIN = 0.015, ZOOM3 = 1.45, START3 = 1.06;   // 3 starts a touch zoomed so the paint always fills its window, its own edge never in it
+  const PIN = 0.015, START3 = 1.04, ZOOM3 = 1.04 + 0.39 / 4;   // 3 starts a touch zoomed so the paint always fills its window, its own edge never in it; (later on 2026-12-11, Grace) the movement 4x slower: a quarter of the zoom (and so of the pan) in the same 8s
   // the painted area's edges in each scan (measured from the scans, left, right, top, bottom), wider than the crops above
   const PAINT = [[0.046, 0.950, 0.079, 0.921], [0.049, 0.956, 0.081, 0.921], [0.048, 0.954, 0.077, 0.923], [0.047, 0.953, 0.081, 0.917],
     [0.044, 0.956, 0.081, 0.919], [0.044, 0.956, 0.081, 0.919], [0.044, 0.954, 0.083, 0.915], [0.048, 0.956, 0.083, 0.923], [0.046, 0.954, 0.095, 0.915]];
@@ -131,8 +132,8 @@
   function moves(k, n, lead) {
     const { R, F } = geo(), side = n % 2 ? -1 : 1;
     if (FULL) { const d = HOLD + lead; return { d, t: [{ transform: tf(pFull(R, F, k, 1, -side)), easing: EASE }, { transform: tf(pFull(R, F, k, GROW, side)) }], c: [{ clipPath: clipF(F) }, { clipPath: clipF(F) }] }; }
-    // 3: the window is the painting's own rough shape (assets/home-h4/paint-mask, cut from each scan a few px inside its edge,
-    // so the scan's real edge stays still round it); the paint moves only inside it
+    // 3: the window is the painting's own rough shape (assets/home-h4/paint-mask, cut from each scan along its edge); the paint
+    // moves only inside it, so the paper and the paint's outline stay still
     if (INNER) { const d = HOLD + lead, c = 'inset(0px)'; return { d, t: [{ transform: tf(pPaint3(R, k, START3, -side)), easing: EASE }, { transform: tf(pPaint3(R, k, ZOOM3, side)) }], c: [{ clipPath: c }, { clipPath: c }] }; }
     if (!SPREAD) { const d = HOLD + lead; return { d, t: [{ transform: tf(pFrame(R)), easing: EASE }, { transform: tf(pZoom(R, k, side)) }], c: [{ clipPath: clipR(R) }, { clipPath: clipR(R) }] }; }
     // 1a: framed, spreading out to the full width, panning, back into the frame
@@ -252,7 +253,7 @@
     if (!a || !document.querySelector('[data-rail]') || a.getBoundingClientRect().width < 200) return setTimeout(boot, 60);
     fs = document.createElement('div'); fs.className = 'hd-fs'; document.body.appendChild(fs);
     hit = document.createElement('div'); hit.className = 'hd-hit'; hit.style.top = geo().F.y + 'px'; fs.appendChild(hit);
-    if (FULL) start2(); else setTimeout(start1, INTRO);
+    if (FULL) start2(); else setTimeout(start1, INNER ? INTRO / 2 : INTRO);   // 3: its page's opening runs twice as fast (2026-12-11)
   }
   if (document.readyState !== 'loading') boot(); else addEventListener('DOMContentLoaded', boot);   // not 'load': that waits for all nine paintings
 })();

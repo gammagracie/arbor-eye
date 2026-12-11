@@ -200,7 +200,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   </div>
   <section style="padding: {{ heroPad }}; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; transform: {{ heroLift }}">
     <a href="{{ heroHref }}" style="display: block; width: {{ heroW }}; height: {{ heroH }}; aspect-ratio: {{ heroRatio }}; justify-self: center; position: relative; background: {{ heroPaper }}; box-shadow: {{ heroFrameShadow }}">
-      <img src="uploads/arbor-mark.png" alt="" aria-hidden="true" style="position: absolute; left: calc(50% + 25px); top: 50%; transform: translate(-50%, -50%); height: 46%; width: auto; opacity: {{ treeOpacity }}; transition: opacity 0.3s ease; pointer-events: none">
+      <!-- (since 2026-12-11, Grace) the dark Tree of Life behind the painting taken out everywhere: only the white one, in the opening -->
       <p aria-hidden="true" style="position: absolute; inset: 0; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs)); line-height: 1.5; color: #6E6B66; opacity: {{ heroAltOpacity }}; animation: alt-in 0.8s ease; transition: {{ heroAltTransition }}; pointer-events: none"><span><em style="font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(19px * var(--fs)); letter-spacing: 0.1em; text-transform: uppercase; color: #141414">{{ heroAltTitle }}</em>: {{ heroAltTag }}</span></p>
       {{ heroImg }}
       <img src="uploads/arbor-mark-white.svg" alt="" aria-hidden="true" style="position: absolute; left: calc(50% + 25px); top: 50%; transform: translate(-50%, -50%); height: 46%; width: auto; opacity: {{ introTreeOpacity }}; transition: opacity 3.2s cubic-bezier(0.4, 0, 0.6, 1); pointer-events: none">
@@ -661,6 +661,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="home-drift.js?v=10" data-mode="1"></script>
+<script src="home-drift.js?v=12" data-mode="1"></script>
 </body>
 </html>
