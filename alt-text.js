@@ -9,7 +9,7 @@
 (() => {
   const css = document.createElement('style');
   css.textContent = '.alt-cap { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs, 1)); line-height: 1.5; color: #6E6B66; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }'
-    + ' .alt-cap.on { opacity: 1; transition: opacity 0.4s ease; }'
+    + ' .alt-cap.on { opacity: 1; transition: opacity 0.8s ease; }'
     + ' .alt-cap em { font-family: "EB Garamond", serif; font-style: normal; font-size: calc(19px * var(--fs, 1)); letter-spacing: 0.1em; text-transform: uppercase; color: #141414; }'
     + ' .alt-cap.s { padding: 0 6%; font-size: calc(10px * var(--fs, 1)); line-height: 1.3; } .alt-cap.s em { font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.06em; }'
     + ' @media (max-width: 1023px) { .alt-cap:not(.s) { font-size: calc(12px * var(--fs, 1)); } .alt-cap:not(.s) em { font-size: calc(16px * var(--fs, 1)); } }';   // (since 2026-12-11, Grace) phones and tablets: 3px smaller (15 and 19px)
@@ -43,12 +43,13 @@
     place();
     if (shared && !img._altRO) { img._altRO = new ResizeObserver(place); img._altRO.observe(img); }
     const failed = img._altFailed || /placeholder-(landscape|portrait)\.svg/.test(src);   // a page's own fallback picture stands in for a failed image
-    const show = on => { if (cap._owner === img) cap.classList.toggle('on', on); };
+    // (since 2026-12-10, Grace) the words always fade in from 0 to full (0.8s), a caption just made included: it is drawn at 0 first
+    const show = on => { if (cap._owner !== img) return; if (on && !cap.classList.contains('on')) { void cap.offsetWidth; requestAnimationFrame(() => { if (cap._owner === img && cap._want) cap.classList.add('on'); }); cap._want = true; } else { cap._want = on; cap.classList.toggle('on', on); } };
     show(failed);
     img._altCap = cap;
     if (!img._altBound) {
       img._altBound = true;
-      img.addEventListener('load', () => { img._altFailed = false; if (!/placeholder-(landscape|portrait)\.svg/.test(img.getAttribute('src') || '') && img._altCap && img._altCap._owner === img) img._altCap.classList.remove('on'); });
+      img.addEventListener('load', () => { img._altFailed = false; if (!/placeholder-(landscape|portrait)\.svg/.test(img.getAttribute('src') || '') && img._altCap && img._altCap._owner === img) { img._altCap._want = false; img._altCap.classList.remove('on'); } });
       img.addEventListener('error', () => { img._altFailed = true; if (img._altCap && img._altCap._owner === img) { img._altCap.classList.add('on'); if (!img.hasAttribute('data-alt-keep')) img.style.visibility = 'hidden'; } });
     }
     if (!img._altFailed) img.style.visibility = '';

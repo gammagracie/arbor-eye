@@ -57,7 +57,7 @@
   const warm = () => { if (warmed || !MQ.matches) return; warmed = true; W.forEach(w => { new Image().src = 'assets/works/' + w[1] + '.jpg'; }); };
   // the five thumbnails: slots -2..2 around the current work
   let lastCur = 0, txT = 0;   // (the page opens on work 0)
-  // (since 2026-12-11, Grace) every thumbnail at 0.75, the current one too (home-panel.css), so a slide no longer ends with the middle one snapping from full to 0.75
+  // (since 2026-12-11, Grace) every thumbnail at the same opacity (1 since later that day; it was 0.75), the current one too (home-panel.css), so a slide no longer ends with the middle one snapping from full to 0.75
   function strip() {
     const prev = lastCur; lastCur = cur;
     if (TX && TX !== 'none' && prev !== null && prev !== cur) {
@@ -65,7 +65,7 @@
       const bs = [...document.querySelectorAll('.hp-strip button[data-slot]')];
       if (TX === 'fade') {
         bs.forEach(b => b.animate([{ opacity: getComputedStyle(b).opacity }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' }));
-        clearTimeout(txT); txT = setTimeout(() => { draw(); bs.forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: 0.75 }], { duration: 450, easing: 'ease-out' }); }); }, 320);
+        clearTimeout(txT); txT = setTimeout(() => { draw(); bs.forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); }); }, 320);
         return;
       }
       // slide (since 2026-12-10, Grace): the whole row glides one way like the Gallery strip; the work leaving slides off and fades,
@@ -83,7 +83,7 @@
       draw();
       bs.forEach(b => { b.getAnimations().forEach(a => a.cancel());
         const s = +b.dataset.slot, from = s + n, edge = from > hi || from < lo;
-        b.animate([{ transform: 'translateX(' + (n * step) + 'px)', opacity: edge ? 0 : 0.75 }, { transform: 'none', opacity: 0.75 }], { duration: MS, easing: EASE }); });
+        b.animate([{ transform: 'translateX(' + (n * step) + 'px)', opacity: edge ? 0 : 1 }, { transform: 'none', opacity: 1 }], { duration: MS, easing: EASE }); });
       return;
     }
     draw();

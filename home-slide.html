@@ -51,6 +51,7 @@
 @media (min-width: 1024px) and (max-width: 1279px) { :root { --h77-pad: max(24px, 11.1vw, calc((100vw - 1.1 * (0.86 * (100vh - var(--header-h)) - 32.9px) * 1.7048) / 2)); } }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html, body { overflow-y: hidden; } }
+@keyframes alt-in { from { opacity: 0; } }   /* (since 2026-12-10, Grace) the alt words fade in from 0 */
 </style>
 <!-- H77 (homepage trial, 2026-10-28; built from index.html by _incoming/make_h2.py, so edit the homepage and re-run that): every
      painting 7.5% wider at the same height (assets/home-h4/: the width added across the painting's interior by repeating its
@@ -70,7 +71,7 @@
 <link rel="stylesheet" href="a11y.css?v=2">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="home-panel.css?v=23">   <!-- (since 2026-11-26) Home on phones held upright (under 768px) -->
+<link rel="stylesheet" href="home-panel.css?v=24">   <!-- (since 2026-11-26) Home on phones held upright (under 768px) -->
 <script src="home-panel-slide.js?v=1" defer></script>
 <link rel="stylesheet" href="nav-index.css?v=25">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
@@ -198,7 +199,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   <section style="padding: {{ heroPad }}; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; transform: {{ heroLift }}">
     <a href="{{ heroHref }}" style="display: block; width: {{ heroW }}; height: {{ heroH }}; aspect-ratio: {{ heroRatio }}; justify-self: center; position: relative; background: {{ heroPaper }}; box-shadow: {{ heroFrameShadow }}">
       <img src="uploads/arbor-mark.png" alt="" aria-hidden="true" style="position: absolute; left: calc(50% + 25px); top: 50%; transform: translate(-50%, -50%); height: 46%; width: auto; opacity: {{ treeOpacity }}; transition: opacity 0.3s ease; pointer-events: none">
-      <p aria-hidden="true" style="position: absolute; inset: 0; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs)); line-height: 1.5; color: #6E6B66; opacity: {{ heroAltOpacity }}; transition: {{ heroAltTransition }}; pointer-events: none"><span><em style="font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(19px * var(--fs)); letter-spacing: 0.1em; text-transform: uppercase; color: #141414">{{ heroAltTitle }}</em>: {{ heroAltTag }}</span></p>
+      <p aria-hidden="true" style="position: absolute; inset: 0; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs)); line-height: 1.5; color: #6E6B66; opacity: {{ heroAltOpacity }}; animation: alt-in 0.8s ease; transition: {{ heroAltTransition }}; pointer-events: none"><span><em style="font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(19px * var(--fs)); letter-spacing: 0.1em; text-transform: uppercase; color: #141414">{{ heroAltTitle }}</em>: {{ heroAltTag }}</span></p>
       {{ heroImg }}
       <img src="uploads/arbor-mark-white.svg" alt="" aria-hidden="true" style="position: absolute; left: calc(50% + 25px); top: 50%; transform: translate(-50%, -50%); height: 46%; width: auto; opacity: {{ introTreeOpacity }}; transition: opacity 3.2s cubic-bezier(0.4, 0, 0.6, 1); pointer-events: none">
       <!-- intro wordmark (since 2026-10-19 at 75% of its earlier size, 48.5% of the image's width) on a 9.75% black panel (since 2026-11-13, Grace: 60% of the 16.25% before; that was 65% of the earlier 25%, since 2026-10-24); its shadow (baked into the image) darker and wider by a CSS drop-shadow over it (0 0.1vw 0.35vw, 55% black: about 4px down and a 13px blur at 3840); the panel's padding scales with the image (since 2026-10-20 the panel 20% smaller each way, the lettering unchanged: 2.87% of the image's width above and below, 2.28% beyond the lettering at the sides); the panel fades with the wordmark -->
@@ -585,7 +586,7 @@ class Component extends DCLogic {
       heroAltTitle: this.arts[i].title, heroAltTag: this.arts[i].tag,
       treeOpacity: this.state.heroBad === this.arts[i].src ? 0 : 0.25,   // the faint tree behind the image steps aside when the caption stands in for a failed image
       heroAltOpacity: this.state.heroOk === this.arts[i].src ? 0 : 1,
-      heroAltTransition: this.state.heroOk === this.arts[i].src ? 'opacity 0.2s ease' : 'opacity 0.3s ease',   // (since 2026-10-21) the alt text shows straight away until the image has loaded (it waited 0.8s)
+      heroAltTransition: this.state.heroOk === this.arts[i].src ? 'opacity 0.2s ease' : 'opacity 0.8s ease',   // (since 2026-12-10, Grace: fades in over 0.8s, from 0 even on the first draw) (since 2026-10-21) the alt text shows straight away until the image has loaded (it waited 0.8s)
       heroW, heroH, heroRatio, desk,
       heroHref: 'Gallery.dc.html#' + encodeURIComponent(this.arts[i].title),
       introTreeOpacity: this.state.intro === 'tree' ? 1 : 0,

@@ -47,7 +47,18 @@
 <style>/* (since 2026-12-09, Grace) the series and year: one under the other on desktop as before, side by side on phones */
 .dt-sy { display: contents; }
 @media (max-width: 767px) { .dt-ms { display: flex !important; flex-wrap: wrap; column-gap: 18px; } }   /* (since 2026-12-09, Grace) phones: the size beside the medium */
-@media (max-width: 767px) { .dt-sy { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 18px; row-gap: 8px; } }</style>
+@media (max-width: 767px) { .dt-sy { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 18px; row-gap: 8px; } }
+/* (since 2026-12-10, Grace) phones: the lower block tighter, to bring as much as possible above the fold. The + 16px under the work
+   (it was 35px) and 16px above ORIGINAL (it was 28px); 14px between the lines (it was 20px), 4px between medium, certificate and edition
+   (they were 8px); the size on the medium's baseline with more room to its left; the year further right of the series */
+@media (max-width: 767px) {
+  .detail-img .zoom-dock { margin-top: 16px !important; }
+  .detail-text { margin-top: -22px !important; gap: 14px !important; }
+  .detail-text .facts { padding-top: 2px !important; }
+  .dt-ms { align-items: baseline; column-gap: 28px !important; }
+  .facts-cert { margin-top: -10px !important; gap: 6px !important; }
+  .dt-sy { column-gap: 40px !important; }
+}</style>
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
