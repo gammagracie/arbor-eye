@@ -113,6 +113,10 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .page.listmode { height: auto; min-height: calc(100vh - var(--footer-h)); min-height: calc(100dvh - var(--footer-h)); }   /* (since 2026-12-07, Grace) the footer at the bottom of the screen when a series is short */
 .page.listmode .stage, .page.listmode .caption, .page.listmode .strip-wrap { display: none; }
 .page.listmode .list { display: grid; gap: 44px; padding: 28px var(--side-pad) 52px; }
+/* (since 2026-12-11, Grace) the Index's big view on phones: 15px above the top work (it was 28px), also when it opens part-way down at the
+   work tapped; 10px less between a title and the work under it (34px; it was 44px) */
+.page.listmode .list { gap: 34px; padding-top: 15px; }
+.page.listmode .li { scroll-margin-top: 15px; }   /* (the page already keeps the header's height clear when it scrolls to one) */
 .li { display: grid; justify-items: center; gap: 14px; color: #141414; }
 .li img { display: block; width: 100%; height: auto; box-shadow: 0 6px 16px rgba(20,20,20,0.14); }
 .li.v img { width: auto; max-width: 100%; max-height: 72vh; }   /* portraits: full width unless that would make them taller than 72% of the screen */
@@ -1058,7 +1062,11 @@ buildPages();
 buildSlots(Math.min(count, WORKS.length));
 setWindow(start >= 0 ? start : 0, start > 0);
 stripReady = true;
-if (phone.matches) { page.classList.add('listmode'); buildList(); if (start > 0) { const el = document.getElementById('li-' + WORKS[start].f); if (el) el.scrollIntoView({ block: 'start' }); } }   // phones: the list, opened at the work named in the URL
+if (phone.matches) { page.classList.add('listmode'); buildList(); if (start > 0) { const el = document.getElementById('li-' + WORKS[start].f); if (el) {
+  // (since 2026-12-11, Grace) held there while the works above it load and grow (they pushed it 80px down), until a touch, wheel or key, or 3s
+  const go = () => el.scrollIntoView({ block: 'start' }); go(); let held = true; const stop = () => { held = false; };
+  ['touchstart', 'wheel', 'keydown'].forEach(e => addEventListener(e, stop, { once: true, passive: true })); setTimeout(stop, 3000);
+  if (window.ResizeObserver) new ResizeObserver(() => { if (held) go(); }).observe($('list')); } } }   // phones: the list, opened at the work named in the URL
 if (restored && restored.sy) scrollTo(0, restored.sy);   /* (since 2026-11-15) and scrolled where it was */
 </script>
 <script src="body-fit.js?v=12" data-nav="home"></script>

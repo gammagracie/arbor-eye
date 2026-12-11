@@ -697,3 +697,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Phone gallery titles: one size on every view, 1px under the three-up size (`calc(min(12px, 3.08vw) - 1px)`, about 10.5px at 375px).
 - Desktop homepage thumbnails: 19px apart (was 16), their glow 10% darker (0.605). Phone homepage thumbnails 3px closer again (`home-panel.css?v=30`).
 - Desktop homepage: the fade between works at half speed, 1s out then 1s in.
+- Index big view on phones (`index-archive.html`): 15px above the top work, also when it opens at the work tapped (held there while the works above load); 34px between a title and the next work (was 44).
