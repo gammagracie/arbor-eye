@@ -743,7 +743,7 @@ class Component extends DCLogic {
     const i = this.state[key];
     const out = {};
     for (let k = 0; k < n; k++) out[key + 'D' + k] = i === k ? 1 : 0; // opacity: photos crossfade
-    out[key + 'Dots'] = Array.from({ length: n }, (_, k) => ({ bg: i === k ? '#141414' : '#C9C5BD', w: i === k ? '36px' : '24px', sbg: i === k ? '#C9C5BD' : 'transparent', ring: i === k ? '#C9C5BD' : '#A8A39A', cur: i === k ? 'true' : 'false', label: 'Show slide ' + (k + 1) + ' of ' + n, go: () => this.setState({ [key]: k }) }));
+    out[key + 'Dots'] = Array.from({ length: n }, (_, k) => ({ bg: i === k ? '#141414' : '#C9C5BD', w: i === k ? '36px' : '24px', sbg: i === k ? '#B4C4E0' : 'transparent', ring: i === k ? '#B4C4E0' : '#B4C4E0' /* (since 2026-12-11, Grace) the dots the arrows' pale glass blue */, cur: i === k ? 'true' : 'false', label: 'Show slide ' + (k + 1) + ' of ' + n, go: () => this.setState({ [key]: k }) }));
     out[key + 'Shift'] = (-100 / n * i) + '%';   // the desktop Studio / Process strips: how far the track (n slides wide) has slid
     for (let k = 0; k < n; k++) out[key + 'Hide' + k] = i === k ? 'false' : 'true';
     out[key + 'Prev'] = () => this.setState(s => ({ [key]: (s[key] + n - 1) % n }));

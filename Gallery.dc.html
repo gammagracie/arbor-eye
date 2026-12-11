@@ -1197,7 +1197,7 @@ const nearArt = (e, pad = 20) => {
       // the buy page's print: arrows and dots step through the framing views (the frame colour choice follows)
       pcPrev: (e) => { e.stopPropagation(); pcGo((pcI + nPc - 1) % nPc); },
       pcNext: (e) => { e.stopPropagation(); pcGo((pcI + 1) % nPc); },
-      pcDots: views.concat(vid ? [['film', 'Film']] : []).map(([f, label], i) => ({ pick: (e) => { e.stopPropagation(); pcGo(i); }, aria: label, cur: i === pcI ? 'true' : 'false', sbg: i === pcI ? '#C9C5BD' : 'transparent', ring: i === pcI ? '#C9C5BD' : '#A8A39A' })),
+      pcDots: views.concat(vid ? [['film', 'Film']] : []).map(([f, label], i) => ({ pick: (e) => { e.stopPropagation(); pcGo(i); }, aria: label, cur: i === pcI ? 'true' : 'false', sbg: i === pcI ? '#B4C4E0' : 'transparent', ring: i === pcI ? '#B4C4E0' : '#B4C4E0' /* (since 2026-12-11, Grace) the dots the arrows' pale glass blue */ })),
       // the zoom view: the same for the original's framing views
       zoomPrev: () => zGo((zI + nPc - 1) % nPc),
       zoomNext: () => zGo((zI + 1) % nPc),
