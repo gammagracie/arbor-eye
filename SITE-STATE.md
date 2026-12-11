@@ -684,3 +684,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Phone homepage tap (later): the new painting is decoded in full before it fades in (`home-panel.js?v=24`), so the phone is not decoding it mid-fade.
 - Phone detail page: the + (zoom) button at 70% of its size.
 - Phone homepage thumbnails: then 12% larger again (0.896 of the earlier size, `home-panel.css?v=25`).
+- Phone homepage thumbnails: 30% more space between them (`home-panel.css?v=26`).
