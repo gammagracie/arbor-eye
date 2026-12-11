@@ -685,3 +685,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Phone detail page: the + (zoom) button at 70% of its size.
 - Phone homepage thumbnails: then 12% larger again (0.896 of the earlier size, `home-panel.css?v=25`).
 - Phone homepage thumbnails: 30% more space between them (`home-panel.css?v=26`).
+- `gallery.html`: no series name or year above the works on any view (All Works too); the first work 28px under the pills.

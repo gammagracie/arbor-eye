@@ -1071,8 +1071,8 @@ function buildList() {
    const set = by.get(name), N = set.length, solo = name === 'The Turning' && names.length > 1 && set[0].t === 'Character' ? 1 : 0;   // two across: Character alone in the middle, under The Geometry of Time
    if (g) { const r = document.createElement('hr'); r.className = 'li-rule'; L.appendChild(r); }
    // (since 2026-12-09, Grace) each series opens with its name and year(s), held at the top under the menus while its works scroll past
-   // (since 2026-12-11, Grace) not when one series is chosen: its pill already names it
-   if (names.length > 1) { const ys = [...new Set(set.map(w => w.y).filter(Boolean))].sort(), h = document.createElement('div'); h.className = 'li-head';
+   // (since 2026-12-11, Grace) never: no series name or year above the works, on any view (kept here, switched off)
+   if (false) { const ys = [...new Set(set.map(w => w.y).filter(Boolean))].sort(), h = document.createElement('div'); h.className = 'li-head';
      h.textContent = name + (ys.length ? '\u2002' + (ys.length > 1 ? ys[0] + '\u2013' + ys[ys.length - 1] : ys[0]) : ''); L.appendChild(h); }
    set.forEach((w, i) => {
     const a = document.createElement('a'); a.className = 'li' + (w.r < 1 ? ' v' : '') + ((solo && !i) || (i === N - 1 && (N - solo) % 2) ? ' at2-mid' : '') + (N % 3 === 1 && i === N - 1 ? ' at3-mid' : N % 3 === 2 && i === N - 2 ? ' at3-l' : N % 3 === 2 && i === N - 1 ? ' at3-r' : ''); a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f); a.id = 'li-' + w.f;
