@@ -682,3 +682,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Alt words over images, under 1024px wide: 3px smaller, 12px with the title 16px (`alt-text.js?v=9`).
 - Phone homepage thumbnails (later): 20% smaller, fully opaque (no transparency) (`home-panel.css?v=24`, `home-panel.js?v=23`).
 - Phone homepage tap (later): the new painting is decoded in full before it fades in (`home-panel.js?v=24`), so the phone is not decoding it mid-fade.
+- Phone detail page: the + (zoom) button at 70% of its size.
