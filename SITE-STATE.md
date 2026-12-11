@@ -671,10 +671,11 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 
 ## 2026-12-11: phone gallery pills, phone homepage thumbnails (Grace)
 - `gallery.html` phones: choosing a series pill slides the row so that pill sits at the left, under the logo (a spacer after the last pill lets the last ones get there). Not `gallery-option-2.html` (its pills follow the scroll).
-- Phone homepage (`home-panel.css?v=20`): every thumbnail at 75%, the current one too; a white 3px line with rounded ends under the middle (current) thumbnail; the paper grain stronger: `uploads/paper-grain-thumb.jpg` (the thick grain cut from the gallery works' paper) multiplied over each thumbnail at 50% (Grace: less, but some). The line under the current one 0.5px high (Grace, later the same day; it was 3px).
+- Phone homepage (`home-panel.css?v=20`): every thumbnail at 75%, the current one too; a white 3px line with rounded ends under the middle (current) thumbnail; the paper grain stronger: `uploads/paper-grain-thumb.jpg` (the thick grain cut from the gallery works' paper) multiplied over each thumbnail at 30% (Grace: less, but some). The line under the current one 0.5px high (Grace, later the same day; it was 3px).
 
 ## 2026-12-11: desktop homepage crossfades (Grace)
 - `index.html`: a new work fades in as the last fades out (0.9s); the works no longer slide sideways. The thumbnail tray still glides.
 
 ## 2026-12-11: phone homepage, thumbnail tap smooth (Grace)
 - `home-panel.js?v=22`: after a tap the thumbnails slide at 0.75 throughout; the middle one no longer ends by snapping from full to 0.75.
+- `gallery.html` phones (later): the pill slide 1.2s, eased in and out; titles under the works 14px one-up (was 16), 13px two-up, 12px three-up; no series heading when one series is chosen (its pill names it).
