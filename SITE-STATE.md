@@ -675,3 +675,6 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 
 ## 2026-12-11: desktop homepage crossfades (Grace)
 - `index.html`: a new work fades in as the last fades out (0.9s); the works no longer slide sideways. The thumbnail tray still glides.
+
+## 2026-12-11: phone homepage, thumbnail tap smooth (Grace)
+- `home-panel.js?v=22`: after a tap the thumbnails slide at 0.75 throughout; the middle one no longer ends by snapping from full to 0.75.
