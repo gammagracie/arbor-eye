@@ -120,6 +120,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .li { display: grid; justify-items: center; gap: 14px; color: #141414; }
 .li img { display: block; width: 100%; height: auto; box-shadow: 0 6px 16px rgba(20,20,20,0.14); }
 .li.v img { width: auto; max-width: 100%; max-height: 72vh; }   /* portraits: full width unless that would make them taller than 72% of the screen */
+.li > span:last-child { position: relative; top: 4px; }   /* (since 2026-12-11, Grace) every title under a work 4px lower */
 .li span { font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(16px * var(--fs)); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
 .stage { flex: 1; min-height: 0; position: relative; margin: 10px var(--side-pad) 0; overflow: hidden; }
 @media (min-width: 1024px) { .stage { margin: 10px max(24px, 3vw) 0; } }
@@ -1064,7 +1065,8 @@ setWindow(start >= 0 ? start : 0, start > 0);
 stripReady = true;
 if (phone.matches) { page.classList.add('listmode'); buildList(); if (start > 0) { const el = document.getElementById('li-' + WORKS[start].f); if (el) {
   // (since 2026-12-11, Grace) held there while the works above it load and grow (they pushed it 80px down), until a touch, wheel or key, or 3s
-  const go = () => el.scrollIntoView({ block: 'start' }); go(); let held = true; const stop = () => { held = false; };
+  const go = () => { const hb = document.querySelector('header').getBoundingClientRect().bottom;   // worked out here, not with scrollIntoView: Safari on iPhone can ignore the header's allowance and put the work under the nav
+    scrollTo(0, Math.max(0, scrollY + el.getBoundingClientRect().top - hb - 15)); }; go(); let held = true; const stop = () => { held = false; };
   ['touchstart', 'wheel', 'keydown'].forEach(e => addEventListener(e, stop, { once: true, passive: true })); setTimeout(stop, 3000);
   if (window.ResizeObserver) new ResizeObserver(() => { if (held) go(); }).observe($('list')); } } }   // phones: the list, opened at the work named in the URL
 if (restored && restored.sy) scrollTo(0, restored.sy);   /* (since 2026-11-15) and scrolled where it was */

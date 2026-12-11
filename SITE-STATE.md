@@ -700,3 +700,5 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Index big view on phones (`index-archive.html`): 15px above the top work, also when it opens at the work tapped (held there while the works above load); 34px between a title and the next work (was 44).
 - Desktop homepage (`index.html`): autoplay back on, the next work 8s after the intro or the last change (paused while the pointer is on the thumbnails). The faint Tree of Life behind the painting shows only while the page opens, never in the fade between works.
 - Desktop homepage trial 3 (`home-desk-3.html`, `home-drift.js` data-mode 3): the paper and the painting's rough edge stay still; only the paint inside moves (slow zoom and pan, 8s), through a mask cut from each scan (`assets/home-h4/paint-mask/`), then the next work fades in.
+- Index big view on phones: the scroll to the work tapped is worked out by hand (header bottom + 15px), since Safari on iPhone can ignore the header allowance and put the work under the nav.
+- Index and Gallery lists: every title under a work 4px lower (`position: relative; top: 4px`, nothing else moves).
