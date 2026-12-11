@@ -696,3 +696,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Carousel dots (About: Biography, Tree of Life, Process, Studio; the detail page views): the arrows' pale glass blue, #B4C4E0 (current filled, the others a ring); they were gray.
 - Phone gallery titles: one size on every view, 1px under the three-up size (`calc(min(12px, 3.08vw) - 1px)`, about 10.5px at 375px).
 - Desktop homepage thumbnails: 19px apart (was 16), their glow 10% darker (0.605). Phone homepage thumbnails 3px closer again (`home-panel.css?v=30`).
+- Desktop homepage: the fade between works at half speed, 1s out then 1s in.
