@@ -671,4 +671,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 
 ## 2026-12-11: phone gallery pills, phone homepage thumbnails (Grace)
 - `gallery.html` phones: choosing a series pill slides the row so that pill sits at the left, under the logo (a spacer after the last pill lets the last ones get there). Not `gallery-option-2.html` (its pills follow the scroll).
-- Phone homepage (`home-panel.css?v=20`): every thumbnail at 75%, the current one too; a white 3px line with rounded ends under the middle (current) thumbnail; the paper grain stronger (uploads/paper-edge.jpg multiplied over each thumbnail).
+- Phone homepage (`home-panel.css?v=20`): every thumbnail at 75%, the current one too; a white 3px line with rounded ends under the middle (current) thumbnail; the paper grain stronger: `uploads/paper-grain-thumb.jpg` (the thick grain cut from the gallery works' paper) multiplied over each thumbnail. The line under the current one 0.5px high (Grace, later the same day; it was 3px).
