@@ -12,11 +12,13 @@
 //  2a: (2026-12-11, Grace) as 2, but the painting runs to the top of the screen behind the header, which is the phone's: white logo,
 //     white search icon, white menu icon (no nav words, no bag), a menu that opens under it; the thumbnails see-through, the
 //     movement at 75% of 2's speed.
+//  3: (later on 2026-12-11, Grace) as 1, but the paper stays still: only the painted area moves, inside its own edges (zooming in
+//     slowly and panning to one side, the other side next time), for 8s, then the next work fades in.
 // Everything here is drawn in its own layer on top of the page (the homepage redraws its own painting link, so nothing is put inside it).
 (() => {
   if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return;
   const MODE = (document.currentScript.dataset.mode || '1').toLowerCase();
-  const FULL = MODE === '2' || MODE === '2a', TOP = MODE === '2a', SPREAD = MODE === '1a';
+  const FULL = MODE === '2' || MODE === '2a', TOP = MODE === '2a', SPREAD = MODE === '1a', INNER = MODE === '3';
   const ARTS = [
     ['Brilliance', 'brilliance', 'Series 4 · Select', 'Light reveals what was always there.', [0.118, 0.878, 0.170, 0.830]],
     ['Symbiosis', 'symbiosis', 'Series 3 · Core', 'Distinct forms exist through mutual relationships.', [0.120, 0.883, 0.188, 0.818]],
@@ -99,6 +101,26 @@
     const shift = side * Math.max(0, (pw - F.w) / 2);
     return { x: F.x + F.w / 2 - cx - shift, y: F.y + F.h / 2 - cy, s };
   }
+  // 3: the scan moved inside the paint only. Its window (clipP) is the paint, just inside its rough edge; the scan never shows
+  // anything past the paint's edge through it, at any scale
+  const PIN = 0.015, ZOOM3 = 1.45, START3 = 1.06;   // 3 starts a touch zoomed so the paint always fills its window, its own edge never in it
+  // the painted area's edges in each scan (measured from the scans, left, right, top, bottom), wider than the crops above
+  const PAINT = [[0.046, 0.950, 0.079, 0.921], [0.049, 0.956, 0.081, 0.921], [0.048, 0.954, 0.077, 0.923], [0.047, 0.953, 0.081, 0.917],
+    [0.044, 0.956, 0.081, 0.919], [0.044, 0.956, 0.081, 0.919], [0.044, 0.954, 0.083, 0.915], [0.048, 0.956, 0.083, 0.923], [0.046, 0.954, 0.095, 0.915]];
+  function pPaint(R, k, s, side) {
+    const [l0, r0, t0, b0] = PAINT[k], l = l0 + PIN, r = r0 - PIN, t = t0 + PIN, b = b0 - PIN;
+    const xmax = R.x + l * R.w * (1 - s), xmin = R.x + r * R.w * (1 - s), ymax = R.y + t * R.h * (1 - s), ymin = R.y + b * R.h * (1 - s);
+    return { x: side > 0 ? xmin : xmax, y: (ymin + ymax) / 2, s };
+  }
+  // pPaint keeps the inner (PIN) edge of the zoomed paint outside the paint's full edge: x between these, at any scale over ~1.04
+  function pPaint3(R, k, s, side) {
+    const [l, r, t, b] = PAINT[k];
+    const xmax = R.x + l * R.w - (l + PIN) * R.w * s, xmin = R.x + r * R.w - (r - PIN) * R.w * s;
+    const ymax = R.y + t * R.h - (t + PIN) * R.h * s, ymin = R.y + b * R.h - (b - PIN) * R.h * s;
+    return { x: side > 0 ? xmin : xmax, y: (ymin + ymax) / 2, s };
+  }
+  const clipP = (R, k) => { const [l0, r0, t0, b0] = PAINT[k], l = l0 + PIN, r = r0 - PIN, t = t0 + PIN, b = b0 - PIN;
+    return `inset(${R.y + t * R.h}px ${innerWidth - R.x - r * R.w}px ${innerHeight - R.y - b * R.h}px ${R.x + l * R.w}px)`; };
   const tf = p => `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
   const clipR = R => `inset(${R.y}px ${innerWidth - R.x - R.w}px ${innerHeight - R.y - R.h}px ${R.x}px)`;
   const clipF = F => `inset(${F.y}px 0px 0px 0px)`;
@@ -109,6 +131,9 @@
   function moves(k, n, lead) {
     const { R, F } = geo(), side = n % 2 ? -1 : 1;
     if (FULL) { const d = HOLD + lead; return { d, t: [{ transform: tf(pFull(R, F, k, 1, -side)), easing: EASE }, { transform: tf(pFull(R, F, k, GROW, side)) }], c: [{ clipPath: clipF(F) }, { clipPath: clipF(F) }] }; }
+    // 3: the window is the painting's own rough shape (assets/home-h4/paint-mask, cut from each scan a few px inside its edge,
+    // so the scan's real edge stays still round it); the paint moves only inside it
+    if (INNER) { const d = HOLD + lead, c = 'inset(0px)'; return { d, t: [{ transform: tf(pPaint3(R, k, START3, -side)), easing: EASE }, { transform: tf(pPaint3(R, k, ZOOM3, side)) }], c: [{ clipPath: c }, { clipPath: c }] }; }
     if (!SPREAD) { const d = HOLD + lead; return { d, t: [{ transform: tf(pFrame(R)), easing: EASE }, { transform: tf(pZoom(R, k, side)) }], c: [{ clipPath: clipR(R) }, { clipPath: clipR(R) }] }; }
     // 1a: framed, spreading out to the full width, panning, back into the frame
     const a = FRAMED + lead, d = a + MORPH + HOLD + MORPH, o1 = a / d, o2 = (a + MORPH) / d, o3 = (a + MORPH + HOLD) / d;
@@ -123,6 +148,8 @@
     const ly = document.createElement('div'); ly.className = 'hd-ly'; ly.style.opacity = opacity; ly.style.clipPath = m.c[0].clipPath;
     const im = document.createElement('img'); im.src = src(k); im.alt = ''; im.draggable = false;
     im.style.width = R.w + 'px'; im.style.height = R.h + 'px'; im.style.transform = m.t[0].transform;
+    if (INNER) { const u = `url(assets/home-h4/paint-mask/${ARTS[k][1]}.png)`, ps = `${R.x}px ${R.y}px`, sz = `${R.w}px ${R.h}px`;
+      Object.assign(ly.style, { webkitMaskImage: u, maskImage: u, webkitMaskPosition: ps, maskPosition: ps, webkitMaskSize: sz, maskSize: sz, webkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' }); }
     ly.appendChild(im); fs.insertBefore(ly, hit); ly.k = k; return ly;
   }
   const decoded = ly => { const im = ly.querySelector('img'); return (im.decode ? im.decode() : Promise.resolve()).catch(() => {}); };

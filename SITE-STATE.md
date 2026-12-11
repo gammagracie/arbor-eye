@@ -698,3 +698,5 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Desktop homepage thumbnails: 19px apart (was 16), their glow 10% darker (0.605). Phone homepage thumbnails 3px closer again (`home-panel.css?v=30`).
 - Desktop homepage: the fade between works at half speed, 1s out then 1s in.
 - Index big view on phones (`index-archive.html`): 15px above the top work, also when it opens at the work tapped (held there while the works above load); 34px between a title and the next work (was 44).
+- Desktop homepage (`index.html`): autoplay back on, the next work 8s after the intro or the last change (paused while the pointer is on the thumbnails). The faint Tree of Life behind the painting shows only while the page opens, never in the fade between works.
+- Desktop homepage trial 3 (`home-desk-3.html`, `home-drift.js` data-mode 3): the paper and the painting's rough edge stay still; only the paint inside moves (slow zoom and pan, 8s), through a mask cut from each scan (`assets/home-h4/paint-mask/`), then the next work fades in.

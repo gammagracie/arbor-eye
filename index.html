@@ -365,7 +365,7 @@ class Component extends DCLogic {
   // whole strip by the slots travelled (0.95s ease), then re-centres it on the new work without a visible change.
   show(k) {
     if (k === this.state.index || this.state.fade || this.state.animate) return;
-    this.autoAt = Date.now();   // H0: any change of work restarts the 9s autoplay wait
+    this.autoAt = Date.now();   // H0: any change of work restarts the 8s autoplay wait
     if (!this.state.mobile && !this.state.tablet) {   // H0 desktop: the strip slides the shortest way round to the new work, the tray glides with it
       const n = this.arts.length; let st = (k - this.state.index + n) % n; if (st > n / 2) st -= n;
       // (since 2026-12-09, Grace) as on the Gallery pages: the swell stays on and follows the cursor while the row glides
@@ -438,7 +438,7 @@ class Component extends DCLogic {
     this.introTimer = setTimeout(() => { this.setState({ intro: 'tree' });
       this.introTimer = setTimeout(() => { this.setState({ intro: 'treeOut' });
         this.introTimer = setTimeout(() => { this.setState({ intro: 'mark' });
-          this.introTimer = setTimeout(() => this.setState({ intro: false }), 6000); /* (since 2026-11-13, Grace) the wordmark stays 6s (was 3.2s) */ }, 1600); }, 3400); }, 150);
+          this.introTimer = setTimeout(() => { this.autoAt = Date.now(); this.setState({ intro: false }); }, 6000); /* (since 2026-11-13, Grace) the wordmark stays 6s (was 3.2s) */ }, 1600); }, 3400); }, 150);
     this.mqPortrait = window.matchMedia('(orientation: portrait)');
     this.onMqPortrait = () => this.setState({ portrait: this.mqPortrait.matches });
     this.mqPortrait.addEventListener('change', this.onMqPortrait);
@@ -465,7 +465,11 @@ class Component extends DCLogic {
     // H0 desktop autoplay (as on gagosian.com): the next work every 9s once the intro has finished, waiting while the pointer is on
     // the thumbnails or arrows; any change of work restarts the wait
     this.autoAt = Date.now();
-    this.timer = null;   // 1c / 1d (since 2026-10-20): no autoplay; the work changes only when a thumbnail (or an arrow) is used
+    // (since 2026-12-11, Grace) autoplay back on desktop: the next work 8s after the intro or the last change of work
+    // (1c / 1d, 2026-10-20 to 2026-12-11, had none)
+    this.timer = setInterval(() => { const st = this.state;
+      if (st.mobile || st.tablet || st.intro || this.railHover || document.hidden || st.fade || st.animate) return;
+      if (Date.now() - this.autoAt >= 8000) { this.autoAt = Date.now(); this.go(1); } }, 250);
   }
   componentWillUnmount() { if (this.mqPortrait) this.mqPortrait.removeEventListener('change', this.onMqPortrait);
     if (this.mq) this.mq.removeEventListener('change', this.onMq); if (this.mqTablet) this.mqTablet.removeEventListener('change', this.onMqTablet); if (this.mqWide) this.mqWide.removeEventListener('change', this.onMqWide);
@@ -583,7 +587,7 @@ class Component extends DCLogic {
       // the image's alt text, centred on the frame (title in italic capitals, a colon, the tagline): shown only if the image has
       // not loaded within 0.8s or fails, so it never flashes during the crossfade between works (those images are preloaded)
       heroAltTitle: this.arts[i].title, heroAltTag: this.arts[i].tag,
-      treeOpacity: this.state.heroBad === this.arts[i].src ? 0 : 0.25,   // the faint tree behind the image steps aside when the caption stands in for a failed image
+      treeOpacity: this.state.heroBad === this.arts[i].src || (!this.state.mobile && !this.state.tablet && !this.state.intro) ? 0 : 0.25,   // (since 2026-12-11, Grace) desktop: only while the page opens, never again in the fade between works   // the faint tree behind the image steps aside when the caption stands in for a failed image
       heroAltOpacity: this.state.heroOk === this.arts[i].src ? 0 : 1,
       heroAltTransition: this.state.heroOk === this.arts[i].src ? 'opacity 0.2s ease' : 'opacity 0.8s ease',   // (since 2026-12-10, Grace: fades in over 0.8s, from 0 even on the first draw) (since 2026-10-21) the alt text shows straight away until the image has loaded (it waited 0.8s)
       heroW, heroH, heroRatio, desk,
