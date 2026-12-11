@@ -170,6 +170,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .chips::-webkit-scrollbar { display: none; }
   .chips button { flex: none; border: 1px solid #D9D5CC; border-radius: 999px; background: transparent; padding: 9px 14px; font-family: inherit; font-size: 11px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #45423D; cursor: pointer; white-space: nowrap; }
   .chips button.on { background: #141414; border-color: #141414; color: #FFFFFF; }
+  .chips button { transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease; }   /* (since 2026-12-11, Grace) the old pill fades to white as the new one fades to black */
   .li { scroll-margin-top: calc(var(--header-h) + var(--tools-h, 44px) + 70px); }
   .li.v { width: min(100%, 48vh); margin-inline: auto; }   /* a portrait at most 72% of the screen tall, its caption as wide as it is; its place is held before it loads */
   .li.v > span:first-child { width: 100% !important; } .list .li.v img { width: 100%; max-height: none; }   /* (.list: it lost to the rule below, so nothing held the place) */
@@ -1085,8 +1086,16 @@ function buildList() {
     t.append(n, m); a.append(fr, t); L.appendChild(a);
    });
   });
-  fitTitles(); stickTop();
+  fitTitles(); stickTop(); centerList();
 }
+// (since 2026-12-11, Grace) phones, one series chosen: its works centred up and down in the screen below the menus (a series too
+// long for one screen simply starts under them, as before)
+function centerList() { const L = $('list'); if (!L) return;
+  L.style.paddingBottom = '';
+  if (!phone.matches || fSeries === 'All') { L.style.minHeight = ''; L.style.alignContent = ''; L.style.boxSizing = ''; return; }
+  L.style.paddingBottom = getComputedStyle(L).paddingTop;   // (the same room above and below, so the middle is the screen's)
+  const top = L.getBoundingClientRect().top + (document.documentElement.scrollTop || 0); L.style.minHeight = 'calc(100svh - ' + Math.round(top) + 'px)'; L.style.alignContent = 'center'; L.style.boxSizing = 'border-box'; }
+addEventListener('resize', centerList);
 // the series headings stop just under whatever is held at the top (the header, the view icons, the series chips)
 function stickTop() { if (!phone.matches) return; const b = Math.max(0, ...['header', '.tools', '.chips'].map(s => { const e = document.querySelector(s); return e && getComputedStyle(e).position === 'sticky' && e.offsetHeight ? parseFloat(getComputedStyle(e).top) + e.offsetHeight : 0; })); document.documentElement.style.setProperty('--li-stick', b + 'px'); }
 addEventListener('resize', stickTop);
@@ -1379,22 +1388,24 @@ menu('fmBoth', 'Series', () => [['All', 'All Works']].concat(SERIES_OPTS.slice(1
 // and Vertical); a series with no works yet gets no button
 (() => {
   const C = $('chips'), opts = [['All', 'All Works']].concat(SERIES_OPTS.slice(1).filter(([k]) => ALL.some(w => inSeries(w, k))));
-  opts.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l || v; b.dataset.v = v;
-    b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); document.documentElement.scrollTop = 0; }); C.appendChild(b); });
+  // (later on 2026-12-11, Grace) the row runs on: after Limited Edition a wider gap, then All Works and the rest again (the repeat is
+  // for the eye: hidden from screen readers and the Tab key; a tap on it chooses that series as usual)
+  [0, 1].forEach(copy => { if (copy) { const g = document.createElement('span'); g.setAttribute('aria-hidden', 'true'); g.style.cssText = 'flex: none; width: 28px'; C.appendChild(g); }
+    opts.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l || v; b.dataset.v = v;
+      if (copy) { b.dataset.copy = '1'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+      b.addEventListener('click', () => { fSeries = v; fYear = 'All'; close(); menuRenders.forEach(r => r()); applyFilter(); document.documentElement.scrollTop = 0; }); C.appendChild(b); }); });
   const T = document.querySelector('.tools'), th = () => document.documentElement.style.setProperty('--tools-h', T.offsetHeight + 'px'); th(); if (window.ResizeObserver) new ResizeObserver(th).observe(T);
   // (since 2026-12-11, Grace) the chosen series slides to the left edge, lined up under the logo; a spacer after the last button lets
   // the last ones get there too. The first draw jumps there; a choice glides
-  const sp = document.createElement('span'); sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = 'flex: none; height: 1px; margin-left: -8px'; C.appendChild(sp);
   let drawn = false, gl = 0;
   // (later on 2026-12-11, Grace) the slide about a third the speed (1.2s) with an ease in and out
   const glide = (to, ease) => { cancelAnimationFrame(gl); to = Math.max(0, Math.min(to, C.scrollWidth - C.clientWidth)); const from = C.scrollLeft, d = to - from;
     if (!ease || Math.abs(d) < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) { C.scrollLeft = to; return; }
     const t0 = performance.now(), MS = 1200, f = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const step = now => { const t = Math.min(1, (now - t0) / MS); C.scrollLeft = from + d * f(t); if (t < 1) gl = requestAnimationFrame(step); }; gl = requestAnimationFrame(step); };
-  const render = () => { const bs = [...C.querySelectorAll('button')], last = bs[bs.length - 1], pl = parseFloat(getComputedStyle(C).paddingLeft) || 0;
-    if (C.clientWidth && last) sp.style.width = Math.max(0, C.clientWidth - pl - last.offsetWidth - pl) + 'px';
-    bs.forEach(b => { const on = fYear === 'All' && b.dataset.v === fSeries; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-      if (on && C.clientWidth) { const left = C.scrollLeft + b.getBoundingClientRect().left - C.getBoundingClientRect().left - pl; glide(left, drawn); } });
+  const render = () => { const bs = [...C.querySelectorAll('button')], pl = parseFloat(getComputedStyle(C).paddingLeft) || 0;
+    bs.forEach(b => { const on = fYear === 'All' && b.dataset.v === fSeries; b.classList.toggle('on', on); if (!b.dataset.copy) b.setAttribute('aria-pressed', on);
+      if (on && !b.dataset.copy && C.clientWidth) { const left = C.scrollLeft + b.getBoundingClientRect().left - C.getBoundingClientRect().left - pl; glide(left, drawn); } });
     if (C.clientWidth) drawn = true; };
   render(); menuRenders.push(render);
   $('fmBoth').addEventListener('click', e => { if (phone.matches && e.target.closest('.fm-list button')) document.documentElement.scrollTop = 0; }, true);   // (the toolbar can be used part-way down: a new choice starts at its first work)
