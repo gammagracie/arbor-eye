@@ -664,3 +664,7 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 
 ## 2026-12-10: alt words fade in (Grace)
 - Everywhere the alt words show over an image (while it loads or if it fails), they fade in from 0 to full over 0.8s. `alt-text.js?v=8` draws a new caption at 0 before it turns on (before, a caption made at that moment appeared at once; it faded over 0.4s otherwise). The homepage's own caption (index.html, Home.dc.html, home-desk-1/2, home-thumbs, home-slide) fades in with `@keyframes alt-in`, 0.8s. They still go away quickly (0.2s) once the picture shows.
+
+## 2026-12-11: detail text centred on the work again; phone menu trial link gone (Grace)
+- Desktop detail view (`Gallery.dc.html`, `measureDetail`): the text block's middle sits on the work's middle, horizontal and vertical, from both real heights (`textH`). Undoes 12-10's work-top-level-with-ORIGINAL.
+- Phone menu: the "Home: Panels Flow (test)" link above the bag icon removed (`index.html`, `home-slide.html`, `home-thumbs.html`, `home-desk-*.html`). `index.html?flow=1` still works if typed.
