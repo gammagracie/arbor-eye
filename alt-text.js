@@ -12,7 +12,7 @@
     + ' .alt-cap.on { opacity: 1; transition: opacity 0.8s ease; }'
     + ' .alt-cap em { font-family: "EB Garamond", serif; font-style: normal; font-size: calc(19px * var(--fs, 1)); letter-spacing: 0.1em; text-transform: uppercase; color: #141414; }'
     + ' .alt-cap.s { padding: 0 6%; font-size: calc(10px * var(--fs, 1)); line-height: 1.3; } .alt-cap.s em { font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.06em; }'
-    + ' @media (max-width: 1023px) { .alt-cap:not(.s) { font-size: calc(12px * var(--fs, 1)); } .alt-cap:not(.s) em { font-size: calc(16px * var(--fs, 1)); } }';   // (since 2026-12-11, Grace) phones and tablets: 3px smaller (15 and 19px)
+    + ' @media (max-width: 1023px) { .alt-cap:not(.s) { font-size: calc(9px * var(--fs, 1)); } .alt-cap:not(.s) em { font-size: calc(13px * var(--fs, 1)); } }';   // (since 2026-12-11, Grace) phones and tablets: 3px smaller (15 and 19px), then 3px smaller again
   document.head.appendChild(css);
   const auto = document.currentScript && document.currentScript.hasAttribute('data-auto');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
