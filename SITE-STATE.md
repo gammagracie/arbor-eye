@@ -710,3 +710,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Desktop homepage and trial 3: the opening twice as fast (the clear painting at about 6s, was 11s).
 - Trial 3: in the desktop menu (grey "Trial 3", on the homepage and on trial 3); the movement 4x slower (zoom 1.04 to 1.14 over 8s); the window now runs along the paint's own edge (no still rim) and the moving paint is the scan's own colour (no extra saturation), so it reads as paint on the paper, not a window. `home-drift.js?v=11`.
 - Gallery: the five two-word titles on two lines only in the three-up view; one line in one-up and two-up.
+- Trial 3 hover: as on the phone homepage, centred over the whole painting on a light tint: series, title in spaced capitals, no tagline, outlined "View this work" (`home-drift.js?v=13`).

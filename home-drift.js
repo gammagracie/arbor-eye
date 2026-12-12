@@ -47,6 +47,13 @@
   .hd-ly img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; filter: saturate(1.12); will-change: transform; user-select: none; -webkit-user-drag: none; }
   .hd-info { position: absolute; z-index: 3; padding: 90px 4% 4%; box-sizing: border-box; background: linear-gradient(to top, rgba(10,10,10,0.55), rgba(10,10,10,0.28) 55%, rgba(10,10,10,0)); color: #FDFDFB; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; text-align: left; }
   .hd-info.show { opacity: 1; }
+  /* 3: (later on 2026-12-11, Grace) the hover type as on the phone homepage: centred over the whole painting on a light tint, the
+     series, the title in spaced capitals, no tagline, an outlined "View this work" */
+  html.hd-m3 .hd-info { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; background: rgba(10,10,10,0.16); text-shadow: 0 1px 14px rgba(0,0,0,0.45); transition-duration: 0.6s; }
+  html.hd-m3 .hd-info .k { margin: 0; font-size: 11px; letter-spacing: 0.2em; }
+  html.hd-m3 .hd-info .t { margin: 14px 0 0; font-size: clamp(34px, 4vw, 58px); line-height: 1.05; letter-spacing: 0.12em; text-transform: uppercase; }
+  html.hd-m3 .hd-info .d { display: none; }
+  html.hd-m3 .hd-info .v { margin-top: 26px; padding: 11px 20px; border: 1px solid rgba(255,255,255,0.9); border-bottom-width: 1px; font-size: 11px; letter-spacing: 0.18em; text-shadow: none; background: rgba(0,0,0,0.12); }
   .hd-info .k { margin: 0 0 8px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; }
   .hd-info .t { margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: calc(34px * var(--fs)); line-height: 1.1; }
   .hd-info .d { margin: 8px 0 14px; font-size: calc(14px * var(--fs)); line-height: 1.45; opacity: 0.92; }
@@ -187,7 +194,7 @@
   function start1() {
     hit.style.display = 'none';   // clicks go to the page's own painting link
     infoEl = document.createElement('div'); infoEl.className = 'hd-info'; infoEl.setAttribute('aria-hidden', 'true'); fs.appendChild(infoEl);
-    const { R } = geo(); Object.assign(infoEl.style, { left: R.x + 'px', top: R.y + R.h / 2 + 'px', width: R.w + 'px', height: R.h / 2 + 'px' });
+    const { R } = geo(); Object.assign(infoEl.style, INNER ? { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' } : { left: R.x + 'px', top: R.y + R.h / 2 + 'px', width: R.w + 'px', height: R.h / 2 + 'px' });   // 3: over the whole painting
     cur = dcIndex(); setInfo(cur);
     const ly = layer(cur, 0, 0);
     decoded(ly).then(() => { ly.style.opacity = 1; play(ly, 0, 0); });
