@@ -178,7 +178,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .list:not(.c2):not(.c3) .li-cap .li-title { text-align: left; }
   .list:not(.c2):not(.c3) .li-cap .li-meta { display: block; flex: none; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: 10px; letter-spacing: 0.16em; color: #6E6A63; white-space: nowrap; }
   /* (since 2026-12-07, Grace) the works' shadows closer in: about half the spread */
-  .list .li img { box-shadow: 5px 6px 14px -5px rgba(20,20,20,0.36); } .list.c2 .li img, .list.c3 .li img { box-shadow: 3px 4px 8px -3px rgba(20,20,20,0.32); }
+  .list .li img { box-shadow: 5px 6px 14px -5px rgba(20,20,20,0.396); } .list.c2 .li img, .list.c3 .li img { box-shadow: 3px 4px 8px -3px rgba(20,20,20,0.352); }
   .li-cap { text-align: center; } .list.c2 .li-title, .list.c3 .li-title { display: block; text-wrap: balance; }
 }
 @media (max-width: 1023px) {   /* (since 2026-12-11, Grace) the titles under the works smaller: 14px one-up (was 16), 13px two-up (was 15), 12px three-up (was 13.5) */
@@ -200,7 +200,8 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .page.listmode .stage, .page.listmode .caption, .page.listmode .strip-wrap { display: none; }
 .page.listmode .list { display: grid; gap: 44px; padding: 28px var(--side-pad) 52px; }
 .li { display: grid; justify-items: center; gap: 14px; color: #141414; }
-.li img { display: block; width: 100%; height: auto; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.392); }
+/* (since 2026-12-11, Grace) every shadow under the gallery's art 10% darker: list 0.36/0.32 to 0.396/0.352, works 0.392 to 0.431, hover 0.667 to 0.734, thumbnails 0.336 to 0.37 */
+.li img { display: block; width: 100%; height: auto; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.431); }
 .li.v img { width: auto; max-width: 100%; max-height: 72vh; }   /* portraits: full width unless that would make them taller than 72% of the screen */
 .list.c3 .li-title.two-lines { white-space: pre-line; display: block; }   /* (the line break only counts three-up; elsewhere it is a space) */
 .li > .li-cap, .li > span:last-child { position: relative; top: 7.5px; }   /* (since 2026-12-11, Grace) every title under a work lower: 4px, then 3.5px more */
@@ -222,9 +223,9 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .row { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 28px; }
 .row.grid { display: grid; grid-template-columns: repeat(3, auto); justify-items: center; align-items: center; row-gap: 48px; column-gap: 60px; }   /* 9-up: three columns 60px apart, rows 48px apart, room under each work for its title */
 .row.grid .art img { object-fit: contain; }   /* 9-up: every landscape shares one 3:2 box so the columns line up; a scan not exactly 3:2 is fitted inside it, never trimmed */
-.art { position: relative; flex: none; display: block; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.392); cursor: pointer; transition: transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.9s cubic-bezier(0.25, 0.1, 0.25, 1); }   /* hover growth (since 2026-10-21): slow and soft both ways, 0.9s on a gentle ease, the same coming back */
+.art { position: relative; flex: none; display: block; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.431); cursor: pointer; transition: transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.9s cubic-bezier(0.25, 0.1, 0.25, 1); }   /* hover growth (since 2026-10-21): slow and soft both ways, 0.9s on a gentle ease, the same coming back */
 html:not(.touch) .page:not(.multi) .art:hover { transform: scale(1.03); }   /* (since 2026-11-13, Grace) one work showing: a gentler growth (3%), so it never reaches its title 33px below */
-html:not(.touch) .art:hover { transform: scale(1.075); z-index: 2; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.667); }   /* hover: a centre-out enlargement (1.03 until 2026-10-29, then 2.5 times the growth); since 2026-11-02 the shadow 170% as dark (0.14 at rest) */
+html:not(.touch) .art:hover { transform: scale(1.075); z-index: 2; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.734); }   /* hover: a centre-out enlargement (1.03 until 2026-10-29, then 2.5 times the growth); since 2026-11-02 the shadow 170% as dark (0.14 at rest) */
 .art { background: transparent center / contain no-repeat; }   /* the small copy behind the large image, so a work is never a blank frame while it loads (since 2026-10-23) */
 .art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.9s ease-in-out; -webkit-user-drag: none; user-select: none; }
 .stage { touch-action: pan-y; }
@@ -292,7 +293,7 @@ html.touch .page.moving .caption, html.touch .page.moving .step { opacity: 0; tr
             mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
   .track { padding: 0 32px; } }
 .thumb { flex: none; height: var(--thumb-h); padding: 0; border: none; background: none; cursor: pointer; position: relative; transform-origin: center bottom; transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease;   /* the swell follows the cursor softly (0.45s since 2026-10-21; was 0.16s) */ }
-.thumb img { display: block; height: var(--thumb-h); width: auto; box-shadow: 5px 6px 14px -4px rgba(20,20,20,0.336); transition: box-shadow 0.35s ease; }
+.thumb img { display: block; height: var(--thumb-h); width: auto; box-shadow: 5px 6px 14px -4px rgba(20,20,20,0.37); transition: box-shadow 0.35s ease; }
 /* (since 2026-11-08) the featured thumbnails have the same shadow as the rest: only the line under them marks them */
 html.touch .track { touch-action: none; }
 
