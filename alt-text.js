@@ -8,9 +8,9 @@
 // carries data-auto, every image in <main> with alt text and no data-alt-* is treated as a photograph (its alt text shown).
 (() => {
   const css = document.createElement('style');
-  css.textContent = '.alt-cap { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs, 1)); line-height: 1.5; color: #6E6B66; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }'
+  css.textContent = '.alt-cap { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs, 1)); line-height: 1.5; color: #787878; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }'
     + ' .alt-cap.on { opacity: 1; transition: opacity 0.8s ease; }'
-    + ' .alt-cap em { font-family: "EB Garamond", serif; font-style: normal; font-size: calc(19px * var(--fs, 1)); letter-spacing: 0.1em; text-transform: uppercase; color: #141414; }'
+    + ' .alt-cap em { font-family: "EB Garamond", serif; font-style: normal; font-size: calc(19px * var(--fs, 1)); letter-spacing: 0.1em; text-transform: uppercase; color: #787878; }'   // (since 2026-12-11, Grace) all the alt words #787878
     + ' .alt-cap.s { padding: 0 6%; font-size: calc(10px * var(--fs, 1)); line-height: 1.3; } .alt-cap.s em { font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.06em; }'
     + ' @media (max-width: 1023px) { .alt-cap, .alt-cap.s { font-size: 8px !important; line-height: 1.5 !important; } .alt-cap em, .alt-cap.s em { font-size: 10px !important; } .list.c3 .alt-cap { font-size: 0 !important; } .list.c3 .alt-cap em { font-size: 8px !important; } }';   /* (later on 2026-12-11, Grace) every alt caption on phones and tablets smaller again, 8px with the title 10px (three across: the title alone, 8px), line-height 150% */   // (since 2026-12-11, Grace) phones and tablets: 3px smaller (15 and 19px), then 3px smaller again
   document.head.appendChild(css);
