@@ -716,3 +716,12 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 
 ## 2026-12-11: alt words lighter (Grace)
 - All the alt words over images, title and tagline alike, are #787878 (they were #6E6B66, the title #141414): `alt-text.js?v=12`, and the homepage's own caption in index.html, Home.dc.html, home-desk-1/2, home-thumbs, home-slide.
+
+## 2026-12-11: desktop two-up and three-up, softer wider shadow (Grace)
+- gallery.html, desktop, two or three works showing (`.page.multi`): the shadow under each work feathers 5px further out (blur 32px to 42px, same offset and darkness: rest 0.431, hover 0.734). One-up unchanged; phones unchanged.
+
+## 2026-12-11: phone homepage painting moves slower (Grace)
+- home-panel.js (`?v=25`): the painting's pan and grow at 65% of the speed: 24.6s a work (was 16s); the first painting up 23s before it fades, its whole move 40s (was 15s and 26s). The thumbnail slide is unchanged.
+
+## 2026-12-11: gallery alt words the size of the work titles (Grace)
+- gallery.html: the alt title over a work is the same size as the work titles (desktop: #capTitle, the caption size + 2px, about 10.6px at 1024 wide; phones: the list titles, about 10.5px at 375). The line under it is 80% of that. Three-up on phones still shows the title only.

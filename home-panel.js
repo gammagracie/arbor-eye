@@ -28,7 +28,8 @@
     ['Upwelling', 'core_upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', null, [0.082, 0.920, 0.108, 0.899]]];
   const ARROWS_MS = 1000, TAP_MS = 2000, ARROW_LAG = 350, FOOT_HOLD = 1500, FADE_MS = 500;
   // (since 2026-12-07, Grace) half the speed: 16s a work (it was 8s). The first stays up 15s before it fades, moving at half its old speed too (the whole move would take 26s; it was 13s)
-  const MOVE_MS = 16000, FIRST_MS = 15000 + FADE_MS, FIRST_MOVE = 26000;
+  // (since 2026-12-11, Grace) 65% of that speed: 24.6s a work (was 16s); the first up 23s before it fades, its whole move 40s (was 15s and 26s)
+  const MOVE_MS = 24600, FIRST_MS = 23000 + FADE_MS, FIRST_MOVE = 40000;
   // each painting's movement (since 2026-12-07, Grace): it opens with its full height on the screen, top edge to bottom edge, so as much of
   // it shows as a narrow screen allows, then slowly grows (GROW) while it pans one screen's width across, to the right and to the left by
   // turns. Never past the paint, so no paper shows. On a screen wider than the painting it opens at its full width instead

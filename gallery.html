@@ -226,6 +226,8 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .art { position: relative; flex: none; display: block; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.431); cursor: pointer; transition: transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.9s cubic-bezier(0.25, 0.1, 0.25, 1); }   /* hover growth (since 2026-10-21): slow and soft both ways, 0.9s on a gentle ease, the same coming back */
 html:not(.touch) .page:not(.multi) .art:hover { transform: scale(1.03); }   /* (since 2026-11-13, Grace) one work showing: a gentler growth (3%), so it never reaches its title 33px below */
 html:not(.touch) .art:hover { transform: scale(1.075); z-index: 2; box-shadow: 12px 14px 32px -8px rgba(20,20,20,0.734); }   /* hover: a centre-out enlargement (1.03 until 2026-10-29, then 2.5 times the growth); since 2026-11-02 the shadow 170% as dark (0.14 at rest) */
+.page.multi:not(.listmode) .art { box-shadow: 12px 14px 42px -8px rgba(20,20,20,0.431); }   /* (since 2026-12-11, Grace) desktop two-up and three-up: the shadow's soft edge reaches 5px further (blur 32 to 42px), same darkness, more pop */
+html:not(.touch) .page.multi:not(.listmode) .art:hover { box-shadow: 12px 14px 42px -8px rgba(20,20,20,0.734); }
 .art { background: transparent center / contain no-repeat; }   /* the small copy behind the large image, so a work is never a blank frame while it loads (since 2026-10-23) */
 .art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.9s ease-in-out; -webkit-user-drag: none; user-select: none; }
 .stage { touch-action: pan-y; }
@@ -265,6 +267,9 @@ html:not(.touch) .stage.round-arrows:hover .step, html.touch .stage.round-arrows
 .step svg { width: var(--chev-w); height: auto; }   /* 65% of the earlier size since 2026-10-19 (49% of the original): 19 x 53px on a 1440px screen, scaling down with the viewport to 9.75 x 27px */
 .caption { flex: none; height: clamp(34px, calc(2.38vw + 10.2px), 57.8px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: 'EB Garamond', serif; font-size: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs) * 0.54);   /* (since 2026-11-04) the Index's hover-title size (it was clamp(16px, 1.12vw + 4.8px, 27.2px)) */ font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; color: #141414; opacity: 0; transition: opacity 0.7s cubic-bezier(0.45, 0, 0.55, 1); }
 .caption small { font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-style: normal; font-size: calc(10px * var(--fs)); letter-spacing: 0.2em; text-transform: uppercase; color: #ADA9A2; }
+/* (since 2026-12-11, Grace) the alt words over a work: the title the same size as the work titles (desktop #capTitle's size, the caption's + 2px; phones the list titles'), the line under it 80% of that, as before */
+@media (min-width: 1024px) { .art .alt-cap { font-size: calc((clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs) * 0.54 + 2px) * 0.8) !important; } .art .alt-cap em { font-size: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs) * 0.54 + 2px) !important; } }
+@media (max-width: 1023px) { .list:not(.c3) .li .alt-cap { font-size: calc((min(12px, 3.08vw) - 1px) * 0.8) !important; } .list .li .alt-cap em { font-size: calc(min(12px, 3.08vw) - 1px) !important; } }
 .page.hovering .caption { opacity: 1; }
 .page.multi .caption { transition: opacity 0.5s cubic-bezier(0.45, 0, 0.55, 1); }   /* 3 and 9 views (since 2026-10-21): the title fades in and out too (it used to pop); since 2026-10-24 slower and softer (0.5s, was 0.25s; one-up 0.7s, was 0.35s) */
 /* one-up on screens 1760-3300px wide: the hover title 3px larger */
