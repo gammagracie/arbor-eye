@@ -712,3 +712,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Gallery: the five two-word titles on two lines only in the three-up view; one line in one-up and two-up.
 - Trial 3 hover: as on the phone homepage, centred over the whole painting on a light tint: series, title in spaced capitals, no tagline, outlined "View this work" (`home-drift.js?v=13`).
 - Gallery: every shadow under the art 10% darker (works, hover, phone list, thumbnails).
+- Gallery pills: a pill in the repeat slides on to the left edge like a chain (no slide back to the start); then the row swaps to the same pill in the first set unseen. 1-up / 2-up / 3-up: the works fade out and in.
