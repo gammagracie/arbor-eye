@@ -115,3 +115,4 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
    thumbnails and the dots still work. TO BRING THEM BACK: delete this rule */
 button[aria-label^="Previous"], button[aria-label^="Next"] { visibility: hidden !important; pointer-events: none !important; }
 button[aria-label^="Previous"] *, button[aria-label^="Next"] * { visibility: hidden !important; }
+.roll-btn, .roll-btn *, .work-nav { visibility: hidden !important; pointer-events: none !important; }   /* the Index rows' arrows; and the bar behind the work pages' arrows, which sat empty across the artwork on landscape phones */

@@ -727,10 +727,13 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - gallery.html: the alt title over a work is the same size as the work titles (desktop: #capTitle, the caption size + 2px, about 10.6px at 1024 wide; phones: the list titles, about 10.5px at 375). The line under it is 80% of that. Three-up on phones still shows the title only.
 
 ## 2026-12-15: screens of every page by size (Grace)
-- `~/Desktop/art-arbor-gallery-NED/viewport-screens/index.html` (outside the site, not published): the homepage at each test size; a click opens a lightbox with every page at that size. Sample so far: 3840x1834, 820x1180, 375x812. More sizes: `node capture.mjs` (all 19) or `node capture.mjs 1440x780`.
+- `~/Desktop/art-arbor-gallery-NED/viewport-screens/index.html` (outside the site, not published): the homepage at each test size; a click opens a lightbox with every page at that size. Desktop, Tablet and Mobile sit side by side, each with a size menu below it (tablets and phones upright and on their side): 26 sizes. To shoot again: `node capture.mjs` (all) or `node capture.mjs 1440x780`, with `ONLY='^home'` for some pages only.
 - Each size title is an `arboreye://` link, answered by `~/Applications/Arbor Eye Sizes.app` (rebuild: `opener/build-app.sh`): it opens the live page in Chrome with the inspector at that size, in its own Chrome profile.
+
+## 2026-12-15: full-screen homepage on 1024-wide tablets on their side (Grace)
+- The homepages: a tablet on its side whose long side is 1024px lays the page out 1023px wide (the viewport script in the head), so it gets the phones' full-screen picture. Wider tablets on their side, and desktop windows 1024px wide, keep the desktop homepage. The other pages are unchanged.
 
 ## 2026-12-15: phone search prompt, alt words at the title size, arrows hidden (Grace)
 - **Search overlay** (`search.js?v=13`): upright phones and upright tablets say just "Search"; wider screens keep the long prompt.
 - **Alt words:** every alt word on every page, title and line alike, is the size of the titles under the works (`--alt-fs`, in `alt-text.js?v=13` and the homepages' own head styles): 10.55px at 375, 10.65px at 1440, 16.5px at 3840. The Index's small thumbnails keep 10 / 11px. On phones the line after the title was being set in 16px capitals by the lists' title rule (`.li span`); fixed.
-- **Back and forward arrows hidden everywhere, for now** (one rule at the end of `nav-index.css?v=26`; delete it to bring them back). Swipes, arrow keys, thumbnails and dots still work; nothing else moves.
+- **Back and forward arrows hidden everywhere, for now** (one rule at the end of `nav-index.css?v=27`; delete it to bring them back), the Index rows' arrows and the bar behind the work pages' arrows included. Swipes, arrow keys, thumbnails and dots still work; nothing else moves.
