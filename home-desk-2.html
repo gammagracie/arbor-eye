@@ -25,7 +25,7 @@
 <meta name="robots" content="noindex">
 <link rel="preload" as="image" href="assets/home-h4/brilliance.jpg" fetchpriority="high">
 <!-- (2026-12-09, Grace) desktop homepage trial 2: a copy of index.html plus home-drift.js (see SITE-STATE.md); not linked -->
-<style>@media (min-width: 1025px) and (hover: hover) and (pointer: fine) { html:not(.hd-go) main section > a { visibility: hidden; } }</style>
+<style>@media (min-width: 1025px) and (hover: hover) and (pointer: fine) { main section > a { opacity: 0 !important; } }</style>
 <style>:root { --h77-pad: var(--side-pad); --h77-thumb: calc((100vw - 2 * var(--side-pad)) * 0.0348075); }
 /* (since 2026-11-06, Grace) desktop: the painting as large as still shows whole on load, with its thumbnails and hover title,
    never closer to the screen's sides than the other pages' header; the header and the footer on the painting's lines. The
@@ -666,6 +666,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="home-drift.js?v=13" data-mode="2"></script>
+<script src="home-drift.js?v=14" data-mode="2"></script>
 </body>
 </html>

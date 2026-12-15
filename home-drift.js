@@ -10,8 +10,8 @@
 //     intro over the first work, then each work moves for 8s and fades into the next. The thumbnails over its foot (lifted to sit
 //     on the screen); a thumbnail or an arrow key brings that work up. It never goes back into the framed painting. A click opens the work.
 //  2a: (2026-12-11, Grace) as 2, but the painting runs to the top of the screen behind the header, which is the phone's: white logo,
-//     white search icon, white menu icon (no nav words, no bag), a menu that opens under it; the thumbnails see-through, the
-//     movement at 75% of 2's speed.
+//     white search icon, white menu icon (no nav words, no bag), a menu that opens under it; the thumbnails at 90%, black
+//     shading behind both, the movement at 75% of 2's speed.
 //  3: (later on 2026-12-11, Grace) as 1, but the paper stays still: only the painted area moves, inside its own edges (zooming in
 //     slowly and panning to one side, the other side next time), for 8s, then the next work fades in.
 // Everything here is drawn in its own layer on top of the page (the homepage redraws its own painting link, so nothing is put inside it).
@@ -30,7 +30,7 @@
     ['Conduit', 'conduit', 'Series 3 · Core', 'Pathways connect a shared structure.', [0.108, 0.892, 0.163, 0.823]],
     ['Upwelling', 'upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', [0.075, 0.927, 0.090, 0.910]]];
   const SLOW = TOP ? 1 / 0.75 : 1;   // 2a: 75% of the speed
-  const N = ARTS.length, HOLD = 8000 * SLOW, XFADE = 1200, MORPH = 2200, FRAMED = 1500, INTRO = 13000, ZOOM = 1.6, GROW = 1.2, INSET = 0.012;
+  const N = ARTS.length, HOLD = 8000 * SLOW, XFADE = FULL ? 1800 : 1200, MORPH = 2200, FRAMED = 1500, INTRO = 13000, ZOOM = 1.6, GROW = 1.2, INSET = 0.012;
   const EASE = 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', SOFT = 'cubic-bezier(0.45, 0, 0.25, 1)';
   const src = k => 'assets/home-h4/' + ARTS[k][1] + '.jpg';
   const root = document.documentElement;
@@ -64,28 +64,40 @@
   /* 2 and 2a: only this script's intro (the homepage's own one stays hidden under it, so the Tree of Life is drawn once) */
   html.hd-m2 main section > a > img[src*="arbor-mark-white"], html.hd-m2a main section > a > img[src*="arbor-mark-white"],
   html.hd-m2 main section > a > span[aria-hidden], html.hd-m2a main section > a > span[aria-hidden] { display: none !important; }
+  /* (2026-12-15, Grace) the framed painting under the full-screen one never shows (it stays in the page, for the keyboard and for its measurements) */
+  html.hd-m2 main section > a, html.hd-m2a main section > a { opacity: 0 !important; }
   /* 2a: the phone's header over the painting */
   html.hd-m2a header nav, html.hd-m2a header a[aria-label="Cart"] { display: none !important; }
   html.hd-m2a header { transition: background-color 0.3s ease; }
   html.hd-m2a.hd-go:not(.hd-menu) header { background: transparent !important; border-bottom-color: transparent !important; }
-  html.hd-m2a.hd-go:not(.hd-menu) header::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 22vh; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.28) 40%, rgba(0,0,0,0.08) 75%, rgba(0,0,0,0)); }
+  /* (2026-12-15, Grace) black shading at the top, behind the header, and at the bottom, behind the thumbnails */
+  .hd-grad { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.9s ease; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.42) 45%, rgba(0,0,0,0.12) 80%, rgba(0,0,0,0)) top / 100% 25vh no-repeat, linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.46) 45%, rgba(0,0,0,0.13) 80%, rgba(0,0,0,0)) bottom / 100% 36vh no-repeat; }
+  html.hd-go .hd-grad { opacity: 1; }
+  .hd-hit { z-index: 2; } .hd-intro { z-index: 3; }
   html.hd-m2a.hd-go:not(.hd-menu) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
   html.hd-m2a.hd-go:not(.hd-menu) header [data-search-open] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
-  .hd-burger { border: none; background: transparent; padding: 8px 0 8px 8px; cursor: pointer; display: grid; gap: 5px; position: relative; top: -2px; }
-  .hd-burger span { display: block; width: 22px; height: 1.5px; background: #141414; transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.3s ease; }
+  /* (2026-12-15, Grace) the search and menu icons larger, and everything in the header level with the middle of the logo's letters */
+  html.hd-m2a header > div { align-items: center !important; }
+  html.hd-m2a header [data-search-open], html.hd-m2a .hd-burger { transform: translateY(var(--hd-mid, 0px)) !important; }
+  html.hd-m2a header [data-search-open] svg { width: 27px !important; height: 27px !important; transform: none !important; }
+  .hd-burger { border: none; background: transparent; padding: 8px 0 8px 8px; cursor: pointer; display: grid; gap: 8px; position: relative; }
+  .hd-burger span { display: block; width: 34px; height: 2px; background: #141414; transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.3s ease; }
   html.hd-go:not(.hd-menu) .hd-burger { filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
   html.hd-go:not(.hd-menu) .hd-burger span { background: #fff; }
-  html.hd-menu .hd-burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  html.hd-menu .hd-burger span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
   html.hd-menu .hd-burger span:nth-child(2) { opacity: 0; }
-  html.hd-menu .hd-burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  html.hd-menu .hd-burger span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
   .hd-menu-panel { position: fixed; left: 0; right: 0; top: var(--header-h); bottom: 0; z-index: 29; background: #FDFDFB; display: grid; align-content: start; padding: 8px var(--side-pad) 20px; font-size: calc(13px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
   .hd-menu-panel a { padding: 28px 0; border-bottom: 1px solid #F0EDE7; }
   html.hd-menu .hd-menu-panel { opacity: 1; visibility: visible; }
   html.hd-menu header { border-bottom-color: #E7E4DE !important; }
   html.hd-menu [data-rail] { opacity: 0 !important; pointer-events: none; }
-  /* 2a: the thumbnails see-through, the painting faintly moving behind them; whole on hover */
-  html.hd-m2a [data-rail] button img { opacity: 0.5; transition: opacity 0.35s ease; }
-  html.hd-m2a [data-rail] button:hover img, html.hd-m2a [data-rail] button[aria-current="true"] img { opacity: 0.8; }
+  /* 2a: (2026-12-15, Grace) the thumbnails at 90%, whole on hover, with the paper's grain showing on their edges */
+  html.hd-m2a [data-rail] button[aria-label^="Show"] { opacity: 0.9 !important; transition: opacity 0.35s ease; }
+  html.hd-m2a [data-rail] button[aria-label^="Show"]:hover { opacity: 1 !important; }
+  html.hd-m2a [data-rail] [data-tip] { color: #FDFDFB !important; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+  html.hd-m2a [data-rail] button[aria-label^="Show"] > span { isolation: isolate; }
+  html.hd-m2a [data-rail] button[aria-label^="Show"] > span::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url(uploads/paper-grain-thumb.jpg) center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.6; }
   html.hd-m2a [data-rail] button[aria-label$="artwork"] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.45)); }`;
   document.head.appendChild(css);
 
@@ -167,21 +179,23 @@
   // ---------- the cycle: the current layer moves, then the next fades in over it ----------
   function play(ly, n, lead) {
     const m = moves(ly.k, n, lead), im = ly.querySelector('img');
-    lives.forEach(a => a.cancel());
+    // (2026-12-15, Grace: no jumps) the work going out keeps its place and its movement under the one fading in; it used to spring back to its start here
     const opt = { duration: m.d, fill: 'forwards' };
     lives = [im.animate(m.t, opt), ly.animate(m.c, opt)];
     if (hoverHold) lives.forEach(a => a.pause());
     const id = cycleId;
-    lives[0].finished.then(() => { if (id === cycleId && !stopped) step(ly, n, (ly.k + 1) % N, true); }, () => {});
+    const next = () => { if (id === cycleId && !stopped) step(ly, n, (ly.k + 1) % N, true); };
+    if (FULL) { const im2 = new Image(); im2.src = src((ly.k + 1) % N);   // the next one ready in time; it comes in while this one is still moving
+      im2.decode && im2.decode().catch(() => {}); setTimeout(next, m.d - XFADE); }
+    else lives[0].finished.then(next, () => {});
   }
   // bring work k up over the current one; tray: move the homepage's tray on with it
   function step(old, n, k, tray) {
     const id = ++cycleId, ly = layer(k, n + 1, 0);
-    decoded(ly).then(() => {
+    decoded(ly).then(() => FULL && new Promise(r => { ly.style.opacity = 0.001; requestAnimationFrame(() => requestAnimationFrame(r)); })).then(() => {   // (2 and 2a: drawn once, unseen, before it fades in)
       if (id !== cycleId) { ly.remove(); return; }
       cur = k; setInfo(k); if (tray) sync(k);
-      layers().forEach(l => { if (l !== ly && l !== old) l.remove(); });
-      ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: XFADE, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => { if (old && old.parentNode) old.remove(); }, () => {});
+      ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: XFADE, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => { const L = layers(); L.slice(0, Math.max(0, L.indexOf(ly))).forEach(l => l.remove()); }, () => {});   // everything under it goes only once it is whole
       play(ly, n + 1, XFADE);
     });
   }
@@ -236,15 +250,23 @@
     b.addEventListener('click', () => { const on = root.classList.toggle('hd-menu'); b.setAttribute('aria-expanded', on); });
     addEventListener('keydown', e => { if (e.key === 'Escape') root.classList.remove('hd-menu'); });
   }
+  // 2a: the search and menu icons brought level with the middle of the logo's letters (65.6% down the logo: the tree stands above them)
+  function level() {
+    const lg = document.querySelector('header a[aria-label="Arbor & Eye"] img').getBoundingClientRect(), mid = lg.top + lg.height * 0.656;
+    const mp = document.querySelector('.hd-menu-panel'); mp.style.paddingLeft = lg.left + 'px'; mp.style.paddingRight = innerWidth - document.querySelector('.hd-burger').getBoundingClientRect().right + 'px';   // the menu's words under the logo
+    for (const [q, part] of [['header [data-search-open]', 'svg'], ['.hd-burger', 'span:nth-child(2)']]) {
+      const el = document.querySelector(q), was = parseFloat(el.style.getPropertyValue('--hd-mid')) || 0, b = el.querySelector(part).getBoundingClientRect();
+      el.style.setProperty('--hd-mid', (was + mid - b.top - b.height / 2).toFixed(2) + 'px'); }
+  }
   function start2() {
     lift(); setTimeout(lift, 3500);   // again once the tray is in place
-    if (TOP) menu();
+    if (TOP) { menu(); level(); [300, 1500, 4000].forEach(t => setTimeout(level, t)); addEventListener('resize', () => requestAnimationFrame(level)); }   // again once the fonts and the logo are in
     cur = dcIndex();
     const ly = layer(cur, 0, 0);
     decoded(ly).then(() => {
       if (!ly.parentNode) return;
       ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease', fill: 'forwards' });
-      root.classList.add('hd-go');   // the framed painting may show from now on (it is under the full-screen one)
+      root.classList.add('hd-go');
       play(ly, 0, INTRO * SLOW - HOLD / 2); intro();
     });
     hit.addEventListener('click', () => location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]));
@@ -260,6 +282,7 @@
     if (!a || !document.querySelector('[data-rail]') || a.getBoundingClientRect().width < 200) return setTimeout(boot, 60);
     fs = document.createElement('div'); fs.className = 'hd-fs'; document.body.appendChild(fs);
     hit = document.createElement('div'); hit.className = 'hd-hit'; hit.style.top = geo().F.y + 'px'; fs.appendChild(hit);
+    if (TOP) { const g = document.createElement('div'); g.className = 'hd-grad'; fs.insertBefore(g, hit); }
     if (FULL) start2(); else setTimeout(start1, INNER ? INTRO / 2 : INTRO);   // 3: its page's opening runs twice as fast (2026-12-11)
   }
   if (document.readyState !== 'loading') boot(); else addEventListener('DOMContentLoaded', boot);   // not 'load': that waits for all nine paintings

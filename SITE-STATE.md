@@ -4,6 +4,26 @@ Living summary of how the staging site is built and behaves. Describes the final
 Repo: https://github.com/gammagracie/arbor-eye · Live: https://gammagracie.github.io/arbor-eye/
 Local copies: working copy in `~/Desktop/art-arbor-gallery-NED/archive/Art-Arbor-min` (moved into `archive/` on 2026-09-22); mirror in `~/Sites/arbor-eye` (every `git push` from the working copy updates GitHub and the mirror together; do not edit the mirror directly).
 
+## Final files, with links (Grace, 2026-12-15)
+
+**The site**
+- Homepage: https://gammagracie.github.io/arbor-eye/
+- Gallery: https://gammagracie.github.io/arbor-eye/gallery.html
+- One work, and Buy the Print: https://gammagracie.github.io/arbor-eye/Gallery.dc.html#select_brilliance.jpg
+- About: https://gammagracie.github.io/arbor-eye/About.dc.html
+- Contact: https://gammagracie.github.io/arbor-eye/Contact-tabs.dc.html
+- Index: https://gammagracie.github.io/arbor-eye/works-index.html
+
+**Desktop homepage options** (view on a desktop, over 1024px wide, with a mouse; Grace likes 2 and 2A)
+- Trial 1, framed painting zooms and pans: https://gammagracie.github.io/arbor-eye/home-desk-1.html
+- Trial 1A, the painting spreads out of its frame to full width: https://gammagracie.github.io/arbor-eye/home-desk-1a.html
+- **Trial 2**, full screen under the white header: https://gammagracie.github.io/arbor-eye/home-desk-2.html
+- **Trial 2A**, full screen behind a see-through header with a menu button: https://gammagracie.github.io/arbor-eye/home-desk-2a.html
+- Trial 3, the paper still, only the paint moves: https://gammagracie.github.io/arbor-eye/home-desk-3.html
+
+**For checking**
+- Screens of every page at every size: https://gammagracie.github.io/arbor-eye-screens/
+
 ## Pages
 
 | File | What it is | Linked from nav |
@@ -728,7 +748,12 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 
 ## 2026-12-15: screens of every page by size (Grace)
 - `~/Desktop/art-arbor-gallery-NED/viewport-screens/index.html` (outside the site, not published): the homepage at each test size; a click opens a lightbox with every page at that size. Desktop, Tablet and Mobile sit side by side, each with a size menu below it (tablets and phones upright and on their side): 26 sizes. To shoot again: `node capture.mjs` (all) or `node capture.mjs 1440x780`, with `ONLY='^home'` for some pages only.
+- **Online copy:** https://gammagracie.github.io/arbor-eye-screens/ (its own public GitHub project, `gammagracie/arbor-eye-screens`; not listed for search engines). Its folder is `~/Desktop/art-arbor-gallery-NED/viewport-screens-web`, made by `_incoming/.venv/bin/python3 -I viewport-screens/build-web.py` (WebP pictures; on a Mac the size titles open the inspector through the app below, with a "Live page" link beside them; on other devices they open the live site); after new screens, run it, then commit and push there. It does not update by itself.
 - Each size title is an `arboreye://` link, answered by `~/Applications/Arbor Eye Sizes.app` (rebuild: `opener/build-app.sh`): it opens the live page in Chrome with the inspector at that size, in its own Chrome profile.
+
+## 2026-12-15: homepage trials 2 and 2A (Grace)
+- Both (`home-drift.js?v=14`): the framed painting under the full-screen one never shows; the page opens straight on the big painting. The next work fades in (1.8s) on top of the one before it, which keeps its place and goes on moving until it is covered; it used to spring back to its start. The same spring is gone from trials 1, 1A and 3.
+- 2A only: thumbnails at 90% (whole on hover) with the paper grain showing; black shading at the top behind the header and at the bottom behind the thumbnails; search icon 27px, menu icon 34px wide, both level with the middle of the logo's letters; the hover title white.
 
 ## 2026-12-15: full-screen homepage on 1024-wide tablets on their side (Grace)
 - The homepages change to the phones' full-screen picture at 1024px wide and narrower (was under 1024px), on tablets and in a browser window alike. Their own conditions are written so; `home-1024.js` moves the ones in the shared stylesheets and scripts by one pixel, on the homepages only. From 1025px up, the desktop homepage. The other pages are unchanged.
