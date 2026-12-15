@@ -53,6 +53,8 @@
 @media (min-width: 1024px) and (max-width: 1279px) { :root { --h77-pad: max(24px, 11.1vw, calc((100vw - 1.1 * (0.86 * (100vh - var(--header-h)) - 32.9px) * 1.7048) / 2)); } }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html, body { overflow-y: hidden; } }
+:root { --alt-fs: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs, 1) * 0.54 + 2px); } @media (min-width: 2001px) { :root { --alt-fs: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs, 1) * 0.54); } } @media (min-width: 2501px) { :root { --alt-fs: calc(min(100vw * 0.84 * 0.03978 * 0.23, 22px) * 0.75); } } @media (max-width: 1023px) { :root { --alt-fs: calc(min(12px, 3.08vw) - 1px); } }   /* (since 2026-12-15, Grace) every alt word the size of the titles under the works, as in alt-text.js */
+:where(img) { font-size: var(--alt-fs); color: #787878; }
 @keyframes alt-in { from { opacity: 0; } }   /* (since 2026-12-10, Grace) the alt words fade in from 0 */
 </style>
 <!-- H77 (homepage trial, 2026-10-28; built from index.html by _incoming/make_h2.py, so edit the homepage and re-run that): every
@@ -67,7 +69,7 @@
 <script src="./support.js"></script>
 <script src="search-data.js?v=8" defer></script>
 <script src="steady.js?v=2"></script>
-<script src="search.js?v=12" defer></script>
+<script src="search.js?v=13" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
 <link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
@@ -75,7 +77,7 @@
 <script src="footer-peek.js?v=5"></script>
 <link rel="stylesheet" href="home-panel.css?v=30">   <!-- (since 2026-11-26) Home on phones held upright (under 768px) -->
 <script src="home-panel.js?v=25" defer></script>
-<link rel="stylesheet" href="nav-index.css?v=25">
+<link rel="stylesheet" href="nav-index.css?v=26">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
@@ -201,7 +203,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
   <section style="padding: {{ heroPad }}; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; transform: {{ heroLift }}">
     <a href="{{ heroHref }}" style="display: block; width: {{ heroW }}; height: {{ heroH }}; aspect-ratio: {{ heroRatio }}; justify-self: center; position: relative; background: {{ heroPaper }}; box-shadow: {{ heroFrameShadow }}">
       <!-- (since 2026-12-11, Grace) the dark Tree of Life behind the painting taken out everywhere: only the white one, in the opening -->
-      <p aria-hidden="true" style="position: absolute; inset: 0; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs)); line-height: 1.5; color: #6E6B66; opacity: {{ heroAltOpacity }}; animation: alt-in 0.8s ease; transition: {{ heroAltTransition }}; pointer-events: none"><span><em style="font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(19px * var(--fs)); letter-spacing: 0.1em; text-transform: uppercase; color: #141414">{{ heroAltTitle }}</em>: {{ heroAltTag }}</span></p>
+      <p aria-hidden="true" style="position: absolute; inset: 0; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: var(--alt-fs); line-height: 1.5; color: #6E6B66; opacity: {{ heroAltOpacity }}; animation: alt-in 0.8s ease; transition: {{ heroAltTransition }}; pointer-events: none"><span><em style="font-family: 'EB Garamond', serif; font-style: normal; font-size: var(--alt-fs); letter-spacing: 0.1em; text-transform: uppercase; color: #141414">{{ heroAltTitle }}</em>: {{ heroAltTag }}</span></p>
       {{ heroImg }}
       <img src="uploads/arbor-mark-white.svg" alt="" aria-hidden="true" style="position: absolute; left: calc(50% + 25px); top: 50%; transform: translate(-50%, -50%); height: 46%; width: auto; opacity: {{ introTreeOpacity }}; transition: opacity 3.2s cubic-bezier(0.4, 0, 0.6, 1); pointer-events: none">
       <!-- intro wordmark (since 2026-10-19 at 75% of its earlier size, 48.5% of the image's width) on a 9.75% black panel (since 2026-11-13, Grace: 60% of the 16.25% before; that was 65% of the earlier 25%, since 2026-10-24); its shadow (baked into the image) darker and wider by a CSS drop-shadow over it (0 0.1vw 0.35vw, 55% black: about 4px down and a 13px blur at 3840); the panel's padding scales with the image (since 2026-10-20 the panel 20% smaller each way, the lettering unchanged: 2.87% of the image's width above and below, 2.28% beyond the lettering at the sides); the panel fades with the wordmark -->

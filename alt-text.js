@@ -8,11 +8,17 @@
 // carries data-auto, every image in <main> with alt text and no data-alt-* is treated as a photograph (its alt text shown).
 (() => {
   const css = document.createElement('style');
-  css.textContent = '.alt-cap { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: calc(15px * var(--fs, 1)); line-height: 1.5; color: #787878; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }'
+  // (since 2026-12-15, Grace) every alt word, title and line alike, is the size of the titles under the works (--alt-fs: the Gallery's
+  // #capTitle on desktops, its list titles under 1024px); on thumbnails (.s) never larger than the 10 and 11px they had. A picture
+  // without a caption of its own shows the browser's alt text at that size too. All of it #787878 (since 2026-12-11)
+  css.textContent = ':root { --alt-fs: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs, 1) * 0.54 + 2px); } @media (min-width: 2001px) { :root { --alt-fs: calc(clamp(16px, calc(0.8vw + 4.5px), 27px) * var(--fs, 1) * 0.54); } } @media (min-width: 2501px) { :root { --alt-fs: calc(min(100vw * 0.84 * 0.03978 * 0.23, 22px) * 0.75); } } @media (max-width: 1023px) { :root { --alt-fs: calc(min(12px, 3.08vw) - 1px); } }'
+    + ' :where(img) { font-size: var(--alt-fs); color: #787878; }'
+    + ' .alt-cap { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0 12%; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: var(--alt-fs) !important; line-height: 1.5; color: #787878; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }'
+    + ' .alt-cap > span { font: inherit !important; letter-spacing: normal !important; text-transform: none !important; color: inherit; position: static !important; }'   // (the lists' own title rule, .li span, was setting the line after the title in 16px capitals on phones)
     + ' .alt-cap.on { opacity: 1; transition: opacity 0.8s ease; }'
-    + ' .alt-cap em { font-family: "EB Garamond", serif; font-style: normal; font-size: calc(19px * var(--fs, 1)); letter-spacing: 0.1em; text-transform: uppercase; color: #787878; }'   // (since 2026-12-11, Grace) all the alt words #787878
-    + ' .alt-cap.s { padding: 0 6%; font-size: calc(10px * var(--fs, 1)); line-height: 1.3; } .alt-cap.s em { font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.06em; }'
-    + ' @media (max-width: 1023px) { .alt-cap, .alt-cap.s { font-size: 8px !important; line-height: 1.5 !important; } .alt-cap em, .alt-cap.s em { font-size: 10px !important; } .list.c3 .alt-cap { font-size: 0 !important; } .list.c3 .alt-cap em { font-size: 8px !important; } }';   /* (later on 2026-12-11, Grace) every alt caption on phones and tablets smaller again, 8px with the title 10px (three across: the title alone, 8px), line-height 150% */   // (since 2026-12-11, Grace) phones and tablets: 3px smaller (15 and 19px), then 3px smaller again
+    + ' .alt-cap em { font-family: "EB Garamond", serif; font-style: normal; font-size: var(--alt-fs) !important; letter-spacing: 0.1em; text-transform: uppercase; color: #787878; }'
+    + ' .alt-cap.s { padding: 0 6%; font-size: min(var(--alt-fs), calc(10px * var(--fs, 1))) !important; line-height: 1.3; } .alt-cap.s em { font-size: min(var(--alt-fs), calc(11px * var(--fs, 1))) !important; letter-spacing: 0.06em; }'
+    + ' @media (max-width: 1023px) { .list.c3 .alt-cap { font-size: 0 !important; } }';   // three across on phones: the title alone
   document.head.appendChild(css);
   const auto = document.currentScript && document.currentScript.hasAttribute('data-auto');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

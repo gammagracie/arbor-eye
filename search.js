@@ -65,6 +65,9 @@
 </div>`;
     document.body.appendChild(box);
     input = box.querySelector('input'); list = box.querySelector('#srch-list'); count = box.querySelector('.srch-count');
+    // (since 2026-12-15, Grace) upright phones (and upright tablets, which take the phone layout): the prompt is just "Search", the long one was cut off
+    const up = matchMedia('(max-width: 1023px) and (orientation: portrait)'), prompt = () => { input.placeholder = up.matches ? 'Search' : 'Search works, series, descriptions…'; };
+    prompt(); up.addEventListener('change', prompt);
     box.querySelector('.srch-x').addEventListener('click', close);
     box.addEventListener('click', e => { if (e.target === box) close(); });
     input.addEventListener('input', run);
