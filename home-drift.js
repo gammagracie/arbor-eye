@@ -163,10 +163,10 @@
       c: [{ offset: 0, clipPath: clipR(R) }, { offset: o1, clipPath: clipR(R), easing: SOFT }, { offset: o2, clipPath: clipF(F) }, { offset: o3, clipPath: clipF(F), easing: SOFT }, { offset: 1, clipPath: clipR(R) }] };
   }
 
-  function layer(k, n, opacity) {
+  function layer(k, n, opacity, first) {
     const { R } = geo(), m = moves(k, n, 0);
     const ly = document.createElement('div'); ly.className = 'hd-ly'; ly.style.opacity = opacity; ly.style.clipPath = m.c[0].clipPath;
-    const im = document.createElement('img'); im.src = src(k); im.alt = ''; im.draggable = false;
+    const im = document.createElement('img'); im.src = first && k === 0 ? 'assets/home-h4/first/brilliance.webp' : src(k); im.alt = ''; im.draggable = false;
     im.style.width = R.w + 'px'; im.style.height = R.h + 'px'; im.style.transform = m.t[0].transform;
     if (INNER) { const u = `url(assets/home-h4/paint-mask/${ARTS[k][1]}.png)`, ps = `${R.x}px ${R.y}px`, sz = `${R.w}px ${R.h}px`;
       Object.assign(ly.style, { webkitMaskImage: u, maskImage: u, webkitMaskPosition: ps, maskPosition: ps, webkitMaskSize: sz, maskSize: sz, webkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' }); }
@@ -262,9 +262,11 @@
     lift(); setTimeout(lift, 3500);   // again once the tray is in place
     if (TOP) { menu(); level(); [300, 1500, 4000].forEach(t => setTimeout(level, t)); addEventListener('resize', () => requestAnimationFrame(level)); }   // again once the fonts and the logo are in
     cur = dcIndex();
-    const ly = layer(cur, 0, 0);
+    // (2026-12-15, Grace: straight to the big painting) it opens on a light copy of the first painting, there at once, which turns into the full one when that has loaded
+    const ly = layer(cur, 0, 0, true);
     decoded(ly).then(() => {
       if (!ly.parentNode) return;
+      const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
       ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease', fill: 'forwards' });
       root.classList.add('hd-go');
       play(ly, 0, INTRO * SLOW - HOLD / 2); intro();

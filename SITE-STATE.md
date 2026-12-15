@@ -752,7 +752,8 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - Each size title is an `arboreye://` link, answered by `~/Applications/Arbor Eye Sizes.app` (rebuild: `opener/build-app.sh`): it opens the live page in Chrome with the inspector at that size, in its own Chrome profile.
 
 ## 2026-12-15: homepage trials 2 and 2A (Grace)
-- Both (`home-drift.js?v=14`): the framed painting under the full-screen one never shows; the page opens straight on the big painting. The next work fades in (1.8s) on top of the one before it, which keeps its place and goes on moving until it is covered; it used to spring back to its start. The same spring is gone from trials 1, 1A and 3.
+- Both (`home-drift.js?v=15`): the framed painting under the full-screen one never shows; the page opens straight on the big painting. The next work fades in (1.8s) on top of the one before it, which keeps its place and goes on moving until it is covered; it used to spring back to its start. The same spring is gone from trials 1, 1A and 3.
+- They open on a light copy of the first painting (`assets/home-h4/first/brilliance.webp`), there at once, which turns into the full one when that has loaded; the thumbnails wait for it.
 - 2A only: thumbnails at 90% (whole on hover) with the paper grain showing; black shading at the top behind the header and at the bottom behind the thumbnails; search icon 27px, menu icon 34px wide, both level with the middle of the logo's letters; the hover title white.
 
 ## 2026-12-15: full-screen homepage on 1024-wide tablets on their side (Grace)
