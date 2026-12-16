@@ -638,15 +638,18 @@ const SERIES_COLS = { 'Ascent': 6, 'Convergence': 3, 'Core': 3, 'Select': 3, 'Sp
 // (since 2026-11-30, Grace: Structure No. 1-4 added, Discovery moved from The Turning to Spectrum) Structure's eleven 6 over 5,
 // The Turning's six 3 over 3, Spectrum's five 3 over 2, as on Gallery
 const SERIES_ROWS = { 'The Turning': [3, 3], 'Ascent': [5, 4], 'Structure': [6, 5], 'Spectrum': [3, 2],   // (since 2026-11-29, Grace: Still Point and The Geometry of Time added, seven works, 4 over 3)
-  'Convergence': [2, 2, 2], 'Core': [3, 3, 4], 'Select': [3, 2, 3] };   // (Core's ten works 3 + 3 + 4 since 2026-12-15)
+  'Convergence': [3, 3], 'Tonal': [3, 2], 'Core': [3, 3, 4], 'Select': [3, 2, 3] };   // (Core's ten works 3 + 3 + 4 since 2026-12-15)
 // (since 2026-12-15, Grace: no work alone on a row) the landscapes' sheets are no longer all 3:2 (equal paper all round makes most a little
 // wider), so a row sized for 3:2 works had no room for its last one, which fell to a line of its own. The rows are now measured from the
 // works' own shapes: each stands centred in a column as wide as the widest of them (Articulation, far wider, keeps its own width).
 // rowsOf: even rows, never more than `max` across, for a list whose hand-set rows no longer add up
 const ratioOf = a => { const m = (a.querySelector('img').style.aspectRatio || '').match(/([\d.]+)\s*\/\s*([\d.]+)/); return m ? m[1] / m[2] : 1.5; };
 const rowsOf = (n, max) => { const R = Math.ceil(n / max), q = Math.floor(n / R), x = n % R; return Array.from({ length: R }, (_, i) => q + (i < x ? 1 : 0)); };
-function sheetRows(items, split) {
-  const rs = items.map(ratioOf), col = Math.max(...rs.filter(x => x < 1.8)), cell = rs.map(x => Math.max(x, col)), most = Math.max(...split);
+// (since 2026-12-16, Grace) these series take The Turning's column, so their works come out exactly its size
+const LIKE = { 'Convergence': 'The Turning', 'Tonal': 'The Turning' };
+const likeCol = s => LIKE[s] ? Math.max(...[...document.querySelectorAll('.idx-row[data-s="' + LIKE[s] + '"] .idx-item')].map(ratioOf)) : 0;
+function sheetRows(items, split, fixed) {
+  const rs = items.map(ratioOf), col = Math.max(...rs.filter(x => x < 1.8)), cell = rs.map(x => fixed || Math.max(x, col)), most = Math.max(...split);
   let i = 0; const sums = split.map(k => { const t = cell.slice(i, i + k).reduce((a, b) => a + b, 0); i += k; return t; });
   const r = Math.max(...sums) / most;   // the widest row's share for each of `most` works
   const place = (h, gap) => { let j = 0; split.forEach((k, q) => { const side = (most * h * r + (most - 1) * gap - sums[q] * h - (k - 1) * gap) / 2;
@@ -660,7 +663,7 @@ function sheetRows(items, split) {
 // (since 2026-11-23) a grid of more than two rows: its works the size Gallery's two-row pages give them, the page scrolling to the
 // rows below (fitting every row on one screen made them about half that)
 const FIT_ROWS = 2;
-const FIT_ALL = { 'Core': 1, 'Select': 1, 'The Turning': 1, 'Structure': 1 };   // (Structure since 2026-11-29: its 4 + 3 as The Turning's)
+const FIT_ALL = { 'Convergence': 1, 'Tonal': 1, 'Core': 1, 'Select': 1, 'The Turning': 1, 'Structure': 1 };   // (Structure since 2026-11-29: its 4 + 3 as The Turning's)
    // (since 2026-11-24, Grace) the series of 8, in 3 + 2 + 3: as large as fits, every row on one screen
 // and no wider than the nav's margins (the logo's left edge to the bag's right)
 // (since 2026-11-25, Grace) 2025 and Vertical (Ascent's 18 portraits and Structure's 5) six across, 6 + 6 + 6 + 5, every row on the
@@ -675,7 +678,7 @@ const HZ_ORDER = [0, 1, 2, 4, 3, 5];
 // rows of 2 (2026-10-30)
 const SERIES_SIZE = { 'Ascent': [6, 1.15],   // (Structure's [5, 1.35], for its one row of five, out since 2026-11-29)
     // (Structure since 2026-11-19, Grace: one row of five, about 12% larger than its 3 + 2 had been)
-  'Spectrum': [2, 1.35 * 1.2 * 0.9], 'Tonal': [2, 1.25] };
+  'Spectrum': [2, 1.35 * 1.2 * 0.9] };   // (Tonal's [2, 1.25] out since 2026-12-16)
 // (since 2026-11-02) each series' own adjustments on top of that: k = size, cx / cy = the space between columns / rows, dy = moved up (-)
 // or down, row2 = the second row that much lower, zoom = the hovered work's size (the growth over 1.075's 7.5%: Ascent 1.25 times,
 // Convergence, Core, Select and Structure 2.5 times, Tonal 1.75 times); Spectrum's columns as far apart as its rows.
@@ -685,13 +688,13 @@ const SERIES_SIZE = { 'Ascent': [6, 1.15],   // (Structure's [5, 1.35], for its 
 const Z = f => 1 + 0.075 * f, ZOOM = Z(2.5);
 const SERIES_TUNE = {
   'Ascent': { k: 0.9, row2: 20, cx: 2 },
-  'Convergence': { k: 1.15, dy: -30, cx: 2 }, 'Core': { k: 1.15, dy: -30, cx: 2 },
+  'Convergence': { k: 1.15, cx: 2 }, 'Core': { k: 1.15, dy: -30, cx: 2 },
   'Select': { k: 1.15, dy: -30, cx: 2 }, 'Structure': { k: 1.15, cx: 2 },   // (since 2026-11-29, as The Turning: 4 + 3; it was { k: 1.15, dy: -30, cx: 0.9 } for one row of five)
     // (since 2026-11-19, Grace) one row of five (SERIES_ROWS), the columns closer (0.9, was 2) so the works can be larger within the content width; row1 = the top row that much lower (Structure's 15px while it was 3 + 2)
  
   'Spectrum': { k: 0.9, cxRow: true, row2: 25, dy: 12.5, zoom: Z(2.5 * 0.8) },   // (since 2026-11-30, Grace: the bottom row 25px lower, the top row and the columns where they were)
   'The Turning': { k: 1.15, cx: 2 },
-  'Tonal': { dy: -50, cx: 2, cy: 2 }
+  'Tonal': { k: 1.15, cx: 2 }   // (since 2026-12-16, Grace) Convergence (3 + 3, was 2 + 2 + 2) and Tonal (3 + 2) exactly as The Turning: the same size, columns and rows (LIKE)
 };
 const VERT_TUNE = { cx: 1.5, zoom: ZOOM };   // Vertical: the columns 1.5 times as far apart
 const thumbH = () => Math.min(197, Math.max(42, innerWidth * 0.05133));   // --idx-h
@@ -841,7 +844,7 @@ function layout() {
     let split = SERIES_ROWS[row.dataset.s];
     if (!split || split.reduce((a, b) => a + b, 0) !== n) split = null;
     if (!v && !split) split = rowsOf(n, SERIES_COLS[row.dataset.s] || 4);
-    const sheets = v ? null : sheetRows(items, split); if (sheets) r = sheets.r;
+    const sheets = v ? null : sheetRows(items, split, likeCol(row.dataset.s)); if (sheets) r = sheets.r;
     const cols = split ? Math.max(...split) : Math.min(n, SERIES_COLS[row.dataset.s] || 3), nr = split ? split.length : Math.ceil(n / cols);
     const top = idx.getBoundingClientRect().top + se.scrollTop + parseFloat(cs.paddingTop) + label.offsetHeight + 14;
     const ah = innerHeight - top - parseFloat(cs.paddingBottom);
@@ -858,6 +861,7 @@ function layout() {
       gyS = Math.max(gy * (T.cy || 1), (zoom - 1) / 2 * h + TGAP + th + 6) + (T.row2 || 0);
       gxS = T.cxRow ? gyS - (T.row2 || 0) : gx * (T.cx || 1);
       set(row, v ? h / 1.5 : h, cols, h * r, gxS, gyS);
+      if (sheets) sheets.place(h, gxS);   // (so the rows break as they will while the size is worked out)
     };
     apply();
     if (FIT_ALL[row.dataset.s]) {   // the largest size whose rows fit the screen (the last row's title 16px above its bottom) and the nav's width
