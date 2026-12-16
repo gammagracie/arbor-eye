@@ -958,8 +958,11 @@ function buildPages() {
   PAGES = [];
   const L = seriesLayout();
   if (L && L.pages) { let j = 0; L.pages.forEach(n => { if (j < WORKS.length) PAGES.push(WORKS.slice(j, j + n).map((w, i) => j + i)); j += n; }); for (; j < WORKS.length; j += L.per) PAGES.push(WORKS.slice(j, j + L.per).map((w, i) => j + i)); return; }
-  if (L && L.step && WORKS.length > L.per) { for (let j = 0; ; j += L.step) { const e = Math.min(j + L.per, WORKS.length), b = j; PAGES.push(WORKS.slice(b, e).map((w, i) => b + i)); if (e >= WORKS.length) return; } }   // overlapping pages, one row (step) on each time (2025's fourteen since 2026-11-19: 1-10, then 6-14, its short last row centred)
-  if (L) { for (let j = 0; j < WORKS.length; j += L.per) PAGES.push(WORKS.slice(j, j + L.per).map((w, i) => j + i)); return; }
+  // overlapping pages, one row (step) on each time; (since 2026-12-15, Grace: no work alone on a row) the last page is always the last eight, two full rows (the page before it is skipped
+  // where it would differ by only a work or two)
+  if (L && L.step && WORKS.length > L.per) { const end = WORKS.length - L.per, at = []; for (let j = 0; j < end; j += L.step) at.push(j); if (at.length > 1 && end - at[at.length - 1] < 3) at.pop(); at.push(end); at.forEach(b => PAGES.push(WORKS.slice(b, b + L.per).map((w, i) => b + i))); return; }
+  // (since 2026-12-15, Grace) a last page of one or two works is filled back to two full rows
+  if (L) { for (let j = 0; j < WORKS.length; j += L.per) { const b = j && WORKS.length - j < 3 ? Math.max(0, WORKS.length - 2 * L.cols) : j; PAGES.push(WORKS.slice(b, j + L.per).map((w, i) => b + i)); } return; }
   // the plain grid (since 2026-10-21): pages of a full grid in order, the last one holding what is left (its short last row centred)
   // (since 2026-11-04) every work the same size on every page: a page takes rows of three in gallery order while they fit the
   // height of three landscape rows (a row holding a portrait, which stands upright, counts as 1.5), so a page with portraits
@@ -968,9 +971,10 @@ function buildPages() {
   if (view === 9 && !tab.matches && !phone.matches && WORKS.some(w => w.r < 1)) {
     const runs = []; WORKS.forEach((w, k) => { const p = w.r < 1; if (runs.length && runs[runs.length - 1].p === p) runs[runs.length - 1].ks.push(k); else runs.push({ p, ks: [k] }); });
     runs.forEach(({ p, ks }) => {
-      if (p) { for (let j = 0; j < ks.length; j += 8) PAGES.push(ks.slice(j, j + 8)); return; }
+      if (p) { for (let j = 0; j < ks.length; j += 8) PAGES.push(j && ks.length - j < 8 ? ks.slice(-8) : ks.slice(j, j + 8)); return; }   // (the last page filled back to eight)
+      if (ks.length < 3) { const before = WORKS.map((w, k) => k).filter(k => WORKS[k].r >= 1 && k <= ks[ks.length - 1]); if (before.length >= 6) ks = before.slice(-6); }   // (since 2026-12-15) one or two landscapes between portraits: shown with the landscapes before them
       let pg = []; for (let j = 0; j < ks.length; j += 3) { const r = ks.slice(j, j + 3); if (pg.length >= 9) { PAGES.push(pg); pg = []; } pg = pg.concat(r); }
-      if (pg.length) PAGES.push(pg);
+      if (pg.length) PAGES.push(pg.length < 3 && ks.length >= 6 ? ks.slice(-6) : pg);   // (since 2026-12-15, Grace) never a page of one or two: filled back to two rows of three
     });
     return;
   }
@@ -982,7 +986,9 @@ function buildPages() {
       if (pg.length && (u + ru > 3.001 || pg.length >= count)) { PAGES.push(pg); pg = []; u = 0; }
       pg = pg.concat(r); u += ru;
     }
-    if (pg.length) PAGES.push(pg);
+    // (since 2026-12-15, Grace) a last row of one work: the page filled back to full rows
+    const full = Math.ceil(pg.length / nc) * nc, all = WORKS.map((w, i) => i);
+    if (pg.length) PAGES.push(pg.length % nc === 1 && PAGES.length && WORKS.length >= full ? all.slice(-full) : pg);
     return;
   }
   if (view !== 3) return;
@@ -1252,13 +1258,14 @@ function gridIcon() {
   // 3 + 3 + 2; 2003's six: 3 + 3) draws only those, its short last row centred
   const c = L ? L.icon || L.cols : 3, total = L ? L.icon || Math.min(L.per, WORKS.length) : Math.min(9, WORKS.length),
     r = L && L.icon ? 1 : Math.max(1, Math.ceil(total / c)),   // icon: (since 2026-11-19, Grace) a one-row layout whose pages hold fewer than its columns (Ascent's 3, sized as four across) shows that many bars
-    gp = c > 4 ? 1 : 2, w = (18 - gp * (c - 1)) / c, h = (18 - 2 * (r - 1)) / r;
+    W = c === 4 && r === 2 ? 24 : 18,   // (since 2026-12-15, Grace) 4 x 2: eight clear boxes, the icon a little wider, as tall as the others
+    gp = c > 4 ? 1 : 2, w = (W - gp * (c - 1)) / c, h = (18 - 2 * (r - 1)) / r;
   let rects = '';
   for (let y = 0; y < r; y++) { const n = y < r - 1 ? c : total - c * (r - 1), off = (c - n) * (w + gp) / 2;
     for (let x = 0; x < n; x++) rects += '<rect x="' + (off + x * (w + gp)).toFixed(2) + '" y="' + (y * (h + 2)).toFixed(2) + '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) + '"></rect>'; }
   b.setAttribute('aria-label', total + ' works at a time');
   const key = c + 'x' + r + ':' + total; if (b.dataset.icon === key) return; b.dataset.icon = key;
-  b.innerHTML = '<svg viewBox="0 0 18 18">' + rects + '</svg>';
+  b.innerHTML = '<svg viewBox="0 0 ' + W + ' 18"' + (W > 18 ? ' style="width: 22.67px"' : '') + '>' + rects + '</svg>';
 }
 addEventListener('resize', () => { try { gridIcon(); } catch (e) {} });
 // (since 2026-11-23, Grace, on Ned's screen) the view icons start exactly on the logo's left edge: the row's left padding is taken from

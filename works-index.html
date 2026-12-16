@@ -638,7 +638,21 @@ const SERIES_COLS = { 'Ascent': 6, 'Convergence': 3, 'Core': 3, 'Select': 3, 'Sp
 // (since 2026-11-30, Grace: Structure No. 1-4 added, Discovery moved from The Turning to Spectrum) Structure's eleven 6 over 5,
 // The Turning's six 3 over 3, Spectrum's five 3 over 2, as on Gallery
 const SERIES_ROWS = { 'The Turning': [3, 3], 'Ascent': [5, 4], 'Structure': [6, 5], 'Spectrum': [3, 2],   // (since 2026-11-29, Grace: Still Point and The Geometry of Time added, seven works, 4 over 3)
-  'Convergence': [2, 2, 2], 'Core': [3, 3, 3], 'Select': [3, 2, 3] };   // (Structure's five in one row since 2026-11-19, Grace; they were 3 + 2)   // (Ascent's nine 5 + 4 since 2026-11-19, Grace; they were 6 + 3)   // (since 2026-11-19 Convergence's six fall into 3 + 3 and The Turning's seven are 4 + 3, Convergence 6 and The Turning 6 having left the site; Convergence's seven were 3/1/3)   // (Core and Select 3 + 2 + 3 since 2026-11-24, Grace; they were 2/2/2/2)
+  'Convergence': [2, 2, 2], 'Core': [3, 3, 4], 'Select': [3, 2, 3] };   // (Core's ten works 3 + 3 + 4 since 2026-12-15)
+// (since 2026-12-15, Grace: no work alone on a row) the landscapes' sheets are no longer all 3:2 (equal paper all round makes most a little
+// wider), so a row sized for 3:2 works had no room for its last one, which fell to a line of its own. The rows are now measured from the
+// works' own shapes: each stands centred in a column as wide as the widest of them (Articulation, far wider, keeps its own width).
+// rowsOf: even rows, never more than `max` across, for a list whose hand-set rows no longer add up
+const ratioOf = a => { const m = (a.querySelector('img').style.aspectRatio || '').match(/([\d.]+)\s*\/\s*([\d.]+)/); return m ? m[1] / m[2] : 1.5; };
+const rowsOf = (n, max) => { const R = Math.ceil(n / max), q = Math.floor(n / R), x = n % R; return Array.from({ length: R }, (_, i) => q + (i < x ? 1 : 0)); };
+function sheetRows(items, split) {
+  const rs = items.map(ratioOf), col = Math.max(...rs.filter(x => x < 1.8)), cell = rs.map(x => Math.max(x, col)), most = Math.max(...split);
+  let i = 0; const sums = split.map(k => { const t = cell.slice(i, i + k).reduce((a, b) => a + b, 0); i += k; return t; });
+  const r = Math.max(...sums) / most;   // the widest row's share for each of `most` works
+  const place = (h, gap) => { let j = 0; split.forEach((k, q) => { const side = (most * h * r + (most - 1) * gap - sums[q] * h - (k - 1) * gap) / 2;
+    for (let e = 0; e < k; e++, j++) { const p = (cell[j] - rs[j]) * h / 2; items[j].style.marginLeft = (p + (e === 0 ? side : 0)).toFixed(2) + 'px'; items[j].style.marginRight = (p + (e === k - 1 ? side : 0)).toFixed(2) + 'px'; } }); };
+  return { r, place };
+}   // (Structure's five in one row since 2026-11-19, Grace; they were 3 + 2)   // (Ascent's nine 5 + 4 since 2026-11-19, Grace; they were 6 + 3)   // (since 2026-11-19 Convergence's six fall into 3 + 3 and The Turning's seven are 4 + 3, Convergence 6 and The Turning 6 having left the site; Convergence's seven were 3/1/3)   // (Core and Select 3 + 2 + 3 since 2026-11-24, Grace; they were 2/2/2/2)
 // (since 2026-11-19, Grace) a year's works in rows of these lengths, in order, series running on into the next row where they
 // must (2025: 7 + 7; 2024: 5, 4, 4, 5), each row centred; laid out in one block (#idxYear, see layout) whose series rows flow
 // (since 2026-11-23, Grace, matching Gallery) 2025 four across (was 7 + 7); Vertical (the same fourteen portraits) laid out the same way
@@ -654,7 +668,7 @@ const FIT_ALL = { 'Core': 1, 'Select': 1, 'The Turning': 1, 'Structure': 1 };   
 // laid out as a year is, with the fourth series' works (Tonal) moved after the fifth's so they fill out the bottom two rows (HZ_ORDER)
 const YEAR_ROWS = { '2025': [8, 7, 7, 7], '2024': [5, 4, 4, 5], 'Vertical': [8, 7, 7, 7],   // (since 2026-11-30: 29 portraits with Structure No. 1-4; 7 + 6 + 6 + 6 before)
     // (since 2026-11-29: 25 portraits with Structure's two new works; 6 + 6 + 6 + 5 before)
-  'Horizontal': [6, 8, 8, 8, 8] };
+  'Horizontal': [8, 8, 8, 8, 8] };   // (since 2026-12-15: forty works, five rows of eight; 6 + 8 + 8 + 8 + 8 before)
 const HZ_ORDER = [0, 1, 2, 4, 3, 5];
 // sized as if in rows of this many, then scaled, and allowed past the content width to 96px from the screen's edges (the page may
 // scroll): Ascent 15% larger, Spectrum 46% (35%, then 20% more, then 10% smaller on 2026-10-30), Tonal 25% larger than it was in
@@ -823,9 +837,11 @@ function layout() {
   };
   if (mode === 's') {   // as large as fits with room round it: up to 8 times a thumbnail's area (2.83 times as wide and tall)
     const row = shown[0]; if (!row) return;
-    const items = row.querySelectorAll('.idx-item:not([hidden])'), n = items.length, tol = items[0].classList.contains('tol'), v = tol || items[0].classList.contains('v'), r = tol ? 2650 / 3084 : v ? 2 / 3 : 3 / 2;   // (Tree of Life: as tall as the portraits, its own shape)
+    const items = [...row.querySelectorAll('.idx-item:not([hidden])')], n = items.length, tol = items[0].classList.contains('tol'), v = tol || items[0].classList.contains('v'); let r = tol ? 2650 / 3084 : v ? 2 / 3 : 3 / 2;   // (Tree of Life: as tall as the portraits, its own shape)
     let split = SERIES_ROWS[row.dataset.s];
     if (!split || split.reduce((a, b) => a + b, 0) !== n) split = null;
+    if (!v && !split) split = rowsOf(n, SERIES_COLS[row.dataset.s] || 4);
+    const sheets = v ? null : sheetRows(items, split); if (sheets) r = sheets.r;
     const cols = split ? Math.max(...split) : Math.min(n, SERIES_COLS[row.dataset.s] || 3), nr = split ? split.length : Math.ceil(n / cols);
     const top = idx.getBoundingClientRect().top + se.scrollTop + parseFloat(cs.paddingTop) + label.offsetHeight + 14;
     const ah = innerHeight - top - parseFloat(cs.paddingBottom);
@@ -871,7 +887,8 @@ function layout() {
     row.style.setProperty('--hz', zoom);
     const rw = cols * h * r + (cols - 1) * gxS + 1;
     if (rw > aw) row.style.marginLeft = row.style.marginRight = ((aw - rw) / 2).toFixed(1) + 'px';   // wider than the content: still centred
-    if (split) {   // a shorter row is held in by equal margins on its outer works, so it breaks where it should, centred
+    if (sheets) sheets.place(h, gxS);
+    else if (split) {   // a shorter row is held in by equal margins on its outer works, so it breaks where it should, centred
       let i = 0;
       split.forEach(k => { const pad = ((cols - k) * (h * r + gxS) / 2).toFixed(2) + 'px'; items[i].style.marginLeft = pad; items[i + k - 1].style.marginRight = pad; i += k; });
     }
@@ -886,8 +903,9 @@ function layout() {
     // far apart as a hovered work's growth and its title need, and the whole block centred between the menus and the screen's foot
     if (fSeries === 'Horizontal' && shown.length === HZ_ORDER.length) { const o = HZ_ORDER.map(k => shown[k]); shown.length = 0; shown.push(...o); }
     const zY = ZOOM, lists = shown.map(row => [...row.querySelectorAll('.idx-item:not([hidden])')]);
-    const v = lists[0][0].classList.contains('v'), r = v ? 2 / 3 : 3 / 2;   // (each year's works share one shape)
-    const yk = fSeries === 'All' ? fYear : fSeries, flat = lists.flat(), ys = YEAR_ROWS[yk] && YEAR_ROWS[yk].reduce((a, b) => a + b, 0) === flat.length ? YEAR_ROWS[yk] : null;
+    const v = lists[0][0].classList.contains('v'); let r = v ? 2 / 3 : 3 / 2;   // (each year's works share one shape)
+    const yk = fSeries === 'All' ? fYear : fSeries, flat = lists.flat(), ys = YEAR_ROWS[yk] && YEAR_ROWS[yk].reduce((a, b) => a + b, 0) === flat.length ? YEAR_ROWS[yk] : YEAR_ROWS[yk] ? rowsOf(flat.length, 8) : null;
+    const sheets = ys && !v ? sheetRows(flat, ys) : null; if (sheets) r = sheets.r;
     const cols = ys ? [Math.max(...ys)] : lists.map(l => shown.length === 1 && l.length >= 6 ? Math.ceil(l.length / 2) : l.length);
     const R = ys ? ys.length : lists.reduce((t, l, k) => t + Math.ceil(l.length / cols[k]), 0), most = Math.max(...cols);
     const fb = document.querySelector('.filters').getBoundingClientRect().bottom + se.scrollTop;
@@ -903,7 +921,8 @@ function layout() {
       const w = document.createElement('div'); w.id = 'idxYear'; w.className = 'idx-yr'; idx.insertBefore(w, shown[0]); shown.forEach(row => w.appendChild(row));
       shown.forEach(row => { row.style.setProperty('--ih', (v ? h / 1.5 : h).toFixed(2) + 'px'); row.style.setProperty('--hz', zY); });
       set(w, v ? h / 1.5 : h, most, h * r, gxY, ry);
-      let i = 0; ys.forEach(k => { const pad = ((most - k) * (h * r + gxY) / 2).toFixed(2) + 'px'; flat[i].style.marginLeft = pad; flat[i + k - 1].style.marginRight = pad; i += k; });
+      if (sheets) sheets.place(h, gxY);
+      else { let i = 0; ys.forEach(k => { const pad = ((most - k) * (h * r + gxY) / 2).toFixed(2) + 'px'; flat[i].style.marginLeft = pad; flat[i + k - 1].style.marginRight = pad; i += k; }); }
       w.style.marginTop = (top0 + Math.max(0, (ah - block) / 2) - flow - ry).toFixed(1) + 'px';
     } else {
     shown.forEach((row, k) => { set(row, v ? h / 1.5 : h, cols[k], h * r, gxY, ry); row.style.setProperty('--hz', zY); });
