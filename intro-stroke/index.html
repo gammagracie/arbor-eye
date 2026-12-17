@@ -80,12 +80,12 @@
   img.src = '../assets/home-h4/' + opt.p + '.jpg';
 
   var WW, WH, AW, AH, S;
-  var base, strokeMask, smx, tmp, tctx, washSmall, wsx;
+  var base, strokeMask, smx, tmp, tctx, MS = 0.4;
   var layers = [], timeline = [], buildEnd = 0, raf = 0, t0 = 0, finished = false;
 
   function setup() {
     WW = 1600; WH = Math.round(WW * img.naturalHeight / img.naturalWidth);
-    AW = 450; AH = Math.round(AW * WH / WW); S = WW / AW;
+    AW = 600; AH = Math.round(AW * WH / WW); S = WW / AW;
     canvas.width = WW; canvas.height = WH;
     document.getElementById('frame').style.aspectRatio = WW + ' / ' + WH;
 
@@ -93,7 +93,7 @@
     var ac = mk(AW, AH), ax = ac.getContext('2d', { willReadFrequently: true });
     ax.drawImage(img, 0, 0, AW, AH);
     var d = ax.getImageData(0, 0, AW, AH).data, n = AW * AH;
-    var rnd = mulberry32(11), K = 8, cen = [[d[0], d[1], d[2]]];
+    var rnd = mulberry32(11), K = 12, cen = [[d[0], d[1], d[2]]];
     var i, k, j, x, y;
     var dist = new Float32Array(n);
     for (i = 0; i < n; i++) dist[i] = 1e9;
@@ -178,35 +178,90 @@
     keep.slice(1).forEach(function (k) {
       if (k === WHITE) return;
       var c = cen[k], g = cen[bg];
-      if (Math.pow(c[0] - g[0], 2) + Math.pow(c[1] - g[1], 2) + Math.pow(c[2] - g[2], 2) < 60 * 60) {
+      if (Math.pow(c[0] - g[0], 2) + Math.pow(c[1] - g[1], 2) + Math.pow(c[2] - g[2], 2) < 60 * 60 && Math.abs((c[0] - c[1]) - (g[0] - g[1])) < 42) {
         for (var i = 0; i < n; i++) if (label[i] === k) label[i] = bg;
         area[bg] += area[k]; area[k] = 0;
       }
     });
+    // shades of one paint are painted together
+    for (var ka = 1; ka < keep.length; ka++) for (var kb = ka + 1; kb < keep.length; kb++) {
+      var A = keep[ka], B = keep[kb];
+      if (!area[A] || !area[B] || A === WHITE || B === WHITE) continue;
+      var u = cen[A], v = cen[B], dA = Math.max(u[0], u[1], u[2]), dB = Math.max(v[0], v[1], v[2]);
+      if (Math.pow(u[0] - v[0], 2) + Math.pow(u[1] - v[1], 2) + Math.pow(u[2] - v[2], 2) < 52 * 52 && Math.abs((u[0] - u[2]) - (v[0] - v[2])) < 40) {
+        for (i = 0; i < n; i++) if (label[i] === B) label[i] = A;
+        area[A] += area[B]; area[B] = 0;
+      }
+    }
     var rest = keep.slice(1).filter(function (k) { return area[k] > 0; });
     rest.forEach(function (k) { var m = Math.max(cen[k][0], cen[k][1], cen[k][2]); if (k !== WHITE && m < dl) { dl = m; dark = k; } });
     var order = rest.filter(function (k) { return k !== dark && k !== WHITE; });
     if (dark >= 0) order.push(dark);
     if (rest.indexOf(WHITE) >= 0) order.push(WHITE);
 
-    // ---- canvases ----
-    base = mk(WW, WH); strokeMask = mk(WW, WH); smx = strokeMask.getContext('2d');
-    tmp = mk(WW, WH); tctx = tmp.getContext('2d');
-    washSmall = mk(Math.ceil(WW / 8), Math.ceil(WH / 8)); wsx = washSmall.getContext('2d');
+    // ---- tidy the colour map: no thin fringes or specks, only shapes a brush could make ----
+    function regrow(good) {
+      var q = new Int32Array(n), h = 0, e = 0, i, x, y;
+      for (i = 0; i < n; i++) if (good[i]) q[e++] = i;
+      if (!e) return;
+      while (h < e) {
+        i = q[h++]; x = i % AW; y = (i / AW) | 0;
+        [x > 0 ? i - 1 : -1, x < AW - 1 ? i + 1 : -1, y > 0 ? i - AW : -1, y < AH - 1 ? i + AW : -1].forEach(function (m) {
+          if (m >= 0 && !good[m] && !paper[m]) { good[m] = 1; label[m] = label[i]; q[e++] = m; }
+        });
+      }
+    }
+    (function () {
+      var solid = new Uint8Array(n), x, y, i, dx, dy, ok;
+      for (y = 1; y < AH - 1; y++) for (x = 1; x < AW - 1; x++) {
+        i = y * AW + x; if (paper[i]) continue; ok = true;
+        for (dy = -1; dy <= 1 && ok; dy++) for (dx = -1; dx <= 1; dx++) if (paper[i + dy * AW + dx] || label[i + dy * AW + dx] !== label[i]) { ok = false; break; }
+        if (ok) for (dy = -1; dy <= 1; dy++) for (dx = -1; dx <= 1; dx++) solid[i + dy * AW + dx] = 1;
+      }
+      regrow(solid);
+      var seen = new Uint8Array(n), good = new Uint8Array(n), stk = new Int32Array(n);
+      for (var i0 = 0; i0 < n; i0++) {
+        if (paper[i0] || seen[i0]) continue;
+        var sp = 0, px = []; stk[sp++] = i0; seen[i0] = 1;
+        while (sp) {
+          i = stk[--sp]; px.push(i); x = i % AW; y = (i / AW) | 0;
+          [x > 0 ? i - 1 : -1, x < AW - 1 ? i + 1 : -1, y > 0 ? i - AW : -1, y < AH - 1 ? i + AW : -1].forEach(function (m) {
+            if (m >= 0 && !seen[m] && !paper[m] && label[m] === label[i0]) { seen[m] = 1; stk[sp++] = m; }
+          });
+        }
+        if (px.length >= 26) px.forEach(function (p) { good[p] = 1; });
+      }
+      regrow(good);
+    })();
 
-    function maskCanvas(test) {
+    // ---- canvases ----
+    base = mk(WW, WH); strokeMask = mk(Math.round(WW * MS), Math.round(WH * MS)); smx = strokeMask.getContext('2d'); smx.setTransform(MS, 0, 0, MS, 0, 0);
+    tmp = mk(WW, WH); tctx = tmp.getContext('2d');
+
+    // a colour family as a soft-edged shape: blurred, then firmed up, so outlines curve instead of stepping
+    function maskCanvas(test, lo, hi) {
+      var a = new Float32Array(n), b = new Float32Array(n), i, x, y, v, pass, R = 2;
+      for (i = 0; i < n; i++) a[i] = test(i) ? 1 : 0;
+      for (pass = 0; pass < 2; pass++) {
+        for (y = 0; y < AH; y++) { v = 0; for (x = -R; x < AW; x++) { if (x + R < AW) v += a[y * AW + x + R]; if (x - R - 1 >= 0) v -= a[y * AW + x - R - 1]; if (x >= 0) b[y * AW + x] = v / (Math.min(AW - 1, x + R) - Math.max(0, x - R) + 1); } }
+        for (x = 0; x < AW; x++) { v = 0; for (y = -R; y < AH; y++) { if (y + R < AH) v += b[(y + R) * AW + x]; if (y - R - 1 >= 0) v -= b[(y - R - 1) * AW + x]; if (y >= 0) a[y * AW + x] = v / (Math.min(AH - 1, y + R) - Math.max(0, y - R) + 1); } }
+      }
+      if (lo === undefined) { lo = 0.12; hi = 0.5; }
       var m = mk(AW, AH), mx = m.getContext('2d'), id = mx.createImageData(AW, AH);
-      for (var i = 0; i < n; i++) if (test(i)) { id.data[i * 4] = 255; id.data[i * 4 + 1] = 255; id.data[i * 4 + 2] = 255; id.data[i * 4 + 3] = 255; }
+      for (i = 0; i < n; i++) {
+        v = clamp((a[i] - lo) / (hi - lo), 0, 1); v = v * v * (3 - 2 * v);
+        id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = 255; id.data[i * 4 + 3] = v * 255;
+      }
       mx.putImageData(id, 0, 0); return m;
     }
     var paperCut = null;
     function layerImage(test, dilate) {
       var m = maskCanvas(test), L = mk(WW, WH), lx = L.getContext('2d');
       lx.imageSmoothingEnabled = true; lx.imageSmoothingQuality = 'high';
-      var r; for (r = 0; r < (dilate || 2); r++) lx.drawImage(m, 0, 0, WW, WH);
+      var r; lx.drawImage(m, 0, 0, WW, WH);
       lx.globalCompositeOperation = 'source-in';
       lx.drawImage(img, 0, 0, WW, WH);
-      if (paperCut) { lx.globalCompositeOperation = 'destination-out'; for (r = 0; r < 3; r++) lx.drawImage(paperCut, 0, 0, WW, WH); }
+      if (paperCut) { lx.globalCompositeOperation = 'destination-out'; lx.drawImage(paperCut, 0, 0, WW, WH); }
       return L;
     }
 
@@ -235,22 +290,24 @@
       document.body.style.background = paperCss;
     }
 
-    paperCut = maskCanvas(function (i) { return paper[i] === 1; });
+    paperCut = maskCanvas(function (i) { return paper[i] === 1; }, 0.4, 0.75);
     // ground wash: the background colour carried under everything that sits on it
     var bgSrc = mk(AW, AH), gx = bgSrc.getContext('2d');
+    var plain = new Uint8Array(n);
+    for (i = 0; i < n; i++) plain[i] = label[i] === bg && (lum(cen[bg]) < 80 || Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) > 88) ? 1 : 0;
     function ground(rad) {
       return function (i) {
-        if (label[i] !== bg || paper[i]) return false;
+        if (!plain[i] || paper[i]) return false;
         var x = i % AW, y = (i / AW) | 0;
         for (var dy = -rad; dy <= rad; dy++) for (var dx = -rad; dx <= rad; dx++) {
           var nx = x + dx, ny = y + dy;
           if (nx < 0 || ny < 0 || nx >= AW || ny >= AH) continue;
-          if (label[ny * AW + nx] !== bg) return false;
+          if (!plain[ny * AW + nx] && !paper[ny * AW + nx]) return false;
         }
         return true;
       };
     }
-    gx.drawImage(maskCanvas(ground(2)), 0, 0);
+    gx.drawImage(maskCanvas(ground(3), 0.5, 0.95), 0, 0);
     gx.globalCompositeOperation = 'source-in'; gx.drawImage(img, 0, 0, AW, AH);
     var pyr = [bgSrc], w = AW, h = AH;
     while (w > 6 && h > 6) {
@@ -262,9 +319,9 @@
     wx.fillStyle = 'rgb(' + (cen[bg][0] | 0) + ',' + (cen[bg][1] | 0) + ',' + (cen[bg][2] | 0) + ')';
     wx.fillRect(0, 0, WW, WH);
     for (j = pyr.length - 1; j >= 1; j--) for (var r = 0; r < 4; r++) wx.drawImage(pyr[j], 0, 0, WW, WH);
-    wx.drawImage(layerImage(ground(1), 1), 0, 0);
+    wx.drawImage(layerImage(ground(3), 1), 0, 0);
     wx.globalCompositeOperation = 'destination-out';
-    for (r = 0; r < 3; r++) wx.drawImage(paperCut, 0, 0, WW, WH);
+    wx.drawImage(paperCut, 0, 0, WW, WH);
     wx.globalCompositeOperation = 'source-over';
 
     layers = [{ wash: true, img: wash, strokes: washStrokes(bx0 * S, by0 * S, (bx1 + 1) * S, (by1 + 1) * S, rnd) }];
@@ -285,8 +342,8 @@
     timeline = [];
     layers.forEach(function (L, li) {
       var dur = li === 0 ? 1.15 / sp1 : Math.max(0.3, budget * wts[li - 1] / wsum);
-      schedule(L, dur * (li === 0 ? 1 : 0.86));
-      L.t0 = t; L.t1 = t + dur; t += dur * (li === 0 ? 0.8 : 1);
+      schedule(L, dur * 0.9);
+      L.t0 = t; L.t1 = t + dur; t += dur;
       L.started = false; L.baked = false;
     });
     buildEnd = t;
@@ -305,7 +362,7 @@
         pts.push([xx, yy + Math.sin(ph + f * 5.5) * amp]);
       }
       if (i % 2) pts.reverse();
-      out.push(finish({ pts: pts, w: bh * 1.75 }, rnd));
+      out.push(finish({ pts: pts, w: bh * 2 }, rnd));
     }
     return out;
   }
@@ -335,7 +392,7 @@
       cx /= a; cy /= a;
       var g = { cx: cx, cy: cy, strokes: [] };
       if (a < 6) {
-        g.strokes.push(finish({ pts: [[cx * S - 1, cy * S], [cx * S + 2, cy * S + 1]], w: (2 * Math.sqrt(a / 3.14) + 1.6) * S }, rnd));
+        g.strokes.push(finish({ pts: [[cx * S - 1, cy * S], [cx * S + 2, cy * S + 1]], w: (2.6 * Math.sqrt(a / 3.14) + 2) * S }, rnd));
         groups.push(g); return;
       }
       var sxx = 0, syy = 0, sxy = 0;
@@ -369,13 +426,13 @@
             var ang = (b + 0.5) / NB * 2 * Math.PI - Math.PI;
             pts.push([(cx + Math.cos(ang) * rad) * S, (cy + Math.sin(ang) * rad) * S]);
           }
-          g.strokes.push(finish({ pts: smooth(pts), w: (a / (6.283 * mr) * 1.9 + 2.5) * S }, rnd));
+          g.strokes.push(finish({ pts: smooth(pts), w: (a / (6.283 * mr) * 2.5 + 3.5) * S }, rnd));
           groups.push(g); return;
         }
       }
 
       // everything else: brush-wide passes along the shape's own direction
-      var thick = a / uR, bw = clamp(thick, 6, 15), nb = vR <= bw * 1.5 ? 1 : Math.ceil(vR / bw), bh = vR / nb;
+      var thick = a / uR, bw = clamp(thick, 11, 26), nb = vR <= bw * 1.5 ? 1 : Math.ceil(vR / bw), bh = vR / nb;
       var step = 2, nbins = Math.ceil(uR / step) + 1;
       var cntA = new Float32Array(nb * nbins), sv = new Float32Array(nb * nbins);
       for (i = 0; i < a; i++) {
@@ -389,7 +446,7 @@
           if (run.length === 1) run.push([run[0][0] + step, run[0][1]]);
           var pts = run.map(function (p) { return [(p[0] * ux + p[1] * vx) * S + S / 2, (p[0] * uy + p[1] * vy) * S + S / 2]; });
           if (b2 % 2) pts.reverse();
-          var wA = nb === 1 ? Math.min(vR, maxc / step * 1.25) + 2.2 : bh * 1.4 + 1.8;
+          var wA = nb === 1 ? Math.min(vR, maxc / step * 1.25) * 1.45 + 3 : bh * 1.95 + 2;
           g.strokes.push(finish({ pts: smooth(pts), w: wA * S }, rnd));
           run = []; maxc = 0;
         };
@@ -422,8 +479,7 @@
     var cum = [0], L = 0, i;
     for (i = 1; i < s.pts.length; i++) { L += Math.hypot(s.pts[i][0] - s.pts[i - 1][0], s.pts[i][1] - s.pts[i - 1][1]); cum.push(L); }
     s.cum = cum; s.len = Math.max(L, 0.01); s.done = 0;
-    var nbr = clamp(Math.round(s.w / 3.2), 2, 26); s.br = [];
-    for (i = 0; i < nbr; i++) s.br.push({ o: (i + 0.5) / nbr - 0.5 + (rnd() - 0.5) * 0.06, lw: 2 + rnd() * 3.4, a: 0.5 + rnd() * 0.5, s: rnd() * 0.07, e: 1 - rnd() * 0.07 });
+    s.vl = Math.max(s.len, s.w * 0.6); s.tip = Math.floor(rnd() * 3); s.flip = rnd() < 0.5 ? 1 : -1;
     return s;
   }
   function schedule(L, dur) {
@@ -443,19 +499,33 @@
     out[0] = a[0] + (b[0] - a[0]) * f - ty * off; out[1] = a[1] + (b[1] - a[1]) * f + tx * off;
   }
   var P = [0, 0];
-  function trace(ctx, s, d0, d1, off) {
-    ctx.beginPath(); at(s, d0, off, P); ctx.moveTo(P[0], P[1]);
-    for (var dd = d0 + 5; dd < d1; dd += 5) { at(s, dd, off, P); ctx.lineTo(P[0], P[1]); }
-    at(s, d1, off, P); ctx.lineTo(P[0] + 0.01, P[1] + 0.01); ctx.stroke();
-  }
-  function paint(ctx, s, d0, d1, wet, sc) {
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#fff';
-    if (wet) { ctx.save(); ctx.scale(sc, sc); ctx.globalAlpha = 1; ctx.lineWidth = s.w; trace(ctx, s, d0, d1, 0); ctx.restore(); return; }
-    ctx.globalAlpha = 0.72; ctx.lineWidth = Math.max(1.5, s.w * 0.7); trace(ctx, s, d0, d1, 0);
-    for (var i = 0; i < s.br.length; i++) {
-      var b = s.br[i], a = Math.max(d0, b.s * s.len), e = Math.min(d1, b.e * s.len);
-      if (e <= a) continue;
-      ctx.globalAlpha = b.a; ctx.lineWidth = b.lw; trace(ctx, s, a, e, b.o * s.w);
+  // the brush: a soft flat tip whose hairs are laid out once, so they leave long faint streaks
+  var tips = [5, 8, 13].map(function (seed) {
+    var r = mulberry32(seed), T = 160, c = mk(T, T), x = c.getContext('2d'), g, i;
+    function blob(px, py, rad, a) {
+      g = x.createRadialGradient(px, py, 0, px, py, rad);
+      g.addColorStop(0, 'rgba(255,255,255,' + a + ')'); g.addColorStop(0.5, 'rgba(255,255,255,' + a * 0.55 + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+    }
+    x.save(); x.translate(T / 2, T / 2); x.scale(0.55, 1); blob(0, 0, T * 0.48, 0.34); x.restore();
+    for (i = 0; i < 17; i++) {
+      var o = (i + 0.5) / 17 * 2 - 1, reach = Math.sqrt(1 - o * o);
+      blob(T / 2 + (r() - 0.5) * T * 0.3 * reach, T / 2 + o * T * 0.42, T * (0.035 + r() * 0.045), 0.12 + r() * 0.5);
+    }
+    return c;
+  });
+  var Q = [0, 0];
+  function paint(ctx, s, d0, d1) {
+    var gap = Math.max(2.5, s.w * 0.07), k = Math.ceil(d0 / gap), dd, pos, sc;
+    ctx.globalAlpha = 0.5;
+    for (; (dd = k * gap) < d1; k++) {
+      pos = Math.min(dd, s.len); at(s, pos, 0, P);
+      at(s, Math.min(s.len, pos + gap * 2), 0, Q); var bx = Q[0], by = Q[1];
+      at(s, Math.max(0, pos - gap * 2), 0, Q);
+      // press down as the mark begins
+      sc = 0.6 + 0.4 * ease(dd / (s.w * 0.5));
+      ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(Math.atan2(by - Q[1], bx - Q[0])); ctx.scale(sc, sc * s.flip);
+      ctx.drawImage(tips[s.tip], -s.w / 2, -s.w / 2, s.w, s.w); ctx.restore();
     }
     ctx.globalAlpha = 1;
   }
@@ -466,7 +536,7 @@
     finished = false;
     wordmark.className = 'wordmark'; canvas.style.transition = 'none'; canvas.style.opacity = 1;
     document.body.classList.remove('lit');
-    layers.forEach(function (L) { L.started = false; L.baked = false; L.strokes.forEach(function (s) { s.done = 0; }); });
+    layers.forEach(function (L) { L.started = false; L.baked = false; L.u = 0; L.strokes.forEach(function (s) { s.done = 0; }); });
     // rebuild the blank sheet by re-running setup's base only on first run; later runs keep a copy
     if (!start.blank) { start.blank = mk(WW, WH); start.blank.getContext('2d').drawImage(base, 0, 0); }
     else { var bx = base.getContext('2d'); bx.clearRect(0, 0, WW, WH); bx.drawImage(start.blank, 0, 0); }
@@ -486,21 +556,22 @@
         // one layer is in hand at a time: finish the one before
         for (var pj = 0; pj < li; pj++) if (!layers[pj].baked) { base.getContext('2d').drawImage(layers[pj].img, 0, 0); layers[pj].baked = true; }
         dctx.drawImage(base, 0, 0);
-        L.started = true; smx.clearRect(0, 0, WW, WH); wsx.clearRect(0, 0, washSmall.width, washSmall.height);
+        L.started = true; smx.clearRect(0, 0, WW, WH);
       }
       var lt = t - L.t0, span = L.t1 - L.t0;
       for (var si = 0; si < L.strokes.length; si++) {
         var s = L.strokes[si];
-        if (lt < s.t || s.done >= s.len) continue;
-        var target = ease((lt - s.t) / s.d) * s.len;
+        if (lt < s.t || s.done >= s.vl) continue;
+        var target = ease((lt - s.t) / s.d) * s.vl;
         if (target > s.done) {
-          if (L.wash) paint(wsx, s, s.done, target, true, 1 / 8); else paint(smx, s, s.done, target, false);
+          paint(smx, s, s.done, target);
           s.done = target;
         }
       }
-      if (L.wash) { smx.clearRect(0, 0, WW, WH); smx.imageSmoothingQuality = 'high'; smx.drawImage(washSmall, 0, 0, WW, WH); }
-      if (lt > span * 0.86) { smx.globalAlpha = 0.22; smx.fillStyle = '#fff'; smx.fillRect(0, 0, WW, WH); smx.globalAlpha = 1; }
-      tctx.globalCompositeOperation = 'source-over'; tctx.clearRect(0, 0, WW, WH); tctx.drawImage(strokeMask, 0, 0);
+      // the last thin places fill gently, so the layer never jumps
+      var u = ease((lt / span - 0.62) / 0.38);
+      if (u > L.u) { smx.globalAlpha = Math.min(1, (u - L.u) / (1 - L.u)); smx.fillStyle = '#fff'; smx.fillRect(0, 0, WW, WH); smx.globalAlpha = 1; L.u = u; }
+      tctx.globalCompositeOperation = 'source-over'; tctx.clearRect(0, 0, WW, WH); tctx.imageSmoothingQuality = 'high'; tctx.drawImage(strokeMask, 0, 0, WW, WH);
       tctx.globalCompositeOperation = 'source-in'; tctx.drawImage(L.img, 0, 0);
       dctx.drawImage(tmp, 0, 0);
       if (lt >= span) { base.getContext('2d').drawImage(L.img, 0, 0); L.baked = true; }
