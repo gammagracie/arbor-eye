@@ -16,7 +16,7 @@
   }
   function fix() {
     if (room === null) measure();
-    var taken = innerWidth - root.clientWidth, pad = Math.max(0, room - taken);
+    var taken = innerWidth - root.clientWidth, pad = room ? Math.max(0, room - Math.max(0, taken)) : 0;   // (since 2026-12-16, Grace) never on phones and tablets (room 0): pinched in, an iPhone gives innerWidth as the zoomed part only, which read as a scrollbar hundreds of px wide and squeezed the whole page again and again
     var want = pad ? pad + 'px' : '';
     if (root.style.paddingRight !== want) root.style.paddingRight = want;
     if (root.style.getPropertyValue('--steady-pad') !== (want || '0px')) root.style.setProperty('--steady-pad', want || '0px');   // for what is fixed to the window's right edge (sticky-nav.css)
