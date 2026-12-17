@@ -23,7 +23,7 @@
 //  3a: (2026-12-16, Grace; home-desk-3a.html) as 3 without the paper: the painting fills the whole box, out to where the paper's edges were, and
 //     moves as on the phone homepage (its whole height first, then growing 1.18x while it pans across, 24.6s a work).
 //  4: (2026-12-16, Grace; home-desk-4.html) as 3a, opening on the Contact page's photo of Ned at his window: it fades in, fills the box, zooms in slowly
-//     for about 4s and flashes to white; then 3a's opening (Brilliance, the Tree of Life, the logo) and the rest, as they are.
+//     for about 6s (4s at first) and flashes to white; then 3a's opening (Brilliance, the Tree of Life, the logo) and the rest, as they are.
 // Everything here is drawn in its own layer on top of the page (the homepage redraws its own painting link, so nothing is put inside it).
 (() => {
   if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return;
@@ -335,9 +335,9 @@
     const run = (e, o, d, delay, easing) => e.animate(o, { duration: d, delay: delay || 0, easing: easing || 'ease', fill: 'forwards' });
     return Promise.race([im.decode(), new Promise((_, no) => setTimeout(no, 5000))]).then(() => {
       [bx, w].forEach(e => run(e, [{ opacity: 0 }, { opacity: 1 }], 1000));   // the photo and the box's shadow together
-      run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], 5000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');
+      run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], 7000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');
       setTimeout(() => { new Image().src = src(0); }, 600);   // the full Brilliance, while the photo is up
-      return run(fl, [{ opacity: 0 }, { opacity: 1 }], 220, 4600, 'ease-in').finished.then(() => new Promise(y => setTimeout(y, 130)));
+      return run(fl, [{ opacity: 0 }, { opacity: 1 }], 220, 6600, 'ease-in').finished.then(() => new Promise(y => setTimeout(y, 130)));
     }).catch(() => {});
   }
   function start3() {
