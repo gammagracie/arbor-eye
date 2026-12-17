@@ -110,9 +110,10 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
   html:root { overflow-x: auto; --logo-w: 210px; }
   body { min-width: 350px; overflow-x: clip !important; }
 }
-/* (since 2026-12-15, Grace) the back and forward arrows are hidden everywhere, for now: the homepage, the Gallery, the Index's larger view,
+/* (since 2026-12-15, Grace) the back and forward arrows are hidden everywhere, for now: the homepage, the Gallery, the Index's larger view (index-archive.html),
    the work and buy pages, About's photos and the enlarged views. They keep their room, so nothing else moves; swipes, the arrow keys, the
-   thumbnails and the dots still work. TO BRING THEM BACK: delete this rule */
-button[aria-label^="Previous"], button[aria-label^="Next"] { visibility: hidden !important; pointer-events: none !important; }
-button[aria-label^="Previous"] *, button[aria-label^="Next"] * { visibility: hidden !important; }
-.roll-btn, .roll-btn *, .work-nav { visibility: hidden !important; pointer-events: none !important; }   /* the Index rows' arrows; and the bar behind the work pages' arrows, which sat empty across the artwork on landscape phones */
+   thumbnails and the dots still work. TO BRING THEM BACK: delete this rule.
+   (2026-12-16, Grace) not on the Index page itself (body.arrows): Ascent's and Core's row arrows are back, as works were out of reach without them */
+body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]) { visibility: hidden !important; pointer-events: none !important; }
+body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]) * { visibility: hidden !important; }
+.work-nav { visibility: hidden !important; pointer-events: none !important; }   /* the bar behind the work pages' arrows, which sat empty across the artwork on landscape phones */
