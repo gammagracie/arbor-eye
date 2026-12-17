@@ -87,6 +87,7 @@
   .hd-grad { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.9s ease; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.42) 45%, rgba(0,0,0,0.12) 80%, rgba(0,0,0,0)) top / 100% 25vh no-repeat, linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.46) 45%, rgba(0,0,0,0.13) 80%, rgba(0,0,0,0)) bottom / 100% 36vh no-repeat; }
   html.hd-go .hd-grad { opacity: 1; } html.hd-m2a .hd-grad { inset: -8px; }
   .hd-back { position: absolute; inset: -8px; background: #1c1b19; opacity: 0; } html.hd-dark .hd-back { opacity: 1; }
+  html.hd-m3a .hd-box { box-shadow: 0 6px 22px rgba(20,20,20,0.36); }   /* (2026-12-16, Grace) twice the homepage's: beside the dark paint, without the pale paper, the same glow hardly showed */
   html.hd-m3a.hd-dark .hd-box { background-color: #1c1b19; }
   .hd-hit { z-index: 2; } .hd-intro { z-index: 3; }
   html.hd-m2a.hd-go:not(.hd-menu) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
