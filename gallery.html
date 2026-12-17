@@ -139,6 +139,15 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .list.c2 .li, .list.c3 .li { grid-column: span 2; }
   .list.c2 .li.at2-mid { grid-column: 2 / span 2; }
   .list.c3 .li.at3-mid { grid-column: 3 / span 2; } .list.c3 .li.at3-l { grid-column: 2 / span 2; } .list.c3 .li.at3-r { grid-column: 4 / span 2; }
+  /* (since 2026-12-16, Grace) three across: the horizontals two across, as wide together as a row of three verticals and the same 10px
+     apart (.h, three of the six half-columns each); the last of an odd number in the middle (.h-mid) */
+  .list.c3 .li.h { grid-column: span 3; } .list.c3 .li.h.h-mid { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
+  /* (later on 2026-12-16, Grace) a phone on its side: every work three across on every series, as before, the last one or two of a set in the middle (.l3-*) */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .list.c3 .li.v, .list.c3 .li.h, .list.c3 .li.h.h-mid { grid-column: span 2; justify-self: auto; } .list.c3 .li.h.h-mid { width: auto; }
+    .list.c3 .li.l3-mid.l3-mid { grid-column: 3 / span 2; } .list.c3 .li.l3-l.l3-l { grid-column: 2 / span 2; } .list.c3 .li.l3-r.l3-r { grid-column: 4 / span 2; }
+  }
+  .pcols.flat .pcol[data-c="3"] { display: none; }   /* (since 2026-12-16, Grace) a series of horizontals only: no 3 x 3 icon (setCols) */
   /* a long title never widens its work (in three columns they grew and overlapped) */
   .li { grid-template-columns: minmax(0, 1fr); }
   .list.c2 .li { gap: 9px; } .list.c2 .li .li-title { font-size: 15px; }   /* (1px smaller) */
@@ -168,7 +177,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .tools { border-bottom-color: transparent; padding-bottom: 8px; }
   .chips { flex: none; display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 4px var(--side-pad) 12px; scrollbar-width: none; position: sticky; top: calc(var(--header-h) + 1px + var(--tools-h, 44px)); z-index: 5; background: #FDFDFB; border-bottom: 1px solid #F0EDE7; }
   .chips::-webkit-scrollbar { display: none; }
-  .chips button { flex: none; border: 1px solid #D9D5CC; border-radius: 999px; background: transparent; padding: 9px 14px; font-family: inherit; font-size: 11px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #45423D; cursor: pointer; white-space: nowrap; }
+  .chips button { flex: none; border: 1px solid #D9D5CC; border-radius: 999px; background: transparent; padding: 10px 14px 8px; font-family: inherit; font-size: 11px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #45423D; cursor: pointer; white-space: nowrap; }
   .chips button.on { background: #141414; border-color: #141414; color: #FFFFFF; }
   .chips button { transition: background-color 0.71s ease, color 0.71s ease, border-color 0.71s ease; }   /* (later: 70% of the speed, was 0.5s) */   /* (since 2026-12-11, Grace) the old pill fades to white as the new one fades to black */
   .li { scroll-margin-top: calc(var(--header-h) + var(--tools-h, 44px) + 70px); }
@@ -182,7 +191,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
   .li-cap { text-align: center; } .list.c2 .li-title, .list.c3 .li-title { display: block; text-wrap: balance; }
 }
 @media (max-width: 1023px) {   /* (since 2026-12-11, Grace) the titles under the works smaller: 14px one-up (was 16), 13px two-up (was 15), 12px three-up (was 13.5) */
-  .list .li .li-title, .list.c2 .li .li-title, .list.c3 .li .li-title { font-size: calc(min(12px, 3.08vw) - 1px); }   /* (later on 2026-12-11, Grace) every view the same: 1px under the three-up size (about 10.5px on a 375px phone) */
+  .list .li .li-title, .list.c2 .li .li-title, .list.c3 .li .li-title { font-size: calc(min(12px, 3.08vw) + 1px); }   /* (since 2026-12-16, Grace) 2px larger in every view; it was 1px under */   /* (later on 2026-12-11, Grace) every view the same: 1px under the three-up size (about 10.5px on a 375px phone) */
 }
 .count { border: none; background: transparent; padding: 2px; cursor: pointer; display: flex; color: #C9C5BD; transition: color 0.2s ease; }
 .count:hover { color: #6E6B66; } .count.on { color: #141414; }
@@ -492,7 +501,13 @@ const WORKS = [
 const $ = id => document.getElementById(id);
 // (since 2026-10-23) the one-up view shows each work's full-size file; the views with several works, the phone list and the
 // neighbours made ready use the 2000px copies (assets/works-m70-2000/), a third of the weight, so a new set appears at once
-const workSrc = () => (count === 1 && !phone.matches ? 'assets/works-m70/' : 'assets/works-m70-2000/');
+// (since 2026-12-16, Grace: all horizontal art one height, its top and bottom level across a row) wherever several works show, and in
+// the filmstrip, each horizontal is its even copy (assets/works-even/ and thumbs-even/, made by _incoming/even-thumbs-2026-12-16):
+// one sheet shape (EVEN), the painting the same size on every sheet. One work at a time, and the detail page, keep the work's own shape
+const EVEN = 3200 / 2049, solo = () => count === 1 && !phone.matches;
+const shape = w => w.r < 1 || solo() ? w.r : EVEN;
+const workFile = w => (solo() ? 'assets/works-m70/' : w.r < 1 ? 'assets/works-m70-2000/' : 'assets/works-even/') + w.f;
+const stripFile = w => (w.r < 1 ? 'assets/thumbs-m70/' : 'assets/thumbs-even/') + w.f, smallFile = w => solo() ? 'assets/thumbs-m70/' + w.f : stripFile(w);
 // marks the page as moving for ms milliseconds (extended by each new movement)
 let busyT = 0;
 function busy(ms) { const p = document.getElementById('page'); p.classList.add('moving'); clearTimeout(busyT); busyT = setTimeout(() => p.classList.remove('moving'), ms); }
@@ -626,7 +641,7 @@ function fit() {
   // keeps at least 12px clear of the chevrons too: on wide screens, where that growth is more than 12px, the works are that much narrower
   if (grid || count === 3) inner -= 2 * Math.max(0, 0.0375 * inner / nc - 12);
   // 9-up: every landscape gets the same 3:2 box (the scans' proportion) so the columns line up; portraits keep their own
-  const R = s => grid && WORKS[s.idx].r >= 1 ? 1.5 : WORKS[s.idx].r;
+  const R = s => grid && WORKS[s.idx].r >= 1 ? 1.5 : shape(WORKS[s.idx]);
   // width needed per unit of height: the ratios across the row; in the grid every column is the 3:2 landscape box wide
   // whatever is in it, so portraits sit centred in the same three columns and the grid keeps one size
   const sumR = grid ? nc * 1.5 : [...Array(nc).keys()].reduce((t, c) => t + Math.max(0, ...slots.filter((s, i) => i % nc === c).map(R)), 0);
@@ -825,8 +840,8 @@ function fit() {
     const two2 = !tab.matches && SL && SL.cols === 2 && SL.per === 4 && key !== 'Convergence', XG = !tab.matches ? (two2 ? 40 + (midDesk ? 25 : 0) : key === 'Tonal' ? 30 : key === 'Spectrum' ? 25 : 0) : 0;   // (2 x 2 up to 2000px wide: its bottom row 25px lower again, Grace at 1920; since 2026-11-30, Grace: Spectrum's 3 over 2, its bottom row 25px lower)
     row.style.columnGap = (GC(a) + EX).toFixed(1) + 'px'; row.style.rowGap = (gRowX + XG).toFixed(1) + 'px';
     const up = s => !SL && WORKS[s.idx] && WORKS[s.idx].r < 1;   // a portrait in the plain grid: the landscape box turned upright
-    const wide = s => WORKS[s.idx] && WORKS[s.idx].r > 1.505;   /* (since 2026-12-10, Grace: equal paper on all four sides, so most sheets are a little wider than 3:2) */   // (since 2026-12-01) a sheet wider than 3:2 (Articulation): the box as wide as the others, only as tall as the sheet, centred on its row, so no empty band shows
-    slots.forEach(s => { s.a.style.width = a * (SL ? (WORKS[s.idx] && WORKS[s.idx].r < 1 ? WORKS[s.idx].r : boxR) : up(s) ? 1 : R(s)) + 'px'; s.a.style.height = a * (up(s) ? 1.5 : 1) * (wide(s) ? 1.5 / WORKS[s.idx].r : 1) + 'px'; s.a.style.alignSelf = wide(s) ? 'center' : ''; if (WORKS[s.idx] && WORKS[s.idx].r >= 1 && WORKS[s.idx].r < 1.495 && !up(s) && (SL || grid)) { s.a.style.width = a * WORKS[s.idx].r + 'px'; s.a.style.justifySelf = 'center'; } else s.a.style.justifySelf = '';   /* a sheet a little narrower than 3:2 (Outliers 3): only as wide as it is, centred in its column */ s.a.style.gridColumn = SL ? '' : 'span 2'; });
+    const wide = s => WORKS[s.idx] && shape(WORKS[s.idx]) > 1.505;   /* (since 2026-12-10, Grace: equal paper on all four sides, so most sheets are a little wider than 3:2) */   // (since 2026-12-01) a sheet wider than 3:2 (Articulation): the box as wide as the others, only as tall as the sheet, centred on its row, so no empty band shows
+    slots.forEach(s => { s.a.style.width = a * (SL ? (WORKS[s.idx] && WORKS[s.idx].r < 1 ? WORKS[s.idx].r : boxR) : up(s) ? 1 : R(s)) + 'px'; s.a.style.height = a * (up(s) ? 1.5 : 1) * (wide(s) ? 1.5 / shape(WORKS[s.idx]) : 1) + 'px'; s.a.style.alignSelf = wide(s) ? 'center' : ''; if (WORKS[s.idx] && WORKS[s.idx].r >= 1 && shape(WORKS[s.idx]) < 1.495 && !up(s) && (SL || grid)) { s.a.style.width = a * WORKS[s.idx].r + 'px'; s.a.style.justifySelf = 'center'; } else s.a.style.justifySelf = '';   /* a sheet a little narrower than 3:2 (Outliers 3): only as wide as it is, centred in its column */ s.a.style.gridColumn = SL ? '' : 'span 2'; });
     const lastStart = Math.floor((slots.length - 1) / nc) * nc, short = slots.length - lastStart;
     if (!SL && short < nc && slots[lastStart]) slots[lastStart].a.style.gridColumn = (nc - short + 1) + ' / span 2';
     const usedNow = Math.ceil(slots.length / nc);   // this page's rows (a short last page may have fewer)
@@ -852,7 +867,7 @@ function fit() {
       // again, 30; 1920 and 1280 still 50
       const rise = cw >= 1824 ? 50 : cw >= 1600 ? 85 : cw >= 1440 ? 30 : 50;
       const gap2 = gRowX + XG - rise - (a2 - a);
-      slots.forEach(s => { s.a.style.width = a2 * (WORKS[s.idx] && WORKS[s.idx].r < 1 ? WORKS[s.idx].r : boxR) + 'px'; s.a.style.height = a2 + 'px'; });
+      slots.forEach(s => { s.a.style.width = a2 * (WORKS[s.idx] && WORKS[s.idx].r < 1 ? WORKS[s.idx].r : boxR) + 'px'; s.a.style.height = a2 * (wide(s) ? 1.5 / shape(WORKS[s.idx]) : 1) + 'px'; });
       row.style.width = (boxR * nc * a2 + (GC(a) + EX) * (nc - 1) + 2).toFixed(1) + 'px'; row.style.rowGap = gap2.toFixed(1) + 'px';
       rowH = a2 * usedNow + gap2 * (usedNow - 1);
       // (since 2026-11-30, Grace, 1728 x 1117) rows this close: a top-row work's hover title is drawn over the bottom row's paper
@@ -892,8 +907,8 @@ function assign(slot, k) {
   busy(1000);
   const swap = () => { if (turn !== slot.turns) return; fit(); next.classList.add('on'); prev.classList.remove('on'); slot.front = 1 - slot.front; };
   next.dataset.altTitle = w.t; next.dataset.altTag = w.g || '';   // alt text "Title: tagline", shown on the frame if the image is slow or fails (alt-text.js)
-  next.src = workSrc() + w.f;
-  slot.a.style.backgroundImage = "url('assets/thumbs-m70/" + w.f + "')";   // (since 2026-10-23) the small copy, already loaded for the filmstrip, shows at once until the large one arrives
+  next.src = workFile(w);
+  slot.a.style.backgroundImage = "url('" + smallFile(w) + "')";   // (since 2026-10-23) the small copy, already loaded for the filmstrip, shows at once until the large one arrives
   Promise.race([next.decode ? next.decode() : Promise.resolve(), new Promise(r => setTimeout(r, 800))]).then(swap, swap);   // decode first, but never wait more than 0.8s (hidden tabs defer decoding)
   slot.a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f);   // detail view, matched by file so "Untitled" works resolve correctly
 }
@@ -907,12 +922,12 @@ async function slideTo(ks, d, axis, preOut, byRow) {
   if (outRow) { outRow.remove(); outRow = null; row.style.transition = 'none'; row.style.transform = ''; }
   const outW = row.getBoundingClientRect().width;
   const out = preOut || row.cloneNode(true); out.id = ''; out.style.transition = 'none'; out.style.transform = ''; stage.appendChild(out); outRow = out;
-  await Promise.all(ks.map(k => { const im = new Image(); im.src = workSrc() + WORKS[k].f; return Promise.race([im.decode ? im.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 800))]); }));
+  await Promise.all(ks.map(k => { const im = new Image(); im.src = workFile(WORKS[k]); return Promise.race([im.decode ? im.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 800))]); }));
   if (outRow !== out) return;   // superseded by a later move
   slots.forEach((s, i) => {
     const k = ks[i], w = WORKS[k], im = s.imgs[s.front]; s.idx = k; s.turns++;
-    im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.src = workSrc() + w.f; im.classList.add('on'); s.imgs[1 - s.front].classList.remove('on');
-    s.a.style.backgroundImage = "url('assets/thumbs-m70/" + w.f + "')";
+    im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.src = workFile(w); im.classList.add('on'); s.imgs[1 - s.front].classList.remove('on');
+    s.a.style.backgroundImage = "url('" + smallFile(w) + "')";
     s.a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f);
   });
   fit();
@@ -1030,7 +1045,7 @@ function setWindow(f, scrollIntoView, dir, axis) {
   const offStrip = () => { const a = track.children[ks[0]], b = track.children[ks[ks.length - 1]]; if (!a || !b || maxPan() <= 0) return false; const m = 24; return a.offsetLeft - pos < m || b.offsetLeft + b.offsetWidth - pos > strip.clientWidth - m; };
   if (scrollIntoView && (stripReady === false || document.documentElement.classList.contains('touch'))) centreOn(track.children[ks[Math.floor((ks.length - 1) / 2)]], !stripReady);
   else if (stripReady && mouseX === null && offStrip()) centreOn(track.children[ks[Math.floor((ks.length - 1) / 2)]], false);
-  (sets() ? [...(PAGES[pageIdx(f) - 1] || []), ...(PAGES[pageIdx(f) + 1] || [])] : [f - 1, f + count]).forEach(n => { if (n >= 0 && n < WORKS.length) new Image().src = workSrc() + WORKS[n].f; });   // neighbours ready for the arrows
+  (sets() ? [...(PAGES[pageIdx(f) - 1] || []), ...(PAGES[pageIdx(f) + 1] || [])] : [f - 1, f + count]).forEach(n => { if (n >= 0 && n < WORKS.length) new Image().src = workFile(WORKS[n]); });   // neighbours ready for the arrows
   // (since 2026-11-19, Grace) the address follows the view and the Series / Year choice, so a reload (or a copied link) opens the same
   const q = new URLSearchParams(); if (!phone.matches) q.set('view', tab.matches ? tabView : deskView);
   if (fSeries !== 'All') q.set('series', fSeries); else if (fYear !== 'All') q.set('year', fYear);
@@ -1069,7 +1084,26 @@ function show(k, scrollIntoView) { setWindow(k, scrollIntoView, k > first ? 1 : 
 
 // phones: the one-column list (rebuilt when a filter changes the list); each work opens its detail view
 const TWO_LINES = new Set(['living current', 'beautiful discord', 'coastal silence', 'shared orbit', 'inner eclipse']);
+// (since 2026-12-16, Grace) the icons' 1, 2 or 3 across; a series with no verticals (Convergence, Core, Select, Spectrum, The Turning,
+// Tonal, and Horizontal) has no 3 x 3: chosen while three across, it shows two across, and three comes back with the next series that has it
+let colsWanted = 1;
+const sideways = matchMedia('(max-width: 1023px) and (orientation: landscape) and (max-height: 500px)');   // a phone on its side keeps three across, and its icon, on every series
+sideways.addEventListener('change', () => { if (phone.matches) { setCols(); fitTitles(); centerList(); } });
+function setCols() {
+  const flat = !sideways.matches && WORKS.length > 0 && WORKS.every(w => w.r >= 1), c = flat && colsWanted === 3 ? 2 : colsWanted;
+  document.querySelector('.pcols').classList.toggle('flat', flat);
+  document.querySelectorAll('.pcol').forEach(x => x.classList.toggle('on', +x.dataset.c === c));
+  $('list').className = 'list c' + c;
+}
+// three across: where a work stands within its run of verticals (three across) or horizontals (two across), a short last row centred
+function three(set, i) {
+  const h = set[i].r >= 1; let a = i, z = i; while (a > 0 && (set[a - 1].r >= 1) === h) a--; while (z < set.length - 1 && (set[z + 1].r >= 1) === h) z++;
+  const n = z - a + 1, j = i - a, N = set.length, l3 = N % 3 === 1 && i === N - 1 ? ' l3-mid' : N % 3 === 2 && i === N - 2 ? ' l3-l' : N % 3 === 2 && i === N - 1 ? ' l3-r' : '';   // (l3: on a phone on its side, three across whatever the shape)
+  if (h) return l3 + ' h' + (n % 2 && j === n - 1 ? ' h-mid' : '');
+  return l3 + (n % 3 === 1 && j === n - 1 ? ' at3-mid' : n % 3 === 2 && j === n - 2 ? ' at3-l' : n % 3 === 2 && j === n - 1 ? ' at3-r' : '');
+}
 function buildList() {
+  setCols();
   const L = $('list'); L.innerHTML = '';
   // (since 2026-12-07, Grace) each series together, in the order they first appear (The Turning where Character is), a line between them
   const by = new Map(), lead = { 'The Turning': 'Structure' };
@@ -1086,9 +1120,9 @@ function buildList() {
    if (false) { const ys = [...new Set(set.map(w => w.y).filter(Boolean))].sort(), h = document.createElement('div'); h.className = 'li-head';
      h.textContent = name + (ys.length ? '\u2002' + (ys.length > 1 ? ys[0] + '\u2013' + ys[ys.length - 1] : ys[0]) : ''); L.appendChild(h); }
    set.forEach((w, i) => {
-    const a = document.createElement('a'); a.className = 'li' + (w.r < 1 ? ' v' : '') + ((solo && !i) || (i === N - 1 && (N - solo) % 2) ? ' at2-mid' : '') + (N % 3 === 1 && i === N - 1 ? ' at3-mid' : N % 3 === 2 && i === N - 2 ? ' at3-l' : N % 3 === 2 && i === N - 1 ? ' at3-r' : ''); a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f); a.id = 'li-' + w.f;
+    const a = document.createElement('a'); a.className = 'li' + (w.r < 1 ? ' v' : '') + ((solo && !i) || (i === N - 1 && (N - solo) % 2) ? ' at2-mid' : '') + three(set, i); a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f); a.id = 'li-' + w.f;
     const fr = document.createElement('span'); fr.style.cssText = 'position: relative; display: block; max-width: 100%; width: ' + (w.r >= 1 ? '100%' : 'auto'); fr.dataset.altBox = '';   // the image's own frame, for its alt text
-    const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.loading = 'lazy'; im.src = workSrc() + (w.f === 'core_articulation.jpg' ? 'core_articulation-3x2.jpg' : w.f); im.style.aspectRatio = w.r >= 1 ? (w.f === 'core_articulation.jpg' ? '3 / 2' : String(w.r)) : '2 / 3'; im.style.objectFit = 'cover';   /* (since 2026-12-10) each horizontal at its own shape (equal paper all round), nothing trimmed */   // (since 2026-12-07, Grace: all one size; Articulation, a 2.1 to 1 sheet, has a copy with more paper above and below. The others are within a pixel of these shapes)
+    const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.loading = 'lazy'; im.src = workFile(w); im.style.aspectRatio = w.r >= 1 ? String(EVEN) : '2 / 3'; im.style.objectFit = 'cover';   // (since 2026-12-16) every horizontal the even shape
     fr.appendChild(im);
     const t = document.createElement('span'); t.className = 'li-cap';
     const n = document.createElement('span'); n.className = 'li-title'; n.textContent = w.t.replace(/ (\S+)$/, '\u00A0$1');   // the last two words stay together: never one word alone on the last line
@@ -1103,7 +1137,7 @@ function buildList() {
 // long for one screen simply starts under them, as before)
 function centerList() { const L = $('list'); if (!L) return;
   L.style.paddingBottom = '';
-  if (!phone.matches || fSeries === 'All') { L.style.minHeight = ''; L.style.alignContent = ''; L.style.boxSizing = ''; return; }
+  if (!phone.matches || fSeries === 'All' || L.classList.contains('c2')) {   /* (since 2026-12-16, Grace) two across: every series starts where Core's does, just under the pills */ L.style.minHeight = ''; L.style.alignContent = ''; L.style.boxSizing = ''; return; }
   L.style.paddingBottom = getComputedStyle(L).paddingTop;   // (the same room above and below, so the middle is the screen's)
   const top = L.getBoundingClientRect().top + (document.documentElement.scrollTop || 0); L.style.minHeight = 'calc(100svh - ' + Math.round(top) + 'px)'; L.style.alignContent = 'center'; L.style.boxSizing = 'border-box'; }
 addEventListener('resize', centerList);
@@ -1131,8 +1165,8 @@ function buildStrip() { track.innerHTML = ''; WORKS.forEach((w, k) => {
   const b = document.createElement('button');
   b.className = 'thumb'; b.setAttribute('role', 'option'); b.setAttribute('aria-label', w.t); b.title = w.t;
   const im = document.createElement('img');
-  im.src = 'assets/thumbs-m70/' + w.f; im.alt = ''; im.loading = 'lazy';
-  im.style.aspectRatio = w.r >= 1 ? String(w.r) : '2 / 3';   // (since 2026-12-10 each horizontal's own shape) its width is known before it loads, so the strip can be placed straight away
+  im.src = stripFile(w); im.alt = ''; im.loading = 'lazy';
+  im.style.aspectRatio = w.r >= 1 ? String(EVEN) : '2 / 3';   // (since 2026-12-16 every horizontal the even shape) its width is known before it loads, so the strip can be placed straight away
   b.appendChild(im);
   b.addEventListener('click', () => show(k, false));
   track.appendChild(b);
@@ -1444,8 +1478,8 @@ menu('fmBoth', 'Series', () => [['All', 'All Works']].concat(SERIES_OPTS.slice(1
 })();
 // (since 2026-12-01, Grace) phones and upright tablets: the list in 1, 2 or 3 columns
 // (later on 2026-12-11, Grace) 1-up, 2-up, 3-up: the works fade softly out and back in with the new layout
-document.querySelectorAll('.pcol').forEach(b => b.addEventListener('click', () => { if (b.classList.contains('on')) return; document.querySelectorAll('.pcol').forEach(x => x.classList.toggle('on', x === b));
-  swapSeries(() => { $('list').className = 'list c' + b.dataset.c; fitTitles(); if (typeof centerList === 'function') centerList(); }); }));
+document.querySelectorAll('.pcol').forEach(b => b.addEventListener('click', () => { if (b.classList.contains('on')) return; colsWanted = +b.dataset.c; document.querySelectorAll('.pcol').forEach(x => x.classList.toggle('on', x === b));
+  swapSeries(() => { setCols(); fitTitles(); if (typeof centerList === 'function') centerList(); }); }));
 document.addEventListener('click', e => { if (!e.target.closest('.filter-menu')) close(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
