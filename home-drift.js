@@ -22,11 +22,13 @@
 //     (frame/paper.webp), from the first moment; both made by _incoming/smooth-edge-2026-12-16/make_edge.py.
 //  3a: (2026-12-16, Grace; home-desk-3a.html) as 3 without the paper: the painting fills the whole box, out to where the paper's edges were, and
 //     moves as on the phone homepage (its whole height first, then growing 1.18x while it pans across, 24.6s a work).
+//  4: (2026-12-16, Grace; home-desk-4.html) as 3a, opening on the Contact page's photo of Ned at his window: it fades in, fills the box, zooms in slowly
+//     for about 4s and flashes to white; then 3a's opening (Brilliance, the Tree of Life, the logo) and the rest, as they are.
 // Everything here is drawn in its own layer on top of the page (the homepage redraws its own painting link, so nothing is put inside it).
 (() => {
   if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return;
   const MODE = (document.currentScript.dataset.mode || '1').toLowerCase();
-  const NAV = MODE === '2b', TOP = MODE === '2a' || NAV, FULL = MODE === '2' || TOP, SPREAD = MODE === '1a', INNER = MODE === '3', BARE = MODE === '3a', BOX = INNER || BARE;
+  const NAV = MODE === '2b', TOP = MODE === '2a' || NAV, FULL = MODE === '2' || TOP, SPREAD = MODE === '1a', INNER = MODE === '3', NED = MODE === '4', BARE = MODE === '3a' || NED, BOX = INNER || BARE;
   const ARTS = [
     ['Brilliance', 'brilliance', 'Series 4 · Select', 'Light reveals what was always there.', [0.118, 0.878, 0.170, 0.830]],
     ['Symbiosis', 'symbiosis', 'Series 3 · Core', 'Distinct forms exist through mutual relationships.', [0.120, 0.883, 0.188, 0.818]],
@@ -42,7 +44,7 @@
   const EASE = 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', SOFT = 'cubic-bezier(0.45, 0, 0.25, 1)';
   const src = k => 'assets/home-h4/' + ARTS[k][1] + '.jpg';
   const root = document.documentElement;
-  root.classList.add('hd-m' + MODE); if (NAV) root.classList.add('hd-m2a'); if (BARE) root.classList.add('hd-m3');   // 2b has all of 2a but its header, 3a all of 3 but its paper
+  root.classList.add('hd-m' + MODE); if (NAV) root.classList.add('hd-m2a'); if (BARE) root.classList.add('hd-m3', 'hd-m3a');   // 2b has all of 2a but its header, 3a all of 3 but its paper
   const css = document.createElement('style');
   css.textContent = `
   [data-rail] { z-index: 30; }
@@ -89,6 +91,11 @@
   .hd-back { position: absolute; inset: -8px; background: #1c1b19; opacity: 0; } html.hd-dark .hd-back { opacity: 1; }
   html.hd-m3a .hd-box { box-shadow: 0 6px 22px rgba(20,20,20,0.36); }   /* (2026-12-16, Grace) twice the homepage's: beside the dark paint, without the pale paper, the same glow hardly showed */
   html.hd-m3a.hd-dark .hd-box { background-color: #1c1b19; }
+  /* 4: Ned's photo over the box, and the white it flashes to; the thumbnails wait for the paintings */
+  html.hd-m4:not(.hd-dark) .hd-box { background-color: #fff; } html.hd-m4:not(.hd-go) [data-rail] { pointer-events: none !important; } html.hd-m4:not(.hd-go) .hd-hit { cursor: default; }
+  .hd-ned { position: absolute; overflow: hidden; background: #fff; opacity: 0; z-index: 2; }
+  .hd-ned img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; transform-origin: 45% 30%; will-change: transform; }
+  .hd-ned i { position: absolute; inset: 0; background: #fff; opacity: 0; }
   .hd-hit { z-index: 2; } .hd-intro { z-index: 3; }
   html.hd-m2a.hd-go:not(.hd-menu) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
   html.hd-m2a.hd-go:not(.hd-menu) header [data-search-open] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
@@ -321,29 +328,43 @@
   }
 
   // ---------- 3 and 3a: in the homepage's box ----------
+  // 4: Ned's photo. Done when the box is white. A photo that fails, or takes over 5s to come, is left out
+  function nedPhoto(bx, w) {
+    const im = new Image(), fl = document.createElement('i'); im.alt = ''; im.draggable = false; im.sizes = '85vw'; im.srcset = 'assets/hero-1600.webp 1600w, assets/hero-2400.webp 2400w, assets/hero-3600.webp 3600w';
+    w.append(im, fl);
+    const run = (e, o, d, delay, easing) => e.animate(o, { duration: d, delay: delay || 0, easing: easing || 'ease', fill: 'forwards' });
+    return Promise.race([im.decode(), new Promise((_, no) => setTimeout(no, 5000))]).then(() => {
+      [bx, w].forEach(e => run(e, [{ opacity: 0 }, { opacity: 1 }], 1000));   // the photo and the box's shadow together
+      run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], 5000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');
+      setTimeout(() => { new Image().src = src(0); }, 600);   // the full Brilliance, while the photo is up
+      return run(fl, [{ opacity: 0 }, { opacity: 1 }], 220, 4600, 'ease-in').finished.then(() => new Promise(y => setTimeout(y, 130)));
+    }).catch(() => {});
+  }
   function start3() {
     const bx = document.createElement('div'); bx.className = 'hd-box'; fs.insertBefore(bx, fs.firstChild); if (INNER) bx.style.backgroundImage = 'url(assets/home-h4/frame/paper.webp)';
     infoEl = document.createElement('div'); infoEl.className = 'hd-info'; infoEl.setAttribute('aria-hidden', 'true'); fs.insertBefore(infoEl, hit);
-    const place = () => { const { R } = geo(); [bx, infoEl, hit].forEach(e => Object.assign(e.style, { left: R.x + 'px', top: R.y + 'px', right: 'auto', bottom: 'auto', width: R.w + 'px', height: R.h + 'px' })); };
+    const ned = document.createElement('div'); ned.className = 'hd-ned'; if (NED) fs.insertBefore(ned, hit); let started = false;
+    const place = () => { const { R } = geo(); [bx, infoEl, hit, ned].forEach(e => Object.assign(e.style, { left: R.x + 'px', top: R.y + 'px', right: 'auto', bottom: 'auto', width: R.w + 'px', height: R.h + 'px' })); };
     place(); cur = dcIndex(); setInfo(cur); bx.style.opacity = 0;
-    const ly = layer(cur, 0, 0, true); let opened = false;
+    let ly = layer(cur, 0, 0, true), opened = false; const photo = NED ? nedPhoto(bx, ned) : null;
     const ready = new Image(); if (INNER) ready.src = 'assets/home-h4/frame/paper.webp'; const edge = new Image(); edge.crossOrigin = 'anonymous'; if (INNER) edge.src = 'assets/home-h4/frame/window.png';
-    Promise.all([decoded(ly)].concat(INNER ? [ready, edge].map(i => i.decode().catch(() => {})) : [])).then(() => {
-      if (!ly.parentNode) return; place();
+    Promise.all([decoded(ly)].concat(INNER ? [ready, edge].map(i => i.decode().catch(() => {})) : [])).then(() => photo).then(() => {
+      if (!ly.parentNode) return; started = true; place(); ned.remove();
       const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
-      [bx, ly].forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
+      (getComputedStyle(bx).opacity > 0.5 ? [ly] : [bx, ly]).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
       root.classList.add('hd-go'); setTimeout(() => root.classList.add('hd-dark'), 1300); play(ly, 0, INTRO / 2);
       const { R } = geo(), w = document.createElement('div'); w.className = 'hd-intro'; Object.assign(w.style, { left: R.x + 'px', right: 'auto', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' });
       w.innerHTML = '<img class="tr" src="uploads/arbor-mark-white.svg" alt=""><span class="w"><img src="uploads/intro-logo-spaced.png" alt=""></span>'; fs.insertBefore(w, hit); introEls = [w];
       const tr = w.firstChild, wd = w.lastChild, T = (ms, f) => setTimeout(f, ms);   // the homepage's own timings
       T(100, () => tr.style.opacity = 1); T(1800, () => tr.style.opacity = 0); T(2600, () => wd.style.opacity = 1); T(5600, () => wd.style.opacity = 0); T(6600, () => { w.remove(); opened = true; });
+      if (NED) follow();   // an arrow key pressed while the photo was up
     });
-    hit.addEventListener('click', () => location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]));
+    hit.addEventListener('click', () => { if (NED && !started) return; location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]); });
     addEventListener('mousemove', e => { const on = opened && e.target === hit; if (on === hoverHold) return; hoverHold = on; infoEl.classList.toggle('show', on); lives.forEach(x => on ? x.pause() : x.play()); });   // resting on the painting holds it and shows its title
-    const follow = () => setTimeout(() => { const k = dcIndex(); if (k !== cur) { introEls.forEach(e => e.remove()); introEls = []; opened = true; step(current(), 0, k, false); } }, 60);
+    const follow = () => setTimeout(() => { if (NED && !started) return; const k = dcIndex(); if (k !== cur) { introEls.forEach(e => e.remove()); introEls = []; opened = true; step(current(), 0, k, false); } }, 60);
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-rail]')) follow(); }, true);
     addEventListener('keydown', e => { if (e.isTrusted && /^Arrow(Left|Right)$/.test(e.key)) follow(); });
-    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { place(); introEls.forEach(e => e.remove()); introEls = []; opened = true; layers().slice(0, -1).forEach(l => l.remove()); step(current(), 0, cur, false); }, 200); });
+    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { place(); if (!started) { ly.remove(); ly = layer(cur, 0, 0, true); return; } introEls.forEach(e => e.remove()); introEls = []; opened = true; layers().slice(0, -1).forEach(l => l.remove()); step(current(), 0, cur, false); }, 200); });
   }
 
   function boot() {
