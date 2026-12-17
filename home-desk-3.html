@@ -25,6 +25,9 @@
 <meta name="robots" content="noindex">
 <!-- (2026-12-11, Grace) desktop homepage trial 3: a copy of index.html plus home-drift.js (data-mode 3: the paper still, only the paint moves); not linked -->
 <link rel="preload" as="image" href="assets/home-h4/first/brilliance.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/home-h4/frame/paper.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/home-h4/frame/window.png" fetchpriority="high" crossorigin>
+<script>/* (since 2026-12-16, Grace: a faster start) home-drift.js draws the paintings here, one at a time; the page's own nine big ones, hidden under them, are not loaded, so they don't hold up the first */ window.__hdDraws = matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)').matches;</script>
 <style>@media (min-width: 1025px) and (hover: hover) and (pointer: fine) { main section > a { opacity: 0 !important; } html:not(.hd-go) [data-rail] { opacity: 0 !important; } }</style>
 <style>:root { --h77-pad: var(--side-pad); --h77-thumb: calc((100vw - 2 * var(--side-pad)) * 0.0348075); }
 /* (since 2026-11-06, Grace) desktop: the painting as large as still shows whole on load, with its thumbnails and hover title,
@@ -441,7 +444,7 @@ class Component extends DCLogic {
     this.setState({ menuOpen: open });
   }
   componentDidMount() {
-    this.arts.forEach(a => { const im = new Image(); im.src = a.src; }); // preload so swaps are instant
+    if (!window.__hdDraws) this.arts.forEach(a => { const im = new Image(); im.src = a.src; }); // preload so swaps are instant
     // intro over the first work: the Tree of Life fades in (3.2s, soft ease), holds, and fades away slowly (3.2s); part-way through
     // that fade the wordmark comes up (1.8s), holds, and fades off (1.8s)
     this.introTimer = setTimeout(() => { this.setState({ intro: 'tree' });
@@ -587,7 +590,7 @@ class Component extends DCLogic {
           const [x0, x1, y0, y1] = a.paint || a.fit, pw = x1 - x0, ph = y1 - y0, P = 1.5 * pw / ph, cur = j === i, near = Math.abs(d) <= 2;
           return React.createElement('span', { key: a.src, style: { position: 'absolute', inset: 0, display: 'block', overflow: 'hidden', containerType: 'size', transform: 'none', transition: cur ? 'opacity 1s ease 1s' : 'opacity 1s ease',   /* (later on 2026-12-11, Grace) half the speed: 1s out, then 1s in */ opacity: cur && ready.has(a.src) ? 1 : 0,   /* (since 2026-12-11, Grace) no sliding; (later that day) as on phones: the last work fades right out (0.5s), then the new one fades in (0.5s) */ visibility: near && this.state.heroBad !== a.src ? 'visible' : 'hidden' } },
             React.createElement('span', { style: VF.paper ? { position: 'absolute', inset: 0, display: 'block', background: '#ECE9E3 url(uploads/paper-edge.jpg) center / 300px auto repeat' } : { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', display: 'block', width: 'max(100cqw, calc(100cqh * ' + P.toFixed(4) + '))', aspectRatio: P.toFixed(4) } },
-              React.createElement('img', { src: a.src, alt: cur ? a.alt : '', 'aria-hidden': cur ? undefined : 'true', draggable: false, ref: el => { if (el && el.complete && el.naturalWidth) { mark(el); if (cur && this.state.heroOk !== el.getAttribute('src')) this.setState({ heroOk: el.getAttribute('src') }); } }, onLoad: e => { mark(e.currentTarget); if (cur) this.setState({ heroOk: e.currentTarget.getAttribute('src') }); }, onError: e => this.setState({ heroBad: e.currentTarget.getAttribute('src') }), onTouchStart: e => this.touchStart(e), onTouchEnd: e => this.touchEnd(e), onMouseEnter: () => this.setState({ hover: true }), onMouseLeave: () => this.setState({ hover: false }),
+              React.createElement('img', { src: window.__hdDraws ? undefined : a.src, alt: cur ? a.alt : '', 'aria-hidden': cur ? undefined : 'true', draggable: false, ref: el => { if (el && el.complete && el.naturalWidth) { mark(el); if (cur && this.state.heroOk !== el.getAttribute('src')) this.setState({ heroOk: el.getAttribute('src') }); } }, onLoad: e => { mark(e.currentTarget); if (cur) this.setState({ heroOk: e.currentTarget.getAttribute('src') }); }, onError: e => this.setState({ heroBad: e.currentTarget.getAttribute('src') }), onTouchStart: e => this.touchStart(e), onTouchEnd: e => this.touchEnd(e), onMouseEnter: () => this.setState({ hover: true }), onMouseLeave: () => this.setState({ hover: false }),
                 style: Object.assign({ filter: 'saturate(1.12)', position: 'absolute', display: 'block', color: 'transparent', maxWidth: 'none' }, VF.paper ? this.paperImg(a, VF.paper) : { left: (-x0 / pw * 100) + '%', top: (-y0 / ph * 100) + '%', width: (100 / pw) + '%', height: (100 / ph) + '%' }) }))); })); })() : React.createElement('span', { style: { position: 'absolute', inset: 0, display: 'block', overflow: 'hidden', visibility: this.state.heroBad === this.arts[i].src ? 'hidden' : 'visible', boxShadow: '0 6px 16px rgba(20,20,20,0.175)', opacity: this.state.fade ? 0 : 1, transition: 'opacity 0.7s ease-in-out' } }, React.createElement('img', { src: this.arts[i].src, alt: this.arts[i].alt, ref: el => { if (el && el.complete && el.naturalWidth && this.state.heroOk !== el.getAttribute('src')) this.setState({ heroOk: el.getAttribute('src') }); }, onLoad: e => this.setState({ heroOk: e.currentTarget.getAttribute('src') }), onError: e => this.setState({ heroBad: e.currentTarget.getAttribute('src') }), onTouchStart: e => this.touchStart(e), onTouchEnd: e => this.touchEnd(e), onMouseEnter: () => this.setState({ hover: true }), onMouseLeave: () => this.setState({ hover: false }), style: { filter: 'saturate(1.12)', position: 'absolute', left: 0, top: '50%', width: '100%', height: 'auto', aspectRatio: '3 / 2', objectFit: 'contain', display: 'block', touchAction: 'pan-y', color: 'transparent', transformOrigin: '0 0', transform: 'translateY(-50%) ' + this.heroZoom(this.arts[i]) } })),
       // the image's alt text, centred on the frame (title in italic capitals, a colon, the tagline): shown only if the image has
       // not loaded within 0.8s or fails, so it never flashes during the crossfade between works (those images are preloaded)
@@ -668,6 +671,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="home-drift.js?v=17" data-mode="3"></script>
+<script src="home-drift.js?v=18" data-mode="3"></script>
 </body>
 </html>

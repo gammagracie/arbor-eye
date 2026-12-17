@@ -13,7 +13,9 @@
 //     white search icon, white menu icon (no nav words, no bag), a menu that opens under it; the thumbnails at 90%, black
 //     shading behind both, the movement at 75% of 2's speed.
 //  2b: (2026-12-16, Grace; home-desk-2b.html) as 2a, but the header is the homepage's own nav (GALLERY, ABOUT, CONTACT, INDEX, search, bag)
-//     in white in place of the menu icon, the logo at 150%, and a deeper shading behind them.
+//     in white in place of the menu icon, the logo at 120%, and a deeper shading behind them. Once the Tree of Life has gone, moving the
+//     pointer over the painting brings up its series, title and "View this work", as a tap does on the phone homepage; the painting keeps moving, and
+//     the type goes 2.5s after the pointer rests (not while it is on the button) or when it leaves the painting.
 //  3: (later on 2026-12-11, Grace) as 1, but the paper stays still: only the painted area moves, inside its own edges (zooming in
 //     slowly and panning to one side, the other side next time), for 8s, then the next work fades in.
 //     (2026-12-16, Grace) one straight, finely textured edge for every painting (assets/home-h4/frame/window.png) and one still paper
@@ -34,7 +36,7 @@
     ['Chamber', 'chamber', 'Series 3 · Core', 'Defined spaces establish internal relationships.', [0.122, 0.877, 0.185, 0.823]],
     ['Affinity', 'affinity', 'Series 3 · Core', 'Related forms create a unified field.', [0.117, 0.880, 0.175, 0.833]],
     ['Conduit', 'conduit', 'Series 3 · Core', 'Pathways connect a shared structure.', [0.108, 0.892, 0.163, 0.823]],
-    ['Upwelling', 'upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', [0.075, 0.927, 0.090, 0.910]]];
+    ['Upwelling', 'upwelling', 'Series 3 · Core', 'Parallel forms organize a living field.', [0.075, 0.927, 0.090, 0.900]]];
   const SLOW = TOP ? 1 / 0.75 : 1;   // 2a: 75% of the speed
   const N = ARTS.length, HOLD = 8000 * SLOW, XFADE = FULL ? 1800 : 1200, MORPH = 2200, FRAMED = 1500, INTRO = 13000, ZOOM = 1.6, GROW = 1.2, INSET = 0.012;
   const EASE = 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', SOFT = 'cubic-bezier(0.45, 0, 0.25, 1)';
@@ -60,11 +62,11 @@
   .hd-info.show { opacity: 1; }
   /* 3: (later on 2026-12-11, Grace) the hover type as on the phone homepage: centred over the whole painting on a light tint, the
      series, the title in spaced capitals, no tagline, an outlined "View this work" */
-  html.hd-m3 .hd-info { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; background: rgba(10,10,10,0.16); text-shadow: 0 1px 14px rgba(0,0,0,0.45); transition-duration: 0.6s; }
-  html.hd-m3 .hd-info .k { margin: 0; font-size: 11px; letter-spacing: 0.2em; }
-  html.hd-m3 .hd-info .t { margin: 14px 0 0; font-size: clamp(34px, 4vw, 58px); line-height: 1.05; letter-spacing: 0.12em; text-transform: uppercase; }
-  html.hd-m3 .hd-info .d { display: none; }
-  html.hd-m3 .hd-info .v { margin-top: 26px; padding: 11px 20px; border: 1px solid rgba(255,255,255,0.9); border-bottom-width: 1px; font-size: 11px; letter-spacing: 0.18em; text-shadow: none; background: rgba(0,0,0,0.12); }
+  html:is(.hd-m3, .hd-m2b) .hd-info { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; background: rgba(10,10,10,0.16); text-shadow: 0 1px 14px rgba(0,0,0,0.45); transition-duration: 0.6s; }
+  html:is(.hd-m3, .hd-m2b) .hd-info .k { margin: 0; font-size: 11px; letter-spacing: 0.2em; }
+  html:is(.hd-m3, .hd-m2b) .hd-info .t { margin: 14px 0 0; font-size: clamp(34px, 4vw, 58px); line-height: 1.05; letter-spacing: 0.12em; text-transform: uppercase; }
+  html:is(.hd-m3, .hd-m2b) .hd-info .d { display: none; }
+  html:is(.hd-m3, .hd-m2b) .hd-info .v { margin-top: 26px; padding: 11px 20px; border: 1px solid rgba(255,255,255,0.9); border-bottom-width: 1px; font-size: 11px; letter-spacing: 0.18em; text-shadow: none; background: rgba(0,0,0,0.12); }
   .hd-info .k { margin: 0 0 8px; font-size: calc(11px * var(--fs)); letter-spacing: 0.22em; text-transform: uppercase; }
   .hd-info .t { margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: calc(34px * var(--fs)); line-height: 1.1; }
   .hd-info .d { margin: 8px 0 14px; font-size: calc(14px * var(--fs)); line-height: 1.45; opacity: 0.92; }
@@ -83,7 +85,9 @@
   html.hd-m2a.hd-go:not(.hd-menu) header { background: transparent !important; border-bottom-color: transparent !important; }
   /* (2026-12-15, Grace) black shading at the top, behind the header, and at the bottom, behind the thumbnails */
   .hd-grad { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.9s ease; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.42) 45%, rgba(0,0,0,0.12) 80%, rgba(0,0,0,0)) top / 100% 25vh no-repeat, linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.46) 45%, rgba(0,0,0,0.13) 80%, rgba(0,0,0,0)) bottom / 100% 36vh no-repeat; }
-  html.hd-go .hd-grad { opacity: 1; }
+  html.hd-go .hd-grad { opacity: 1; } html.hd-m2a .hd-grad { inset: -8px; }
+  .hd-back { position: absolute; inset: -8px; background: #1c1b19; opacity: 0; } html.hd-dark .hd-back { opacity: 1; }
+  html.hd-m3a.hd-dark .hd-box { background-color: #1c1b19; }
   .hd-hit { z-index: 2; } .hd-intro { z-index: 3; }
   html.hd-m2a.hd-go:not(.hd-menu) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
   html.hd-m2a.hd-go:not(.hd-menu) header [data-search-open] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
@@ -103,9 +107,11 @@
   html.hd-menu .hd-menu-panel { opacity: 1; visibility: visible; }
   html.hd-menu header { border-bottom-color: #E7E4DE !important; }
   html.hd-menu [data-rail] { opacity: 0 !important; pointer-events: none; }
-  /* 2b: the homepage's nav in white, the logo 150% (grown down and to the right from the same corner), the shading behind them deeper */
+  html.hd-m2b .hd-info { inset: -8px; } html.hd-m2b .hd-info.show .v { pointer-events: auto; cursor: pointer; }
+  html.hd-m2b .hd-info .v { color: #fff; transition: background-color 0.3s ease, color 0.3s ease; } html.hd-m2b .hd-info .v:hover { background: #fff; color: #141414; }
+  /* 2b: the homepage's nav in white, the logo 120% of 2a's (150%, then 80% of that, later on 2026-12-16; grown down and to the right from the same corner), the shading behind them deeper */
   html.hd-m2b header { background: transparent !important; border-bottom-color: transparent !important; }
-  html.hd-m2b header a[aria-label="Arbor & Eye"] > img { width: 324.65px !important; height: 88.32px !important; }
+  html.hd-m2b header a[aria-label="Arbor & Eye"] > img { width: 259.72px !important; height: 70.66px !important; }
   html.hd-m2b header > div > div { translate: 0 var(--hd-mid, 0px); }
   html.hd-m2b header nav a, html.hd-m2b header a[aria-label="Cart"] { transition: color 0.3s ease, opacity 0.3s ease; }
   html.hd-m2b.hd-go header nav a, html.hd-m2b.hd-go header a[aria-label="Cart"] { color: #fff !important; }
@@ -153,20 +159,24 @@
     const s = Math.max(F.w / ((r - l) * R.w), F.h / ((b - t) * R.h)) * grow, shift = side * Math.max(0, ((r - l) * R.w * s - F.w) / 2);
     return { x: F.x + F.w / 2 - (l + r) / 2 * R.w * s - shift, y: F.y + F.h / 2 - (t + b) / 2 * R.h * s, s };
   }
+  // (2026-12-16, Grace: a thin white line blinked at the window's edge) on scaled screens the moving paint's outer pixels can round a hair short of the
+  // window. 2, 2a and 2b run it BLEED px past the window's edges, uncut there, with a dark sheet behind (.hd-back), so nothing white can show
+  const BLEED = 8, wide = F => { const y = TOP ? BLEED : 0; return { x: F.x - BLEED, y: F.y - y, w: F.w + 2 * BLEED, h: F.h + BLEED + y }; };
   const tf = p => `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
   const clipR = R => `inset(${R.y}px ${innerWidth - R.x - R.w}px ${innerHeight - R.y - R.h}px ${R.x}px)`;
   const clipF = F => `inset(${F.y}px 0px 0px 0px)`;
   function geo() { const hb = TOP ? 0 : document.querySelector('header').getBoundingClientRect().bottom;
-    return { R: box(frameA()), F: { x: 0, y: hb, w: innerWidth, h: innerHeight - hb } }; }
+    const R = box(frameA()); if (BOX) { const x = Math.round(R.x), y = Math.round(R.y); R.w = Math.round(R.x + R.w) - x; R.h = Math.round(R.y + R.h) - y; R.x = x; R.y = y; }   // whole pixels: the box's edge stays crisp
+    return { R, F: { x: 0, y: hb, w: innerWidth, h: innerHeight - hb } }; }
 
   // one work's movement: keyframes for the scan (transform) and its window (clip), and how long. lead: extra time at the start.
   function moves(k, n, lead) {
     const { R, F } = geo(), side = n % 2 ? -1 : 1;
-    if (FULL) { const d = HOLD + lead; return { d, t: [{ transform: tf(pFull(R, F, k, 1, -side)), easing: EASE }, { transform: tf(pFull(R, F, k, GROW, side)) }], c: [{ clipPath: clipF(F) }, { clipPath: clipF(F) }] }; }
+    if (FULL) { const d = HOLD + lead, G = wide(F); return { d, t: [{ transform: tf(pFull(R, G, k, 1, -side)), easing: EASE }, { transform: tf(pFull(R, G, k, GROW, side)) }], clip: TOP ? 'none' : `inset(${F.y}px -${BLEED}px -${BLEED}px)` }; }
     // 3 and 3a: the paint moves behind a window that stays still. up: how long the work stays; d: how long its whole move would take
-    if (BOX) { const G = INNER ? { x: R.x + WIN[0] * R.w, y: R.y + WIN[2] * R.h, w: (WIN[1] - WIN[0]) * R.w, h: (WIN[3] - WIN[2]) * R.h } : R, c = INNER ? 'inset(0px)' : clipR(R);
+    if (BOX) { const G = INNER ? { x: R.x + WIN[0] * R.w, y: R.y + WIN[2] * R.h, w: (WIN[1] - WIN[0]) * R.w, h: (WIN[3] - WIN[2]) * R.h } : R, clip = INNER ? 'none' : clipR(R);
       const up = INNER ? HOLD + lead : lead ? 23000 : 24600, d = INNER ? up : lead ? 40000 : 24600;
-      return { d, up, t: [{ transform: tf(pBox(R, G, k, 1, -side)), easing: EASE }, { transform: tf(pBox(R, G, k, INNER ? 1.094 : 1.18, side)) }], c: [{ clipPath: c }, { clipPath: c }] }; }
+      return { d, up, t: [{ transform: tf(pBox(R, G, k, 1, -side)), easing: EASE }, { transform: tf(pBox(R, G, k, INNER ? 1.094 : 1.18, side)) }], clip }; }
     if (!SPREAD) { const d = HOLD + lead; return { d, t: [{ transform: tf(pFrame(R)), easing: EASE }, { transform: tf(pZoom(R, k, side)) }], c: [{ clipPath: clipR(R) }, { clipPath: clipR(R) }] }; }
     // 1a: framed, spreading out to the full width, panning, back into the frame
     const a = FRAMED + lead, d = a + MORPH + HOLD + MORPH, o1 = a / d, o2 = (a + MORPH) / d, o3 = (a + MORPH + HOLD) / d;
@@ -178,7 +188,7 @@
 
   function layer(k, n, opacity, first) {
     const { R } = geo(), m = moves(k, n, 0);
-    const ly = document.createElement('div'); ly.className = 'hd-ly'; ly.style.opacity = opacity; ly.style.clipPath = m.c[0].clipPath;
+    const ly = document.createElement('div'); ly.className = 'hd-ly'; ly.style.opacity = opacity; ly.style.clipPath = m.clip || m.c[0].clipPath; if (FULL) ly.style.overflow = 'visible';
     const im = document.createElement('img'); im.src = first && k === 0 ? 'assets/home-h4/first/brilliance.webp' : src(k); im.alt = ''; im.draggable = false;
     im.style.width = R.w + 'px'; im.style.height = R.h + 'px'; im.style.transform = m.t[0].transform;
     if (INNER) { const u = 'url(assets/home-h4/frame/window.png)', ps = `${R.x}px ${R.y}px`, sz = `${R.w}px ${R.h}px`;
@@ -194,7 +204,7 @@
     const m = moves(ly.k, n, lead), im = ly.querySelector('img');
     // (2026-12-15, Grace: no jumps) the work going out keeps its place and its movement under the one fading in; it used to spring back to its start here
     const opt = { duration: m.d, fill: 'forwards' };
-    lives = [im.animate(m.t, opt), ly.animate(m.c, opt)];
+    lives = [im.animate(m.t, opt)]; if (m.c) lives.push(ly.animate(m.c, opt));   // (a window that stays still is not animated)
     if (hoverHold) lives.forEach(a => a.pause());
     const id = cycleId;
     const next = () => { if (id === cycleId && !stopped) step(ly, n, (ly.k + 1) % N, true); };
@@ -217,8 +227,8 @@
 
   // ---------- 1 and 1a: over the framed painting ----------
   function setInfo(k) {
-    if (FULL) return;
-    infoEl.innerHTML = `<p class="k">${ARTS[k][2]}</p><h2 class="t">${ARTS[k][0]}</h2><p class="d">${ARTS[k][3]}</p><span class="v">View this work</span>`;
+    if (!infoEl) return; const tag = NAV ? `a tabindex="-1" href="Gallery.dc.html#${encodeURIComponent(ARTS[k][0])}"` : 'span';
+    infoEl.innerHTML = `<p class="k">${ARTS[k][2]}</p><h2 class="t">${ARTS[k][0]}</h2><p class="d">${ARTS[k][3]}</p><${tag} class="v">View this work</${NAV ? 'a' : 'span'}>`;
   }
   function start1() {
     hit.style.display = 'none';   // clicks go to the page's own painting link
@@ -246,13 +256,13 @@
     root.style.setProperty('--hd-lift', Math.min(0, innerHeight - 28 - (rail.getBoundingClientRect().bottom - was)) + 'px');
     root.classList.add('hd-full');
   }
-  let introEls = [];
+  let introEls = [], treeGone = false;
   function intro() {
     const { F } = geo(), wrap = document.createElement('div'); wrap.className = 'hd-intro'; wrap.style.top = F.y + 'px'; wrap.style.height = F.h + 'px';
     wrap.innerHTML = '<img class="tr" src="uploads/arbor-mark-white.svg" alt="" style="height: 38%; transform: translateX(25px)"><img class="w" src="uploads/intro-logo-spaced.png" alt="">';
     fs.insertBefore(wrap, hit); introEls = [wrap];
     const [tr, w] = wrap.querySelectorAll('img'), T = (ms, f) => setTimeout(f, ms);
-    T(150, () => tr.style.opacity = 1); T(3550, () => tr.style.opacity = 0); T(5150, () => w.style.opacity = 1); T(11150, () => w.style.opacity = 0);
+    T(150, () => tr.style.opacity = 1); T(3550, () => tr.style.opacity = 0); T(6750, () => treeGone = true); T(5150, () => w.style.opacity = 1); T(11150, () => w.style.opacity = 0);
     T(13200, () => wrap.remove());
   }
   function menu() {   // 2a: the phone's menu icon and a menu under the header
@@ -276,6 +286,17 @@
       const el = document.querySelector(q), was = parseFloat(el.style.getPropertyValue('--hd-mid')) || 0, b = el.querySelector(part).getBoundingClientRect();
       el.style.setProperty('--hd-mid', (was + mid - b.top - b.height / 2).toFixed(2) + 'px'); }
   }
+  // 2b: the type over the painting while the pointer moves on it. It cuts what is left of the opening short, as a tap does on phones
+  function hover2() {
+    infoEl = document.createElement('div'); infoEl.className = 'hd-info'; infoEl.setAttribute('aria-hidden', 'true'); fs.insertBefore(infoEl, hit); infoEl.style.zIndex = 4; setInfo(cur);
+    let t = 0; const off = () => { clearTimeout(t); infoEl.classList.remove('show'); };
+    addEventListener('mousemove', e => {
+      if (!treeGone) return; const btn = e.target.closest && e.target.closest('.hd-info .v'); if (e.target !== hit && !btn) return off();
+      introEls.forEach(w => w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished.then(() => w.remove())); introEls = [];
+      infoEl.classList.add('show'); clearTimeout(t); if (!btn) t = setTimeout(off, 2500);
+    });
+    document.addEventListener('mouseleave', off);
+  }
   function start2() {
     lift(); setTimeout(lift, 3500);   // again once the tray is in place
     if (TOP) { if (!NAV) menu(); level(); [300, 1500, 4000].forEach(t => setTimeout(level, t)); addEventListener('resize', () => requestAnimationFrame(level)); }   // again once the fonts and the logo are in
@@ -286,12 +307,13 @@
       if (!ly.parentNode) return;
       const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
       ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease', fill: 'forwards' });
-      root.classList.add('hd-go');
+      root.classList.add('hd-go'); setTimeout(() => root.classList.add('hd-dark'), 1200);   // (behind the painting once it is whole)
       play(ly, 0, INTRO * SLOW - HOLD / 2); intro();
     });
     hit.addEventListener('click', () => location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]));
+    if (NAV) hover2();
     // a thumbnail or an arrow key: that work comes up
-    const follow = () => setTimeout(() => { const k = dcIndex(); if (k !== cur) { introEls.forEach(e => e.remove()); introEls = []; step(current(), 0, k, false); } }, 60);
+    const follow = () => setTimeout(() => { const k = dcIndex(); if (k !== cur) { introEls.forEach(e => e.remove()); introEls = []; treeGone = true; step(current(), 0, k, false); } }, 60);
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-rail]')) follow(); }, true);
     addEventListener('keydown', e => { if (e.isTrusted && /^Arrow(Left|Right)$/.test(e.key)) follow(); });
     let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { hit.style.top = geo().F.y + 'px'; lift(); step(current(), 0, cur, false); }, 200); });
@@ -304,12 +326,12 @@
     const place = () => { const { R } = geo(); [bx, infoEl, hit].forEach(e => Object.assign(e.style, { left: R.x + 'px', top: R.y + 'px', right: 'auto', bottom: 'auto', width: R.w + 'px', height: R.h + 'px' })); };
     place(); cur = dcIndex(); setInfo(cur); bx.style.opacity = 0;
     const ly = layer(cur, 0, 0, true); let opened = false;
-    const ready = new Image(); if (INNER) ready.src = 'assets/home-h4/frame/paper.webp'; const edge = new Image(); if (INNER) edge.src = 'assets/home-h4/frame/window.png';
+    const ready = new Image(); if (INNER) ready.src = 'assets/home-h4/frame/paper.webp'; const edge = new Image(); edge.crossOrigin = 'anonymous'; if (INNER) edge.src = 'assets/home-h4/frame/window.png';
     Promise.all([decoded(ly)].concat(INNER ? [ready, edge].map(i => i.decode().catch(() => {})) : [])).then(() => {
       if (!ly.parentNode) return; place();
       const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
-      [bx, ly].forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1000, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
-      root.classList.add('hd-go'); play(ly, 0, INTRO / 2);
+      [bx, ly].forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
+      root.classList.add('hd-go'); setTimeout(() => root.classList.add('hd-dark'), 1300); play(ly, 0, INTRO / 2);
       const { R } = geo(), w = document.createElement('div'); w.className = 'hd-intro'; Object.assign(w.style, { left: R.x + 'px', right: 'auto', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' });
       w.innerHTML = '<img class="tr" src="uploads/arbor-mark-white.svg" alt=""><span class="w"><img src="uploads/intro-logo-spaced.png" alt=""></span>'; fs.insertBefore(w, hit); introEls = [w];
       const tr = w.firstChild, wd = w.lastChild, T = (ms, f) => setTimeout(f, ms);   // the homepage's own timings
@@ -329,6 +351,7 @@
     fs = document.createElement('div'); fs.className = 'hd-fs'; document.body.appendChild(fs);
     hit = document.createElement('div'); hit.className = 'hd-hit'; hit.style.top = geo().F.y + 'px'; fs.appendChild(hit);
     if (TOP) { const g = document.createElement('div'); g.className = 'hd-grad'; fs.insertBefore(g, hit); }
+    if (FULL) { const k = document.createElement('div'); k.className = 'hd-back'; if (!TOP) k.style.top = geo().F.y + 'px'; fs.insertBefore(k, fs.firstChild); }
     if (FULL) start2(); else if (BOX) start3(); else setTimeout(start1, INTRO);
   }
   if (document.readyState !== 'loading') boot(); else addEventListener('DOMContentLoaded', boot);   // not 'load': that waits for all nine paintings
