@@ -214,6 +214,7 @@ body.menu-open .menu { transform: translateY(0); visibility: visible; }
 .li.v img { width: auto; max-width: 100%; max-height: 72vh; }   /* portraits: full width unless that would make them taller than 72% of the screen */
 .list.c3 .li-title.two-lines { white-space: pre-line; display: block; }   /* (the line break only counts three-up; elsewhere it is a space) */
 .li > .li-cap, .li > span:last-child { position: relative; top: 7.5px; }   /* (since 2026-12-11, Grace) every title under a work lower: 4px, then 3.5px more */
+@media (max-width: 1023px) { .li > .li-cap, .li > span:last-child { top: 4.5px; } }   /* (since 2026-12-18, Grace) phones and tablets: every title 3px closer to its work */
 .li span { font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(16px * var(--fs)); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
 .stage { flex: 1; min-height: 0; position: relative; margin: 10px var(--side-pad) 0; overflow: hidden; }
 @media (min-width: 1024px) { .stage { margin: 10px max(24px, 3vw) 0; } }
