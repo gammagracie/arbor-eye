@@ -18,7 +18,7 @@ html.dk .dk-drift-strip, html.dk body:not(#dk) :is(header, .tools, .chips, .idx-
   animation: dk-drift var(--dk-dur, 500s) linear var(--dk-delay, 0s) infinite; }
 /* (2026-12-18, Grace) a multiply, not a veil: the painting is multiplied by this gray, so it goes near black but keeps its colours;
    lower is darker. (Before: the menu's gray at 92% laid over it.) */
-html.dk { --dk-veil: rgb(56, 56, 56); }
+html.dk { --dk-veil: rgb(42, 42, 42); }
 html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar]) { background: transparent !important; clip-path: inset(0); isolation: isolate; }
 html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar])::before { content: ""; z-index: -1; }
 @keyframes dk-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-2 * var(--dk-w, 1500px)), 0, 0); } }
