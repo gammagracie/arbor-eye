@@ -20,13 +20,25 @@
   function build() {
     if (document.querySelector('.dk-drift')) return;
     var d = document.createElement('div'); d.className = 'dk-drift'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = '<div class="dk-drift-strip"><i></i><i class="m"></i><i></i><i class="m"></i></div>';
+    d.innerHTML = '<div class="dk-drift-strip"></div>';
     document.body.insertBefore(d, document.body.firstChild);
     var n = document.createElement('a'); n.className = 'dk-note'; n.href = location.href.replace('/darker/', '/');
     n.textContent = 'Darker trial: open on a phone'; document.body.appendChild(n);
-    time();
+    time(); bars();
+    // the templated pages (About, Contact, one work) redraw themselves after loading: look again whenever the page changes
+    var due = 0, soon = function () { if (!due) due = setTimeout(function () { due = 0; bars(); }, 200); };
+    new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+    addEventListener('scroll', soon, { passive: true });
+  }
+  // anything that stays put while the page scrolls (About's tabs and the like) gets the painting inside it too, like the header
+  function bars() {
+    if (!root.classList.contains('dk')) return;
+    document.querySelectorAll('body *').forEach(function (e) {
+      if (e.hasAttribute('data-dk-bar') || e.closest('.dk-drift') || e.tagName === 'NAV') return;
+      if (getComputedStyle(e).position === 'sticky') e.setAttribute('data-dk-bar', '');
+    });
   }
   apply(); (Q.addEventListener ? Q.addEventListener('change', apply) : Q.addListener(apply));
   if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
-  addEventListener('pageshow', time);
+  addEventListener('pageshow', time); addEventListener('resize', bars);
 })();

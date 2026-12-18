@@ -6,21 +6,24 @@
 html.dk { --dk-gray: #262626; --dk-ink: #ecebe7; --dk-soft: rgba(236, 235, 231, .62); background: var(--dk-gray) !important; color-scheme: dark; }
 html.dk body { background: transparent !important; color: var(--dk-ink); }
 
-/* the painting: fixed behind everything, a strip of painting + mirror + painting + mirror, sliding left one pair per cycle */
+/* the painting: fixed behind everything, a strip of painting + its mirror (drift-strip.jpg), repeated, sliding left one strip per cycle.
+   (2026-12-18, Grace) the same moving strip is drawn inside the header and the bars that stay put (their ::before, fixed and clipped
+   to the bar), in step with the one behind the page, so the painting runs all the way to the top while the works still slide under them */
 html.dk .dk-drift { display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--dk-gray); }
-html.dk .dk-drift-strip { position: absolute; top: 0; left: 0; height: 100lvh; display: flex; will-change: transform;
+html.dk .dk-drift-strip, html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar])::before {
+  position: fixed; top: 0; left: 0; height: 100lvh; width: calc(4 * var(--dk-w, 1500px)); will-change: transform; pointer-events: none;
+  background: linear-gradient(var(--dk-veil), var(--dk-veil)) 0 0 / 100% 100% no-repeat,
+              url(drift-strip.jpg) 0 0 / calc(2 * var(--dk-w, 1500px)) 100% repeat-x, var(--dk-gray);
   animation: dk-drift var(--dk-dur, 500s) linear var(--dk-delay, 0s) infinite; }
-html.dk .dk-drift-strip i { flex: none; width: var(--dk-w, 1500px); height: 100%; background: url(drift.jpg) center / cover no-repeat; }
-html.dk .dk-drift-strip i.m { transform: scaleX(-1); }
-html.dk .dk-drift::after { content: ""; position: absolute; inset: 0; background: rgba(38, 38, 38, .84); }   /* the menu's gray, laid over it */
+html.dk { --dk-veil: rgba(38, 38, 38, .89); }   /* the menu's gray laid over the painting; higher is fainter */
+html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar]) { background: transparent !important; clip-path: inset(0); isolation: isolate; }
+html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar])::before { content: ""; z-index: -1; }
 @keyframes dk-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-2 * var(--dk-w, 1500px)), 0, 0); } }
-@media (prefers-reduced-motion: reduce) { html.dk .dk-drift-strip { animation: none; transform: translate3d(-20%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { html.dk .dk-drift-strip, html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar])::before { animation: none; transform: translate3d(-20%, 0, 0); } }
 
 /* ---- the page itself on the dark ---- */
 html.dk body *:not(.dk-drift):not(.dk-drift *) { color: var(--dk-ink) !important; border-color: rgba(236, 235, 231, .22) !important; }
 html.dk body :is(header, nav.menu, .tools, .chips, footer, main, section, article) { background-color: transparent !important; }
-/* the bars that stay put while the page scrolls: the same gray, nearly solid, so the works slide under them cleanly */
-html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer) { background-color: rgba(38, 38, 38, .94) !important; box-shadow: none !important; }
 html.dk header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) !important; }
 html.dk header :is(button.burger, button[aria-label="Menu"]) span { background: var(--dk-ink) !important; }
 html.dk body :is(svg[stroke], svg [stroke]):not([stroke="none"]) { stroke: currentColor !important; }
@@ -32,4 +35,5 @@ html.dk body ::placeholder { color: var(--dk-soft) !important; }
 
 /* ---- the open menu: its own look, a deeper near-black panel over the gray ---- */
 html.dk body.menu-open:not(#dk) header, html.dk body:not(#dk):has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header { background: #0e0e0e !important; }
+html.dk body.menu-open:not(#dk) header::before, html.dk body:not(#dk):has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header::before { display: none; }
 html.dk body.menu-open:not(#dk) .menu, html.dk body:not(#dk) nav[data-screen-label="Mobile menu"] { background: rgba(10, 10, 10, .96) !important; }
