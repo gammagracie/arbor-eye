@@ -23,7 +23,7 @@
 //  3a: (2026-12-16, Grace; home-desk-3a.html) as 3 without the paper: the painting fills the whole box, out to where the paper's edges were, and
 //     moves as on the phone homepage (its whole height first, then growing 1.18x while it pans across, 24.6s a work).
 //  4: (2026-12-16, Grace; home-desk-4.html) as 3a, opening on the Contact page's photo of Ned at his window: it fades in, fills the box, zooms in slowly
-//     for about 6s (4s at first) and flashes to white; then 3a's opening (Brilliance, the Tree of Life, the logo) and the rest, as they are.
+//     for about 6s (4s at first), lightens part way and crossfades into the painting (it used to flash to white); then 3a's opening (Brilliance, the Tree of Life, the logo) and the rest, as they are.
 //  4a: (2026-12-18, Grace; home-desk-4a.html) as 4, but no flash: at about 5.3s the photo's slow zoom quickens into a push towards the window as
 //     it fades, and Brilliance comes in over it, a little large, settling into the box (about 1s), then moves on as 3a.
 //  4b: (2026-12-18, Grace; home-desk-4b.html) as 4, but the slow zoom heads for Ned's easel at his mouth; Brilliance fades in there very gradually, about the
@@ -370,7 +370,8 @@
           { transform: `translate(${-mx * S}px, ${-my * S}px) scale(${S})` }], 9270).finished;
       }
       run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], 7000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');
-      return run(fl, [{ opacity: 0 }, { opacity: 1 }], 220, 6600, 'ease-in').finished.then(() => new Promise(y => setTimeout(y, 130)));
+      // (2026-12-18, Grace: more fluid, less white flash) the photo only lightens part way (45% white, over 0.9s), then crossfades into the painting under it
+      return run(fl, [{ opacity: 0 }, { opacity: 0.45 }], 900, 5900, 'ease-in-out').finished;
     }).catch(() => {});
   }
   function start3() {
@@ -383,9 +384,11 @@
     const ready = new Image(); if (INNER) ready.src = 'assets/home-h4/frame/paper.webp'; const edge = new Image(); edge.crossOrigin = 'anonymous'; if (INNER) edge.src = 'assets/home-h4/frame/window.png';
     Promise.all([decoded(ly)].concat(INNER ? [ready, edge].map(i => i.decode().catch(() => {})) : [])).then(() => photo).then(() => {
       if (!ly.parentNode) return; started = true; place();
-      if (N4A || N4B) { ly.style.opacity = 1; requestAnimationFrame(() => ned.remove()); } else ned.remove();   // 4a and 4b: the painting is already there, drawn the same in the photo's box
+      if (N4A || N4B) { ly.style.opacity = 1; requestAnimationFrame(() => ned.remove()); }
+      else if (NED && getComputedStyle(ned).opacity > 0.5) { ly.style.opacity = 1; ned.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => ned.remove()); }   // 4: the photo fades off the painting
+      else ned.remove();   // 4a and 4b: the painting is already there, drawn the same in the photo's box
       const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
-      if (!(N4A || N4B)) (getComputedStyle(bx).opacity > 0.5 ? [ly] : [bx, ly]).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
+      if (!(NED && ly.style.opacity === '1')) (getComputedStyle(bx).opacity > 0.5 ? [ly] : [bx, ly]).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
       root.classList.add('hd-go'); setTimeout(() => root.classList.add('hd-dark'), 1300); play(ly, 0, INTRO / 2);
       const { R } = geo(), w = document.createElement('div'); w.className = 'hd-intro'; Object.assign(w.style, { left: R.x + 'px', right: 'auto', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' });
       w.innerHTML = '<img class="tr" src="uploads/arbor-mark-white.svg" alt=""><span class="w"><img src="uploads/intro-logo-spaced.png" alt=""></span>'; fs.insertBefore(w, hit); introEls = [w];
