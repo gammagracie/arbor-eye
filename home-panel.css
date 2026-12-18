@@ -87,7 +87,7 @@
   .hp-strip button::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url(uploads/paper-grain-thumb.jpg) center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.3; }
 }
 /* (since 2026-12-18, Grace) under 1024px: the first thumbnail's left edge on the logo's, the last one's right edge on the menu button's (24px and 20px in), the others spread evenly between */
-@media (max-width: 1023px) { .hp-strip { padding: 0 20px 0 24px; justify-content: space-between; } .hp-strip::after { left: calc(50% + 2px); } }   /* (the menu button's bars end 20px in) */
+@media (max-width: 1023px) { .hp-strip { padding: 0 20px 0 24px; justify-content: space-between; gap: 0; } .hp-strip button { flex: none; width: min(calc(var(--th) * 1.5), calc((100vw - 68px) / 3)); height: auto; aspect-ratio: 3 / 2; } .hp-strip::after { width: min(calc(var(--th) * 1.5), calc((100vw - 68px) / 3)); }   /* (a screen too narrow for all three at full size with 12px between: all a little smaller, same shape) */   /* (no set gap and no squeezing: a narrow phone once pressed the thumbnails narrower, cutting their paper) */ .hp-strip::after { left: calc(50% + 2px); } }   /* (the menu button's bars end 20px in) */
 /* (since 2026-12-16, Grace) a phone on its side (844 x 390): five thumbnails, the size they are on an upright phone (96 x 64; they were three
    at 137 x 91), their feet 10px lower; the shading still reaches the screen's foot */
 @media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
