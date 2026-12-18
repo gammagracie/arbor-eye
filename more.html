@@ -22,12 +22,12 @@ header img { display: block; width: 216px; height: auto; }
 header a.back { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
 header a.back:hover { text-decoration: underline; text-underline-offset: 5px; }
 /* (since 2026-12-18, Grace) two columns centred on the page, 150px between them, lists left aligned; one column on narrow screens */
-main { width: fit-content; max-width: 100%; margin: 0 auto; padding: 56px clamp(24px, 5vw, 80px) 100px; }
+main { width: fit-content; max-width: 100%; min-width: min(100%, 990px); margin: 0 auto; padding: 56px clamp(24px, 5vw, 80px) 100px; }
 .top { display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap; }
 .top a.current { font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; }
 .top a.current:hover { text-decoration: underline; text-underline-offset: 5px; }
 .cols { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 420px); column-gap: 150px; align-items: start; }
-@media (max-width: 1060px) { .cols { grid-template-columns: minmax(0, 560px); } }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 560px); } }
 h1 { font-family: "EB Garamond", serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 0 0 8px; }
 h2 { font-family: "EB Garamond", serif; font-weight: 400; font-size: 26px; margin: 48px 0 4px; }
 .note { color: var(--soft); margin: 0; }
