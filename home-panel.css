@@ -86,6 +86,8 @@
   .hp-strip::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: calc(var(--th, 66px) * 1.5); --th: calc(clamp(34px, 3.3vw + 21px, 50px) * 5 / 3 * 1.14 * 0.896 * 1.1); height: 0.5px; border-radius: 0.5px; background: #fff; transform: translateX(-50%); pointer-events: none; }
   .hp-strip button::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url(uploads/paper-grain-thumb.jpg) center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.3; }
 }
+/* (since 2026-12-18, Grace) under 1024px: the first thumbnail's left edge on the logo's, the last one's right edge on the menu button's (24px and 20px in), the others spread evenly between */
+@media (max-width: 1023px) { .hp-strip { padding: 0 20px 0 24px; justify-content: space-between; } .hp-strip::after { left: calc(50% + 2px); } }   /* (the menu button's bars end 20px in) */
 /* (since 2026-12-16, Grace) a phone on its side (844 x 390): five thumbnails, the size they are on an upright phone (96 x 64; they were three
    at 137 x 91), their feet 10px lower; the shading still reaches the screen's foot */
 @media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {

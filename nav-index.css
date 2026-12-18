@@ -88,7 +88,7 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
    82px tall (it was 72, the logo's foot on its line; everything in it sits 6.4px higher within it). The row never wraps; where the screen is
    too narrow for all three (under about 356px) the logo shrinks to fit (--logo-w), the middle bar of its E staying on the menu button's */
 @media (max-width: 1023px) {
-  html:root { --header-h: 82px; --logo-w: min(216.43px, calc(100vw - 140px)); }
+  html:root { --header-h: 82px; --logo-w: min(183.97px, calc(100vw - 140px)); }   /* (since 2026-12-18, Grace) the logo 85% of its old 216.43px, its left edge where it was */
   header > div { flex-wrap: nowrap !important; gap: 16px !important; }
   header > div > a[aria-label="Arbor & Eye"] { flex: none; width: var(--logo-w) !important; }
   header > div > a[aria-label="Arbor & Eye"] > img { width: var(--logo-w) !important; height: auto !important; aspect-ratio: 216.43 / 58.88; top: calc(28.57px - 0.18163 * var(--logo-w)) !important; }

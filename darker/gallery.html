@@ -346,7 +346,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=27">
+<link rel="stylesheet" href="nav-index.css?v=29">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="darker/works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 <style>/* (since 2026-12-09, Grace: "remove year dropdown everywhere") the YEAR menu hidden; it keeps its place so nothing else moves */ #fmYear { visibility: hidden !important; pointer-events: none !important; }</style>
@@ -1143,7 +1143,7 @@ function buildList() {
 // long for one screen simply starts under them, as before)
 function centerList() { const L = $('list'); if (!L) return;
   L.style.paddingBottom = '';
-  if (!phone.matches || fSeries === 'All' || L.classList.contains('c2')) {   /* (since 2026-12-16, Grace) two across: every series starts where Core's does, just under the pills */ L.style.minHeight = ''; L.style.alignContent = ''; L.style.boxSizing = ''; return; }
+  if (!phone.matches || fSeries === 'All') {   /* (2026-12-16 to 12-18 two across was left out; since 2026-12-18, Grace: every view again, a series shorter than the screen centred up and down) */ L.style.minHeight = ''; L.style.alignContent = ''; L.style.boxSizing = ''; return; }
   L.style.paddingBottom = getComputedStyle(L).paddingTop;   // (the same room above and below, so the middle is the screen's)
   const top = L.getBoundingClientRect().top + (document.documentElement.scrollTop || 0); L.style.minHeight = 'calc(100svh - ' + Math.round(top) + 'px)'; L.style.alignContent = 'center'; L.style.boxSizing = 'border-box'; }
 addEventListener('resize', centerList);
