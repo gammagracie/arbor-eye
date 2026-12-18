@@ -206,3 +206,23 @@
   document.addEventListener('click', () => setTimeout(flowLink, 0), true);
   addEventListener('load', () => setTimeout(warm, 1500));
 })();
+// (since 2026-12-18, Grace) phones and tablets (under 1024px): the thumbnails line up with the logo's left edge and the menu button's right edge
+// only when they are already within 30px of it (each side) and the space between them would then be 35px or less. Otherwise they sit together
+// in the middle at their usual spacing, never more than 35px between them.
+(() => {
+  const MQ = matchMedia('(max-width: 1023px)');
+  function fit() {
+    const s = document.querySelector('.hp-strip'); if (!s) return;
+    if (!MQ.matches) { s.style.justifyContent = ''; s.style.gap = ''; return; }
+    const bs = [...s.querySelectorAll('button')].filter(b => b.offsetWidth), n = bs.length; if (n < 2) return;
+    const cs = getComputedStyle(s), W = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), t = bs.reduce((a, b) => a + b.getBoundingClientRect().width, 0);
+    const side = matchMedia('(orientation: landscape) and (max-height: 500px)').matches;
+    const usual = Math.min(35, side ? 28 : 2 * 1.45 * Math.min(18, Math.max(12, 0.014 * innerWidth + 6)) - 7);   // the spacing they have without lining up
+    const spread = (W - t) / (n - 1), off = (W - t - (n - 1) * usual) / 2;
+    if (off <= 30 && spread <= 35 && spread >= 0) { s.style.justifyContent = 'space-between'; s.style.gap = '0px'; }
+    else { s.style.justifyContent = 'center'; s.style.gap = usual + 'px'; }
+  }
+  let r = 0; const soon = () => { cancelAnimationFrame(r); r = requestAnimationFrame(fit); };
+  addEventListener('resize', soon, { passive: true }); addEventListener('load', soon); document.addEventListener('DOMContentLoaded', soon);
+  [300, 1200, 3000].forEach(t => setTimeout(soon, t));
+})();
