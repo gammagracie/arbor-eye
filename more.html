@@ -21,7 +21,13 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 header img { display: block; width: 216px; height: auto; }
 header a.back { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
 header a.back:hover { text-decoration: underline; text-underline-offset: 5px; }
-main { max-width: 760px; padding: 56px clamp(24px, 5vw, 80px) 100px; }
+/* (since 2026-12-18, Grace) two columns centred on the page, 150px between them, lists left aligned; one column on narrow screens */
+main { width: fit-content; max-width: 100%; margin: 0 auto; padding: 56px clamp(24px, 5vw, 80px) 100px; }
+.top { display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap; }
+.top a.current { font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; }
+.top a.current:hover { text-decoration: underline; text-underline-offset: 5px; }
+.cols { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 420px); column-gap: 150px; align-items: start; }
+@media (max-width: 1060px) { .cols { grid-template-columns: minmax(0, 560px); } }
 h1 { font-family: "EB Garamond", serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 0 0 8px; }
 h2 { font-family: "EB Garamond", serif; font-weight: 400; font-size: 26px; margin: 48px 0 4px; }
 .note { color: var(--soft); margin: 0; }
@@ -40,12 +46,15 @@ li a span { display: block; color: var(--soft); font-size: 15px; margin-top: 2px
   <a class="back" href="index.html">Back to the site</a>
 </header>
 <main>
-  <h1>More</h1>
+  <div class="top"><h1>More</h1><a class="current" href="index.html">Current Homepage</a></div>
   <p class="note">Other versions of the homepage, for comparing.</p>
-
+  <div class="cols">
+  <section>
   <h2>Desktop homepage trials</h2>
   <p class="note">Best seen on a desktop screen, over 1024px wide, with a mouse.</p>
   <ul>
+    <li><a href="home-desk-4.html"><b>Trial 4 - with NED</b><span>Trial 3A, opening on the photo of Ned at his window, which flashes to white.</span></a></li>
+    <li><a href="darker/"><b>Darker</b><span>On phones: every page dark, with a painting drifting slowly behind.</span></a></li>
     <li><a href="home-desk-1.html"><b>Trial 1</b><span>The framed painting zooms and pans.</span></a></li>
     <li><a href="home-desk-1a.html"><b>Trial 1A</b><span>The painting spreads out of its frame to full width.</span></a></li>
     <li><a href="home-desk-2.html"><b>Trial 2</b><span>The painting full screen, under the white header.</span></a></li>
@@ -53,9 +62,10 @@ li a span { display: block; color: var(--soft); font-size: 15px; margin-top: 2px
     <li><a href="home-desk-2b.html"><b>Trial 2B</b><span>The painting full screen, with the full top nav in white.</span></a></li>
     <li><a href="home-desk-3.html"><b>Trial 3</b><span>The paper stays still, only the paint moves.</span></a></li>
     <li><a href="home-desk-3a.html"><b>Trial 3A</b><span>Trial 3 without the paper, the painting out to the box’s edges.</span></a></li>
-    <li><a href="home-desk-4.html"><b>Trial 4</b><span>Trial 3A, opening on the photo of Ned at his window, which flashes to white.</span></a></li>
   </ul>
+  </section>
 
+  <section>
   <h2>Other trials</h2>
   <ul>
     <li><a href="home-thumbs.html?t=1"><b>Thumbnail paper, 5% darker</b><span>The homepage with darker paper around the thumbnails.</span></a></li>
@@ -63,6 +73,8 @@ li a span { display: block; color: var(--soft); font-size: 15px; margin-top: 2px
     <li><a href="home-thumbs.html?t=3"><b>Thumbnail paper, 15% darker</b><span>The homepage with darker paper around the thumbnails.</span></a></li>
     <li><a href="intro-stroke/"><b>Intro, stroke by stroke</b><span>An opening sequence: a painting appears brush stroke by brush stroke.</span></a></li>
   </ul>
+  </section>
+  </div>
 </main>
 </body>
 </html>
