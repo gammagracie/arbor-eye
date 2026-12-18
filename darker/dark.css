@@ -15,7 +15,7 @@ html.dk .dk-drift-strip, html.dk body:not(#dk) :is(header, .tools, .chips, .idx-
   background: linear-gradient(var(--dk-veil), var(--dk-veil)) 0 0 / 100% 100% no-repeat,
               url(drift-strip.jpg) 0 0 / calc(2 * var(--dk-w, 1500px)) 100% repeat-x, var(--dk-gray);
   animation: dk-drift var(--dk-dur, 500s) linear var(--dk-delay, 0s) infinite; }
-html.dk { --dk-veil: rgba(38, 38, 38, .89); }   /* the menu's gray laid over the painting; higher is fainter */
+html.dk { --dk-veil: rgba(38, 38, 38, .92); }   /* the menu's gray laid over the painting; higher is fainter */
 html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar]) { background: transparent !important; clip-path: inset(0); isolation: isolate; }
 html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar])::before { content: ""; z-index: -1; }
 @keyframes dk-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-2 * var(--dk-w, 1500px)), 0, 0); } }
