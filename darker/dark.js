@@ -5,7 +5,9 @@
   var root = document.documentElement;
   var SPEED = 6;               // px per second: barely moving
   var RATIO = 1400 / 723;      // drift.jpg width / height
-  function apply() { root.classList.toggle('dk', Q.matches); time(); }
+  // (2026-12-18, Grace) the homepage stays exactly as the main site's phone homepage: no gray, no drift
+  var HOME = /\/darker\/(index\.html)?$/.test(location.pathname);
+  function apply() { root.classList.toggle('dk', Q.matches && !HOME); time(); }
   function time() {
     var el = document.querySelector('.dk-drift-strip'); if (!el) return;
     var h = Math.max(screen.height, screen.width, innerHeight) ; // the tallest the page gets, so the strip never resizes mid-drift
