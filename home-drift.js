@@ -26,8 +26,8 @@
 //     for about 6s (4s at first) and flashes to white; then 3a's opening (Brilliance, the Tree of Life, the logo) and the rest, as they are.
 //  4a: (2026-12-18, Grace; home-desk-4a.html) as 4, but no flash: at about 5.3s the photo's slow zoom quickens into a push towards the window as
 //     it fades, and Brilliance comes in over it, a little large, settling into the box (about 1s), then moves on as 3a.
-//  4b: (2026-12-18, Grace; home-desk-4b.html) as 4, but the slow zoom heads for Ned's easel at his mouth; Brilliance fades in there, about the
-//     easel's size, then the zoom gathers speed and carries it, easing, out to fill the box, where it moves on as 3a.
+//  4b: (2026-12-18, Grace; home-desk-4b.html) as 4, but the slow zoom heads for Ned's easel at his mouth; Brilliance fades in there very gradually, about the
+//     easel's size (whole only once it fills the box), then the zoom gathers speed and carries it, easing, out to fill the box, where it moves on as 3a.
 // Everything here is drawn in its own layer on top of the page (the homepage redraws its own painting link, so nothing is put inside it).
 (() => {
   if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return;
@@ -363,7 +363,8 @@
         im.style.transform = 'none';
         mini.style.transformOrigin = '0 0'; mini.style.transform = `translate(${mx}px, ${my}px) scale(${kk})`;
         const at = s => `translate(${P.x * (1 - s)}px, ${P.y * (1 - s)}px) scale(${s})`;
-        run(mini, [{ opacity: 0 }, { opacity: 1 }], 1400, 2400, 'ease-in-out');
+        // (2026-12-18, Grace) a very gradual fade, only whole once it fills the box: faint on the easel, the rest as it sweeps out
+        run(mini, [{ opacity: 0, easing: 'ease-in' }, { offset: 0.6, opacity: 0.35 }, { opacity: 1 }], 5200, 2400, 'linear');
         return run(cam, [{ transform: at(1), easing: 'cubic-bezier(0.3, 0.1, 0.7, 0.9)' }, { offset: 0.72, transform: at(1.16), easing: 'cubic-bezier(0.6, 0, 0.2, 1)' },
           { transform: `translate(${-mx * S}px, ${-my * S}px) scale(${S})` }], 7600).finished;
       }
