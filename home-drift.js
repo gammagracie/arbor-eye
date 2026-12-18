@@ -24,11 +24,15 @@
 //     moves as on the phone homepage (its whole height first, then growing 1.18x while it pans across, 24.6s a work).
 //  4: (2026-12-16, Grace; home-desk-4.html) as 3a, opening on the Contact page's photo of Ned at his window: it fades in, fills the box, zooms in slowly
 //     for about 6s (4s at first) and flashes to white; then 3a's opening (Brilliance, the Tree of Life, the logo) and the rest, as they are.
+//  4a: (2026-12-18, Grace; home-desk-4a.html) as 4, but no flash: at about 5.3s the photo's slow zoom quickens into a push towards the window as
+//     it fades, and Brilliance comes in over it, a little large, settling into the box (about 1s), then moves on as 3a.
+//  4b: (2026-12-18, Grace; home-desk-4b.html) as 4, but the slow zoom heads for Ned's easel at his mouth; Brilliance fades in there, about the
+//     easel's size, then the zoom gathers speed and carries it, easing, out to fill the box, where it moves on as 3a.
 // Everything here is drawn in its own layer on top of the page (the homepage redraws its own painting link, so nothing is put inside it).
 (() => {
   if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return;
   const MODE = (document.currentScript.dataset.mode || '1').toLowerCase();
-  const NAV = MODE === '2b', TOP = MODE === '2a' || NAV, FULL = MODE === '2' || TOP, SPREAD = MODE === '1a', INNER = MODE === '3', NED = MODE === '4', BARE = MODE === '3a' || NED, BOX = INNER || BARE;
+  const NAV = MODE === '2b', TOP = MODE === '2a' || NAV, FULL = MODE === '2' || TOP, SPREAD = MODE === '1a', INNER = MODE === '3', NED = /^4/.test(MODE), N4A = MODE === '4a', N4B = MODE === '4b', BARE = MODE === '3a' || NED, BOX = INNER || BARE;
   const ARTS = [
     ['Brilliance', 'brilliance', 'Series 4 · Select', 'Light reveals what was always there.', [0.118, 0.878, 0.170, 0.830]],
     ['Symbiosis', 'symbiosis', 'Series 3 · Core', 'Distinct forms exist through mutual relationships.', [0.120, 0.883, 0.188, 0.818]],
@@ -329,14 +333,41 @@
 
   // ---------- 3 and 3a: in the homepage's box ----------
   // 4: Ned's photo. Done when the box is white. A photo that fails, or takes over 5s to come, is left out
-  function nedPhoto(bx, w) {
+  function nedPhoto(bx, w, k) {
     const im = new Image(), fl = document.createElement('i'); im.alt = ''; im.draggable = false; im.sizes = '85vw'; im.srcset = 'assets/hero-1600.webp 1600w, assets/hero-2400.webp 2400w, assets/hero-3600.webp 3600w';
-    w.append(im, fl);
     const run = (e, o, d, delay, easing) => e.animate(o, { duration: d, delay: delay || 0, easing: easing || 'ease', fill: 'forwards' });
+    // 4a and 4b: the first painting as its layer will first show it, drawn inside the photo's box (mini), so the hand-over is seamless
+    let cam = null, mini = null;
+    if (N4A || N4B) {
+      const { R } = geo(), m0 = moves(k, 0, 0); cam = document.createElement('div'); mini = document.createElement('div');
+      Object.assign(cam.style, { position: 'absolute', left: 0, top: 0, width: R.w + 'px', height: R.h + 'px', transformOrigin: '0 0', willChange: 'transform' });
+      Object.assign(mini.style, { position: 'absolute', left: 0, top: 0, width: R.w + 'px', height: R.h + 'px', overflow: 'hidden', opacity: 0, willChange: 'transform, opacity' });
+      const mi = new Image(); mi.alt = ''; mi.src = k === 0 ? 'assets/home-h4/first/brilliance.webp' : src(k);
+      Object.assign(mi.style, { inset: 'auto', left: 0, top: 0, width: R.w + 'px', height: R.h + 'px', objectFit: 'fill', transformOrigin: '0 0', filter: 'saturate(1.12)', transform: `translate(${-R.x}px, ${-R.y}px) ` + m0.t[0].transform });
+      mini.appendChild(mi); cam.append(im); if (N4B) cam.append(mini); w.append(cam, fl); if (N4A) w.append(mini);
+    } else w.append(im, fl);
     return Promise.race([im.decode(), new Promise((_, no) => setTimeout(no, 5000))]).then(() => {
       [bx, w].forEach(e => run(e, [{ opacity: 0 }, { opacity: 1 }], 1000));   // the photo and the box's shadow together
-      run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], 7000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');
       setTimeout(() => { new Image().src = src(0); }, 600);   // the full Brilliance, while the photo is up
+      if (N4A) {   // the slow zoom quickens into a push as the photo fades; the painting comes in a little large and settles into the box
+        run(im, [{ transform: 'scale(1)', easing: 'cubic-bezier(0.3, 0.1, 0.7, 0.9)' }, { offset: 0.883, transform: 'scale(1.08)', easing: 'cubic-bezier(0.55, 0, 1, 0.45)' }, { transform: 'scale(1.55)' }], 6000);
+        run(im, [{ filter: 'blur(0px)' }, { filter: 'blur(6px)' }], 650, 5350, 'ease-in');
+        mini.style.transformOrigin = '50% 50%';
+        run(mini, [{ opacity: 0 }, { opacity: 1 }], 420, 5450, 'ease-out');
+        return run(mini, [{ transform: 'scale(1.22)' }, { transform: 'scale(1)' }], 1050, 5450, 'cubic-bezier(0.16, 1, 0.3, 1)').finished;
+      }
+      if (N4B) {   // the camera heads for the easel at Ned's mouth (x 778, y 197 of the 1600 x 800 photo); the painting fades in there, easel-sized,
+                   // then the zoom gathers speed and carries it, easing, out to fill the box
+        const { R } = geo(), c = Math.max(R.w / 1600, R.h / 800), ox = (R.w - 1600 * c) * 0.46, oy = (R.h - 800 * c) * 0.5;
+        const P = { x: ox + 778 * c, y: oy + 197 * c }, pw = 150 * c, kk = pw / R.w, ph = R.h * kk, mx = P.x - pw / 2, my = P.y - ph / 2, S = R.w / pw;
+        im.style.transform = 'none';
+        mini.style.transformOrigin = '0 0'; mini.style.transform = `translate(${mx}px, ${my}px) scale(${kk})`;
+        const at = s => `translate(${P.x * (1 - s)}px, ${P.y * (1 - s)}px) scale(${s})`;
+        run(mini, [{ opacity: 0 }, { opacity: 1 }], 1400, 2400, 'ease-in-out');
+        return run(cam, [{ transform: at(1), easing: 'cubic-bezier(0.3, 0.1, 0.7, 0.9)' }, { offset: 0.72, transform: at(1.16), easing: 'cubic-bezier(0.6, 0, 0.2, 1)' },
+          { transform: `translate(${-mx * S}px, ${-my * S}px) scale(${S})` }], 7600).finished;
+      }
+      run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], 7000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');
       return run(fl, [{ opacity: 0 }, { opacity: 1 }], 220, 6600, 'ease-in').finished.then(() => new Promise(y => setTimeout(y, 130)));
     }).catch(() => {});
   }
@@ -346,12 +377,13 @@
     const ned = document.createElement('div'); ned.className = 'hd-ned'; if (NED) fs.insertBefore(ned, hit); let started = false;
     const place = () => { const { R } = geo(); [bx, infoEl, hit, ned].forEach(e => Object.assign(e.style, { left: R.x + 'px', top: R.y + 'px', right: 'auto', bottom: 'auto', width: R.w + 'px', height: R.h + 'px' })); };
     place(); cur = dcIndex(); setInfo(cur); bx.style.opacity = 0;
-    let ly = layer(cur, 0, 0, true), opened = false; const photo = NED ? nedPhoto(bx, ned) : null;
+    let ly = layer(cur, 0, 0, true), opened = false; const photo = NED ? nedPhoto(bx, ned, cur) : null;
     const ready = new Image(); if (INNER) ready.src = 'assets/home-h4/frame/paper.webp'; const edge = new Image(); edge.crossOrigin = 'anonymous'; if (INNER) edge.src = 'assets/home-h4/frame/window.png';
     Promise.all([decoded(ly)].concat(INNER ? [ready, edge].map(i => i.decode().catch(() => {})) : [])).then(() => photo).then(() => {
-      if (!ly.parentNode) return; started = true; place(); ned.remove();
+      if (!ly.parentNode) return; started = true; place();
+      if (N4A || N4B) { ly.style.opacity = 1; requestAnimationFrame(() => ned.remove()); } else ned.remove();   // 4a and 4b: the painting is already there, drawn the same in the photo's box
       const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
-      (getComputedStyle(bx).opacity > 0.5 ? [ly] : [bx, ly]).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
+      if (!(N4A || N4B)) (getComputedStyle(bx).opacity > 0.5 ? [ly] : [bx, ly]).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
       root.classList.add('hd-go'); setTimeout(() => root.classList.add('hd-dark'), 1300); play(ly, 0, INTRO / 2);
       const { R } = geo(), w = document.createElement('div'); w.className = 'hd-intro'; Object.assign(w.style, { left: R.x + 'px', right: 'auto', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' });
       w.innerHTML = '<img class="tr" src="uploads/arbor-mark-white.svg" alt=""><span class="w"><img src="uploads/intro-logo-spaced.png" alt=""></span>'; fs.insertBefore(w, hit); introEls = [w];
