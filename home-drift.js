@@ -365,7 +365,8 @@
         const at = s => `translate(${P.x * (1 - s)}px, ${P.y * (1 - s)}px) scale(${s})`;
         // (2026-12-18, Grace) a very gradual fade, only whole once it fills the box: faint on the easel, the rest as it sweeps out
         // (later that day) the sweep out slower (3.8s, was 2.1s), and the painting whole by the time it looks full size (85% into the sweep), not only at the very end
-        run(mini, [{ opacity: 0, easing: 'ease-in' }, { offset: 0.49, opacity: 0.3 }, { opacity: 1 }], 6300, 2400, 'linear');
+        // (later again) still see-through through most of the sweep, then quickly whole (0.4s) as it reaches full size
+        run(mini, [{ opacity: 0, easing: 'ease-in' }, { offset: 0.49, opacity: 0.3 }, { offset: 0.94, opacity: 0.55, easing: 'ease-out' }, { opacity: 1 }], 6250, 2400, 'linear');
         return run(cam, [{ transform: at(1), easing: 'cubic-bezier(0.3, 0.1, 0.7, 0.9)' }, { offset: 0.59, transform: at(1.16), easing: 'cubic-bezier(0.6, 0, 0.2, 1)' },
           { transform: `translate(${-mx * S}px, ${-my * S}px) scale(${S})` }], 9270).finished;
       }
