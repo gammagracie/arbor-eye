@@ -1,0 +1,30 @@
+/* Darker trial (2026-12-17, Grace): phones only. Every page dark gray, one painting drifting right to left behind it.
+   The drift's place comes from the clock, so it carries on from page to page instead of restarting. */
+(function () {
+  var Q = matchMedia('(max-width: 767px), (max-height: 500px) and (orientation: landscape)');
+  var root = document.documentElement;
+  var SPEED = 6;               // px per second: barely moving
+  var RATIO = 1400 / 723;      // drift.jpg width / height
+  function apply() { root.classList.toggle('dk', Q.matches); time(); }
+  function time() {
+    var el = document.querySelector('.dk-drift-strip'); if (!el) return;
+    var h = Math.max(screen.height, screen.width, innerHeight) ; // the tallest the page gets, so the strip never resizes mid-drift
+    var w = Math.round(h * RATIO);                               // one painting
+    var dur = (2 * w) / SPEED;                                   // a painting and its mirror pass by once
+    root.style.setProperty('--dk-w', w + 'px');
+    root.style.setProperty('--dk-dur', dur + 's');
+    root.style.setProperty('--dk-delay', -((Date.now() / 1000) % dur) + 's');
+  }
+  function build() {
+    if (document.querySelector('.dk-drift')) return;
+    var d = document.createElement('div'); d.className = 'dk-drift'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<div class="dk-drift-strip"><i></i><i class="m"></i><i></i><i class="m"></i></div>';
+    document.body.insertBefore(d, document.body.firstChild);
+    var n = document.createElement('a'); n.className = 'dk-note'; n.href = location.href.replace('/darker/', '/');
+    n.textContent = 'Darker trial: open on a phone'; document.body.appendChild(n);
+    time();
+  }
+  apply(); (Q.addEventListener ? Q.addEventListener('change', apply) : Q.addListener(apply));
+  if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+  addEventListener('pageshow', time);
+})();

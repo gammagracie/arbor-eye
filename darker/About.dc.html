@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="darker/dark.css?v=3">
+<script src="darker/dark.js?v=2"></script>
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/fonts/neuzeit.css?v=3">   <!-- (since 2026-12-03) the nav font, in the head so it is there with the first frame -->
+<script>/* (since 2026-12-03, Grace) first thing on the page, so the very first frame already has the header: the nav's font is asked for at once, and after a click from another page
+   of the site the copy of the header that nav-hold.js noted there is painted here, before anything else loads. nav-hold.js takes it away once the page's own header is whole. */
+(function () { try {
+  if (document.fonts) { document.fonts.load('400 12px "Neuzeit Grotesk"'); document.fonts.load('700 12px "Neuzeit Grotesk"'); }
+  var d = JSON.parse(sessionStorage.getItem('ae-nav-hold') || 'null'); sessionStorage.removeItem('ae-nav-hold');
+  if (!d || !matchMedia('(min-width: 1025px)').matches || Date.now() - d.t > 8000 || d.w !== innerWidth || d.to !== (location.pathname.split('/').pop() || 'index.html')) return;
+  var b = document.createElement('div'); b.setAttribute('aria-hidden', 'true');
+  b.style.cssText = 'position:fixed;left:' + d.left + 'px;top:' + d.top + 'px;width:0;height:0;z-index:2147483000;pointer-events:none';
+  b.innerHTML = d.html; document.documentElement.appendChild(b); window.__aeNavHold = { d: d, box: b, t0: Date.now() };
+} catch (e) {} })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* (since 2026-12-01, Grace) upright tablets, 768-1024px wide (iPad, iPad Air, iPad Pro 12.9"), get the phone layout: the page is laid out 767px wide, the widest phone layout, and the tablet scales it to fit. On turning to landscape it goes back to the tablet's own width. Desktop browsers ignore the viewport tag, so desktops are unchanged. */
+(function () { var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+  function fit() { var s = Math.min(screen.width, screen.height), o = screen.orientation && screen.orientation.type,
+      up = o ? o.indexOf('portrait') === 0 : (typeof orientation === 'number' ? Math.abs(orientation) !== 90 : screen.height > screen.width);
+    var c = s >= 768 && s <= 1024 && up ? 'width=767' : s < 350 && up ? 'width=350, initial-scale=1' /* (since 2026-12-06, Grace) no page narrower than 350px: smaller screens scroll sideways */ : 'width=device-width, initial-scale=1'; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }
+  fit(); addEventListener('orientationchange', fit); if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fit);
+})();</script>
+<title>Arbor &amp; Eye | About</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<script src="./support.js"></script>
+<script src="alt-text.js?v=13" data-auto></script>
+<script src="search-data.js?v=8" defer></script>
+<script src="steady.js?v=3"></script>
+<script src="search.js?v=14" defer></script>
+<link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
+<link rel="stylesheet" href="nav-match.css?v=4">
+<link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
+<script src="a11y.js?v=3"></script>
+<script src="footer-peek.js?v=5"></script>
+<link rel="stylesheet" href="nav-index.css?v=27">
+<style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
+@media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
+<style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="darker/works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
+<script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
+<style>/* (since 2026-12-09, Grace) phones: Biography shows only the first photo of Ned (no carousel, arrows or dots), from the logo's left edge to the menu icon's right edge */
+@media (max-width: 767px) {
+  div:has(> [data-car="bio"]) { width: 100% !important; justify-self: stretch !important; }
+  [data-car="bio"] { margin: 0 var(--bio-r, 20px) 0 var(--bio-l, 24px); pointer-events: none; cursor: default !important; }
+  [data-car="bio"] > div:first-child { opacity: 1 !important; }
+  [data-car="bio"] > div:nth-child(n+2), [data-car="bio"] + div { display: none !important; }
+  /* (since 2026-12-09, Grace) Process and Studio's pictures the same width as Biography's; the four tabs spread so STUDIO ends on the pictures' right edge */
+  section[data-screen-label="About — Process"] .st-wide, section[data-screen-label="About — Studio"] .st-wide { margin: 0 calc(var(--bio-r, 20px) - var(--body-pad)) 0 calc(var(--bio-l, 24px) - var(--body-pad)) !important; }
+  /* (since 2026-12-09, Grace: the old tab's line stayed faintly on the phone) the line drawn as a background on the chosen tab only, no border to repaint; no tap highlight */
+  #tabs#tabs button { border-bottom: none !important; padding-bottom: 7.5px !important; background: none !important; -webkit-tap-highlight-color: transparent; outline: none; }
+  #tabs#tabs button[aria-selected="true"] { background: linear-gradient(#141414, #141414) left bottom / 100% 1.5px no-repeat !important; }
+  #tabs#tabs > :last-child { margin-right: -0.16em; }   /* (the letter-spacing after the last letter: the O of STUDIO itself on the menu icon's right edge) */
+  #tabs#tabs { justify-content: space-between !important; gap: 12px !important; padding-left: var(--bio-l, 24px); padding-right: var(--bio-r, 20px); }
+}@media (max-width: 1023px) {   /* (since 2026-12-09, Grace) phones: no Biography, Process or Studio heading; Tree of Life's on the left; every tab's first picture 24px under the tabs */
+  section[data-screen-label="About — Biography"] h2, section[data-screen-label="About — Process"] h2, section[data-screen-label="About — Studio"] > h2 { display: none !important; }
+  section[data-screen-label="About — Tree of Life"] h2 { text-align: center !important; }
+  section[data-screen-label="About — Biography"], section[data-screen-label="About — Tree of Life"], section[data-screen-label="About — Process"], section[data-screen-label="About — Studio"] { padding-top: 24px !important; }
+}
+@media (max-width: 1023px) { [data-car="tol"] img[src$="tree-of-life_3.jpg"] { transform: scale(1.25); } }   /* (since 2026-12-09, Grace) phones: the pin 125% of its size */
+</style>
+<script>(function () {   // the photo's edges: the logo's left, the menu icon's right
+  function set() { var l = document.querySelector('header a[aria-label] img'), m = document.querySelector('header button[aria-label="Menu"] span'); if (!l || !m) return;
+    var d = document.documentElement; d.style.setProperty('--bio-l', Math.round(l.getBoundingClientRect().left) + 'px'); d.style.setProperty('--bio-r', Math.round(d.clientWidth - m.getBoundingClientRect().right) + 'px'); }
+  addEventListener('resize', set); addEventListener('load', set); document.addEventListener('DOMContentLoaded', function () { set(); setTimeout(set, 300); setTimeout(set, 1200); });
+})();</script>
+<style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
+</head>
+<body>
+<script src="nav-hold.js?v=3" data-hold></script>
+<script src="menu-line.js?v=1"></script>
+<script src="swipe.js?v=1"></script>
+<x-dc>
+<helmet>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* About, desktop (1000px and wider, since 2026-10-20): drawn for Ned's 3840 x 2160 screen and scaling with the screen's width
+   (headings 75px at 3840; the paragraphs keep the site's paragraph size, plus 6px over 2000px since 2026-10-20: 24px). The copy's
+   block is 50 x --ab-body wide (2028px at 3840). --ab-h: the height of the box every tab sits in. */
+:root { --ab-top: clamp(32px, 2.2vw, 120px); --ab-gap: clamp(40px, 3vw, 160px); --ab-tabgap: clamp(16px, 0.9vw, 44px); --ab-tabfs: clamp(12px, 0.6vw, 30px);
+  --ab-body: clamp(15px, 0.9vw, 44px); --ab-head: clamp(22px, 1.35vw, 70px); --ab-measure: calc(var(--ab-body) * 50);
+  --tab-fs: calc(11.5px * var(--fs)); --tab-h: calc(49px + var(--tab-fs) * 1.2);
+  --ab-h: calc(100vh - var(--header-h) - var(--home-top, 50px) - 28px - var(--tab-h) - var(--home-bot, 32px));
+  /* (since 2026-11-01) every tab runs the nav's full width, logo's left edge to bag icon's right (--ab-w; 83.2px narrower before);
+     the pictures take the extra room and the copy keeps the width it had (--bio-text, --tol-text, --proc-text: the old widths) */
+  --ab-w: calc(100vw - 2 * var(--side-pad));
+  --bio-text: min(calc(var(--ab-para) * 52), var(--ab-measure), calc(var(--ab-w) - 83.2px - var(--ab-gap) - 0.6 * var(--ab-h)));
+  --tol-text: min(var(--ab-measure), calc(var(--ab-w) - 83.2px - var(--ab-gap) - 0.975 * min(calc(var(--ab-h) * 1.2143), calc(var(--ab-w) - 83.2px - var(--ab-gap) - 360px))));
+  --proc-text: min(var(--ab-measure), calc(var(--ab-w) - 83.2px - var(--ab-gap) - 0.7 * min(calc((var(--ab-h) - 28px) * 4 / 3), calc(var(--ab-w) - 83.2px - var(--ab-gap) - 360px)))); }   /* (since 2026-10-28) the box: the whole height between the header and the tab labels less 50px above and below, as on Contact (the tab labels 11.5px; the bar 22px above them, 18px below, a 1px rule) */
+@media (min-width: 2001px) { :root { --ab-body: calc(clamp(15px, 0.9vw, 44px) + 6px); } }
+/* (since 2026-11-20, Grace; since 2026-11-21 every desktop, 1280px and wider) over 2000px: Process's photos and films square, as tall as the Biography portrait (the box's height, or less where the copy needs 600px); their sides cropped; the copy takes the rest */
+@media (min-width: 1024px) { :root { --proc-sq: min(var(--ab-h), calc(var(--ab-w) - var(--ab-gap) - 600px)); --proc-text: min(var(--ab-measure), calc(var(--ab-w) - var(--ab-gap) - var(--proc-sq))); }
+  .ab-proc-media { width: var(--proc-sq) !important; } .ab-proc-slide { aspect-ratio: 1 / 1 !important; } }
+/* (since 2026-11-20, Grace; since 2026-11-21 every desktop, 1280px and wider) over 2000px: the Process block (photo and copy) centred up and down in the box */
+@media (min-width: 1024px) { .ab-proc-box { align-content: center !important; } }
+/* (since 2026-11-23, Grace) desktop: the Process copy's last paragraph without its bottom margin, so the heading-to-last-line text is centred on the photo (it sat 13px high at 3840) */
+@media (min-width: 1024px) { .ab-proc-box .ab-copy > p:last-child { margin-bottom: 0 !important; } }
+/* (since 2026-11-24, Grace) Studio, the desktop strip: no heading; the photos fill the same box as Contact's photo and the other tabs'
+   pictures (the full width, logo's left edge to the bag icon's right; the box's height, top and bottom level with them, 15px taller up
+   to 2000px wide as Biography and Contact are), so nothing jumps between tabs. Slide 1: the work table at its own shape on the right,
+   the brush roll filling the rest, its left side cropped; slide 2: the first two light-box photos, half each, their tops and bottoms
+   cropped. The strip reaches 40px past the box on the left and 80px on the right (padded back in) so the shadows are not clipped;
+   the dots under the photos. Before: from 2026-11-23 evening both photos at one height, centred, 48px in from each side */
+.ab-stu-box { grid-template-columns: minmax(0, 1fr); align-content: start !important; }
+.ab-stu-box > .ab-head { display: none !important; }
+.ab-stu-box > .stu-slider { grid-column: 1; grid-row: 1; --stu-g: clamp(25px, 1.6vw, 80px); --stu-h: var(--ab-h) !important;
+  width: calc(100% + 120px); margin-left: -40px; overflow-x: clip !important; overflow-y: visible !important; clip-path: none !important; }
+.ab-stu-box > .ab-stu-dots { grid-column: 1; grid-row: 2; height: 0; padding-top: 0 !important; margin-bottom: 0 !important; align-items: flex-start; transform: translateY(14px); }   /* the dots hang under the photos (as on Process), so the tab bar stays where it is */
+.ab-stu-out { display: none !important; }
+.ab-stu-slide { box-sizing: border-box; padding: 0 80px 0 40px; grid-template-columns: minmax(0, 1fr) auto !important; justify-content: stretch !important; column-gap: var(--stu-g); }
+.ab-stu-slide > img:first-child { width: 100% !important; aspect-ratio: auto !important; object-position: 100% 50%; }
+.ab-stu-slide + .ab-stu-slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+.ab-stu-slide + .ab-stu-slide > img { width: 100% !important; aspect-ratio: auto !important; object-position: 50% 50%; }
+.ab-stu-slide.ab-stu-room { grid-template-columns: minmax(0, 1fr) !important; }   /* (since 2026-11-28, Grace) slide 3, the room: one photo across the whole strip */
+@media (min-width: 1024px) and (max-width: 2000px) { .ab-stu-box > .stu-slider { --stu-h: calc(var(--ab-h) + 15px) !important; margin-bottom: -15px; }
+  .ab-stu-box > .ab-stu-dots { transform: translateY(22px); } }   /* the dots 8px lower, under the taller photos */
+/* (since 2026-11-23 evening, Grace) desktop: the photos with a drop shadow for depth (since 2026-11-24 tighter than the Gallery works': 6px 7px 16px -5px, 34% black; it was theirs, 12px 14px 32px -8px): Biography's portrait, Tree of Life's
+   photo, Process's photo and films, Studio's photos */
+.ab-portrait-crop, .ab-tol-img, .ab-proc-media, .ab-stu-slide > img { box-shadow: 6px 7px 16px -5px rgba(20,20,20,0.34); }
+/* (since 2026-11-24, Grace) Tree of Life's photo has a transparent ground to the right of the fresco, so its shadow follows what is
+   drawn (the fresco's edge and the two sculptures), not the rectangle */
+.ab-tol-img { box-shadow: none; filter: drop-shadow(5px 6px 8px rgba(20,20,20,0.34)); }   /* (since 2026-11-28, Grace: Ned likes the Shipping shadow) as near Contact's Shipping sculpture shadow (6px 7px 16px -5px, 34%) as a shadow that follows the shape can be; before 4px 5px 6px, 30% */
+.ab-portrait-crop { height: var(--ab-h); width: calc((var(--ab-h) + 60px) * 3 / 4); overflow: hidden; }   /* (since 2026-11-18, Grace) the portrait's sides are never cropped: it is always its full width, and the copy takes what is left up to the bag icon's line (the gap unchanged), narrowing where it must */   /* (since 2026-11-17, Grace) always as tall as Contact's photo, top and bottom level with it; where the copy needs its width (2560 x 1440, say) the portrait's sides are cropped rather than the whole picture shrinking. Before: as large as left the copy its width */   /* (since 2026-11-01) the portrait's box as tall as the tab's box, or as large as leaves the copy its width */
+.ab-portrait-crop .ab-portrait { height: calc(100% + 60px); margin-top: -30px; width: 100% !important; object-fit: cover; }   /* (since 2026-11-13, Grace) the portrait 60px taller in the same box, 30px cropped off its top and bottom; the copy moves right with it, the gap unchanged */   /* (since 2026-11-01) the portrait as tall as the box, or as large as leaves the copy its width (80% of the box from 2026-10-30) */
+/* (since 2026-11-23, Grace, at 1280) desktops 1280-1439px wide: every tab's pictures 60px shorter, so the tab bar under them sits
+   60px higher, always above the fold (it was 13px from the window's bottom); the copy beside them is unchanged */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  :root:root { --ab-h: calc(100vh - var(--header-h) - var(--home-top, 50px) - 28px - var(--tab-h) - var(--home-bot, 32px) - 60px); }
+}
+/* (since 2026-11-22, Grace, 1920 notes) desktops up to 2000px wide: Biography's portrait and Tree of Life's photo 15px taller, growing
+   downward only (the top and the tab bar stay put), so the space under them is closer to the space above; the copy narrows to suit.
+   Process's photos and films as tall as Studio's photos (less only where the copy would drop under 480px) */
+@media (min-width: 1024px) and (max-width: 2000px) {
+  :root { --bio-text: min(calc(var(--ab-para) * 52), var(--ab-measure), calc(var(--ab-w) - 83.2px - var(--ab-gap) - 0.6 * (var(--ab-h) + 15px)));
+    --tol-text: min(var(--ab-measure), calc(var(--ab-w) - 83.2px - var(--ab-gap) - 0.975 * min(calc((var(--ab-h) + 15px) * 1.2143), calc(var(--ab-w) - 83.2px - var(--ab-gap) - 360px)))); }
+  .ab-portrait-crop { height: calc(var(--ab-h) + 15px); width: calc((var(--ab-h) + 75px) * 3 / 4); margin-bottom: -15px; }
+  .ab-tol-img { width: min(calc((var(--ab-h) + 15px) * 1.2143), calc(var(--ab-w) - var(--ab-gap) - 300px)) !important; margin-bottom: -15px; }
+}
+@media (min-width: 1024px) and (max-width: 2000px) {
+  :root { --proc-sq: min(var(--ab-h), calc((var(--ab-w) - 60px - var(--ab-head) * 4.3 - clamp(25px, 1.6vw, 80px)) * 2 / 3), calc(var(--ab-w) - var(--ab-gap) - 480px)); }
+}
+/* the paragraphs of every desktop tab, and of Contact's Shipping and Returns (since 2026-10-22; class bt), styled as Biography's
+   always were: 14.5px on a 1.75 line, 0.99vw apart (19px at 1920) up to 2000px wide; over 2000px 24px (21px from 2001 to 2350px
+   wide), 1.1em apart; one column (Biography ran in two over 2000px on 2026-10-20 and 21) */
+.bt p:not(.lbl), .bt li { font-size: calc(clamp(12px, 1.14vw, 14.5px) * var(--fs)); line-height: 1.75; margin: 0 0 calc(clamp(15px, 0.9vw, 44px) * 1.1); text-wrap: pretty; }   /* (pretty: the browser avoids a last line of one word) */
+/* Biography's copy (since 2026-10-24): about 52 characters' widths of its own type wide, narrower than the other tabs' */
+:root { --ab-para: calc(clamp(12px, 1.14vw, 14.5px) * var(--fs)); }
+@media (min-width: 2001px) { :root { --ab-para: calc(14.5px * var(--fs) + 6px); } }
+@media (min-width: 2001px) and (max-width: 2350px) { :root { --ab-para: calc(14.5px * var(--fs) + 3px); } }
+/* (since 2026-11-23, Grace) Tree of Life, every desktop width: the copy 25px further left (nearer the photo) and wider, its right
+   edge on the bag icon's line (the box's right edge); it was 25-51px short of it at 1728, 2560 and 3840 */
+@media (min-width: 1024px) { .ab-tol-text { margin-left: -25px; max-width: calc(100% + 25px) !important; justify-self: stretch !important; } }
+/* (since 2026-11-24, Grace) 1280-2000px: the Tree of Life text 25px further right (the -25px above undone), clear of the photo's shadow;
+   its right edge stays on the bag icon's line, so it is 25px narrower. Over 2000px it stays under GALLERY */
+@media (min-width: 1024px) and (max-width: 2000px) { .ab-tol-text { margin-left: 0; max-width: 100% !important; } }
+.ab-bio { max-width: calc(var(--ab-para) * 52) !important; }
+@media (min-width: 1024px) { .ab-bio { max-width: var(--bio-text) !important; } }   /* (since 2026-11-01) desktop: the width the copy had before the tabs widened */
+/* (since 2026-11-23, Grace, from 1280) Biography on desktops up to 1440px wide: the copy 12px (14.5px before; 12.5px earlier that day)
+   on a 19px line (2px less than 12px x 1.75), the column as wide as before, so the text runs shorter on short laptop screens */
+@media (min-width: 1024px) and (max-width: 1440px) { .ab-bio .bt p { font-size: 12px; line-height: 19px; } }
+.bt ul { margin: 0; padding-left: 1.2em; } .bt > :last-child, .bt li:last-child { margin-bottom: 0; }
+@media (min-width: 2001px) { .bt p:not(.lbl), .bt li { font-size: calc(14.5px * var(--fs) + 6px); margin-bottom: 1.1em; } }
+@media (min-width: 2001px) and (max-width: 2350px) { .bt p:not(.lbl), .bt li { font-size: calc(14.5px * var(--fs) + 3px); } }
+/* (since 2026-10-21) each desktop tab (its box and the tab bar under it) centred top to bottom between the header and the footer,
+   at least 32px from each */
+@media (min-width: 1024px) { .ab-main { display: flex; flex-direction: column; } }
+/* (since 2026-12-06, Grace) under 1024px the tab links sit just under the header and stay there while the page scrolls (they were below the
+   tab's content); photos in the carousels change by swipe, tap or their dots, with no arrows */
+@media (max-width: 1023px) {
+  .ab-main { display: flex; flex-direction: column; }
+  .ab-main > section[data-screen-label="About — Tabs"] { position: sticky !important; top: calc(var(--header-h) + 1px); bottom: auto !important; margin: 0 calc(-1 * var(--body-pad)); padding: 0 !important; border-bottom: 1px solid #ECE9E2; }
+  #tabs { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 22px !important; overflow-x: auto; padding: 16px var(--side-pad) 0; scrollbar-width: none; }
+  #tabs::-webkit-scrollbar { display: none; }
+  #tabs button { flex: none; padding: 0 0 6px !important; font-size: 11px !important; letter-spacing: 0.16em !important; border-bottom-width: 1.5px !important; white-space: nowrap; }
+  .ab-main > section button[aria-label^="Previous"], .ab-main > section button[aria-label^="Next"] { display: none !important; }
+  .ab-main > section[data-screen-label="About — Biography"] div[style*="aspect-ratio: 3 / 4"] { aspect-ratio: 4 / 5 !important; }
+  .ab-main .copy { font-size: 15px !important; }
+}
+.q-mark { position: relative; } .q-mark img { position: absolute; width: 1.6em; max-width: none; opacity: 0.7; pointer-events: none; }
+.q-open img { right: 0.15em; top: -0.55em; } .q-close img { left: 0.05em; top: -0.1em; }
+/* (since 2026-12-06, Grace) under 1024px: Process's and Studio's pictures the full width of the screen; the Tree of Life picture runs to the menu icon's right
+   edge (its file has 4.9% of clear space on the right) */
+@media (max-width: 1023px) {
+  .st-wide { margin: 0 calc(-1 * var(--body-pad)); }
+  .st-studio > div { aspect-ratio: 1; } .st-studio > div > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ab-main { overflow-x: clip; }   /* (that clear space never widens the page) */
+  .st-tol { width: calc((100% + 4px) / 0.951) !important; max-width: none; }
+}
+@media (min-width: 648px) and (max-width: 1023px) { .st-tolcar { width: 600px; max-width: 100%; margin: 0 auto; } .st-tolcar .st-wide { margin: 0; } }   /* (tablets: as wide as Biography's photo) */
+@media (min-width: 648px) and (max-width: 1023px) { .st-studio > div { aspect-ratio: 4 / 3; } }
+@media (min-width: 648px) and (max-width: 1023px) { .ab-main > section[data-screen-label="About — Biography"] { padding-top: 28px !important; } }   /* (tablets: the photo is narrower than the screen there, so it stands clear of the tabs) */
+.ab-copy { display: grid; gap: calc(var(--ab-body) * 1.1); font-size: var(--ab-body); line-height: 1.75; text-align: left; }
+.ab-copy p { margin: 0; }
+.ab-copy.bt { display: block; }
+/* headings (since 2026-10-28): the body's sans-serif, spaced capitals, smaller than the Garamond they replace (26px at 1920, 52px at 3840) */
+.ab-head { margin: 0 0 calc(var(--ab-head) * 0.8); font-family: inherit; font-weight: 400; font-size: var(--ab-head); line-height: 1.1; letter-spacing: 0.14em; text-transform: uppercase; text-align: left; }
+
+/* screens over 2000px wide: every font size 25% larger (since 2026-10-19; each font-size is multiplied by --fs; the
+   logo's hidden text and H0's hover title are left out) */
+:root { --fs: 1; }
+@media (min-width: 2001px) { :root { --fs: 1.25; } }
+
+html { scroll-behavior: smooth; }
+.ab-films-btn { position: absolute; top: 100%; right: 0; margin-top: 14px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: none; background: transparent; color: #6E6A63; cursor: pointer; }
+.ab-films-btn:hover { color: #141414; }
+.ab-films-btn-st { top: 50%; margin-top: -12px; }   /* (since 2026-11-28) under 1000px: at the right of the dots row */
+@media (min-width: 2501px) { .ab-films-btn { width: 32px; height: 32px; } .ab-films-btn svg { transform: scale(1.3); } }
+body { margin: 0; background: #FDFDFB; color: #141414; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: #141414; text-decoration: none; }
+a:hover { color: #6E6B66; }
+::selection { background: #E9E6DF; }
+p, h1, h2, h3, li { text-wrap: pretty; }
+/* About page text: 14.5px / 1.75 from ~1270px up, scaling down with the viewport (so text and photo heights stay in step),
+   never below 12px. Phones use fixed 15px / 1.75. */
+body { overflow-x: clip; } /* the Biography opener is full-bleed (100vw) */
+main p { font-size: calc(15px * var(--fs)); }
+main p, main blockquote { line-height: 1.75; }
+.copy { gap: 18px; }
+@media (min-width: 1024px) { main p { font-size: calc(clamp(12px, 1.14vw, 14.5px) * var(--fs)); line-height: clamp(17px, 2vw, 25.4px); } .copy { gap: clamp(10px, 1.25vw, 18px); } }
+main h1, main h2 { line-height: 1.2; }
+/* Header and footer grow with the viewport from 1280px (72px / 43px) to 1920px (80px / 54px) */
+:root { --header-h: clamp(72px, 57px + 1.172vw, 80px); --footer-h: clamp(30.1px, 13.3px + 1.3013vw, 37.8px);   /* (since 2026-10-28) 70% of the earlier 43 - 54px */ }
+@media (min-width: 1024px) { :root { --header-h: calc(clamp(72px, 57px + 1.172vw, 80px) - 8px); } }   /* (since 2026-11-13, Grace) desktop: 4px less above and below the logo and nav */
+@media (min-width: 2501px) { :root { --header-h: 102px; } }   /* (since 2026-11-06, Grace; every page) screens over 2500px: the header 30px taller, 15px more above and below the logo and nav (80px before; 96px for part of the day) */
+/* Side padding, shared by header, main and footer on every page: 24px phone, 48px tablet, 10% from 1024px up */
+:root { --side-pad: 24px; }
+@media (min-width: 1024px) { :root { --side-pad: 48px; } }
+@media (min-width: 1024px) { :root { --side-pad: 10vw; } }
+/* (since 2026-11-05; Home, About and Contact only) screens over 2500px: the header's side margins 8% of the width (10% below that; 12% for part of 2026-11-05) */
+@media (min-width: 2501px) { :root { --side-pad: 8vw; } }
+/* (since 2026-11-05; Home, About and Contact only) the page's content and the footer sit further in than the header: their right
+   edge on the last letter of CONTACT in the nav (the search, account and bag icons stand to the right of it), the left edge the same
+   distance in from the window's left. body-fit.js measures it exactly; 140px past the side margin is the fallback while it loads */
+:root { --body-pad: var(--side-pad); }
+@media (min-width: 2501px) { :root { --body-pad: calc(var(--side-pad) + 140px); } }   /* (since 2026-11-05) over 2500px only; below that the content and footer line up with the nav (logo to bag) */
+html { scrollbar-gutter: stable; }
+/* TEMP: while G5 / G6 / G7 are in the nav, tighten it at tablet widths so the header stays on one line */
+@media (min-width: 1024px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
+@media (min-width: 1024px) and (max-width: 1023px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
+/* Phones in portrait: footer twice as tall */
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 42px; } }
+/* (since 2026-10-29) from 768px up the footer sits just below the fold, as on the homepage: there when you scroll, seen only at the very bottom */
+@media (min-width: 1024px) { .shell { min-height: calc(100vh + var(--footer-h)) !important; }
+.ab-pin > :first-child { align-self: start; }   /* (since 2026-11-13, Grace) the picture's top always on the homepage painting's top, whatever the copy's height; the copy stays centred on the row */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .shell { min-height: 100vh !important; } }   /* (since 2026-11-13) desktop: the footer is hidden below the window (footer-peek.js), so no room is kept for it: nothing scrolls */ }
+/* (since 2026-11-02) every lightbox's controls, as on Tappan: previous and next in 44px white circles, close in a 56px one
+   between them, 18px apart and 40px above the bottom of the screen; on hover the icon slides out and back in */
+.tp-bar { position: fixed; left: 0; right: 0; bottom: 40px; z-index: 41; display: flex; justify-content: center; align-items: center; gap: 18px; pointer-events: none; }
+.tp-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 9999px; background: #FFFFFF; color: #1C1C1C; border: none; padding: 0; box-shadow: 0 2px 10px rgba(28, 28, 28, 0.15); display: grid; place-items: center; cursor: pointer; }
+.tp-ic { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; }
+.tp-btn.xl { width: 56px; height: 56px; }
+.tp-btn svg { display: block; }
+.tp-btn.prev:hover svg { animation: tp-prev 0.45s ease-in-out; }
+.tp-btn.next:hover svg { animation: tp-next 0.45s ease-in-out; }
+.tp-btn.xl:hover svg { animation: tp-close 0.45s ease-in-out; }
+@keyframes tp-prev { 49% { transform: translateX(-26px); } 50% { transform: translateX(26px); } }
+@keyframes tp-next { 49% { transform: translateX(26px); } 50% { transform: translateX(-26px); } }
+/* (since 2026-11-25, Grace) a small thin chevron either side of the carousel dots, as tall as a dot (12px), in the rings' gray; each a 24px target */
+.dot-arrow { width: 24px; height: 24px; border: none; background: transparent; padding: 0; display: grid; place-items: center; cursor: pointer; color: #A8A39A; transition: color 0.2s ease; }
+.dot-arrow:hover { color: #6E6B66; }
+.dot-arrow svg { display: block; }
+/* (since 2026-11-30, Grace) desktop Process and Studio: each arrow in a circle like the zoom view's + button (its liquid glass, rim
+   light and soft outer glow), half its size (22px, the zoom's is 44px), with a dark chevron; a slight swell on hover, a squeeze on press */
+.dot-arrow { position: relative; isolation: isolate; width: 22px; height: 22px; border-radius: 9999px; color: #1C1C1C;
+  background: linear-gradient(170deg, rgba(236, 244, 255, 0.40), rgba(214, 228, 250, 0.28));
+  box-shadow: inset 1px 1px 1px -0.25px rgba(255, 255, 255, 1), inset -0.75px -1px 1px -0.25px rgba(190, 210, 240, 0.75),
+    inset 0 1.5px 3px -1px rgba(255, 255, 255, 0.6), inset 0 -3px 5px -2px rgba(40, 70, 120, 0.22),
+    inset 0 0 5px 0.5px rgba(255, 255, 255, 0.3), inset 0 -7px 10px -7px rgba(20, 30, 60, 0.22);
+  border: none; margin: 0 12px;   /* (since 2026-11-30 later, Grace) no drop shadow and no border, 12px further out from the dots (a 1px gray border briefly that day) */
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease; }
+.dot-arrow::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 0.5px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.dot-arrow:hover { color: #1C1C1C; transform: scale(1.06); } .dot-arrow:active { transform: scale(0.94); transition-duration: 0.12s; }
+.dot-arrow svg { width: 5px; height: 9px; }
+/* the desktop strips open the lightbox */
+.proc-slider img, .proc-slider video, .stu-slider img { cursor: zoom-in; }
+@keyframes tp-close { 49% { transform: translateY(-34px); } 50% { transform: translateY(34px); } }
+/* (since 2026-11-04) the header nav: each link as wide as its bold self (a hidden bold copy under it), so the current page's bold
+   link never pushes its neighbours and the nav sits identically on every page */
+a[data-t] { display: inline-flex; flex-direction: column; align-items: center; }
+a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; pointer-events: none; user-select: none; }
+.prev-box:hover { background: #4A6247 !important; color: #FFFFFF !important; }
+/* (since 2026-11-04) every arrow (previous / next, on the page and in the lightboxes) takes clicks over an invisible 5px border
+   all round it as well, so it is easier to hit */
+:where(button[aria-label^="Previous"], a[aria-label^="Previous"], button[aria-label^="Next"], a[aria-label^="Next"]) { position: relative; }   /* (no weight: an arrow's own position wins) */
+:where(button[aria-label^="Previous"], a[aria-label^="Previous"], button[aria-label^="Next"], a[aria-label^="Next"])::before { content: ""; position: absolute; inset: -5px; }
+/* (since 2026-11-23, Grace, at 1280) desktops 1280-1439px wide: the content centred top to bottom between the header and the foot of
+   the screen (at 1280 x 720 the content (picture top to tab-bar rule) 43px below the header and 43px above the screen's foot, was 12 / 73) */
+@media (min-width: 1024px) and (max-width: 1439px) { .ab-main { justify-content: center; } .ab-main > section { padding-top: 0 !important; } }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#FAF9F5"></rect><text x="50" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#141414">A&amp;E</text></svg></template>
+<div class="shell" style="min-height: 100vh; display: flex; flex-direction: column; position: relative">
+<header style="border-bottom: 1px solid #E7E4DE; position: relative; z-index: 30; background: #FDFDFB" data-screen-label="Header">
+  <div style="width: 100%; box-sizing: border-box; margin: 0 auto; padding: {{ mainPad }}; height: var(--header-h); display: flex; flex-wrap: wrap; align-content: center; align-items: {{ headerAlign }}; justify-content: space-between; gap: 32px">
+    <a href="darker/index.html" aria-label="Arbor &amp; Eye" style="position: relative; display: block; width: 216.43px; overflow: visible; font-family: 'EB Garamond', serif; font-size: 29px; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap"><span style="visibility: hidden">Arbor <span style="font-style: italic; text-transform: none; letter-spacing: 0">&amp;</span> Eye</span><img src="uploads/logo-tol.svg" alt="" aria-hidden="true" style="position: absolute; left: 0; top: -10.74px; width: 216.43px; height: 58.88px; display: block"></a>
+    <div style="display: flex; gap: 40px; align-items: {{ headerAlign }}">
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <nav style="display: flex; gap: 40px; font-size: calc(13px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase">
+          <a href="darker/gallery.html" data-t="Gallery">Gallery</a>
+          <a href="darker/About.dc.html" style="font-weight: 700; color: #141414" data-t="About">About</a>
+          <a href="darker/Contact-tabs.dc.html" data-t="Contact">Contact</a>
+          <a class="nav-index" href="darker/works-index.html" data-t="Index">Index</a>
+        </nav>
+      </sc-if>
+      <div style="display: flex; gap: 20px; align-items: {{ headerAlign }}">
+        <div style="display: {{ headerIconsDisplay }}; gap: 20px; align-items: {{ headerAlign }}">
+        <button type="button" data-search-open aria-label="Search" style="display: flex; border: none; background: transparent; padding: 0; cursor: pointer; color: #141414"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.75"></circle><path d="m15.5 15.5 5.5 5.5" stroke-linecap="round"></path></svg></button>
+        <a href="#" aria-label="Cart" style="display: flex; align-items: center; position: relative; color: #141414">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg>
+          <sc-if value="{{ showCartBadge }}" hint-placeholder-val="{{ true }}">
+            <span style="position: absolute; top: -6px; right: -8px; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #141414; color: #FDFDFB; font-size: calc(9px * var(--fs))">{{ cartCount }}</span>
+          </sc-if>
+        </a>
+        </div>
+        <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ toggleMenu }}" aria-label="Menu" style="border: none; background: transparent; padding: 8px 0 8px 8px; cursor: pointer; display: grid; gap: 5px">
+            <span style="display: block; width: 20px; height: 1.5px; background: #141414; transition: transform 0.2s; transform: {{ barTop }}"></span>
+            <span style="display: block; width: 20px; height: 1.5px; background: #141414; transition: opacity 0.2s; opacity: {{ barMid }}"></span>
+            <span style="display: block; width: 20px; height: 1.5px; background: #141414; transition: transform 0.2s; transform: {{ barBot }}"></span>
+          </button>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</header>
+<nav style="position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0; z-index: 20; background: #FDFDFB; transform: {{ menuTransform }}; visibility: {{ menuVis }}; transition: transform 0.3s ease, visibility 0.3s; display: grid; align-content: start; padding: 8px 24px 20px; font-size: calc(13px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase" data-screen-label="Mobile menu">
+  <a href="darker/gallery.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery</a>
+  <a href="gallery-option-2.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery Option 2</a>
+  <a href="darker/About.dc.html" style="font-weight: 700; color: #141414; padding: 28px 0; border-bottom: 1px solid #F0EDE7">About</a>
+  <a href="darker/Contact-tabs.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact</a>
+  <a href="darker/works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
+  <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+    <a href="#" aria-label="Cart" style="padding: 28px 0; border-top: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px">
+      <span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg><span style="position: absolute; top: -6px; right: -8px; display: {{ badgeDisplay }}; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #141414; color: #FDFDFB; font-size: calc(9px * var(--fs))">{{ cartCount }}</span></span>
+    </a>
+  </sc-if>
+</nav>
+
+<main class="ab-main" style="width: 100%; box-sizing: border-box; margin: 0 auto; padding: 0 var(--body-pad); flex: 1">
+  <h1 class="sr-only">About Ned Church</h1>   <!-- (since 2026-11-09) the page's heading for screen readers; the design shows no title -->
+  <div id="tabs-anchor" aria-hidden="true"></div>
+  <sc-if value="{{ stackAbout }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="About — Tabs" style="padding: {{ tabsPad }}; border-top: {{ tabsRule }}; position: {{ tabsPos }}; bottom: 0; z-index: 10; background: #FDFDFB">
+    <div id="tabs" role="tablist" style="display: flex; gap: {{ tabGap }}; flex-wrap: wrap; justify-content: {{ tabJustify }}; scroll-margin-top: 40px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button onClick="{{ t.pick }}" role="tab" aria-selected="{{ t.selected }}" style="border: none; background: transparent; padding: 0 0 6px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; color: {{ t.color }}; font-weight: {{ t.weight }}; border-bottom: {{ t.border }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </section>
+  <sc-if value="{{ tabBio }}" hint-placeholder-val="{{ true }}">
+  <section data-screen-label="About — Biography" style="margin: 0 calc(50% - 50vw); padding: {{ sectionPadFirst }}; min-height: {{ bioMinH }}; display: grid; grid-template-columns: {{ bioCols }}; grid-template-rows: {{ bioRows }}; gap: {{ bioGap }}; align-items: {{ bioAlign }}; align-content: {{ bioAlign }}">
+    <div style="display: {{ bioSideDisplay }}; grid-column: {{ col1 }}"></div>
+    <div style="grid-column: {{ col2 }}; grid-row: {{ row1 }}; display: grid; gap: 16px; align-self: {{ bioPair }}; padding-top: {{ bioTop }}; width: {{ bioPhotoW }}; justify-self: {{ bioPhotoJustify }}; margin-left: {{ bioPhotoNudge }}">
+      <div data-car="bio" onClick="{{ bioTap }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
+        <div style="grid-area: 1 / 1; opacity: {{ bioD0 }}; transition: opacity 0.7s ease; aspect-ratio: 3 / 4"><img src="uploads/about/ned-portrait.webp" alt="Ned Church beside his plexiglass painting easel" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ bioD1 }}; transition: opacity 0.7s ease; aspect-ratio: 3 / 4"><img src="uploads/about/ned-window.webp" alt="Ned Church painting with a mouth-held brush at his window" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 12px">
+        <button onClick="{{ bioPrev }}" aria-label="Previous photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
+        <div style="display: flex; gap: 0; align-items: center">   <!-- (since 2026-11-25, Grace) Studio's dots -->
+          <sc-for list="{{ bioDots }}" as="d" hint-placeholder-count="3">
+            <button onClick="{{ d.go }}" aria-label="Go to photo" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
+          </sc-for>
+        </div>
+        <button onClick="{{ bioNext }}" aria-label="Next photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 1 21 30.66 1 59"></polyline></svg></button>
+      </div>
+    </div>
+    <div style="position: relative; left: {{ bioTextShift }}; grid-column: {{ col4 }}; grid-row: {{ bioSpan }}; align-self: {{ bioPair }}; max-width: {{ bioTextMax }}; width: {{ bioTextW }}; box-sizing: border-box; margin: 0 0 0 auto; padding: {{ bioTextPad }}">
+      <h2 style="margin: 0 0 20px; font-family: 'EB Garamond', serif; font-weight: 400; font-size: calc({{ headingSize }} * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; text-align: center">Biography</h2>
+      <div class="copy" style="display: grid; font-size: calc(14px * var(--fs)); line-height: 1.75; text-align: left">
+        <p style="margin: 0">I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible. My father, Gilbert “Geebo” Church, an artist himself, recognized in watercolor the possibility of a new form of expression and independence — a practice still physical, yet largely my own — and offered the guidance and encouragement that helped bring it forward.</p>
+        <p style="margin: 0">Working with 4 x 6–inch formats, my paintings explore the tension between control and acceptance. Watercolor is a medium that moves on its own terms — bleeding, pooling, and surprising the brush that guides it. The more I work with the medium, the more I recognize a rhythm that feels both familiar and instructive. Over time, I’ve realized that this process — one of discovery and adjustment — has brought me closer to my father’s approach: beginning with a vision, guided by intuition, and allowing the painting to reveal itself. In his words: “The work will tell you what it wants; you just have to be patient enough to listen.” I’ve come to recognize that his words speak more than just painting; they reflect a way of living. They are a reminder that patience and persistence can shape not only the creative process but also the way we meet what life places before us.</p>
+        <p style="margin: 0">My paintings are less about demonstrating what is seen than about capturing what is felt — a record of time, movement, and response. Each piece becomes both an exploration and a conversation, inviting others to find their own meaning in the shapes and colors that emerge.</p>
+      </div>
+    </div>
+    <div data-screen-label="About — Quote" style="grid-column: {{ quoteCol }}; grid-row: {{ quoteRow }}; align-self: start; padding: {{ quotePad }}; display: {{ quoteDisplay }}; justify-content: center">
+      <div style="position: relative; max-width: {{ quoteMax }}; padding: {{ quoteInset }}">
+        <blockquote style="margin: 0; font-family: 'EB Garamond', serif; font-size: calc({{ quoteSize }} * var(--fs)); letter-spacing: 0.1em; line-height: 1.75; text-transform: uppercase; text-align: center; text-wrap: balance; position: relative"><span class="q-mark q-open" style="display: {{ quoteMarkDisplay }}"><img src="uploads/left_quote.png" alt=""></span>The work will tell you what it wants; you just have to be patient enough to&nbsp;<span style="white-space: nowrap">listen.<span class="q-mark q-close" style="display: {{ quoteMarkDisplay }}"><img src="uploads/right_quote.png" alt=""></span></span></blockquote>
+      </div>
+    </div>
+  </section>
+
+  </sc-if>
+  <sc-if value="{{ tabTree }}" hint-placeholder-val="{{ true }}">
+  <section data-screen-label="About — Tree of Life" style="padding: {{ treePad }}; display: grid; grid-template-columns: {{ treeCols }}; gap: {{ twoColGap }}; align-items: center">
+    <img class="st-tol" src="uploads/about/pierodellafrancesca-sculptures-2.webp" alt="Piero della Francesca's Resurrection fresco beside the Arbor &amp; Eye insignia sculptures" style="width: 100%; height: auto; display: block">
+    <div>
+      <h2 style="margin: 0 0 28px; font-family: 'EB Garamond', serif; font-weight: 400; font-size: calc({{ headingSize }} * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; text-align: center">Tree of Life</h2>
+      <div class="copy" style="display: grid; font-size: calc(14px * var(--fs)); line-height: 1.75; text-align: left; max-width: 620px; margin: 0 auto">
+        <p style="margin: 0">The Arbor &amp; Eye insignia evolved from a sculpture inspired by imagery in Piero della Francesca’s fresco <em>The Resurrection of Christ</em> in Sansepolcro. Its form draws from the living trees, Arbor Vitae, to the right of Christ and combines the vertical line of the tree trunk with the spear held by the sleeping guard.</p>
+        <p style="margin: 0">The original pin was designed and fabricated by Sharon Church shortly after her nephew Ned was injured in a car accident. Over time, the insignia evolved into the foundation for the name Arbor &amp; Eye and its broader visual identity, gradually coming to embody endurance, renewal, and continuity within Ned Church’s work.</p>
+      </div>
+    </div>
+    <!-- (since 2026-12-07, Grace) the Index's five Tree of Life pictures, at the end of the page -->
+    <div class="st-tolcar" style="display: grid; gap: 16px; min-width: 0">
+      <div class="st-wide" data-car="tol" onClick="{{ tolTap }}" style="display: grid; overflow: hidden; cursor: pointer">
+        <div style="grid-area: 1 / 1; opacity: {{ tolD0 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_1.jpg" alt="The steel Tree of Life sculpture, its leaves and the ampersand round its stem" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ tolD1 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_2.jpg" alt="The sculpture close up: its leaves and the top of the ampersand" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ tolD2 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_3.jpg" alt="The original Tree of Life pin" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ tolD3 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_4.jpg" alt="The Tree of Life sculpture, whole" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ tolD4 }}; transition: opacity 0.7s ease; aspect-ratio: 1719 / 2000"><img src="assets/works-m70-2000/tree-of-life_5.jpg" alt="The sculpture and the pin side by side" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center">
+        <sc-for list="{{ tolDots }}" as="d" hint-placeholder-count="5">
+          <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <sc-if value="{{ tabProcess }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="About — Process" style="padding: {{ sectionPad }}; display: grid; grid-template-columns: {{ twoCols }}; gap: {{ twoColGap }}; align-items: center">
+    <div style="display: grid; gap: 16px; order: {{ procImgOrder }}">
+      <div class="st-wide" data-car="proc" onClick="{{ procTap }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
+        <div style="grid-area: 1 / 1; opacity: {{ procD0 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ procD1 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><img src="uploads/about/watercolors.webp" alt="Watercolor palettes and finished postcards laid out on the table" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ procD2 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><video class="ab-film" data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+        <div style="grid-area: 1 / 1; opacity: {{ procD3 }}; transition: opacity 1.2s ease; aspect-ratio: 4 / 3"><img src="uploads/about/process-ned-window.webp" alt="Ned Church painting with a brush held in his mouth at his window, the painting on a clear easel arm" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block"></div>
+      </div>
+      <div style="position: relative; display: flex; align-items: center; justify-content: center; gap: 12px">
+        <button class="ab-films-btn ab-films-btn-st" onClick="{{ filmsToggle }}" aria-label="{{ filmsLabel }}" aria-pressed="{{ filmsPressed }}" title="{{ filmsLabel }}"><svg style="display: {{ pauseIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="1" y="0" width="2.5" height="12"></rect><rect x="6.5" y="0" width="2.5" height="12"></rect></svg><svg style="display: {{ playIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M1 0v12l9-6z"></path></svg></button>
+        <button onClick="{{ procPrev }}" aria-label="Previous photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
+        <div style="display: flex; gap: 0; align-items: center">   <!-- (since 2026-11-25, Grace) Studio's dots -->
+          <sc-for list="{{ procDots }}" as="d" hint-placeholder-count="4">
+            <button onClick="{{ d.go }}" aria-label="Go to photo" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
+          </sc-for>
+        </div>
+        <button onClick="{{ procNext }}" aria-label="Next photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 1 21 30.66 1 59"></polyline></svg></button>
+      </div>
+    </div>
+    <div style="padding-bottom: {{ procTextLift }}">
+      <h2 style="margin: 0 0 28px; font-family: 'EB Garamond', serif; font-weight: 400; font-size: calc({{ headingSize }} * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; text-align: center">Process</h2>
+      <div class="copy" style="display: grid; font-size: calc(14px * var(--fs)); line-height: 1.75; text-align: left; max-width: 620px; margin: 0 auto">
+        <p style="margin: 0">Each painting develops through layering, revision, and response over time. Using watercolor, I allow the movement of pigment, transparency, and unintended shifts within the material to shape my compositions. The process remains open and iterative, balancing structure with unpredictability.</p>
+        <p style="margin: 0">The small scale of the work creates a slower and more intimate process, where subtle changes in tone, texture, and balance become increasingly important over time.</p>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <sc-if value="{{ tabStudio }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="About — Studio" style="padding: {{ studioTopPad }}">
+    <h2 style="margin: 0 0 40px; font-family: 'EB Garamond', serif; font-weight: 400; font-size: calc({{ headingSize }} * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; text-align: center">Studio</h2>
+    <!-- (since 2026-12-06, Grace) one picture a slide, the full width of the screen: the three studio photos (side by side on one slide before), the room (the film went below on 2026-12-07) -->
+    <div style="display: grid; gap: 16px">
+      <div class="st-wide st-studio" data-car="stu" onClick="{{ stuTap }}" style="display: grid; overflow: hidden; touch-action: pan-y; cursor: pointer">
+        <!-- (since 2026-12-09, Grace) the first photo (Ned at his desk through the window, studio.webp) taken out: three slides -->
+        <div style="grid-area: 1 / 1; opacity: {{ stuD0 }}; transition: opacity 0.7s ease"><img src="uploads/about/watercolors.webp" alt="Watercolor palettes and postcards on the work table" style="object-position: 50% 50%"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ stuD1 }}; transition: opacity 0.7s ease"><img src="uploads/about/tools.webp" alt="Brush roll and watercolor pans on the desk" style="object-position: 50% 50%"></div>
+        <div style="grid-area: 1 / 1; opacity: {{ stuD2 }}; transition: opacity 0.7s ease"><img src="uploads/about/studio-room.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="object-position: 40% 50%"></div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 12px">
+        <button onClick="{{ stuPrev }}" aria-label="Previous slide" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
+        <div style="display: flex; gap: 0; align-items: center">   <!-- (since 2026-11-25, Grace) Studio's dots -->
+          <sc-for list="{{ stuDots }}" as="d" hint-placeholder-count="3">
+            <button onClick="{{ d.go }}" aria-label="Go to slide" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
+          </sc-for>
+        </div>
+        <button onClick="{{ stuNext }}" aria-label="Next slide" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 1 21 30.66 1 59"></polyline></svg></button>
+      </div>
+    </div>
+    <!-- (since 2026-12-07, Grace) the text (a draft, for Ned to approve), then the film, out of the carousel; its picture stands in until there is a film -->
+    <div class="copy" style="display: grid; font-size: calc(14px * var(--fs)); line-height: 1.75; text-align: left; max-width: 620px; margin: 28px auto 40px">
+      <p style="margin: 0">My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
+      <p style="margin: 0">The table holds what the work needs: a leather roll of brushes, pans of watercolor, and <span style="white-space: nowrap">4 x 6–inch</span> paintings laid out side by side. Seeing them together, I begin to notice how one leads to the next. When a painting is finished, it is photographed in a light box on the same&nbsp;table.</p>
+    </div>
+    <div class="st-wide st-film" style="position: relative"><img src="uploads/about/video_still.webp" alt="Film still — a painter at an easel in the studio" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none">
+        <span style="width: 76px; height: 76px; border-radius: 50%; background: rgba(253,253,251,0.82); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 24px rgba(20,20,20,0.18)">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#141414"><path d="M8 5.5v13l11-6.5z"></path></svg>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  </sc-if>
+  </sc-if>
+
+  <!-- DESKTOP (1000px and wider, since 2026-10-20): every tab shares Contact's frame: a box the nav's full width, from the logo's left edge to the bag icon's right
+       (since 2026-11-01; 41.6px in from each from 2026-10-22), 32px under the header, as tall as Contact's photo (half the box's width,
+       or less on a short screen), and under it the tab bar exactly where Contact's is; the footer follows (on screen on load) -->
+  <sc-if value="{{ wideAbout }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ tabBio }}" hint-placeholder-val="{{ true }}">
+  <section data-screen-label="About — Biography (desktop)" style="margin-block: 0; padding: var(--home-top, 50px) 0 0">
+      <div style="min-height: var(--ab-h); display: grid; align-content: start; margin-bottom: 28px">
+        <!-- Biography: the portrait (3:4, as tall as the box, or smaller where the copy needs its width; since 2026-11-01) at the box's top-left corner, on the logo's left edge, where Contact's photo starts; the heading and copy close to its right, left-aligned, centred on it -->
+        <div class="ab-pin" style="display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ab-gap); align-items: center">
+          <div class="ab-portrait-crop"><img class="ab-portrait" src="uploads/about/ned-portrait.webp" alt="Ned Church beside his plexiglass painting easel" style="display: block; width: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top"></div>
+          <div class="ab-bio" style="justify-self: start; max-width: var(--ab-measure)">
+            <h2 class="ab-head">Biography</h2>
+            <div class="ab-copy bt"><p>I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible. My father, Gilbert “Geebo” Church, an artist himself, recognized in watercolor the possibility of a new form of expression and independence — a practice still physical, yet largely my own — and offered the guidance and encouragement that helped bring it&nbsp;forward.</p>
+        <p>Working with 4 x 6–inch formats, my paintings explore the tension between control and acceptance. Watercolor is a medium that moves on its own terms — bleeding, pooling, and surprising the brush that guides it. The more I work with the medium, the more I recognize a rhythm that feels both familiar and instructive. Over time, I’ve realized that this process — one of discovery and adjustment — has brought me closer to my father’s approach: beginning with a vision, guided by intuition, and allowing the painting to reveal itself. In his words: “The work will tell you what it wants; you just have to be patient enough to listen.” I’ve come to recognize that his words speak more than just painting; they reflect a way of living. They are a reminder that patience and persistence can shape not only the creative process but also the way we meet what life places before&nbsp;us.</p>
+        <p>My paintings are less about demonstrating what is seen than about capturing what is felt — a record of time, movement, and response. Each piece becomes both an exploration and a conversation, inviting others to find their own meaning in the shapes and colors that&nbsp;emerge.</p></div>
+          </div>
+        </div>
+      </div>
+      <!-- the tab bar exactly where Contact's is: under the box, from the logo's left edge to the bag icon's right, the labels 14px -->
+      <div role="tablist" style="display: flex; align-items: baseline; gap: 16px 40px; flex-wrap: wrap; padding: 22px 0 18px; border-bottom: 1px solid #E7E4DE">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.pick }}" role="tab" aria-selected="{{ t.selected }}" style="border: none; background: transparent; padding: 0 0 6px; font-family: inherit; font-size: var(--tab-fs); line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; color: {{ t.color }}; font-weight: {{ t.weight }}; border-bottom: {{ t.border }}">{{ t.label }}</button></sc-for>
+      </div>
+  </section>
+  </sc-if>
+  <sc-if value="{{ tabTree }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="About — Tree of Life (desktop)" style="margin-block: 0; padding: var(--home-top, 50px) 0 0">
+      <div style="min-height: var(--ab-h); display: grid; align-content: start; margin-bottom: 28px">
+        <!-- Tree of Life: the fresco photo with the two insignia sculptures (since 2026-11-13, Grace's new version, 2000 x 1647), 75% of the size that fills the box's height (or leaves the copy its room) from the box's top-left corner,
+             level with the portrait on Biography; the copy close to its right, left-aligned, centred on it -->
+        <div class="ab-pin" style="display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ab-gap); align-items: center">
+          <img class="ab-tol-img" src="uploads/about/pierodellafrancesca-sculptures-2.webp" alt="Piero della Francesca's Resurrection fresco beside the Arbor &amp; Eye insignia sculptures" style="display: block; width: min(calc(var(--ab-h) * 1.2143), calc(var(--ab-w) - var(--ab-gap) - var(--tol-text))); height: auto">
+          <div class="ab-tol-text" style="justify-self: start; max-width: var(--tol-text)">
+            <h2 class="ab-head">Tree of Life</h2>
+            <div class="ab-copy bt"><p>The Arbor &amp; Eye insignia evolved from a sculpture inspired by imagery in Piero della Francesca’s fresco <em>The Resurrection of Christ</em> in Sansepolcro. Its form draws from the living trees, Arbor Vitae, to the right of Christ and combines the vertical line of the tree trunk with the spear held by the sleeping guard.</p>
+        <p>The original pin was designed and fabricated by Sharon Church shortly after her nephew Ned was injured in a car accident. Over time, the insignia evolved into the foundation for the name Arbor &amp; Eye and its broader visual identity, gradually coming to embody endurance, renewal, and continuity within Ned Church’s work.</p></div>
+          </div>
+        </div>
+      </div>
+      <!-- the tab bar exactly where Contact's is: under the box, from the logo's left edge to the bag icon's right, the labels 14px -->
+      <div role="tablist" style="display: flex; align-items: baseline; gap: 16px 40px; flex-wrap: wrap; padding: 22px 0 18px; border-bottom: 1px solid #E7E4DE">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.pick }}" role="tab" aria-selected="{{ t.selected }}" style="border: none; background: transparent; padding: 0 0 6px; font-family: inherit; font-size: var(--tab-fs); line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; color: {{ t.color }}; font-weight: {{ t.weight }}; border-bottom: {{ t.border }}">{{ t.label }}</button></sc-for>
+      </div>
+  </section>
+  </sc-if>
+  <sc-if value="{{ tabProcess }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="About — Process (desktop)" style="margin-block: 0; padding: var(--home-top, 50px) 0 0">
+      <div class="ab-proc-box" style="min-height: var(--ab-h); display: grid; align-content: start; margin-bottom: 28px">
+        <!-- Process: flipped: the copy on the left from the box's left edge, centred on the photo; the photo (40.9% of the screen's width, at most the box's
+             height less the dots row) at the box's top-right corner. Since 2026-10-24 the photo is a strip, as on Studio: since 2026-11-01 two slides, the brush roll, then
+             the camera and tripod at the end of the work table (the three light-box photos came out; more to come); dots under it, a sideways swipe (finger or
+             trackpad) or the left / right arrow keys move between them. Since 2026-10-30 the strip is 70% of that size. Since 2026-11-02 two
+             films follow the photos (tape peeled from two paintings, `_incoming/process-videos-compressed`, cropped to 4:3, muted, looping) -->
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ab-gap); align-items: center">
+          <div style="justify-self: start; max-width: var(--proc-text)">
+            <h2 class="ab-head">Process</h2>
+            <div class="ab-copy bt"><p>Each painting develops through layering, revision, and response over time. Using watercolor, I allow the movement of pigment, transparency, and unintended shifts within the material to shape my compositions. The process remains open and iterative, balancing structure with unpredictability.</p>
+        <p>The small scale of the work creates a slower and more intimate process, where subtle changes in tone, texture, and balance become increasingly important over time.</p></div>
+          </div>
+          <div class="ab-proc-media" style="position: relative; width: min(calc((var(--ab-h) - 28px) * 4 / 3), calc(var(--ab-w) - var(--ab-gap) - var(--proc-text)))">
+            <div class="proc-slider" onClick="{{ openLb }}" onTouchStart="{{ procDeskTouchStart }}" onTouchEnd="{{ procDeskTouchEnd }}" style="overflow: hidden; touch-action: pan-y">
+              <div style="display: grid">   <!-- (since 2026-11-28, Grace) the slides fade one into the next, 7 seconds each, instead of sliding -->
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD0 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide0 }}">
+                  <img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </div>
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD1 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide1 }}">
+                  <img src="uploads/about/process-table.webp" alt="The camera and tripod at the end of the work table, the painting laid out with paints and brushes" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </div>
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD2 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide2 }}">
+                  <video class="ab-film" data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
+                </div>
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD3 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide3 }}">
+                  <img src="uploads/about/process-ned-window.webp" alt="Ned Church painting with a brush held in his mouth at his window, the painting on a clear easel arm" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+                </div>
+              </div>
+            </div>
+            <!-- (since 2026-11-29, Grace) no 1px clip at the sides any more: it showed as a thin white line between the picture and its shadow; the slides fade in place, so there is no neighbouring slide to hide -->
+            <!-- the dots hang under the photo, so the copy stays centred on the photo itself -->
+            <!-- (since 2026-11-23 evening, Grace) static round dots again, 12px apart: the current one filled light gray, the others a ring with a 2px gray edge. Each a 24px target (a 6px clear border round what it draws). 2026-11-22 to 11-23: animated pill dots -->
+            <div style="position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: center; gap: 0; padding-top: 14px">
+              <button class="dot-arrow" onClick="{{ procDeskPrev }}" aria-label="Previous photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
+              <sc-for list="{{ procDeskDots }}" as="d" hint-placeholder-count="4">
+                <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
+              </sc-for>
+              <button class="dot-arrow" onClick="{{ procDeskNext }}" aria-label="Next photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
+            </div>
+            <!-- (since 2026-11-09) pause / play, at the right under the photo, level with the dots: since 2026-11-28 it stops the slideshow and the film -->
+            <button class="ab-films-btn" onClick="{{ filmsToggle }}" aria-label="{{ filmsLabel }}" aria-pressed="{{ filmsPressed }}" title="{{ filmsLabel }}"><svg style="display: {{ pauseIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="1" y="0" width="2.5" height="12"></rect><rect x="6.5" y="0" width="2.5" height="12"></rect></svg><svg style="display: {{ playIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><polygon points="1,0 10,6 1,12"></polygon></svg></button>
+          </div>
+        </div>
+      </div>
+      <!-- the tab bar exactly where Contact's is: under the box, from the logo's left edge to the bag icon's right, the labels 14px -->
+      <div role="tablist" style="display: flex; align-items: baseline; gap: 16px 40px; flex-wrap: wrap; padding: 22px 0 18px; border-bottom: 1px solid #E7E4DE">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.pick }}" role="tab" aria-selected="{{ t.selected }}" style="border: none; background: transparent; padding: 0 0 6px; font-family: inherit; font-size: var(--tab-fs); line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; color: {{ t.color }}; font-weight: {{ t.weight }}; border-bottom: {{ t.border }}">{{ t.label }}</button></sc-for>
+      </div>
+  </section>
+  </sc-if>
+  <sc-if value="{{ tabStudio }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="About — Studio (desktop)" style="margin-block: 0; padding: var(--home-top, 50px) 0 0">
+      <div class="ab-stu-box" style="min-height: var(--ab-h); display: grid; align-content: start; margin-bottom: 28px">
+        <!-- Studio (since 2026-10-21): the heading, then a two-slide strip (since 2026-11-01; the film and the camera-over-the-table
+             slides came out): the three studio photos side by side across the box, then the three light-box photos; dots under the
+             middle photo, a sideways swipe (finger or trackpad) or the left / right arrow keys move between them -->
+        <h2 class="ab-head">Studio</h2>
+        <div class="stu-slider" onClick="{{ openLb }}" onTouchStart="{{ stuDeskTouchStart }}" onTouchEnd="{{ stuDeskTouchEnd }}" style="--stu-h: min(calc(var(--ab-h) - var(--ab-head) * 1.9 - 28px), calc((var(--ab-w) - 2 * clamp(25px, 1.6vw, 80px)) / 3 * 4 / 3)); overflow: hidden; clip-path: inset(0 1px); touch-action: pan-y">
+          <div style="display: flex; width: 300%; transform: translateX({{ stuDeskShift }}); transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1)">
+            <div class="ab-stu-slide" style="width: calc(100% / 3); display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between" aria-hidden="{{ stuDeskHide0 }}">
+              <img src="uploads/about/studio-brush-roll.webp" alt="A leather roll of watercolor brushes open on the desk" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 2800 / 1900; object-fit: cover">
+              <img src="uploads/about/studio-table.webp" alt="The work table with watercolor palettes and paintings" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 2800 / 2556; object-fit: cover">
+            </div>
+            <div class="ab-stu-slide" style="width: calc(100% / 3); display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between" aria-hidden="{{ stuDeskHide1 }}">
+              <img src="uploads/about/process-lightbox-1.webp" alt="The camera looking down into a light box, a painting inside it" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
+              <img src="uploads/about/process-lightbox-2.webp" alt="The light box and camera on the table in the evening" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
+              <img class="ab-stu-out" src="uploads/about/process-lightbox-3.webp" alt="Down the camera rig to the light box, the painting on the camera's screen" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
+            </div>
+            <!-- (since 2026-11-28, Grace) slide 3: Ned at the studio window, the lake and mountains behind, across the room both photos take -->
+            <div class="ab-stu-slide ab-stu-room" style="width: calc(100% / 3); display: grid" aria-hidden="{{ stuDeskHide2 }}">
+            <!-- (since 2026-12-10, Grace) desktop: studio-room-desktop.webp, the room cropped to Ned, the window and the table, top 20% off -->
+              <img src="uploads/about/studio-room-desktop.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="display: block; height: var(--stu-h); width: 100%; object-fit: cover; object-position: 50% 50%">
+            </div>
+          </div>
+        </div>
+        <!-- (since 2026-11-23 evening, Grace) static round dots, as on Process: the current one filled light gray, the others a ring with a 2px gray edge;
+             each a 24px target. 2026-11-23 (day): animated pill dots; 2026-11-06 to 11-22: static round dots, the current one black -->
+        <div class="ab-stu-dots" style="display: flex; justify-content: center; gap: 0; padding-top: 14px; margin-bottom: -6px">
+          <button class="dot-arrow" onClick="{{ stuDeskPrev }}" aria-label="Previous slide"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
+          <sc-for list="{{ stuDeskDots }}" as="d" hint-placeholder-count="3">
+            <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
+          </sc-for>
+          <button class="dot-arrow" onClick="{{ stuDeskNext }}" aria-label="Next slide"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
+        </div>
+      </div>
+      <!-- the tab bar exactly where Contact's is: under the box, from the logo's left edge to the bag icon's right, the labels 14px -->
+      <div role="tablist" style="display: flex; align-items: baseline; gap: 16px 40px; flex-wrap: wrap; padding: 22px 0 18px; border-bottom: 1px solid #E7E4DE">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.pick }}" role="tab" aria-selected="{{ t.selected }}" style="border: none; background: transparent; padding: 0 0 6px; font-family: inherit; font-size: var(--tab-fs); line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; color: {{ t.color }}; font-weight: {{ t.weight }}; border-bottom: {{ t.border }}">{{ t.label }}</button></sc-for>
+      </div>
+  </section>
+  </sc-if>
+  </sc-if>
+</main>
+
+<footer style="position: {{ footerPos }}; left: 0; right: 0; bottom: 0; z-index: 20; border-top: 1px solid #E7E4DE; background: #FAF9F5; height: var(--footer-h); box-sizing: border-box; margin-top: auto" data-screen-label="Footer">
+  <div style="width: 100%; height: 100%; box-sizing: border-box; margin: 0 auto; padding: 0 var(--body-pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: calc(12px * var(--fs)); color: #0F0F0F">
+    <p style="margin: 0">Copyright © 2026 <span style="white-space: nowrap">Arbor &amp; Eye</span></p>
+    <div style="display: flex; gap: 16px; align-items: center">
+      <a href="https://www.instagram.com/arbor.eye/" target="_blank" rel="noopener" aria-label="Instagram" style="display: flex; opacity: 0.85" style-hover="opacity: 1">
+        <img src="uploads/social_IG.png" alt="Instagram" style="display: block; width: 27.5px; height: 27.5px">
+      </a>
+    </div>
+  </div>
+</footer>
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ lbClose }}" style="position: fixed; inset: 0; z-index: 60; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 24px 24px 128px; box-sizing: border-box; cursor: zoom-out">
+    {{ lbMedia }}
+  </div>
+  <div class="tp-bar" style="z-index: 61">
+          <button class="tp-btn prev" onClick="{{ lbPrev }}" aria-label="Previous"><span class="tp-ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M11 1 3 9l8 8" stroke="currentColor" stroke-linecap="square"></path></svg></span></button>
+          <button class="tp-btn xl" onClick="{{ lbClose }}" aria-label="Close"><span class="tp-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m1 1 14 14M1 15 15 1" stroke="currentColor"></path></svg></span></button>
+          <button class="tp-btn next" onClick="{{ lbNext }}" aria-label="Next"><span class="tp-ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="m5 17 8-8-8-8" stroke="currentColor" stroke-linecap="square"></path></svg></span></button>
+        </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;cartCount&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 0, &quot;min&quot;: 0, &quot;max&quot;: 9, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Header&quot;}
+}">
+class Component extends DCLogic {
+  state = { mobile: typeof window !== 'undefined' && window.innerWidth < 1024, stack: typeof window !== 'undefined' && window.innerWidth < 1024, menuOpen: false, tab: 'bio', bio: 0, proc: 0, procDesk: 0, tol: 0, stu: 0, stuDesk: 0, bioFits: true, filmsPaused: typeof window !== 'undefined' && !!window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches };   // the films stay still for anyone who asks for less motion (since 2026-11-09)
+  // Open menu: page scroll locked at the top, menu fixed below the header, footer pinned to the bottom of the screen
+  setMenu(open) {
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) window.scrollTo({ top: 0, behavior: 'instant' });
+    this.setState({ menuOpen: open });
+  }
+  componentDidMount() {
+    setTimeout(() => this.playFilms(), 0); addEventListener('scroll', () => this.playFilms(), { passive: true });
+    // #biography / #tree / #process / #studio deep links open that tab (Biography is the one on landing)
+    const pick = () => { const h = location.hash.slice(1); if (h === 'biography') this.setState({ tab: 'bio' }); else if (['tree', 'process', 'studio'].includes(h)) this.setState({ tab: h }); };
+    pick(); this.onHash = pick; window.addEventListener('hashchange', this.onHash);
+    this.mqB = window.matchMedia('(max-width: 1024px)'); this.onMqB = () => this.setState({ burger: this.mqB.matches, menuOpen: this.mqB.matches && this.state.menuOpen }); this.mqB.addEventListener('change', this.onMqB); this.onMqB();   // (since 2026-12-01, Grace) the hamburger header at 1024px wide and narrower
+    this.mq = window.matchMedia('(max-width: 1023px)');
+    this.onMq = () => { document.body.style.overflow = ''; this.setState({ mobile: this.mq.matches, menuOpen: false }); };
+    this.mq.addEventListener('change', this.onMq);
+    this.setState({ mobile: this.mq.matches });
+    this.mqStack = window.matchMedia('(max-width: 1023px)');
+    this.onMqStack = () => this.setState({ stack: this.mqStack.matches });
+    this.mqStack.addEventListener('change', this.onMqStack);
+    this.setState({ stack: this.mqStack.matches });
+    this.onResize = () => this.measureBio(); window.addEventListener('resize', this.onResize);
+    // desktop Studio and Process strips (since 2026-10-21 / 10-24): the left / right arrow keys, and a sideways trackpad swipe over the
+    // strip, move one slide (one move per gesture, stopping at the ends; the swipe never turns into the browser's back / forward)
+    const strips = { studio: ['stuDesk', 3], process: ['procDesk', 4] };
+    const step = (tab, d) => { const [key, n] = strips[tab]; this.setState(s => ({ [key]: Math.max(0, Math.min(n - 1, s[key] + d)) })); };
+    // (since 2026-11-02) under 1000px the arrow keys step the open tab's crossfade carousel too (Biography, Process, Studio), round
+    // and round as its own arrows do
+    const fades = { bio: ['bio', 2], tree: ['tol', 5], process: ['proc', 4], studio: ['stu', 3] };
+    const cars = { bio: 2, tol: 5, proc: 4, stu: 3 };
+    if (window.Swipe) window.Swipe.add('[data-car]', { go: (d, el) => { const key = el.dataset.car, n = cars[key]; this.setState(s => ({ [key]: (s[key] + d + n) % n })); } });   // (since 2026-12-07, Grace) the photo follows the finger (swipe.js)
+    this.onKey = e => {
+      if (this.state.lb) {   // the lightbox: arrows step round, escape closes
+        if (e.key === 'Escape') this.setState({ lb: null });
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') this.lbStep(e.key === 'ArrowRight' ? 1 : -1);
+        return;
+      }
+      if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || (e.target.closest && e.target.closest('input, textarea'))) return;
+      const d = e.key === 'ArrowRight' ? 1 : -1;
+      if (this.state.stack) { const f = fades[this.state.tab]; if (f) { const [key, n] = f; this.setState(s => ({ [key]: (s[key] + d + n) % n })); } return; }
+      if (strips[this.state.tab]) step(this.state.tab, d);
+    };
+    window.addEventListener('keydown', this.onKey);
+    this.onWheel = e => {
+      const strip = e.target.closest && e.target.closest('.stu-slider, .proc-slider');
+      if (!strip || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(this.wheelQuiet); this.wheelQuiet = setTimeout(() => { this.wheelLock = false; this.wheelAcc = 0; }, 200);
+      if (this.wheelLock) return;
+      this.wheelAcc = (this.wheelAcc || 0) + e.deltaX;
+      if (Math.abs(this.wheelAcc) < 30) return;
+      this.wheelLock = true; step(strip.classList.contains('proc-slider') ? 'process' : 'studio', this.wheelAcc > 0 ? 1 : -1); this.wheelAcc = 0;
+    };
+    window.addEventListener('wheel', this.onWheel, { passive: false });
+    if (document.fonts) document.fonts.ready.then(() => this.measureBio());
+  }
+  componentDidUpdate() { this.measureBio(); this.playFilms(); this.procAuto(); }
+  // (since 2026-11-28, Grace) Process plays as a slideshow: 7 seconds a slide, fading one into the next, round and round; the
+  // pause / play button stops it (and the film); a move by hand starts the 7 seconds again; it waits while the zoom view is open
+  procAuto() {
+    const st = this.state, run = st.tab === 'process' && !st.filmsPaused;
+    const key = [run, st.proc, st.procDesk].join();
+    if (key === this.autoKey) return; this.autoKey = key; clearTimeout(this.autoT);
+    if (!run) return;
+    const tick = () => { if (document.querySelector('.zv:not([hidden]), .sw-drag') || document.hidden) { this.autoT = setTimeout(tick, 7000); return; } this.setState(s => ({ proc: (s.proc + 1) % 4, procDesk: (s.procDesk + 1) % 4 })); };
+    this.autoT = setTimeout(tick, 7000);
+  }
+  // (since 2026-11-02) the Process films: muted (so they may play on their own), looping
+  playFilms() { const stop = this.state.filmsPaused; /* (since 2026-11-14) lazy: a film's file loads only once it is on screen and its slide is showing; until then its poster stands in */ const near = v => { if (!v.getClientRects().length) return false; const pe = v.parentElement; if (pe && pe.style.opacity === '0') return false; const r = v.getBoundingClientRect(); return r.bottom > -200 && r.top < innerHeight + 200; }; document.querySelectorAll('video.ab-film').forEach(v => { if (!v.getAttribute('src')) { if (!near(v)) return; v.src = v.dataset.src; } v.muted = true; if (stop) { if (!v.paused) v.pause(); } else if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); }
+  // Biography opener: the heading and copy are centred on the photo unless they are more than 80px taller than it; then
+  // (shorter, narrower screens) the two line up at the top instead, so the photo is not pushed down under the pinned tabs
+  measureBio() {
+    const img = document.querySelector('img[src="uploads/about/ned-portrait.webp"]'), copy = document.querySelector('.copy');
+    if (!img || !copy) return;
+    const photoH = img.parentElement.getBoundingClientRect().height, h1 = copy.parentElement.querySelector('h2');
+    const textH = copy.getBoundingClientRect().bottom - h1.getBoundingClientRect().top;
+    const fits = textH <= photoH + 80;   // up to 80px taller still centres (the photo moves down at most 40px, staying clear of the tabs)
+    if (fits !== this.state.bioFits) this.setState({ bioFits: fits });
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('hashchange', this.onHash); if (this.mq) this.mq.removeEventListener('change', this.onMq); if (this.mqStack) this.mqStack.removeEventListener('change', this.onMqStack); }
+  // (since 2026-11-02) clicking a photo or film in the desktop Process or Studio strip opens it in a white lightbox, as on Tappan;
+  // the lightbox steps through every photo and film in that strip (its arrows, a click on either half of the picture, or the arrow keys)
+  lbStep(d) { this.setState(s => s.lb && ({ lb: { items: s.lb.items, i: (s.lb.i + d + s.lb.items.length) % s.lb.items.length } })); }
+  openLb(e) {
+    const t = e.target.closest && e.target.closest('img, video'); if (!t) return;
+    const els = [...e.currentTarget.querySelectorAll('img, video')].filter(el => el.getClientRects().length);   // (since 2026-11-20) photos hidden at this size stay out of the lightbox
+    // (since 2026-11-25, Grace) they open in the shared zoom view (zoom-view.js), the artwork page's slider zoom, not the plain lightbox
+    window.ZoomView.open(els.map(el => ({ src: el.getAttribute('src'), video: el.tagName === 'VIDEO', poster: el.getAttribute('poster'), alt: el.getAttribute('alt') || el.getAttribute('aria-label') || '' })), els.indexOf(t));
+  }
+  car(key, n) {
+    const i = this.state[key];
+    const out = {};
+    for (let k = 0; k < n; k++) out[key + 'D' + k] = i === k ? 1 : 0; // opacity: photos crossfade
+    out[key + 'Dots'] = Array.from({ length: n }, (_, k) => ({ bg: i === k ? '#141414' : '#C9C5BD', w: i === k ? '36px' : '24px', sbg: i === k ? '#B4C4E0' : 'transparent', ring: i === k ? '#B4C4E0' : '#B4C4E0' /* (since 2026-12-11, Grace) the dots the arrows' pale glass blue */, cur: i === k ? 'true' : 'false', label: 'Show slide ' + (k + 1) + ' of ' + n, go: () => this.setState({ [key]: k }) }));
+    out[key + 'Shift'] = (-100 / n * i) + '%';   // the desktop Studio / Process strips: how far the track (n slides wide) has slid
+    for (let k = 0; k < n; k++) out[key + 'Hide' + k] = i === k ? 'false' : 'true';
+    out[key + 'Prev'] = () => this.setState(s => ({ [key]: (s[key] + n - 1) % n }));
+    out[key + 'Next'] = () => this.setState(s => ({ [key]: (s[key] + 1) % n }));
+    // finger swipe: left = next, right = previous (40px threshold so taps and vertical scrolls are ignored)
+    // tap / click: right half of the photo = next, left half = previous
+    out[key + 'Tap'] = (e) => { const r = e.currentTarget.getBoundingClientRect(); const d = (e.clientX - r.left) > r.width / 2 ? 1 : n - 1; this.setState(s => ({ [key]: (s[key] + d) % n })); };
+    out[key + 'TouchStart'] = (e) => { this.touchX = e.touches[0].clientX; };
+    out[key + 'TouchEnd'] = (e) => { const dx = e.changedTouches[0].clientX - this.touchX; if (Math.abs(dx) > 40) this.setState(s => ({ [key]: (s[key] + (dx < 0 ? 1 : n - 1)) % n })); };
+    return out;
+  }
+  renderVals() {
+    const cartCount = this.props.cartCount ?? 0;
+    const bm = this.state.burger ?? this.state.mobile; const m = this.state.mobile, stack = this.state.stack;
+    const lb = this.state.lb, it = lb && lb.items[lb.i];
+    const lbBox = { maxWidth: 'calc(100vw - 48px)', maxHeight: 'calc(100vh - 152px)', width: 'auto', height: 'auto', display: 'block', cursor: 'default' };
+    const lbTap = e => { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); this.lbStep(e.clientX - r.left > r.width / 2 ? 1 : -1); };
+    return {
+      lbOpen: !!lb,
+      // the films' pause / play button (WCAG 2.2.2, since 2026-11-09)
+      filmsToggle: e => { e.stopPropagation(); this.setState({ filmsPaused: !this.state.filmsPaused }); },
+      filmsLabel: this.state.filmsPaused ? 'Play the slideshow' : 'Pause the slideshow',
+      filmsPressed: this.state.filmsPaused ? 'true' : 'false',
+      pauseIcon: this.state.filmsPaused ? 'none' : 'block',
+      playIcon: this.state.filmsPaused ? 'block' : 'none',
+      openLb: e => this.openLb(e),
+      lbClose: () => this.setState({ lb: null }),
+      lbPrev: e => { e.stopPropagation(); this.lbStep(-1); },
+      lbNext: e => { e.stopPropagation(); this.lbStep(1); },
+      lbMedia: it && (it.video
+        ? React.createElement('video', { key: it.src, src: it.src, poster: it.poster, autoPlay: true, loop: true, muted: true, playsInline: true, 'aria-label': it.alt, onClick: lbTap, ref: v => { if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } }, style: Object.assign({ height: 'calc(100vh - 152px)' }, lbBox) })
+        : React.createElement('img', { key: it.src, src: it.src, alt: it.alt, onClick: lbTap, style: lbBox })),
+      cartCount,
+      showCartBadge: cartCount > 0,
+      isMobile: bm,
+      headerAlign: bm ? 'center' : 'baseline', // phones have no nav text to align to
+      isDesktop: !bm,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setMenu(!this.state.menuOpen),
+      footerPos: this.state.menuOpen ? 'fixed' : 'static',
+      barTop: this.state.menuOpen ? 'translateY(6.5px) rotate(45deg)' : 'none',
+      barMid: this.state.menuOpen ? 0 : 1,
+      barBot: this.state.menuOpen ? 'translateY(-6.5px) rotate(-45deg)' : 'none',
+      menuTransform: this.state.menuOpen ? 'translateY(0)' : 'translateY(-100%)',
+      menuVis: this.state.menuOpen ? 'visible' : 'hidden',
+      narrow: bm, // whenever the hamburger shows, the account and cart icons move into the menu
+      headerIconsDisplay: bm ? 'none' : 'flex',
+      badgeDisplay: cartCount > 0 ? 'inline-flex' : 'none',
+      mainPad: '0 var(--side-pad)',
+      twoCols: m ? '1fr' : 'minmax(0, 1.05fr) minmax(0, 1fr)',
+      treeCols: m ? '1fr' : 'minmax(0, 1.45fr) minmax(0, 1fr)', // Tree of Life: the fresco photo takes the larger share
+      // Biography opener: a square photo (88% of the half-screen width) starts at the logo's left edge, 60px below the header;
+      // a faint Tree of Life sits in the gap, and the copy is centred in the rest. Under 1000px it stacks: full-width square photo, then the copy.
+      // columns: side padding | square photo out to the middle of the screen | Tree of Life in the gap | copy
+      // columns: side padding | square photo out to the middle of the screen | flexible gutter with the Tree of Life | copy (480px, right edge on the bag icon's line)
+      // rows: photo and copy on the first; the quote on the second, under the photo (the copy and the Tree of Life span both)
+      bioCols: stack ? '1fr' : 'var(--side-pad) calc((50% - var(--side-pad)) * 0.898) 190px minmax(0, 1fr)',   // photo column 89.8% of the half-width; a clear 190px gutter; the copy takes the rest
+      // desktop: photo, Tree of Life and copy are centred on one another, and the opener fills the screen down to the tab row,
+      // so the pinned tabs keep exactly the same place on load
+      bioAlign: stack ? 'start' : 'center',
+      bioMinH: stack ? '0' : 'calc(100vh - var(--header-h) - 50px)',   // the opener fills the screen under the tab row
+      bioRows: 'none',
+      bioSpan: stack ? 'auto' : '1',
+      col1: stack ? 'auto' : '1', col2: stack ? 'auto' : '2', col3: stack ? 'auto' : '3', col4: stack ? 'auto' : '4', row1: stack ? 'auto' : '1',   // every item placed by hand (items with a set row would otherwise be placed before the others)
+      quoteCol: stack ? 'auto' : '2', quoteRow: stack ? 'auto' : '2',
+      quoteDisplay: stack ? 'flex' : 'none', // the quote is hidden on desktop for now
+      bioTop: stack ? '0' : '48px', // clear space above the photo; the copy's top lines up with the photo's
+      // the portraits (3:4): desktop, the photo's top level with the copy's first line, as wide as the photo column allows but
+      // never so tall that the photo with its arrows and dots runs under the pinned tab row (56px section padding and 48px
+      // above it; 64px of arrows and dots and 51px down to the tab row below); stacked, centred and at most 600px wide
+      bioPhotoW: stack ? 'min(100%, 600px)' : 'min(calc(100% - 44.6px), calc((100vh - var(--header-h) - 56px - 48px - 64px - 51px) * 0.75))',
+      bioPhotoNudge: stack ? '0' : '49.6px',   // desktop: the photo's left edge 49.6px in from the logo's left edge (5px right of the B of ARBOR)
+      bioPhotoJustify: stack ? 'center' : 'start',
+      bioSideDisplay: stack ? 'none' : 'block',
+      bioGap: stack ? '28px' : '0',
+      bioPair: stack ? 'start' : this.state.bioFits ? 'center' : 'start',
+      bioTextShift: stack ? '0' : '-125px',   // desktop: the copy starts 125px left of its column ...
+      bioTextW: stack ? '100%' : 'calc(100% + 70px)',   // ... and is 70px wider than the column, so its right edge sits 55px in from the bag icon's line
+      bioTextMax: 'none', // the copy fills its column, from the gutter to the bag icon's line
+      _oldTextMax: stack ? 'none' : 'calc(480px + var(--side-pad))', // desktop: a 480px measure (about 66 characters a line) ending on the bag icon's line; the extra is the block's right padding
+      bioTextPad: stack ? '0 var(--side-pad)' : '48px var(--side-pad) 64px 0',   // desktop: the same 48px above and 64px below as the photo column (above the photo; its arrows and dots below), so with both centred in the row the copy is centred on the photo itself
+      twoColGap: m ? '28px' : '80px',
+      procImgOrder: m ? 0 : 2, // desktop: text on the left, photos on the right
+      procTextLift: m ? '0' : '52px', // desktop: the copy is centred on the photo itself, not on photo plus the arrows-and-dots row beneath it (16px gap + 36px)
+      sectionPadFirst: stack ? '0 0 40px' : '0 0 20px',
+      sectionPad: m ? '40px 0' : '72px 0',
+      treePad: m ? '40px 0' : '37px 0 72px',   // desktop: Tree of Life tab content sits 35px higher
+      studioTopPad: m ? '40px 0' : '32px 0 72px',   // desktop: Studio tab content sits 40px higher
+      // the film slide is exactly as tall as the photo row: a photo's height (its column width x 4/3) x 16/9
+      // tabs at the top of the page, above the photo of Ned (since 2026-10-15): Biography (on landing) | Tree of Life | Process | Studio;
+      // each shows its own section in place of the others; desktop left-justified on the logo's line, as on the Contact page
+      tabsPad: m ? '24px 0 32px' : '32px 0 40px',
+      tabsPos: 'static',
+      tabsRule: 'none',
+      tabJustify: m ? 'center' : 'flex-start',
+      tabGap: m ? '24px' : '40px',
+      tabs: [['bio', 'Biography'], ['tree', 'Tree of Life'], ['process', 'Process'], ['studio', 'Studio']].map(([k, label]) => ({
+        label, selected: this.state.tab === k, pick: () => { this.setState({ tab: k }); history.replaceState(null, '', '#' + (k === 'bio' ? 'biography' : k)); window.scrollTo({ top: 0, behavior: 'instant' }); },   // (since 2026-11-02 under 1000px too, the links being below the content: the new tab starts at its top)   // desktop (since 2026-11-01): the page never jumps; it stays at the top, the footer just below the fold (it used to scroll to the tabs, pulling the footer into view)
+        weight: this.state.tab === k ? 700 : 400, color: this.state.tab === k ? '#141414' : '#6E6A63', border: this.state.tab === k ? '1px solid #141414' : '1px solid transparent'
+      })),
+      stackAbout: stack, wideAbout: !stack,   // under 1000px the stacked layout with carousels; 1000px and wider the desktop views
+      tabBio: this.state.tab === 'bio', tabTree: this.state.tab === 'tree', tabProcess: this.state.tab === 'process', tabStudio: this.state.tab === 'studio',
+      quotePad: stack ? (m ? '28px 0' : '28px 0 0') : '24px 0 0',
+      quoteSize: m ? '20px' : '18px',
+      quoteMax: m ? '1080px' : '100%', // desktop: the photo's width, so the two balanced lines sit under the photo with the marks against the text
+      quoteInset: m ? '20px calc(clamp(32px, 8.7vw, 125px) + 6px)' : '10px 0', // phones: text sits between the two marks; desktop has no marks
+      quoteMarkDisplay: m ? 'inline' : 'none',   // (since 2026-12-06, Grace) the marks hang on the quote's first and last words (.q-mark), close to the text; they were in the corners of its box
+      headingSize: m ? '24px' : '30px',
+      ...this.car('bio', 2),
+      ...this.car('proc', 4),
+      ...this.car('procDesk', 4),   // the desktop Process strip (the stacked layout keeps its 'proc' crossfade carousel; both since 2026-11-02 end with the two films)
+      ...this.car('tol', 5),   // the stacked layout's Tree of Life pictures (since 2026-12-07)
+      ...this.car('stu', 3),   // the stacked layout's Studio carousel (three since 2026-12-09)
+      ...this.car('stuDesk', 3)   // the desktop Studio strip (a third slide, the room, since 2026-11-28)
+    };
+  }
+}
+</script>
+<link rel="stylesheet" href="zoom-view.css?v=6">
+<script src="touch-zoom.js?v=1"></script>
+<script src="zoom-view.js?v=9"></script>
+<script src="body-fit.js?v=12" data-nav="home"></script>
+<script>
+// (since 2026-11-23, Grace, Ned's screen) over 2000px wide: the Tree of Life text starts exactly under the nav's GALLERY. The text's place
+// comes from the picture and GALLERY's from the nav's right end, so they only met by chance; the left margin is measured to close the gap
+// (the text's right edge stays on the bag icon's line, the text narrowing or widening to suit)
+(function () {
+  let busy = false;
+  function alignTol() {
+    const t = [...document.querySelectorAll('.ab-tol-text')].find(e => e.offsetParent), g = document.querySelector('header nav a[data-t="Gallery"]');
+    if (!t || !g) return;
+    busy = true; t.style.marginLeft = ''; t.style.removeProperty('max-width');
+    let base = '';
+    if (innerWidth > 2000) { const d = g.getBoundingClientRect().left - t.getBoundingClientRect().left; base = 'calc(-25px + ' + d.toFixed(2) + 'px)'; t.style.marginLeft = base; }
+    // (since 2026-12-01, Grace) every desktop width: the text moves left by half the white space between the sculptures' right edge
+    // (95.1% across the picture; the rest is transparent) and the text, its right edge staying on the bag icon's line, so it is wider
+    // and runs on fewer lines
+    const img = [...document.querySelectorAll('.ab-tol-img')].find(e => e.offsetParent);
+    if (img && innerWidth >= 1024) {
+      const ir = img.getBoundingClientRect(), gap = t.getBoundingClientRect().left - (ir.left + ir.width * 0.951);
+      if (gap > 0) { t.style.marginLeft = 'calc(' + (base || getComputedStyle(t).marginLeft) + ' - ' + (gap / 2).toFixed(2) + 'px)'; t.style.setProperty('max-width', 'none', 'important'); }
+    }
+    busy = false;
+  }
+  const go = () => { if (!busy) requestAnimationFrame(alignTol); };
+  addEventListener('resize', go); addEventListener('load', go); addEventListener('hashchange', go);
+  new MutationObserver(go).observe(document.body, { childList: true, subtree: true });
+  if (document.fonts) document.fonts.ready.then(go);
+})();
+</script>
+</body>
+</html>
