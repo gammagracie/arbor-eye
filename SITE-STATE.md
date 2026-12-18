@@ -15,6 +15,7 @@ Local copies: working copy in `~/Desktop/art-arbor-gallery-NED/archive/Art-Arbor
 - Index: https://gammagracie.github.io/arbor-eye/works-index.html
 
 **Desktop homepage options** (view on a desktop, over 1024px wide, with a mouse; Grace likes 2 and 2A)
+- All of these, and the other homepage trials, are listed on **More** (`more.html`, since 2026-12-17), the last link in the desktop top nav (it took Trial 3's place): https://gammagracie.github.io/arbor-eye/more.html
 - Trial 1, framed painting zooms and pans: https://gammagracie.github.io/arbor-eye/home-desk-1.html
 - Trial 1A, the painting spreads out of its frame to full width: https://gammagracie.github.io/arbor-eye/home-desk-1a.html
 - **Trial 2**, full screen under the white header: https://gammagracie.github.io/arbor-eye/home-desk-2.html
