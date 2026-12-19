@@ -284,7 +284,7 @@ class Component extends DCLogic {
     let acc = 0;
     btns.forEach((btn, k) => {
       const shift = acc + extra[k] / 2 - total / 2; acc += extra[k];
-      btn.style.transition = e.live ? 'none' : 'transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.35s ease, border-color 0.35s ease';   // (since 2026-10-21) the swell follows the cursor softly (was 0.14s)
+      btn.style.transition = e.snap ? 'none' : e.live ? 'transform 0.3s cubic-bezier(0.2, 0.6, 0.35, 1), opacity 0.35s ease, border-color 0.35s ease' : 'transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.35s ease, border-color 0.35s ease';   // (since 2026-10-21) the swell follows the cursor softly (was 0.14s)
       btn.style.transformOrigin = 'center bottom';
       btn.style.transform = 'translateX(' + shift.toFixed(1) + 'px) scale(' + scales[k].toFixed(3) + ')';
       btn.style.zIndex = String(Math.round(scales[k] * 100));
@@ -340,14 +340,15 @@ class Component extends DCLogic {
   }
   trackDock(ms) {
     const end = performance.now() + ms;
-    const step = () => { if (!this.dockStrip || this.dockX == null || !this.dockStrip.isConnected) return;
-      this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX, live: true });
+    // (2026-12-19, Grace: clicking a thumbnail made them jump) the swell eases to each frame's place (0.3s) instead of snapping, and the
+    // tracking runs the whole glide even with no cursor yet, so a cursor that arrives mid-glide is taken up softly, not all at once at the end
+    const step = () => { if (this.dockStrip && this.dockX != null && this.dockStrip.isConnected) this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX, live: true });
       if (performance.now() < end) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
   redock(live) {
     this.dock = null;   // (since 2026-12-09) no settling first: the swell moves softly from where it is to where the cursor now wants it
-    if (this.dockStrip && this.dockX != null) this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX, live: !!live });
+    if (this.dockStrip && this.dockX != null) this.dockMove({ currentTarget: this.dockStrip, clientX: this.dockX, live: !!live, snap: !!live });   // (at a glide's end the row is re-based, so the swell is put on the new thumbnails at once; it is already there)
     else this.relaxDock();
   }
   dockOut(l, r) {   // (since 2026-11-21) how far the arrows stand out for the swell; only re-set when it changes by a pixel
