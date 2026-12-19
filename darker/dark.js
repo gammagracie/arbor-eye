@@ -7,7 +7,26 @@
   var RATIO = 1400 / 723;      // drift.jpg width / height
   // (2026-12-18, Grace) the homepage stays exactly as the main site's phone homepage: no gray, no drift
   var HOME = /\/darker\/(index\.html)?$/.test(location.pathname);
-  function apply() { root.classList.toggle('dk', Q.matches && !HOME); time(); }
+  // (2026-12-19, Grace) a light / dark switch in the phone menu; the choice is kept from page to page
+  var KEY = 'dk-mode';
+  function light() { try { return localStorage.getItem(KEY) === 'light'; } catch (e) { return false; } }
+  function apply() { root.classList.toggle('dk', Q.matches && !HOME && !light()); time(); label(); }
+  function label() {
+    document.querySelectorAll('.dk-mode').forEach(function (b) {
+      var on = !light(); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.querySelector('.dk-lbl').textContent = on ? 'Dark' : 'Light';
+    });
+  }
+  function toggle() { var l = !light(); try { localStorage.setItem(KEY, l ? 'light' : 'dark'); } catch (e) {} apply(); }
+  function modeBtn() {
+    document.querySelectorAll('nav.menu, nav[data-screen-label="Mobile menu"]').forEach(function (n) {
+      if (n.querySelector('.dk-mode')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'dk-mode';
+      b.innerHTML = '<span><span class="dk-lbl"></span> mode</span><span class="dk-sw" aria-hidden="true"></span>';
+      b.addEventListener('click', toggle); n.appendChild(b);
+    });
+    label();
+  }
   function time() {
     var el = document.querySelector('.dk-drift-strip'); if (!el) return;
     var h = Math.max(screen.height, screen.width, innerHeight) ; // the tallest the page gets, so the strip never resizes mid-drift
@@ -26,7 +45,8 @@
     n.textContent = 'Darker trial: open on a phone'; document.body.appendChild(n);
     time(); bars();
     // the templated pages (About, Contact, one work) redraw themselves after loading: look again whenever the page changes
-    var due = 0, soon = function () { if (!due) due = setTimeout(function () { due = 0; bars(); }, 200); };
+    var due = 0, soon = function () { if (!due) due = setTimeout(function () { due = 0; bars(); modeBtn(); }, 200); };
+    modeBtn();
     new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
     addEventListener('scroll', soon, { passive: true });
   }

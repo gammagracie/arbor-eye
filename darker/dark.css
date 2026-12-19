@@ -18,7 +18,7 @@ html.dk .dk-drift-strip, html.dk body:not(#dk) :is(header, .tools, .chips, .idx-
   animation: dk-drift var(--dk-dur, 500s) linear var(--dk-delay, 0s) infinite; }
 /* (2026-12-18, Grace) a multiply, not a veil: the painting is multiplied by this gray, so it goes near black but keeps its colours;
    lower is darker. (Before: the menu's gray at 92% laid over it.) */
-html.dk { --dk-veil: rgb(42, 42, 42); }
+html.dk { --dk-veil: rgb(54, 54, 54); }   /* (2026-12-19, Grace) a bit lighter, more of the painting (was 42) */
 html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar]) { background: transparent !important; clip-path: inset(0); isolation: isolate; }
 html.dk body:not(#dk) :is(header, .tools, .chips, .idx-series, footer, [data-dk-bar])::before { content: ""; z-index: -1; }
 @keyframes dk-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-2 * var(--dk-w, 1500px)), 0, 0); } }
@@ -40,3 +40,18 @@ html.dk body ::placeholder { color: var(--dk-soft) !important; }
 html.dk body.menu-open:not(#dk) header, html.dk body:not(#dk):has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header { background: #0e0e0e !important; }
 html.dk body.menu-open:not(#dk) header::before, html.dk body:not(#dk):has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header::before { display: none; }
 html.dk body.menu-open:not(#dk) .menu, html.dk body:not(#dk) nav[data-screen-label="Mobile menu"] { background: rgba(10, 10, 10, .96) !important; }
+
+/* (2026-12-19, Grace) every artwork picture gets the homepage thumbnails' outer glow */
+html.dk body main img:not([src$=".svg"]) { box-shadow: 0 0 6px 6px rgba(0,0,0,0.33), 0 3px 12px rgba(0,0,0,0.385); }
+
+/* (2026-12-19, Grace) the light / dark switch in the phone menu (dark.js puts it there) */
+.dk-mode { display: none; }
+@media (max-width: 767px), (max-height: 500px) and (orientation: landscape) {
+  .dk-mode { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 28px 0; border: none; border-top: 1px solid currentColor; background: none; color: inherit;
+    font: inherit; letter-spacing: inherit; text-transform: uppercase; cursor: pointer; text-align: left; }
+  html.dk .dk-mode { border-top-color: rgba(236, 235, 231, .22) !important; }
+  html:not(.dk) .dk-mode { border-top-color: #F0EDE7; }
+  .dk-mode .dk-sw { position: relative; flex: none; width: 40px; height: 22px; border-radius: 11px; border: 1px solid currentColor; box-sizing: border-box; }
+  .dk-mode .dk-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: currentColor; transition: transform .25s ease; }
+  html.dk .dk-mode .dk-sw::after { transform: translateX(18px); }
+}
