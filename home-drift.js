@@ -366,10 +366,11 @@
         // (2026-12-18, Grace) a very gradual fade, only whole once it fills the box: faint on the easel, the rest as it sweeps out
         // (later that day) the sweep out slower (3.8s, was 2.1s), and the painting whole by the time it looks full size (85% into the sweep), not only at the very end
         // (later again) still see-through through most of the sweep, then quickly whole (0.4s) as it reaches full size
-        // (2026-12-19, Grace: the hand-over lagged) the sweep out quicker: 2.3s (was 3.8s); the fade keeps its shape, whole just as it fills the box
-        run(mini, [{ opacity: 0, easing: 'ease-in' }, { offset: 0.61, opacity: 0.3 }, { offset: 0.92, opacity: 0.55, easing: 'ease-out' }, { opacity: 1 }], 5020, 2400, 'linear');
-        return run(cam, [{ transform: at(1), easing: 'cubic-bezier(0.3, 0.1, 0.7, 0.9)' }, { offset: 0.704, transform: at(1.16), easing: 'cubic-bezier(0.6, 0, 0.2, 1)' },
-          { transform: `translate(${-mx * S}px, ${-my * S}px) scale(${S})` }], 7770).finished;
+        // (2026-12-19, Grace: it stalled on the palette before the painting showed) no slowing at the palette: the approach speeds up into
+        // the sweep, and the sweep out to the full painting takes 0.6s (was 2.3s, first 3.8s), the painting whole as it fills the box
+        run(mini, [{ opacity: 0, easing: 'ease-in' }, { offset: 0.85, opacity: 0.3 }, { opacity: 1 }], 3620, 2400, 'linear');
+        return run(cam, [{ transform: at(1), easing: 'cubic-bezier(0.4, 0, 0.9, 0.6)' }, { offset: 0.901, transform: at(1.16), easing: 'cubic-bezier(0.2, 0.4, 0.3, 1)' },
+          { transform: `translate(${-mx * S}px, ${-my * S}px) scale(${S})` }], 6070).finished;
       }
       run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], 7000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');
       // (2026-12-18, Grace: more fluid, less white flash) the photo only lightens part way (45% white, over 0.9s), then crossfades into the painting under it
