@@ -10,7 +10,7 @@
   // (2026-12-19, Grace) a light / dark switch in the phone menu; the choice is kept from page to page
   var KEY = 'dk-mode';
   function light() { try { return localStorage.getItem(KEY) === 'light'; } catch (e) { return false; } }
-  function apply() { root.classList.toggle('dk', Q.matches && !HOME && !light()); time(); label(); }
+  function apply() { root.classList.toggle('dk', Q.matches && !HOME && !light()); root.classList.toggle('dkl', Q.matches && light()); time(); label(); }   // dkl: light chosen, the open menu goes white too
   function label() {
     document.querySelectorAll('.dk-mode').forEach(function (b) {
       var on = !light(); b.setAttribute('aria-pressed', on ? 'true' : 'false');

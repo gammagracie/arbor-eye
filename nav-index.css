@@ -117,3 +117,7 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
 body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]) { visibility: hidden !important; pointer-events: none !important; }
 body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]) * { visibility: hidden !important; }
 .work-nav { visibility: hidden !important; pointer-events: none !important; }   /* the bar behind the work pages' arrows, which sat empty across the artwork on landscape phones */
+/* (2026-12-19, Grace: "the main image on desktop always left and right aligns with the top nav") 1025-1439px wide, where the other pages'
+   nav sits on the 80% margins above: on the homepage the nav moves in to the painting's own margins instead (the painting keeps its size,
+   so the thumbnails still fit on short laptop screens) */
+@media (min-width: 1025px) and (max-width: 1439px) { html:has(main[data-screen-label="Home — Gallery"]) header > div { padding-left: var(--h77-pad) !important; padding-right: var(--h77-pad) !important; } }

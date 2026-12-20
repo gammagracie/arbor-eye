@@ -55,3 +55,15 @@ html.dk body main img:not([src$=".svg"]) { box-shadow: 0 0 6px 6px rgba(0,0,0,0.
   .dk-mode .dk-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: currentColor; transition: transform .25s ease; }
   html.dk .dk-mode .dk-sw::after { transform: translateX(18px); }
 }
+
+/* (2026-12-19, Grace) light mode: the open menu white with dark words too (the main site's phone menu is black) */
+@media (max-width: 1023px) {
+  html.dkl body.menu-open header, html.dkl body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header { background: #FDFDFB !important; border-bottom-color: #E7E4DE !important; }
+  html.dkl body.menu-open header a[aria-label="Arbor & Eye"] img, html.dkl body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header a[aria-label="Arbor & Eye"] img { filter: none !important; }
+  html.dkl body.menu-open header button.burger span, html.dkl body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header button[aria-label="Menu"] span { background: #141414 !important; }
+  html.dkl body.menu-open [data-search-open], html.dkl body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) [data-search-open] { color: #141414 !important; filter: none !important; }
+  html.dkl body.menu-open .menu, html.dkl nav[data-screen-label="Mobile menu"] { background: #FDFDFB !important; color: #141414 !important; }
+  html.dkl body.menu-open .menu *, html.dkl nav[data-screen-label="Mobile menu"] * { color: #141414 !important; border-color: #E7E4DE !important; }
+  html.dkl body.menu-open .menu svg, html.dkl nav[data-screen-label="Mobile menu"] svg { stroke: #141414 !important; }
+  html.dkl body.menu-open .menu img, html.dkl nav[data-screen-label="Mobile menu"] img { filter: none !important; }
+}

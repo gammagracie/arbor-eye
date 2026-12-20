@@ -372,7 +372,7 @@
         return run(cam, [{ transform: at(1), easing: 'cubic-bezier(0.4, 0, 0.9, 0.6)' }, { offset: 0.901, transform: at(1.16), easing: 'cubic-bezier(0.2, 0.4, 0.3, 1)' },
           { transform: `translate(${-mx * S}px, ${-my * S}px) scale(${S})` }], 6070).finished;
       }
-      run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], 7000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');
+      run(im, [{ transform: 'scale(1)' }, { transform: 'scale(1.17)' }], 7000, 0, 'cubic-bezier(0.3, 0.1, 0.7, 0.9)');   // (2026-12-19, Grace) the zoom a bit quicker: to 1.17 in the same time (was 1.1)
       // (2026-12-18, Grace: more fluid, less white flash) the photo only lightens part way (45% white, over 0.9s), then crossfades into the painting under it
       // (2026-12-19, Grace: smoother, faster, with a white flash) a quick flash to full white (0.35s) while the zoom is still moving, then the white fades off the painting (0.6s)
       // (later that day, Grace: softer, slower) the flash up over 0.8s, the white off the painting over 1.3s, both eased gently

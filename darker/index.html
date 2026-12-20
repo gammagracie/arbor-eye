@@ -3,8 +3,8 @@
 <head>
 <base href="../">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="darker/dark.css?v=13">
-<script src="darker/dark.js?v=9"></script>
+<link rel="stylesheet" href="darker/dark.css?v=14">
+<script src="darker/dark.js?v=10"></script>
 
 <meta charset="utf-8">
 <link rel="stylesheet" href="assets/fonts/neuzeit.css?v=3">   <!-- (since 2026-12-03) the nav font, in the head so it is there with the first frame -->
@@ -80,7 +80,7 @@
 <script src="footer-peek.js?v=5"></script>
 <link rel="stylesheet" href="home-panel.css?v=33">   <!-- (since 2026-11-26) Home on phones held upright (under 768px) -->
 <script src="home-panel.js?v=26" defer></script>
-<link rel="stylesheet" href="nav-index.css?v=29">
+<link rel="stylesheet" href="nav-index.css?v=30">
 <script>home1024()</script>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="darker/works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
@@ -272,6 +272,34 @@ class Component extends DCLogic {
   // Dock-style magnification, the "genie", as on G5 (since 2026-10-29): the thumbnail under the cursor grows most (150%),
   // neighbours less along a wide bell curve, each growing up from its own base and nudged sideways so they never overlap,
   // the thumbnail under the cursor staying under it; it tracks the cursor softly (0.45s) and settles back in 0.5s.
+  // (2026-12-19, Grace: hovers and clicks still jumpy) the swell is moved by one per-frame follow (each thumbnail eases toward where the
+  // cursor wants it, quick to follow, soft to settle) instead of a CSS transition restarted on every mouse move, which went in stop-start steps
+  dockAnim(T, tau, snap) {
+    const strip = this.dockStrip; if (!strip || !strip.isConnected) return;
+    const btns = Array.from(strip.children), n = btns.length;
+    if (!this.dockC || this.dockC.length !== n) this.dockC = btns.map(() => ({ x: 0, s: 1 }));
+    this.dockT = T || btns.map(() => ({ x: 0, s: 1 })); this.dockTau = tau;
+    if (snap) this.dockC = this.dockT.map(t => ({ x: t.x, s: t.s, mx: t.x, ms: t.s }));
+    if (this.dockRaf) return;
+    let last = performance.now();
+    const step = (now) => {
+      const s2 = this.dockStrip; if (!s2 || !s2.isConnected) { this.dockRaf = 0; return; }
+      const bs = Array.from(s2.children); if (bs.length !== this.dockC.length) { this.dockRaf = 0; return; }
+      const f = 1 - Math.exp(-Math.min(64, now - last) / this.dockTau); last = now; let moving = false;
+      bs.forEach((btn, k) => {
+        const c = this.dockC[k], t = this.dockT[k] || { x: 0, s: 1 };
+        if (c.mx == null) { c.mx = c.x; c.ms = c.s; }   // two follows in a row: it starts gently as well as settling gently
+        c.mx += (t.x - c.mx) * f; c.ms += (t.s - c.ms) * f; c.x += (c.mx - c.x) * f; c.s += (c.ms - c.s) * f;
+        if (Math.abs(t.x - c.x) > 0.05 || Math.abs(t.s - c.s) > 0.0005 || Math.abs(t.x - c.mx) > 0.05) moving = true; else { c.x = c.mx = t.x; c.s = c.ms = t.s; }
+        btn.style.transition = 'opacity 0.35s ease, border-color 0.35s ease'; btn.style.transformOrigin = 'center bottom';
+        const rest = c.s === 1 && c.x === 0;
+        btn.style.transform = rest ? '' : 'translateX(' + c.x.toFixed(2) + 'px) scale(' + c.s.toFixed(4) + ')';
+        btn.style.zIndex = rest ? '' : String(Math.round(c.s * 100));
+      });
+      this.dockRaf = moving ? requestAnimationFrame(step) : 0;
+    };
+    this.dockRaf = requestAnimationFrame(step);
+  }
   dockBase(strip) {
     // (since 2026-12-09) from the layout, not the drawn boxes, so a thumbnail still swelling or settling is measured where it rests
     const sr = strip.getBoundingClientRect(); this.dock = Array.from(strip.children).map(b => ({ cx: sr.left + b.offsetLeft + b.offsetWidth / 2, w: b.offsetWidth }));
@@ -287,14 +315,9 @@ class Component extends DCLogic {
     const extra = scales.map((sc, k) => (sc - 1) * base[k].w);
     let total = 0;   // (the growth that sits left of the cursor: taken off every shift, so the thumbnail under the cursor stays put)
     base.forEach((b, k) => { total += 2 * extra[k] * Math.max(0, Math.min(1, (e.clientX - b.cx + b.w / 2) / b.w)); });
-    let acc = 0;
-    btns.forEach((btn, k) => {
-      const shift = acc + extra[k] / 2 - total / 2; acc += extra[k];
-      btn.style.transition = e.snap ? 'none' : e.live ? 'transform 0.3s cubic-bezier(0.2, 0.6, 0.35, 1), opacity 0.35s ease, border-color 0.35s ease' : 'transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.35s ease, border-color 0.35s ease';   // (since 2026-10-21) the swell follows the cursor softly (was 0.14s)
-      btn.style.transformOrigin = 'center bottom';
-      btn.style.transform = 'translateX(' + shift.toFixed(1) + 'px) scale(' + scales[k].toFixed(3) + ')';
-      btn.style.zIndex = String(Math.round(scales[k] * 100));
-    });
+    let acc = 0; const T = [];
+    btns.forEach((btn, k) => { const shift = acc + extra[k] / 2 - total / 2; acc += extra[k]; T.push({ x: shift, s: scales[k] }); });
+    this.dockAnim(T, 150, e.snap);   // (2026-12-19, Grace) slower on hover (was 70)
     // (since 2026-11-21, Grace) desktop: the arrows move out with the swell, as far as the outermost showing thumbnail reaches
     // past where it rests, so a swelling thumbnail never runs into an arrow
     // (a thumbnail counts as showing when its resting centre is between the arrows' resting inner edges; the rest are faded out)
@@ -341,7 +364,7 @@ class Component extends DCLogic {
   // the magnification put down at once (before a glide), and taken up again from the cursor's last place once the tray settles
   relaxDock() {
     if (this.state.dockOutL || this.state.dockOutR) this.setState({ dockOutL: 0, dockOutR: 0 });
-    if (this.dockStrip) Array.from(this.dockStrip.children).forEach(btn => { btn.style.transition = 'transform 1.6s cubic-bezier(0.45, 0.05, 0.25, 1), opacity 0.35s ease, border-color 0.35s ease'; btn.style.transform = ''; btn.style.zIndex = ''; });   // (since 2026-12-09, Grace: no jumping) settles with the glide instead of at once
+    if (this.dockStrip) this.dockAnim(null, 200);   // (since 2026-12-09, Grace: no jumping) settles with the glide instead of at once
     this.dock = null;
   }
   trackDock(ms) {
@@ -364,10 +387,7 @@ class Component extends DCLogic {
   dockLeave(e) {
     this.setState({ tip: null, dockOutL: 0, dockOutR: 0 });   // the hover title fades (it keeps the last name while it does)
     this.dockX = null;
-    Array.from(e.currentTarget.children).forEach(btn => {
-      btn.style.transition = 'transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.6s ease, border-color 0.6s ease';   // (since 2026-11-13, Grace) settles back softly and slowly (0.5s, quicker to settle, from 2026-10-29)
-      btn.style.transform = ''; btn.style.zIndex = '';
-    });
+    this.dockStrip = e.currentTarget; this.dockAnim(null, 170);   // settles back softly
     this.dock = null;
   }
   // finger swipe on the image or thumbnails: left = next, right = previous
