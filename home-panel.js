@@ -161,6 +161,7 @@
   let tries = 0;
   function start() {
     if (started || !MQ.matches) return;
+    if (window.__hpHold) { setTimeout(start, 100); return; }   // (2026-12-19, mobile-test.html) held while Ned's photo opens the page (ned-mobile.js)
     const bg = q('.hp-bg');
     if (bg && bg.complete && bg.naturalWidth && bg.getBoundingClientRect().width) { started = true; if (FLOW) q('.hp').classList.add('flow'); strip(); intro(); return; }
     if (++tries < 150) setTimeout(start, 100);
