@@ -5,7 +5,7 @@
 header nav { align-items: baseline; }
 /* (since 2026-11-18, Grace) the header icons (search, account, bag: the 19px icons) centred on the middle of the nav's capitals; they
    sat with their foot on the text's baseline, 5px too high at 1920 and 4px at 2560 and up (the nav letters grow with --fs) */
-@media (min-width: 1024px) { header svg[width="19"] { transform: translateY(calc(9.5px - 0.339 * 13px * var(--fs, 1))); } }
+@media (min-width: 1024px) { header svg[width="19"] { transform: translate(7.8125%, calc(9.5px - 0.339 * 13px * var(--fs, 1))); } }   /* (since 2026-12-21, Grace: the same margin left and right) with sticky-nav.css's 7.8125% to the right, which this rule had been undoing: the bag's ink as far from the right as the logo's from the left */
 @media (max-width: 1023px) { header a.nav-index { display: none !important; } }
 /* (since 2026-11-22, Grace, from 1728; every size since 2026-11-23) the links further apart than the old tightening rules had them;
    CONTACT ends the nav, the header's 40px before the search icon. Per size band: 1920 and up 46px apart (was 40); 900-1919 32px
@@ -52,8 +52,8 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
    - the footer without the copyright line, and the Instagram icon followed by arbor.eye (since later on 2026-11-28; for an hour the address instagram.com/arbor.eye/ in place of the icon) */
 @media (max-width: 1023px) {
   header a[aria-label="Arbor & Eye"] { translate: 0 0.6px; }
-  header button.burger { scale: 1.25; translate: 0 5.67px; }
-  header button[aria-label="Menu"]:not(.burger) { scale: 1.25; translate: 0 10.42px; }
+  header button.burger { scale: 1.25; translate: -3.5px 5.67px; }   /* (since 2026-12-21, Grace) the menu and search icons 3.5px left: the same 24px margin on both sides */
+  header button[aria-label="Menu"]:not(.burger) { scale: 1.25; translate: -3.5px 10.42px; }
   footer > div > p:first-child { display: none !important; }
   footer > div > :last-child { margin-left: auto; }   /* the Instagram address stays on the right where the icon was */
   footer a[aria-label="Instagram"] { display: inline-flex !important; align-items: center; gap: 7px; }
@@ -76,10 +76,10 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
 @media (max-width: 1023px) {
   .prev-box { display: none !important; }
   header :has(> [data-search-open]):has(> button[aria-label="Menu"]) { align-items: center !important; }
-  header :has(> button.burger) > [data-search-open] { translate: 0 5.67px; scale: 1.15; }   /* level with the menu button (moved by the same distance) */
+  header :has(> button.burger) > [data-search-open] { translate: -3.5px 5.67px; scale: 1.15; }   /* level with the menu button (moved by the same distance) */
   /* templated pages (Home, About, Contact, the work's page): their icon group was hidden on phones; it shows again with only search */
   header div:has(> [data-search-open]) { display: flex !important; }
-  header div:not(.icons) > [data-search-open] { translate: 0 10.42px; scale: 1.15; }
+  header div:not(.icons) > [data-search-open] { translate: -3.5px 10.42px; scale: 1.15; }
   header div:has(> [data-search-open]) > a[aria-label="Account"], header div:has(> [data-search-open]) > a[aria-label="Cart"] { display: none !important; }
 }
 /* (since 2026-12-06, Grace) phones: the search icon a little bolder (white over the homepage's painting: home-panel.css) */
