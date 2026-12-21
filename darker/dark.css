@@ -67,3 +67,8 @@ html.dk body main img:not([src$=".svg"]) { box-shadow: 0 0 6px 6px rgba(0,0,0,0.
   html.dkl body.menu-open .menu svg, html.dkl nav[data-screen-label="Mobile menu"] svg { stroke: #141414 !important; }
   html.dkl body.menu-open .menu img, html.dkl nav[data-screen-label="Mobile menu"] img { filter: none !important; }
 }
+/* (since 2026-12-21, Grace) the detail pages' back and next squares, dark with pale arrows */
+html.dk .next-work { background: #262626 !important; border-color: rgba(255, 255, 255, 0.38) !important; color: #ECEBE7 !important; }
+html.dk .next-work svg { stroke: #ECEBE7 !important; }
+html.dk .next-work:hover { border-color: #ECEBE7 !important; }
+@media (min-width: 558px) and (max-width: 1023px) and (min-height: 501px) { html.dk .work-nav { background: #262626 !important; border-top-color: rgba(255, 255, 255, 0.25) !important; } }

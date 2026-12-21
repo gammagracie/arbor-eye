@@ -114,9 +114,9 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
    the work and buy pages, About's photos and the enlarged views. They keep their room, so nothing else moves; swipes, the arrow keys, the
    thumbnails and the dots still work. TO BRING THEM BACK: delete this rule.
    (2026-12-16, Grace) not on the Index page itself (body.arrows): Ascent's and Core's row arrows are back, as works were out of reach without them */
-body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]) { visibility: hidden !important; pointer-events: none !important; }
-body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]) * { visibility: hidden !important; }
-.work-nav { visibility: hidden !important; pointer-events: none !important; }   /* the bar behind the work pages' arrows, which sat empty across the artwork on landscape phones */
+body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]):not(.next-work) { visibility: hidden !important; pointer-events: none !important; }
+body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]):not(.next-work) * { visibility: hidden !important; }
+/* (since 2026-12-21, Grace) the detail pages' back and next squares (.next-work, in .work-nav) are shown again */
 /* (2026-12-19, Grace: "the main image on desktop always left and right aligns with the top nav") 1025-1439px wide, where the other pages'
    nav sits on the 80% margins above: on the homepage the nav moves in to the painting's own margins instead (the painting keeps its size,
    so the thumbnails still fit on short laptop screens) */
