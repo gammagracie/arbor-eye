@@ -574,9 +574,10 @@ YEARS['core_articulation.jpg'] = '2023';   // (since 2026-12-10, Grace)
 const LIMITED = ['ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'ascent_no-5.jpg', 'ascent_no-4.jpg', 'ascent_no-6.jpg', 'structure_cadence.jpg',
   'core_script.jpg', 'core_chamber.jpg', 'select_brilliance.jpg', 'select_meridian.jpg', 'the-turning_revelation.jpg', 'the-turning_the-calling.jpg', 'the-turning_passage.jpg', 'tonal_firelight.jpg'];
 const PRINT_CLEAN = ['structure_still-point.jpg', 'structure_the-geometry-of-time.jpg', 'structure_within.jpg', 'ascent_overlook.jpg', 'ascent_no-8.jpg', 'ascent_ascent-1.jpg'];
-// (since 2026-12-21, Grace) the detail page: every horizontal work on one sheet, Upwelling's (assets/works-detail/, made by _incoming/detail-even-2026-12-21/make_detail.py)
-const detailSrc = d => d.src.replace(/^assets\/works-m70\/(?=(core|select|convergence|spectrum|the-turning|tonal)_)/, 'assets/works-detail/');
-const printSrc = d => { const f = d.src.split('/').pop(); return PRINT_CLEAN.includes(f) ? 'assets/print/' + f : d.src; };
+// (since 2026-12-21, Grace) the detail page: every horizontal work on one sheet, Upwelling's (assets/gal-works-detail/)
+// (later on 2026-12-21, Grace) the gallery's calmer paper everywhere here: the page, the zoom and Buy the Print (assets/gal-*; it was works-m70 and print)
+const detailSrc = d => d.src.replace(/^assets\/gal-works-m70\/(?=(core|select|convergence|spectrum|the-turning|tonal)_)/, 'assets/gal-works-detail/');
+const printSrc = d => { const f = d.src.split('/').pop(); return PRINT_CLEAN.includes(f) ? 'assets/gal-print/' + f : d.src; };
 // (since 2026-12-04, Grace) a title over 35 characters breaks onto two lines, as even as the words allow, at least two words on the second
 const twoLine = t => {
   if (!t || t.length <= 35) return t;
@@ -675,7 +676,7 @@ class Component extends DCLogic {
   ].map(([f, s, t, tag, vertical, hidden]) => ({
     hidden: !!hidden || s === 'Outliers',   // (since 2026-10-24 the Outliers are hidden from the site for now)
     orient: vertical ? 'Vertical' : 'Horizontal',
-    src: (PAPER > 0 && f === 'select_brilliance.jpg' ? 'assets/paper-trial/' + PAPER + '/' : 'assets/works-m70/') + f,
+    src: (PAPER > 0 && f === 'select_brilliance.jpg' ? 'assets/paper-trial/' + PAPER + '/' : 'assets/gal-works-m70/') + f,
     video: VIDEOS.includes(f) ? 'assets/videos/' + f.replace('.jpg', '') : null,   // (+ .mp4 / .jpg poster)
     mock: MOCKUPS[f] || null,   // (since 2026-11-08) photographs of the framed print, by frame
     title: t,
@@ -819,6 +820,14 @@ class Component extends DCLogic {
       // (since 2026-12-11, Grace) the text centred on the work again, from both blocks' real heights (the 12-10 top alignment undone)
       const ih = img.offsetHeight || h, th = this.textH(text) || T, C = Math.max(colGap + ih / 2, th / 2), iT = Math.max(0, C - colGap - ih / 2), tT = Math.max(0, C - th / 2), H2 = Math.max(iT + ih, tT + th); void capOff; void H;
       vt = [iT, tT, H2].map(v => v.toFixed(1)).join(' ');
+    }
+    // (since 2026-12-21, Grace) desktop, a vertical work: the work and its text, as wide as its longest line really is, are centred on the
+    // screen as one block (so the work's place depends on its text; from 12-06 every vertical had one place)
+    if (img && text && !this.state.mobile && !this.state.stackDetail && this.state.detailRatio < 1) {
+      let right = 0; const rg = document.createRange(), walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) { if (!walk.currentNode.data.trim()) continue; rg.selectNodeContents(walk.currentNode); for (const q of rg.getClientRects()) if (q.width > 1) right = Math.max(right, q.right); }
+      const c0 = this.state.detailC || 0, c = c0 + document.documentElement.clientWidth / 2 - (img.getBoundingClientRect().left + right) / 2;
+      if (right && Math.abs(c - c0) > 1) this.setState({ detailC: c });
     }
     // (since 2026-11-23) sizes compared to the pixel, so a sub-pixel wobble (a scrollbar coming and going) cannot loop
     const diffPx = (a, b) => { const p = parseFloat(a), q = parseFloat(b); return isNaN(p) || isNaN(q) ? a !== b : Math.abs(p - q) > 1; };
@@ -1150,7 +1159,7 @@ const nearArt = (e, pad = 20) => {
       cards: filtered.map(({ a, k }) => ({
         title: a.title, src: a.src,
         aria: 'View ' + a.title,
-        img: React.createElement('img', { src: a.src.replace('assets/works-m70/', 'assets/thumbs-m70/'), alt: a.title, 'data-alt-title': a.title, 'data-alt-tag': a.desc, onError: this.ph(a), style: Object.assign({ maxWidth: '100%', maxHeight: '100%', display: 'block', boxShadow: '0 8px 24px rgba(20,20,20,0.10)' }, a.orient === 'Vertical' ? { height: '100%', width: 'auto' } : { width: '100%', height: 'auto' }) }),   // every work fills its cell (landscapes the full width, portraits the full height), whatever the thumbnail file's own pixel size
+        img: React.createElement('img', { src: a.src.replace('assets/gal-works-m70/', 'assets/gal-thumbs-m70/'), alt: a.title, 'data-alt-title': a.title, 'data-alt-tag': a.desc, onError: this.ph(a), style: Object.assign({ maxWidth: '100%', maxHeight: '100%', display: 'block', boxShadow: '0 8px 24px rgba(20,20,20,0.10)' }, a.orient === 'Vertical' ? { height: '100%', width: 'auto' } : { width: '100%', height: 'auto' }) }),   // every work fills its cell (landscapes the full width, portraits the full height), whatever the thumbnail file's own pixel size
         open: () => { this.setState({ sel: k, zoom: false }); window.scrollTo(0, 0); }
       })),
       // back: to the gallery version the visitor came from (G5, G6, G7, the homepage...), at the work they left, when they
@@ -1265,7 +1274,7 @@ const nearArt = (e, pad = 20) => {
       enquireHref: 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + (d ? d.title : '')),
       detailGap: !m && this.state.detailRatio < 1 ? (oneCol ? 'var(--vert-gap)' : '0px') : '32px',   // (since 2026-11-17) side by side, verticals start right on the underline
       detailAlign: oneCol || this.state.detailRatio < 1 ? 'start' : 'center',   // (since 2026-12-06, Grace) stacked: always from the top; centred in a tall window, a work with a longer text started higher
-      detailRight: !oneCol && this.state.detailRatio < 1 && window.innerWidth >= 1280 ? '35px' : '0px',   // (since 2026-12-01, Grace, global) side by side, a vertical work and its text 35px further right (a visual offset: the measuring above is unaffected); not below 1280, where the text would pass the bag icon's edge
+      detailRight: pinV ? (this.state.detailC || 0).toFixed(1) + 'px' : '0px',   // (since 2026-12-21, Grace) side by side, a vertical work and its text centred on the screen as one block, by measureDetail() (a visual offset: the other measuring is unaffected; it was 35px)
       detailLift: this.state.tablet ? '0px' : '-1.0905vh',   // (since 2026-11-23, Grace) desktop: the artwork and its text 20px higher on Ned's 3840 x 1834, the same share of the height on other desktops (about 8px at 1280 x 720)   // (2026-11-15 to 11-17 verticals sat 15px higher to keep the magnify icon on screen; undone once the icon moved beside the work)   // (since 2026-11-09) verticals over 2500px sit 32px higher, see --vert-gap
       detailInfoPad: m ? '0' : '48px',
       detailTitleSize: m ? 'min(34px, 9.4vw)' : '46px',   // (since 2026-11-01) the title on the detail and buy pages alike: 85% of this, less 4px (the buy page's was the full size)
