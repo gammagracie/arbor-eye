@@ -184,7 +184,7 @@ html.touch .page.moving .caption, html.touch .page.moving .step { opacity: 0; tr
 .strip { overflow: visible; padding: 6px 0; display: flex; justify-content: safe center; }   /* (since 2026-10-20) a strip shorter than the page is centred on it */
 /* (since 2026-11-08, as on GX3) a thin line under the works showing above: 3px high, as wide as their thumbnails together, #333 at 30% */
 .strip { position: relative; }
-.on-pill { position: absolute; left: 0; top: 0; height: 3px; border-radius: 3px; background: rgba(51, 51, 51, 0.3); pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+.on-pill { position: absolute; left: 0; top: 0; height: 1.5px; border-radius: 1.5px; background: rgba(51, 51, 51, 0.3); pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
 .track { display: flex; gap: var(--thumb-gap, 6px); align-items: flex-end; width: max-content; padding: 0 var(--side-pad); will-change: transform; pointer-events: auto; }
 /* desktop (since 2026-11-04; edge to edge from 2026-10-27): the filmstrip never runs past the nav, the logo's left edge to the bag's
    right, its thumbnails fading out over the last 32px as they slide past those lines; at either end of the row they rest just inside the fade */

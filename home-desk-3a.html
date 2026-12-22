@@ -269,7 +269,7 @@ class Component extends DCLogic {
     { src: 'assets/home-h4/upwelling.jpg', ratio: 3418 / 1934, thumb: 'assets/thumbs/core_upwelling.jpg', baked: true, paint: [0.075, 0.927, 0.090, 0.910], title: 'Upwelling', tag: 'Parallel forms organize a living field.', alt: 'Upwelling: Parallel forms organize a living field.' }
   ].filter(a => !a.hidden);
   go(d) { this.show((this.state.index + d + this.arts.length) % this.arts.length); }
-  // Dock-style magnification, the "genie", as on G5 (since 2026-10-29): the thumbnail under the cursor grows most (150%),
+  // Dock-style magnification, the "genie", as on G5 (since 2026-10-29): the thumbnail under the cursor grows most (125% since 2026-12-21, Grace; 150% before),
   // neighbours less along a wide bell curve, each growing up from its own base and nudged sideways so they never overlap,
   // the thumbnail under the cursor staying under it; it tracks the cursor softly (0.45s) and settles back in 0.5s.
   // (2026-12-19, Grace: hovers and clicks still jumpy) the swell is moved by one per-frame follow (each thumbnail eases toward where the
@@ -311,7 +311,7 @@ class Component extends DCLogic {
     const strip = e.currentTarget; const btns = Array.from(strip.children);
     if (e.live || !this.dock || this.dock.length !== btns.length) this.dockBase(strip);
     const base = this.dock; const slot = base.length > 1 ? base[1].cx - base[0].cx : 100;
-    const scales = base.map(b => 1 + 0.5 * Math.exp(-Math.pow((e.clientX - b.cx) / (1.7 * slot), 2)));
+    const scales = base.map(b => 1 + 0.25 * Math.exp(-Math.pow((e.clientX - b.cx) / (1.7 * slot), 2)));
     const extra = scales.map((sc, k) => (sc - 1) * base[k].w);
     let total = 0;   // (the growth that sits left of the cursor: taken off every shift, so the thumbnail under the cursor stays put)
     base.forEach((b, k) => { total += 2 * extra[k] * Math.max(0, Math.min(1, (e.clientX - b.cx + b.w / 2) / b.w)); });
