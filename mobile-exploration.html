@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arbor &amp; Eye | Mobile Exploration</title>
+<meta name="robots" content="noindex">
+<!-- (trial, 2026-12-22, Grace; chat: "mobile exploration") Ned's mobile layouts, six screens in one page: Ned Church, Tree of Life,
+     Process, Studio, Get in touch, Index. Dark to begin with, Light in the menu (remembered). On a desktop screen it shows as a
+     phone-width column. Listed on More. The works on Index come from search-data.js. -->
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/neuzeit.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>
+/* the chosen mode, set before the page draws */
+try { var m = localStorage.getItem('mx-theme'); if (m === 'light' || m === 'dark') document.documentElement.setAttribute('data-theme', m); } catch (e) {}
+</script>
+<style>
+:root { --pad: 28px; --head: 112px; }
+html[data-theme="dark"]  { --bg: #151618; --bg-rgb: 21, 22, 24; --ink: #FFFFFF; --text: #E4E3E0; --soft: #A9A7A2; --line: rgba(255, 255, 255, 0.24); --outer: #E7E4DE; --mat: #F6F4EF; }
+html[data-theme="light"] { --bg: #FDFDFB; --bg-rgb: 253, 253, 251; --ink: #141414; --text: #2B2A28; --soft: #6E6A63; --line: #D9D5CD; --outer: #E7E4DE; --mat: #FFFFFF; }
+* { box-sizing: border-box; }
+html { background: var(--outer); }
+body { margin: 0; color: var(--text); font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* the phone: full width on a phone, a 430px column on anything wider */
+.phone { position: relative; max-width: 430px; min-height: 100vh; min-height: 100svh; margin: 0 auto; background: var(--bg); color: var(--text); overflow: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
+
+/* header: logo, search, menu. White over a photo; the page's ink on a plain screen. */
+.head { position: absolute; z-index: 30; top: 0; left: 0; right: 0; height: var(--head); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); color: var(--ink); }
+.head .logo { display: block; width: 204px; margin-left: -2px; }
+.head .logo img { display: block; width: 100%; height: auto; }
+.head .icons { display: flex; align-items: center; gap: 12px; margin-right: -10px; }
+.head .icons button { width: 44px; height: 44px; display: grid; place-items: center; }
+.head svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+html[data-theme="dark"] .head .logo img, .phone.over .head .logo img, .menu .logo img { filter: invert(1); }
+html[data-theme="light"] .menu .logo img { filter: none; }
+.phone.over .head { color: #FFFFFF; }
+
+/* the screens */
+.screen { display: none; flex-direction: column; min-height: 100vh; min-height: 100svh; animation: mx-in 0.5s ease both; }
+.screen.on { display: flex; }
+@keyframes mx-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } * { transition: none !important; } }
+
+/* photo behind the header, the page's colour rising over its lower part */
+.photo { position: relative; flex: none; overflow: hidden; background: #222; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo.full { height: min(62svh, 560px); min-height: 380px; }
+.photo.full::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto 0; height: 170px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
+.photo.full::after { content: ""; position: absolute; z-index: 1; inset: auto 0 -1px 0; height: 58%;
+  background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0%, rgba(var(--bg-rgb), 0.28) 30%, rgba(var(--bg-rgb), 0.72) 62%, rgba(var(--bg-rgb), 0.94) 86%, rgb(var(--bg-rgb)) 100%); transition: background 0.4s ease; }
+/* photo under a plain header */
+.photo.boxed { margin-top: var(--head); }
+.photo.boxed.tree { aspect-ratio: 490 / 418; }
+html[data-theme="dark"] .in-light, html[data-theme="light"] .in-dark { display: none; }
+html[data-theme="light"] .photo.boxed.tree { background: #FFFFFF; aspect-ratio: 843 / 600; }   /* light: the fresco and sculptures on white, whole */
+.photo.boxed.touch { aspect-ratio: 490 / 330; }
+
+/* text over the foot of the photo */
+.body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad); }
+.photo.full + .body { margin-top: -112px; }
+.photo.boxed + .body { padding-top: 26px; }
+.photo.boxed.touch + .body { padding-top: 14px; }
+.kicker { display: inline-flex; align-items: center; gap: 9px; height: 44px; margin: 0 0 -4px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.kicker svg, .filter svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+h1 { margin: 0 0 22px -1px; font-family: "EB Garamond", "Times New Roman", serif; font-weight: 400; font-size: 54px; line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); }
+.body p { margin: 0 0 20px; max-width: 36ch; }
+.quote { margin: 34px 0 0; padding: 30px 0 0; border-top: 1px solid var(--line); font-family: "EB Garamond", "Times New Roman", serif; font-style: italic; font-size: 26px; line-height: 1.38; color: var(--ink); max-width: none !important; }
+
+/* the line and the next link at the foot of each screen */
+.next { margin-top: auto; }
+.next a, .next button { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 44px; padding: 34px 0 calc(34px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); text-align: left; }
+.arrow { flex: none; width: 30px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s ease; }
+a:hover .arrow, button:hover .arrow { transform: translateX(5px); }
+
+/* the About sections list, under "ABOUT / 01 OF 04" */
+.jump { position: relative; align-self: flex-start; }
+.jump-list { display: none; position: absolute; z-index: 20; left: -16px; top: 42px; min-width: 220px; padding: 8px 0; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+.jump.open .jump-list { display: block; }
+.jump-list a { display: block; padding: 12px 16px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.jump-list a[aria-current] { color: var(--ink); }
+
+/* Get in touch */
+.mail { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; padding: 14px 0 16px; border-bottom: 1px solid var(--line); font-size: 19px; color: var(--ink); }
+form { margin-top: 12px; display: flex; flex-direction: column; flex: 1; }
+.field { display: block; border-bottom: 1px solid var(--line); }
+.field span { display: block; padding-top: 24px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.field input, .field textarea { display: block; width: 100%; padding: 6px 0 12px; border: 0; border-radius: 0; background: transparent; color: var(--ink); font: inherit; font-size: 17px; outline: none; resize: none; }
+.field:focus-within { border-bottom-color: var(--ink); }
+.field textarea { min-height: 92px; }
+.note { min-height: 26px; margin: 14px 0 0 !important; font-size: 15px; color: var(--soft); }
+form .next button { margin-top: 10px; }
+.botcheck { position: absolute; left: -9999px; }
+
+/* Index */
+#index .body { padding-top: calc(var(--head) + 22px); }
+.idx-top { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.idx-top h1 { margin-bottom: 0; }
+.filter { position: relative; }
+.filter > button { display: inline-flex; align-items: center; gap: 9px; height: 44px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.filter .jump-list { left: auto; right: -16px; }
+.filter.open .jump-list { display: block; }
+.filter .jump-list button { display: block; width: 100%; padding: 12px 16px; text-align: left; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.filter .jump-list button[aria-pressed="true"] { color: var(--ink); }
+.find { display: none; margin-top: 4px; }
+.find.open { display: block; }
+.series h2 { margin: 30px 0 18px; font-weight: 400; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.grid { display: grid; gap: 10px; }
+.grid.v { grid-template-columns: repeat(5, 1fr); }
+.grid.h { grid-template-columns: repeat(3, 1fr); }
+.grid + .grid { margin-top: 10px; }
+.grid a { display: block; background: var(--mat); }
+.grid img { display: block; width: 100%; height: auto; transition: opacity 0.3s ease; }
+.grid a:hover img { opacity: 0.85; }
+.grid a[hidden], .series[hidden] { display: none; }
+.empty { margin-top: 30px !important; color: var(--soft); }
+
+/* the menu */
+.menu { position: fixed; z-index: 100; inset: 0; display: none; }
+.menu.open { display: block; }
+.menu-in { position: relative; max-width: 430px; height: 100%; margin: 0 auto; padding: var(--head) var(--pad) calc(28px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); display: flex; flex-direction: column; overflow-y: auto; animation: mx-in 0.3s ease both; }
+.menu .head { position: absolute; }
+.menu nav a { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--line); font-family: "EB Garamond", "Times New Roman", serif; font-size: 30px; line-height: 1.2; }
+.menu nav a[aria-current] { font-style: italic; }
+.menu .foot { margin-top: auto; padding-top: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+.mode { display: inline-flex; border: 1px solid var(--line); }
+.mode button { min-width: 74px; height: 44px; padding: 0 16px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.mode button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+@media (max-width: 380px) { :root { --pad: 22px; --head: 96px; } h1 { font-size: 46px; } .head .logo { width: 176px; } .quote { font-size: 23px; } }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <header class="head">
+    <a class="logo" href="#ned" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+    <div class="icons">
+      <button type="button" id="searchBtn" aria-label="Search the works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
+      <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8h22M3 14h22M3 20h22"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen" id="ned" data-over aria-labelledby="h-ned">
+      <div class="photo full"><img src="uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on" style="object-position: 50% 12%"></div>
+      <div class="body">
+        <div class="jump" data-jump="1"></div>
+        <h1 id="h-ned">Ned Church</h1>
+        <p>I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible.</p>
+        <div class="next"><a href="#tree"><span>Next / Tree of Life</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen" id="tree" aria-labelledby="h-tree">
+      <div class="photo boxed tree"><img class="in-dark" src="uploads/about/pierodellafrancesca-sculptures-2.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"><img class="in-light" src="uploads/about/pierodellafrancesca.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-fit: contain; object-position: 0% 50%"></div>
+      <div class="body">
+        <div class="jump" data-jump="2"></div>
+        <h1 id="h-tree">Tree of Life</h1>
+        <p>The Arbor &amp; Eye insignia evolved from a sculpture inspired by imagery in Piero della Francesca’s fresco The Resurrection of Christ in Sansepolcro.</p>
+        <div class="next"><a href="#process"><span>Next / Process</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen" id="process" data-over aria-labelledby="h-process">
+      <div class="photo full" style="height: min(50svh, 450px); min-height: 330px"><img src="uploads/about/studio-table.webp" alt="Pans of watercolor and a roll of blue tape on the studio table" style="width: 215%; height: 215%; inset: auto auto -6% -22%"></div>
+      <div class="body">
+        <div class="jump" data-jump="3"></div>
+        <h1 id="h-process">Process</h1>
+        <p>Each painting develops through layering, revision, and response over time. Using watercolor, I allow the movement of pigment, transparency, and unintended shifts in the material to shape my compositions.</p>
+        <p class="quote">“The process remains open and iterative, balancing structure with unpredictability.”</p>
+        <div class="next"><a href="#studio"><span>Next / Studio</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen" id="studio" data-over aria-labelledby="h-studio">
+      <div class="photo full"><img src="uploads/about/studio-table.webp" alt="Small paintings, pans of watercolor and tape laid out on the studio table" style="object-position: 40% 50%"></div>
+      <div class="body">
+        <div class="jump" data-jump="4"></div>
+        <h1 id="h-studio">Studio</h1>
+        <p>My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
+        <div class="next"><a href="#index"><span>Explore the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen" id="contact" aria-labelledby="h-contact">
+      <div class="photo boxed touch"><img src="uploads/about/studio-room.webp" alt="Ned Church painting at his table by the windows, Lake Champlain beyond" style="object-position: 62% 50%"></div>
+      <div class="body">
+        <h1 id="h-contact">Get in touch</h1>
+        <p style="margin-bottom: 0; max-width: none">Questions about a painting, print, or commission? Send a note and I will reply as soon as I can.</p>
+        <a class="mail" href="mailto:NSChurch@gmail.com?subject=Website%20Inquiry"><span>NSChurch@gmail.com</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a>
+        <form id="form" novalidate>
+          <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+          <label class="field" style="border-bottom: 0"><span>Message</span><textarea name="message" rows="3"></textarea></label>
+          <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+          <p class="note" id="formNote" role="status"></p>
+          <div class="next"><button type="submit"><span>Send Message</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen" id="index" aria-labelledby="h-index">
+      <div class="body">
+        <div class="idx-top">
+          <h1 id="h-index">Index</h1>
+          <div class="filter" id="filter">
+            <button type="button" id="filterBtn" aria-expanded="false"><span id="filterName">All Series</span><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3l3.5 3.5L8 3"/></svg></button>
+            <div class="jump-list" id="filterList"></div>
+          </div>
+        </div>
+        <label class="field find" id="find"><span>Search</span><input type="search" id="findInput" placeholder="Title" autocomplete="off"></label>
+        <div id="works"></div>
+        <p class="empty" id="empty" hidden>No works match.</p>
+        <div class="next"><a href="#contact"><span>Get in touch</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-in">
+    <div class="head">
+      <a class="logo" href="#ned" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+      <div class="icons"><button type="button" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5l18 18M23 5L5 23"/></svg></button></div>
+    </div>
+    <nav aria-label="Screens">
+      <a href="#ned">Ned Church</a>
+      <a href="#tree">Tree of Life</a>
+      <a href="#process">Process</a>
+      <a href="#studio">Studio</a>
+      <a href="#index">Index</a>
+      <a href="#contact">Get in touch</a>
+    </nav>
+    <div class="foot">
+      <a href="more.html">Back to More</a>
+      <div class="mode" role="group" aria-label="Mode">
+        <button type="button" data-mode="dark">Dark</button><button type="button" data-mode="light">Light</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="search-data.js?v=8"></script>
+<script>
+(function () {
+  var root = document.documentElement, phone = document.getElementById('phone'), menu = document.getElementById('menu');
+  var ids = ['ned', 'tree', 'process', 'studio', 'contact', 'index'];
+  var about = [['ned', 'Ned Church'], ['tree', 'Tree of Life'], ['process', 'Process'], ['studio', 'Studio']];
+  var chevron = '<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3l3.5 3.5L8 3"/></svg>';
+
+  /* "ABOUT / 01 OF 04" and its list of the four About screens */
+  [].forEach.call(document.querySelectorAll('.jump'), function (el) {
+    var n = +el.getAttribute('data-jump');
+    el.innerHTML = '<button type="button" class="kicker" aria-expanded="false">About / 0' + n + ' of 04 ' + chevron + '</button><div class="jump-list">' +
+      about.map(function (a, i) { return '<a href="#' + a[0] + '"' + (i + 1 === n ? ' aria-current="page"' : '') + '>0' + (i + 1) + ' / ' + a[1] + '</a>'; }).join('') + '</div>';
+    el.firstChild.addEventListener('click', function (e) { e.stopPropagation(); var o = el.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+  });
+  function closeLists() { [].forEach.call(document.querySelectorAll('.jump.open, .filter.open'), function (el) { el.classList.remove('open'); el.querySelector('button').setAttribute('aria-expanded', 'false'); }); }
+  document.addEventListener('click', closeLists);
+
+  /* one screen at a time, by the address's # */
+  function show() {
+    var id = location.hash.slice(1); if (ids.indexOf(id) < 0) id = 'ned';
+    ids.forEach(function (s) { document.getElementById(s).classList.toggle('on', s === id); });
+    phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
+    [].forEach.call(menu.querySelectorAll('nav a'), function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    closeMenu(); closeLists(); window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+
+  /* menu */
+  var menuBtn = document.getElementById('menuBtn');
+  function openMenu() { menu.classList.add('open'); menuBtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; document.getElementById('menuClose').focus(); }
+  function closeMenu() { if (!menu.classList.contains('open')) return; menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+  menuBtn.addEventListener('click', openMenu);
+  document.getElementById('menuClose').addEventListener('click', function () { closeMenu(); menuBtn.focus(); });
+  menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a[href^="#"]')) closeMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeLists(); } });
+
+  /* dark and light */
+  function setMode(m) {
+    root.setAttribute('data-theme', m);
+    [].forEach.call(document.querySelectorAll('.mode button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m); });
+    try { localStorage.setItem('mx-theme', m); } catch (e) {}
+  }
+  [].forEach.call(document.querySelectorAll('.mode button'), function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  setMode(root.getAttribute('data-theme'));
+
+  /* Index: the works by series, upright ones five to a row, wide ones three */
+  var order = ['Ascent', 'Convergence', 'Core', 'Select', 'Spectrum', 'Structure', 'The Turning', 'Tonal'];
+  var works = (window.SEARCH_DATA && window.SEARCH_DATA.works) || [], box = document.getElementById('works'), pick = '', html = '';
+  works.forEach(function (w) { if (order.indexOf(w.s) < 0) order.push(w.s); });
+  var names = order.filter(function (s) { return works.some(function (w) { return w.s === s; }); });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  names.forEach(function (s, i) {
+    var mine = works.filter(function (w) { return w.s === s; });
+    html += '<section class="series" data-s="' + esc(s) + '"><h2>Series ' + (i < 9 ? '0' : '') + (i + 1) + ' / ' + esc(s) + '</h2>';
+    [true, false].forEach(function (v) {
+      var set = mine.filter(function (w) { return !!w.v === v; }); if (!set.length) return;
+      html += '<div class="grid ' + (v ? 'v' : 'h') + '">' + set.map(function (w) {
+        return '<a href="Gallery.dc.html#' + encodeURIComponent(w.f) + '" data-t="' + esc(w.t.toLowerCase()) + '"><img src="assets/thumbs-m70/' + esc(w.f) + '" alt="' + esc(w.t) + '" loading="lazy" width="' + (v ? 400 : 600) + '" height="' + (v ? 600 : 380) + '"></a>';
+      }).join('') + '</div>';
+    });
+    html += '</section>';
+  });
+  box.innerHTML = html;
+
+  var filter = document.getElementById('filter'), list = document.getElementById('filterList'), findInput = document.getElementById('findInput');
+  list.innerHTML = [''].concat(names).map(function (s) { return '<button type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === '') + '">' + (s ? esc(s) : 'All Series') + '</button>'; }).join('');
+  function apply() {
+    var q = findInput.value.trim().toLowerCase(), any = false;
+    [].forEach.call(box.querySelectorAll('.series'), function (sec) {
+      var seen = 0;
+      [].forEach.call(sec.querySelectorAll('a'), function (a) { var ok = !q || a.getAttribute('data-t').indexOf(q) >= 0; a.hidden = !ok; if (ok) seen++; });
+      [].forEach.call(sec.querySelectorAll('.grid'), function (g) { g.style.display = g.querySelector('a:not([hidden])') ? '' : 'none'; });
+      sec.hidden = !seen || (pick && sec.getAttribute('data-s') !== pick); if (!sec.hidden) any = true;
+    });
+    document.getElementById('empty').hidden = any;
+  }
+  document.getElementById('filterBtn').addEventListener('click', function (e) { e.stopPropagation(); var o = filter.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; pick = b.getAttribute('data-s');
+    [].forEach.call(list.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    document.getElementById('filterName').textContent = pick || 'All Series'; apply();
+  });
+  findInput.addEventListener('input', apply);
+  /* the search icon opens Index with its search line */
+  document.getElementById('searchBtn').addEventListener('click', function () {
+    document.getElementById('find').classList.add('open');
+    if (location.hash !== '#index') location.hash = '#index';
+    setTimeout(function () { findInput.focus(); }, 60);
+  });
+
+  /* Get in touch: as the Contact page does, the visitor's mail app until the site has a form key */
+  var form = document.getElementById('form'), note = document.getElementById('formNote');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), email = form.email.value.trim(), message = form.message.value;
+    if (!name || !email || !message.trim()) { note.textContent = 'Please fill in your name, email and message.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'Please check your email address.'; return; }
+    location.href = 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Website Inquiry') + '&body=' + encodeURIComponent(message + '\n\n' + name + '\n' + email);
+    note.textContent = 'Thank you. Your mail app should open with your message.';
+  });
+
+  show();
+})();
+</script>
+</body>
+</html>
