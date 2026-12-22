@@ -388,7 +388,8 @@
       // (2026-12-18, Grace: more fluid, less white flash) the photo only lightens part way (45% white, over 0.9s), then crossfades into the painting under it
       // (2026-12-19, Grace: smoother, faster, with a white flash) a quick flash to full white (0.35s) while the zoom is still moving, then the white fades off the painting (0.6s)
       // (later that day, Grace: softer, slower) the flash up over 0.8s, the white off the painting over 1.3s, both eased gently
-      return run(fl, [{ opacity: 0 }, { opacity: 1 }], 800, 5200, 'cubic-bezier(0.45, 0, 0.55, 1)').finished;
+      // (2026-12-21, Grace: more of a flash, faster) up to full white in 0.16s, then off the painting in 0.55s, quickly at first
+      return run(fl, [{ opacity: 0 }, { opacity: 1 }], 160, 5200, 'cubic-bezier(0.4, 0, 1, 1)').finished;
     }).catch(() => {});
   }
   function start3() {
@@ -402,7 +403,7 @@
     Promise.all([decoded(ly)].concat(INNER ? [ready, edge].map(i => i.decode().catch(() => {})) : [])).then(() => photo).then(() => {
       if (!ly.parentNode) return; started = true; place(); if (HOME) try { sessionStorage.setItem(SKEY, '1'); } catch (e) {}
       if (N4A || N4B) { ly.style.opacity = 1; requestAnimationFrame(() => ned.remove()); }
-      else if (NED && getComputedStyle(ned).opacity > 0.5) { ly.style.opacity = 1; ned.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1300, easing: 'cubic-bezier(0.3, 0, 0.3, 1)', fill: 'forwards' }).finished.then(() => ned.remove()); }   // 4: the photo fades off the painting
+      else if (NED && getComputedStyle(ned).opacity > 0.5) { ly.style.opacity = 1; ned.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 550, easing: 'cubic-bezier(0.2, 0.6, 0.35, 1)', fill: 'forwards' }).finished.then(() => ned.remove()); }   // 4: the photo fades off the painting
       else ned.remove();   // 4a and 4b: the painting is already there, drawn the same in the photo's box
       const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
       if (!(NED && ly.style.opacity === '1')) (getComputedStyle(bx).opacity > 0.5 ? [ly] : [bx, ly]).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together

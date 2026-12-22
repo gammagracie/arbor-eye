@@ -19,12 +19,12 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Neu
 a { color: inherit; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px clamp(24px, 5vw, 80px); border-bottom: 1px solid var(--line); }
 header img { display: block; width: 216px; height: auto; }
-header a.back { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
+header a.back { padding: 18px 20px; margin: -18px -20px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
 header a.back:hover { text-decoration: underline; text-underline-offset: 5px; }
 /* (since 2026-12-18, Grace) two columns centred on the page, 150px between them, lists left aligned; one column on narrow screens */
 main { width: fit-content; max-width: 100%; min-width: min(100%, 990px); margin: 0 auto; padding: 56px clamp(24px, 5vw, 80px) 100px; }
 .top { display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap; }
-.top a.current { font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; }
+.top a.current { padding: 14px 18px; margin: -14px -18px; font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; }
 .top a.current:hover { text-decoration: underline; text-underline-offset: 5px; }
 .cols { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 420px); column-gap: 150px; align-items: start; }
 @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 560px); } }
@@ -33,7 +33,9 @@ h2 { font-family: "EB Garamond", serif; font-weight: 400; font-size: 26px; margi
 .note { color: var(--soft); margin: 0; }
 ul { list-style: none; margin: 0; padding: 0; }
 li { border-top: 1px solid var(--line); }
-li a { display: block; padding: 14px 0; text-decoration: none; }
+/* (since 2026-12-21, Grace) bigger click areas: each option's whole band, line to line and 24px past the text on both sides; it tints under the pointer */
+li a { display: block; padding: 22px 24px; margin: 0 -24px; text-decoration: none; transition: background-color 0.2s ease; }
+li a:hover, li a:focus-visible { background: #F4F2EC; }
 li a b { font-weight: 400; text-decoration: underline; text-decoration-color: #bdb8ae; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 li a:hover b { text-decoration-color: var(--ink); }
 li a em.tag { font-style: normal; font-size: 13px; letter-spacing: 0.04em; color: var(--soft); margin-left: 6px; }
