@@ -157,6 +157,8 @@ form .next button { margin-top: 10px; }
 .step { display: flex; align-items: center; gap: 4px; padding-top: 14px; }
 .step .to { flex: 1; display: flex; align-items: center; gap: 18px; min-height: 64px; text-align: left; }
 .step .to img { display: block; flex: none; width: 86px; height: 55px; object-fit: contain; background: #F6F4EF; }
+/* (since 2026-12-22, Grace) an upright next work: the sheet alone, no white box at its sides, 80px tall (the wide ones are 55px), centred in the same 86px slot and on the text's middle, so it reaches nearer the line above and the foot of the screen */
+.step .to.v img { width: auto; height: 80px; margin: -8px calc((86px - 80px * 2 / 3) / 2); background: none; }
 .step .prev, .step .fwd { width: 44px; height: 64px; display: grid; place-items: center; }
 .step .prev { opacity: 0.7; }
 .step .fwd { justify-items: end; margin-right: -1px; }
@@ -549,7 +551,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
     var n = step(1);
     $('gTitle').textContent = cur.t;
     $('gThumb').src = small(cur); $('gThumb').alt = cur.t + ', the whole sheet'; $('gFull').className = 'fullwork' + (cur.v ? ' v' : ''); $('gFull').href = '#work=' + encodeURIComponent(cur.f);
-    $('gNextThumb').src = small(n); $('gNextName').textContent = 'Next / ' + n.t;
+    $('gNextThumb').src = small(n); $('gNext').className = 'to caps' + (n.v ? ' v' : ''); $('gNextName').textContent = 'Next / ' + n.t;
     try { history.replaceState(null, '', '#gallery=' + encodeURIComponent(cur.f)); } catch (e) {}
   }
   function go(n) { cur = step(n); drawGallery(); backdrop(cur, false); }
