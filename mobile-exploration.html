@@ -189,6 +189,12 @@ html[data-theme="light"] .info { background: linear-gradient(to bottom, rgba(var
 .rows a[aria-current] { font-weight: 700; }
 .rows a span:last-child { color: var(--soft); font-weight: 400; }
 #grid .grid:first-of-type { margin-top: 26px; }
+/* (since 2026-12-22, Grace) the series list: its title in the sans-serif; the rows share the height left on the screen evenly, so Back to the Gallery sits at the foot
+   and shows without scrolling on a screen 800px tall or more (rows never under 44px); its line 12px under the last row's */
+#series #h-series { font-family: inherit; font-size: 13px; line-height: 20px; letter-spacing: 0.2em; padding-bottom: 16px; }
+#series .rows { flex: 1; display: flex; flex-direction: column; }
+#series .rows a { flex: 1; min-height: 44px; padding: 0; }
+#series .next a { margin-top: 12px; padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); }
 
 /* the menu, as the site's own mobile menu */
 .burger { display: grid !important; gap: 5px; place-items: center; align-content: center; scale: 1.25; }
@@ -365,7 +371,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
 
     <section class="screen plain" id="series" aria-labelledby="h-series">
       <div class="body">
-        <h1 id="h-series">All works</h1>
+        <h1 id="h-series">All Works by Series</h1>
         <nav class="rows caps" id="seriesRows" aria-label="Series"></nav>
         <div class="next"><a href="#gallery"><span>Back to the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
       </div>
@@ -422,6 +428,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
     phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
     phone.classList.toggle('bd', document.getElementById(id).hasAttribute('data-bd')); phone.classList.toggle('cine', id === 'gallery'); root.classList.toggle('tight', ['gallery', 'work', 'series', 'grid'].indexOf(id) >= 0);
     [].forEach.call(menu.querySelectorAll('a'), function (a) { if ((' ' + (a.getAttribute('data-for') || '') + ' ').indexOf(' ' + id + ' ') >= 0) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (window.mxPan) window.mxPan(id === 'gallery');
     closeMenu(); closeLists(); window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', show);
@@ -512,6 +519,18 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
   function find(f) { for (var i = 0; i < all.length; i++) if (all[i].f === f) return all[i]; return null; }
   function set() { return sel ? all.filter(function (w) { return w.s === sel; }) : all; }
   function step(n) { var s = set(), i = s.indexOf(cur); return s[((i < 0 ? 0 : i + n) % s.length + s.length) % s.length]; }
+  /* (since 2026-12-22, Grace) the backdrop moves as the homepage's painting does (home-panel.js: its pace, 24.6s a pass, and its easing): slowly growing by 18% while it pans
+     across, then back again, for as long as the Gallery screen is up. It stops while the full work is open over it (the artwork screen). Still with Reduce Motion on. */
+  var panN = 0, CALM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function pan(img) {
+    if (img._pan) img._pan.cancel(); if (CALM.matches || !img.animate) return;
+    var d = panN++ % 2 ? -1 : 1;
+    img._pan = img.animate([{ transform: 'translate(' + 10 * d + '%, 0) scale(1.55)' }, { transform: 'translate(' + -10 * d + '%, 0) scale(1.83)' }],
+      { duration: 24600, easing: 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', direction: 'alternate', iterations: Infinity });
+    if (!phone.classList.contains('cine')) img._pan.pause();
+  }
+  function panRun(on) { [].forEach.call(layers, function (l) { if (l._pan) { if (on) l._pan.play(); else l._pan.pause(); } }); }
+  window.mxPan = panRun;
   function backdrop(w, now) {
     clearTimeout(timer);
     if (!w || shown === w.f) return;
@@ -520,7 +539,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
       pre.onload = function () {
         if (cur !== w) return;
         var a = layers[top], b = layers[1 - top];
-        b.src = pre.src; b.style.transition = now && !shown ? 'none' : ''; b.offsetWidth; b.classList.add('on'); a.classList.remove('on'); top = 1 - top; shown = w.f;
+        b.src = pre.src; b.style.transition = now && !shown ? 'none' : ''; b.offsetWidth; b.classList.add('on'); a.classList.remove('on'); top = 1 - top; shown = w.f; pan(b);
       };
       pre.src = big(w);
     }, now ? 0 : 2500);
