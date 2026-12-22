@@ -7,6 +7,7 @@
 //    (in Home's order, Articulation left out as there); a thumbnail tap loads that work
 //  - a swipe left or right moves to the next or previous work (the arrows show for 1s)
 //  - a tap on the painting brings up the series, title and "View this work" link, then the arrows either side; all fade after 2s.
+//    With a mouse they show while the pointer rests on the painting, which goes on moving (since 2026-12-21, Grace).
 //    The arrows can be tapped at any time (they sit at the screen's edges, level with the title); a tap brings the type up too
 //  - the footer: with a mouse, resting the pointer at the bottom for 1.5s slides the page up so the footer shows and the
 //    thumbnails rise with it, and moving off it slides it back; on a phone the page scrolls up the same way with a finger
@@ -105,7 +106,7 @@
   function pick(k, glide) {   // glide (since 2026-11-29, Grace): a thumbnail tap, an arrow or a swipe brings the work in with the slideshow's movement
     const bg = q('.hp-bg'); if (!bg) return;
     k = mod(k); if (k === cur) return; cur = k; const w = W[k];
-    strip(); bg.style.opacity = 0; clearTimeout(swap); clearTimeout(nextT);
+    strip(); bg.style.opacity = 0; clearTimeout(swap); clearTimeout(nextT); if (over) q('.hp').classList.remove('tx-on');   // (the type fades over to the new work's with it)
     swap = setTimeout(() => {
       // (since 2026-12-11, Grace: a tap was jumpy on phones) the new painting is decoded in full before it shows, so the phone isn't
       // still decoding it while it fades in and moves
@@ -113,7 +114,7 @@
       bg.onerror = () => { if (auto) { clearTimeout(nextT); nextT = setTimeout(() => pick(cur + 1), 8000); } };
       if (!auto && move) { move.cancel(); move = null; }
       bg.src = 'assets/works/' + w[1] + '.jpg'; bg.alt = w[0];
-      q('.hp-k').textContent = w[2]; q('.hp-t').textContent = w[0]; q('.hp-d').textContent = w[3]; q('.hp-btn').href = href(k);
+      q('.hp-k').textContent = w[2]; q('.hp-t').textContent = w[0]; q('.hp-d').textContent = w[3]; q('.hp-btn').href = href(k); if (over) q('.hp').classList.add('tx-on');
     }, FADE_MS);   // (26 Nov late) the new painting goes in only once the old one has faded right out, so nothing pops
   }
   // the slideshow: the painting moves for 16s, fades, and the next one comes up and moves in turn
@@ -143,16 +144,24 @@
     if (!q('.hp')) return; inIntro = true; if (!FLOW) { auto = true; play(false, FIRST_MS, FIRST_MOVE); }
     const at = (ms, f) => iT.push(setTimeout(() => { const n = q('.hp'); if (n) f(n); }, ms));
     at(150, n => n.classList.add('i-tree')); at(3550, n => n.classList.remove('i-tree'));
-    at(5150, n => n.classList.add('i-mark')); at(11150, n => n.classList.remove('i-mark')); at(13000, () => { inIntro = false; });
+    at(5150, n => n.classList.add('i-mark')); at(11150, n => n.classList.remove('i-mark')); at(13000, () => { inIntro = false; if (wantOver) hover(true); });
   }
   function endIntro() {
     if (!inIntro) return; inIntro = false; iT.forEach(clearTimeout); iT = [];
     const p = q('.hp'); if (p) { p.classList.add('i-skip'); p.classList.remove('i-tree', 'i-mark'); }
   }
   // a tap: the type, then the arrows; both away after 2s (counted again from each tap)
+  // with a mouse (since 2026-12-21, Grace: a desktop browser at a phone's size): the type and arrows show for as long as the pointer rests on the
+  // painting, which keeps moving and changing under them. Not until the intro is over, as on desktop. A finger still taps (reveal)
+  let over = false, wantOver = false;
+  function hover(on) {
+    wantOver = on; const p = q('.hp'); if (!p) return; on = on && started && !inIntro; if (on === over) return;
+    over = on; rvT.forEach(clearTimeout); clearTimeout(arT); p.classList.toggle('tx-on', on); p.classList.toggle('arr-on', on); go();
+  }
   let rvT = [];
   function reveal() {
     const p = q('.hp'); if (!p) return; endIntro(); rvT.forEach(clearTimeout); clearTimeout(arT);
+    if (wantOver) { over = true; p.classList.add('tx-on', 'arr-on'); return; }   // a click with the mouse resting on it: nothing to hold or to time
     p.classList.add('tx-on'); hold();
     rvT = [setTimeout(() => p.classList.add('arr-on'), ARROW_LAG), setTimeout(() => { p.classList.remove('tx-on', 'arr-on'); go(); }, TAP_MS)];
   }
@@ -177,6 +186,12 @@
     if (t.closest('a')) return;   // the "View this work" link goes there itself
     reveal();
   });
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !MQ.matches) return;
+    const t = e.target.closest ? e.target : null; hover(!!t && !!t.closest('.hp') && !t.closest('.hp-strip'));
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => hover(false));
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { wantOver = over = false; } }, { passive: true });
   document.addEventListener('keydown', () => setTimeout(menu, 30));
   addEventListener('resize', () => setTimeout(menu, 30), { passive: true });
   document.addEventListener('touchstart', e => {
