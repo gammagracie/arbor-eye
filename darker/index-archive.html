@@ -153,15 +153,15 @@ html:not(.touch) .art:hover { transform: scale(1.075); z-index: 2; box-shadow: 0
    stage's edges (top and bottom for the arrows' up / down slide, the sides for the thumbnails' sideways one), so the works
    dissolve as they leave and appear; it eases in as the slide starts and out as the new works settle */
 .edge-fade { position: absolute; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
-.edge-fade.t, .edge-fade.b { left: 0; right: 0; height: 90px; }
+.edge-fade.t, .edge-fade.b { left: calc(-1 * var(--clip-x, 0px)); right: calc(-1 * var(--clip-x, 0px)); height: 90px; }
 .edge-fade.t { top: var(--fade-top, 0px); background: linear-gradient(#FDFDFB, rgba(253, 253, 251, 0)); }
 .edge-fade.b { bottom: 0; background: linear-gradient(rgba(253, 253, 251, 0), #FDFDFB); }
 /* (since 2026-11-29, Grace) longer, eased fades with 24px solid at the stage's edge, as on gallery.html, so no hard line shows */
 .edge-fade.t { height: 174px; background: linear-gradient(#FDFDFB 24px, rgba(253,253,251,0.82) 54px, rgba(253,253,251,0.5) 84px, rgba(253,253,251,0.2) 114px, rgba(253,253,251,0.05) 144px, rgba(253,253,251,0) 174px); }
 .edge-fade.b { height: 174px; background: linear-gradient(rgba(253,253,251,0), rgba(253,253,251,0.05) 30px, rgba(253,253,251,0.2) 60px, rgba(253,253,251,0.5) 90px, rgba(253,253,251,0.82) 120px, #FDFDFB 150px); }
-.edge-fade.l, .edge-fade.r { top: min(0px, var(--fade-top, 0px)); bottom: -62px; width: 90px; }   /* (since 2026-12-06) as tall as the works may be drawn: portraits slide sideways too */
-.edge-fade.l { left: 0; background: linear-gradient(to right, #FDFDFB, rgba(253, 253, 251, 0)); }
-.edge-fade.r { right: 0; background: linear-gradient(to left, #FDFDFB, rgba(253, 253, 251, 0)); }
+.edge-fade.l, .edge-fade.r { top: min(0px, var(--fade-top, 0px)); bottom: -62px; width: calc(90px + var(--clip-x, 0px)); }   /* (since 2026-12-06) as tall as the works may be drawn: portraits slide sideways too */
+.edge-fade.l { left: calc(-1 * var(--clip-x, 0px)); background: linear-gradient(to right, #FDFDFB var(--clip-x, 0px), rgba(253, 253, 251, 0)); }
+.edge-fade.r { right: calc(-1 * var(--clip-x, 0px)); background: linear-gradient(to left, #FDFDFB var(--clip-x, 0px), rgba(253, 253, 251, 0)); }
 .page.slide-y .edge-fade.t, .page.slide-y .edge-fade.b, .page.slide-x .edge-fade.l, .page.slide-x .edge-fade.r { opacity: 1; }
 .art img.on { opacity: 1; }
 /* previous / next chevrons either side of the work (placed by fit()) */
@@ -515,6 +515,11 @@ function fit() {
   h = Math.min(h, (inner - gap * (nc - 1)) / sumR);   // never under the arrows
   const lift = count === 1 ? 14 : grid ? 15 : 0;   // three-up: centred on the stage, so the works' middle is level with the arrows (it sat 5% lower for part of 2026-10-20)   // one-up sits 14px above centre, so the title below it has more room; nine-up 15px (10px clear above, 40px below)
   if (count === 1) h = Math.min(h, H - 2 * lift - 40);   // and keeps 40px for the title under it
+  // (since 2026-12-21, Grace) one-up, desktop: always side padding, as in gallery.html
+  if (count === 1 && !phone.matches) {
+    const cw = document.documentElement.clientWidth, nav = Math.max(24, document.querySelector('.logo').getBoundingClientRect().left);
+    h = Math.min(h, (cw - 2 * nav) / 1.075 / Math.min(R(slots[0]), EVEN));
+  }
   if (count === 1 && !phone.matches && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].f === 'core_articulation.jpg') h *= EVEN / ART;   // (since 2026-12-21, Grace) Articulation as wide as the others, its paper edge the same
   // (since 2026-12-09, Ned via Grace, as darker/gallery.html since 2026-12-04) one-up: Articulation at 80% of its usual size, so it keeps
   // clear of the nav lines the arrows sit on
@@ -645,7 +650,9 @@ function fit() {
     if (V - rowH > 2) gridTop += (V - rowH) / 2;   // the width limits the works (tall screens such as portrait tablets): the spare height goes equally above and below the grid
     row.style.top = (gridTop + rowH / 2).toFixed(1) + 'px';
   } else { row.style.rowGap = ''; Object.assign(row.style, { display: '', flexWrap: '', justifyContent: '', alignItems: '', width: '' }); slots.forEach(s => { s.a.style.gridColumn = ''; }); $('prev').style.top = $('next').style.top = ''; }
-  stage.style.overflow = gridTop !== null || tallPortrait ? 'visible' : ''; stage.style.clipPath = gridTop !== null ? 'inset(' + (Math.min(0, gridTop) - 24).toFixed(1) + 'px 0 0 0)' : tallPortrait ? 'inset(-200px 0 0 0)' : '';   // the grid may rise above the stage, up to the icons (and 24px more, so a hovered top-row work is never cut)
+  // (since 2026-12-21, Grace) the clip reaches the window's sides, so a work's shadow is never cut beside it
+  const cx = phone.matches ? 0 : Math.max(0, stage.getBoundingClientRect().left), side = -cx.toFixed(1) + 'px'; stage.style.setProperty('--clip-x', cx.toFixed(1) + 'px');
+  stage.style.overflow = gridTop !== null || tallPortrait || cx ? 'visible' : ''; stage.style.clipPath = [gridTop !== null ? (Math.min(0, gridTop) - 24).toFixed(1) + 'px' : tallPortrait ? '-200px' : cx ? '0px' : ''].map(t => t && 'inset(' + t + ' ' + side + ' 0px ' + side + ')')[0];   // the grid may rise above the stage, up to the icons (and 24px more, so a hovered top-row work is never cut)
   const big = grid && document.documentElement.clientWidth >= 2800;
   // hover title: one-up, midway between the bottom of the work and the thumbnails; several works, 25px under the hovered work
   const sb = stage.getBoundingClientRect().bottom, rowBottom = gridTop !== null ? sb - H + gridTop + rowH : tallPortrait ? tallBottom : sb - (H - rowH) / 2 - lift, capH = caption.offsetHeight;

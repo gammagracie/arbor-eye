@@ -792,6 +792,7 @@ class Component extends DCLogic {
     // just right of it, which left the whole block sitting left of centre).
     // (since 2026-12-02, Grace) never more than 75px between the work and its text, landscape or vertical (was 105, 85 beside a vertical; 120 on tablet)
     const GAP = 74.5;
+    const V_TEXT_H = [502, 528], V_TEXT_W = 335, H_TEXT_H = 457;   // (since 2026-12-21, Grace) the text sizes every work is placed by, whatever its own text: the usual height (beside a vertical: up to 2000px wide, over it), and the verticals' middling line length
     // Stacked (below 1280px, not phones; below 1330px until 2026-11-23, when Grace had 1280 desktops side by side): the artwork is centred and its text sits underneath, as wide as the artwork and lined up with it.
     let x = 0, dots = '100%', off = 0, tw = 'auto', tmax = 'none', g = 0, vt = null;
     if (img && text && !this.state.mobile && this.state.stackDetail) tw = img.offsetWidth + 'px';
@@ -800,7 +801,7 @@ class Component extends DCLogic {
       // the usual 367 x 457px (the size most have), so nothing jumps from work to work; a title too long for the space beside the work wraps
       const wrap = img.parentElement, iw = img.offsetWidth, cw = wrap.parentElement.clientWidth, fs = parseFloat(getComputedStyle(text.querySelector('p')).fontSize) / 13 || 1;
       off = Math.max(0, (cw - (iw + GAP + 367 * fs)) / 2); dots = iw + 'px';
-      const l = off + iw + GAP; vt = [l, Math.max(367 * fs, cw - l - (window.innerWidth >= 1280 ? 35 : 0)), Math.max(0, (() => { const ir = img.getBoundingClientRect(), base = text.getBoundingClientRect().top - (parseFloat((this.state.detailV || '').split(' ')[2]) || 0); return ir.top + ir.height / 2 - base - (this.textH(text) || 457 * fs) / 2; })())]   /* (since 2026-12-11, Grace) the text's middle on the work's middle, by both real heights */.map(v => v.toFixed(1)).join(' ');
+      const l = off + iw + GAP; vt = [l, Math.min(Math.max(367 * fs, cw - l - (window.innerWidth >= 1280 ? 35 : 0)), Math.max(300 * fs, document.documentElement.clientWidth - 24 - text.getBoundingClientRect().left)) /* (since 2026-12-21, Grace) never past the window's side: a long title wraps */, Math.max(0, (() => { const ir = img.getBoundingClientRect(), base = text.getBoundingClientRect().top - (parseFloat((this.state.detailV || '').split(' ')[2]) || 0); return ir.top + ir.height / 2 - base - V_TEXT_H[fs > 1 ? 1 : 0] / 2; })())]   /* (since 2026-12-21, Grace) one height for every text, so it always starts at the same place (from 12-11 it was centred by its real height) */.map(v => v.toFixed(1)).join(' ') + (document.documentElement.clientWidth - text.getBoundingClientRect().left < 440 * fs ? ' tight' : '');   // tight: a two-word title may break, so it stays on the screen
     }
     else if (img && text && !this.state.mobile) {
       const wrap = img.parentElement, grow = this.state.detailGrow || 0, iw = img.offsetWidth - grow;
@@ -823,16 +824,16 @@ class Component extends DCLogic {
       const capOff = (p0.getBoundingClientRect().top - text.getBoundingClientRect().top) + (p0.getBoundingClientRect().height - mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2 + mt.fontBoundingBoxAscent - mt.actualBoundingBoxAscent;
       const iw0 = img.parentElement, colGap = (iw0.getBoundingClientRect().top - parseFloat(getComputedStyle(iw0).marginTop)) - (text.getBoundingClientRect().top - parseFloat(cs0.marginTop && getComputedStyle(text).marginTop));   // (the work's column starts lower than the text's)
       // (since 2026-12-11, Grace) the text centred on the work again, from both blocks' real heights (the 12-10 top alignment undone)
-      const ih = img.offsetHeight || h, th = this.textH(text) || T, C = Math.max(colGap + ih / 2, th / 2), iT = Math.max(0, C - colGap - ih / 2), tT = Math.max(0, C - th / 2), H2 = Math.max(iT + ih, tT + th); void capOff; void H;
+      // (since 2026-12-21, Grace) every text at the same place: C from the shared sheet's height (Articulation's is shorter) and one text height
+      const ih = img.offsetHeight || h, sh = (iw + g) * 2049 / 3200, th = H_TEXT_H * fs, C = Math.max(colGap + sh / 2, th / 2), iT = Math.max(0, C - colGap - ih / 2), tT = Math.max(0, C - th / 2), H2 = Math.max(C - colGap + sh / 2, tT + th); void capOff; void H; void T;
       vt = [iT, tT, H2].map(v => v.toFixed(1)).join(' ');
     }
-    // (since 2026-12-21, Grace) desktop, a vertical work: the work and its text, as wide as its longest line really is, are centred on the
-    // screen as one block (so the work's place depends on its text; from 12-06 every vertical had one place)
+    // (since 2026-12-21, Grace) desktop, a vertical work: the work and its text centred on the screen as one block, every one in exactly the
+    // same place: centred as if each text were V_TEXT_W wide (for a few hours it went by each text's own longest line, and the works jumped)
     if (img && text && !this.state.mobile && !this.state.stackDetail && this.state.detailRatio < 1) {
-      let right = 0; const rg = document.createRange(), walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-      while (walk.nextNode()) { if (!walk.currentNode.data.trim()) continue; rg.selectNodeContents(walk.currentNode); for (const q of rg.getClientRects()) if (q.width > 1) right = Math.max(right, q.right); }
+      const fs = parseFloat(getComputedStyle(text.querySelector('p')).fontSize) / 13 || 1, right = text.getBoundingClientRect().left + V_TEXT_W * fs;
       const c0 = this.state.detailC || 0, c = c0 + document.documentElement.clientWidth / 2 - (img.getBoundingClientRect().left + right) / 2;
-      if (right && Math.abs(c - c0) > 1) this.setState({ detailC: c });
+      if (Math.abs(c - c0) > 0.5) this.setState({ detailC: c });
     }
     // (since 2026-11-23) sizes compared to the pixel, so a sub-pixel wobble (a scrollbar coming and going) cannot loop
     const diffPx = (a, b) => { const p = parseFloat(a), q = parseFloat(b); return isNaN(p) || isNaN(q) ? a !== b : Math.abs(p - q) > 1; };
@@ -1062,7 +1063,9 @@ const nearArt = (e, pad = 20) => {
       const r = Math.min(1.5002, this.state.detailRatio), f = detailFrame;   // (since 2026-12-06) Articulation, the one wider than 3:2, as wide as the others
       if (m) return 'min(100%, calc((84vh - var(--header-h) - ' + f + 'px) * ' + r + ' + ' + f + 'px))';
       // (since 2026-11-04) 12% larger again: 0.85184 x 1.12
-      if (r >= 1) return 'min(100%, calc(0.95406 * min(100%, calc((84vh - var(--header-h) - ' + f + 'px) * ' + r + ' + ' + f + 'px))))';   // (since 2026-10-30) 10% larger
+      // (since 2026-12-21, Grace) in-between windows, where the header's margins are under 50px: the work gives up what the text's 25px shift takes, so the text keeps clear of the window's edge
+      const RES = n => oneCol ? '0px' : 'clamp(0px, ' + n + ' * (50px - var(--nav-hp, 50px)), ' + n * 25 + 'px)';
+      if (r >= 1) return 'min(calc(100% - ' + RES(2) + '), calc(0.95406 * min(100%, calc((84vh - var(--header-h) - ' + f + 'px) * ' + r + ' + ' + f + 'px))))';   // (since 2026-10-30) 10% larger
       // (since 2026-10-30) 15% larger than the 2026-10-27 size (0.9 x 1.15), still never past the screen cap
       const longSide = 'min(calc(1.1592 * 0.7744 * calc((84vh - var(--header-h) - ' + f + 'px) * 1.5 + ' + f + 'px)), calc(1.12 * (100vh - var(--header-h) - 218px)))';   // (since 2026-11-04) 12% larger: 1.035 x 1.12, and the screen cap 12% larger too
       // (since 2026-11-06, Grace; screens over 2500px for now, the narrower ones to follow) 80% of that, and never taller than the
@@ -1070,7 +1073,7 @@ const nearArt = (e, pad = 20) => {
       // (since 2026-11-17, Grace) side by side: a vertical work's top on the bottom of the "Go back" link's underline and as tall as
       // leaves the same space under it (to the screen's bottom) as there is above it (header to underline); --v-hb and --v-gap are
       // measured by the script after body-fit.js
-      if (!oneCol) return 'min(calc(100% - 74.5px - 367px * var(--fs)), calc((100vh - var(--v-hb, var(--header-h)) - 2 * var(--v-gap, 58px) - ' + VCLEAR + ' - ' + f + 'px) * ' + r + ' + ' + f + 'px))';
+      if (!oneCol) return 'min(calc(100% - 74.5px - 367px * var(--fs) - ' + RES(1) + '), calc((100vh - var(--v-hb, var(--header-h)) - 2 * var(--v-gap, 58px) - ' + VCLEAR + ' - ' + f + 'px) * ' + r + ' + ' + f + 'px))';
       return 'min(100%, calc((min(calc(var(--vert-k) * ' + longSide + '), var(--vert-cap)) - ' + f + 'px) * ' + r + ' + ' + f + 'px))';
     })();
     // A frame is drawn around the print: coloured border with a white mount inside; 'none' is just the artwork
@@ -1293,7 +1296,7 @@ const nearArt = (e, pad = 20) => {
       detailSeries: d && SERIES_NO[d.series] ? 'Series ' + SERIES_NO[d.series] + ', ' + d.series : d ? d.series : '',   // the series line (Outliers has no number)
       hasSeries: !!(d && d.series),
       seriesHref: d ? 'darker/gallery.html?view=9&series=' + encodeURIComponent(d.series) : '#',   // (since 2026-11-13) GALLERY's (GX3's) grid, filtered to that series
-      detailTitle: d ? keepEnd(twoLine(d.title)) : '',   // (since 2026-12-07, Grace) at least two words on the last line
+      detailTitle: d ? (pinV && vPos[3] ? twoLine(d.title) : keepEnd(twoLine(d.title))) : '',   // (since 2026-12-07, Grace) at least two words on the last line
       detailYear: d ? d.year : '',
       detailYearLine: d && d.year ? d.year : '\u00a0',   // (since 2026-12-06, Grace: nothing jumps) a work without a year keeps the line's room on the detail page
       limitedVis: d && LIMITED.includes(d.src.split('/').pop()) ? 'visible' : 'hidden',
