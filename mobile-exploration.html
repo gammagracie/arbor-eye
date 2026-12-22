@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arbor &amp; Eye | Mobile Exploration</title>
 <meta name="robots" content="noindex">
-<!-- (trial, 2026-12-22, Grace; chat: "mobile exploration") Ned's mobile layouts, six screens in one page: Ned Church, Tree of Life,
-     Process, Studio, Get in touch, Index. Dark to begin with, Light in the menu (remembered). On a desktop screen it shows as a
+<!-- (trial, 2026-12-22, Grace; chat: "mobile exploration") Ned's mobile layouts as screens in one page: Ned Church, Tree of Life,
+     Process, Studio, Get in touch, Index, and the cinematic Gallery with its artwork, series list and grid. Dark to begin with, Light in the menu (remembered). On a desktop screen it shows as a
      phone-width column. Listed on More. The works on Index come from search-data.js. -->
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -121,6 +121,71 @@ form .next button { margin-top: 10px; }
 .grid a[hidden], .series[hidden] { display: none; }
 .empty { margin-top: 30px !important; color: var(--soft); }
 
+/* ---- Gallery, cinematic, and the artwork (trial, 2026-12-22, Grace; from Ned's "Mobile design 02 and 03 of 09") ----
+   One backdrop behind both screens: an enlarged detail of the painting (the sheet scaled up until its paper is off the edges),
+   two layers that crossfade. */
+.backdrop { display: none; position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #151618; }
+.phone.bd .backdrop { display: block; }
+.backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.55); opacity: 0; transition: opacity 1s ease; }
+.backdrop img.on { opacity: 1; }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.12) 150px, rgba(0, 0, 0, 0) 240px); }
+.phone.cine .backdrop::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.12) 150px, rgba(0, 0, 0, 0) 240px, rgba(0, 0, 0, 0) 46%, rgba(8, 10, 14, 0.5) 68%, rgba(8, 10, 14, 0.86) 100%); }
+.screen.bdrop { position: relative; z-index: 1; }
+.caps { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+.bar2 { display: flex; align-items: center; justify-content: space-between; margin-top: var(--head); padding: 2px var(--pad) 0; }
+.bar2 a, .bar2 button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+.bar2 .arrow { width: 24px; transform: scaleX(-1); }
+
+#gallery { color: #FFFFFF; height: 100vh; height: 100svh; touch-action: pan-y; }
+#gallery .foot { margin-top: auto; padding: 0 var(--pad) calc(26px + env(safe-area-inset-bottom)); }
+#gallery .kick { margin: 0 0 4px; }
+#gallery h1 { color: #FFFFFF; margin-bottom: 18px; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.35); }
+.fullwork { display: flex; align-items: center; gap: 22px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.85); }
+.fullwork img { display: block; width: 140px; height: auto; background: #F6F4EF; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); }
+.fullwork.v img { width: 86px; }
+.step { display: flex; align-items: center; gap: 4px; padding-top: 14px; }
+.step .to { flex: 1; display: flex; align-items: center; gap: 18px; min-height: 64px; text-align: left; }
+.step .to img { display: block; flex: none; width: 86px; height: 55px; object-fit: contain; background: #F6F4EF; }
+.step .prev, .step .fwd { width: 44px; height: 64px; display: grid; place-items: center; }
+.step .prev { opacity: 0.7; }
+.step .fwd { justify-items: end; margin-right: -1px; }
+.step .prev .arrow { transform: scaleX(-1); width: 24px; }
+.step .prev:hover .arrow { transform: scaleX(-1) translateX(5px); }
+
+#work { color: var(--ink); }
+.sheet { display: block; margin: 6px 16px 0; align-self: center; }
+.sheet img { display: block; max-width: 100%; max-height: 54vh; max-height: 54svh; width: auto; height: auto; margin: 0 auto; background: #F6F4EF; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
+.info { position: relative; flex: 1; margin-top: -40px; padding: 76px var(--pad) calc(20px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0, rgba(var(--bg-rgb), 0.5) 90px, rgba(var(--bg-rgb), 0.9) 190px, rgb(var(--bg-rgb)) 260px); }
+html[data-theme="light"] .info { background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0, rgba(var(--bg-rgb), 0.86) 44px, rgb(var(--bg-rgb)) 84px); }
+.info .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.info h1 { margin: 6px 0 4px -1px; }
+.info .say { margin: 0; max-width: none; font-family: "EB Garamond", "Times New Roman", serif; font-style: italic; font-size: 21px; line-height: 1.4; color: var(--ink); }
+.info .facts { margin-top: 26px; padding: 22px 0 24px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.info .facts p { margin: 0; max-width: none; }
+.info .facts .row { margin-bottom: 8px; color: var(--ink); }
+.info .act { display: flex; align-items: center; justify-content: space-between; min-height: 58px; border-top: 1px solid var(--line); color: var(--ink); }
+.info .nextwork { display: flex; align-items: center; gap: 20px; padding: 26px 0 10px; border-top: 1px solid var(--line); color: var(--ink); }
+.info .nextwork img { display: block; width: 92px; height: 59px; object-fit: contain; background: var(--mat); }
+.info .nextwork small { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.info .nextwork b { display: block; font-family: "EB Garamond", "Times New Roman", serif; font-weight: 400; font-size: 28px; line-height: 1.2; }
+.info .nextwork .arrow { margin-left: auto; }
+
+/* Expand: the painting alone */
+.expand { position: fixed; z-index: 200; inset: 0; display: none; place-items: center; background: #0C0C0D; cursor: zoom-out; }
+.expand.open { display: grid; }
+.expand img { display: block; max-width: 100%; max-height: 100%; }
+.expand button { position: absolute; top: 20px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; color: #FFFFFF; }
+.expand svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+
+/* All works: the series list. Grid: the current selection. */
+.plain .body { padding-top: calc(var(--head) + 22px); }
+.plain h1 { padding-bottom: 20px; margin-bottom: 0; border-bottom: 1px solid var(--line); }
+.rows a { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.rows a[aria-current] { font-weight: 700; }
+.rows a span:last-child { color: var(--soft); font-weight: 400; }
+#grid .grid:first-of-type { margin-top: 26px; }
+
 /* the menu, as the site's own mobile menu */
 .burger { display: grid !important; gap: 5px; place-items: center; align-content: center; scale: 1.25; }
 .burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
@@ -151,6 +216,8 @@ body.menu-open .menu { clip-path: inset(0); visibility: visible; }
       <button type="button" class="burger" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
     </div>
   </header>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true"><img alt=""><img alt=""></div>
 
   <main>
     <section class="screen" id="ned" data-over aria-labelledby="h-ned">
@@ -190,7 +257,7 @@ body.menu-open .menu { clip-path: inset(0); visibility: visible; }
         <div class="jump" data-jump="4"></div>
         <h1 id="h-studio">Studio</h1>
         <p>My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
-        <div class="next"><a href="#index"><span>Explore the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+        <div class="next"><a href="#gallery"><span>Explore the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
       </div>
     </section>
 
@@ -226,16 +293,67 @@ body.menu-open .menu { clip-path: inset(0); visibility: visible; }
         <div class="next"><a href="#contact"><span>Get in touch</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
       </div>
     </section>
+
+    <section class="screen bdrop" id="gallery" data-over data-bd aria-label="Gallery">
+      <div class="bar2 caps"><a href="#series">All works</a><a href="#grid">Grid</a></div>
+      <div class="foot">
+        <p class="caps kick">Detail</p>
+        <h1 id="gTitle" aria-live="polite"></h1>
+        <a class="fullwork" id="gFull" href="#work"><img id="gThumb" alt=""><span class="caps">View full work</span></a>
+        <div class="step">
+          <button type="button" class="to caps" id="gNext"><img id="gNextThumb" alt=""><span id="gNextName"></span></button>
+          <button type="button" class="prev" id="gPrev" aria-label="Previous work"><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button>
+          <button type="button" class="fwd" id="gFwd" aria-label="Next work"><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen bdrop" id="work" data-over data-bd aria-labelledby="wTitle">
+      <div class="bar2 caps" style="color: #FFFFFF"><a href="#gallery" id="wBack"><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg><span>Gallery</span></a><button type="button" class="caps" id="wExpand">Expand</button></div>
+      <a class="sheet" id="wSheet" href="#" aria-label="Expand the painting"><img id="wImg" alt=""></a>
+      <div class="info">
+        <div class="row caps"><span>Original</span><span id="wYear"></span></div>
+        <h1 id="wTitle"></h1>
+        <p class="say" id="wSay"></p>
+        <div class="facts">
+          <div class="row"><span class="caps" id="wSeries"></span><span id="wSize"></span></div>
+          <p id="wMedium"></p>
+          <p>Includes a certificate of authenticity</p>
+        </div>
+        <a class="act caps" id="wInquire" href="#contact"><span>Inquire about the original</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a>
+        <a class="act caps" id="wPrints" href="Gallery.dc.html"><span>View limited edition prints</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a>
+        <a class="nextwork" id="wNext" href="#work"><img id="wNextThumb" alt=""><span><small>Next work</small><b id="wNextName"></b></span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a>
+      </div>
+    </section>
+
+    <section class="screen plain" id="series" aria-labelledby="h-series">
+      <div class="body">
+        <h1 id="h-series">All works</h1>
+        <nav class="rows caps" id="seriesRows" aria-label="Series"></nav>
+        <div class="next"><a href="#gallery"><span>Back to the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen plain" id="grid" aria-labelledby="h-grid">
+      <div class="body">
+        <h1 id="h-grid"></h1>
+        <div id="gridBox"></div>
+        <div class="next"><a href="#gallery"><span>Back to the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
   </main>
 </div>
 
 <!-- (since 2026-12-22, Grace) the menu as on the site's own mobile pages: under a black header, 85% black over the page, 13px tracked
      capitals in 72px rows with a fine line between, the open screen's link bold; plus a Dark / Light row -->
+<div class="expand" id="expand" role="dialog" aria-modal="true" aria-label="The painting"><img id="xImg" alt=""><button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+
 <nav class="menu" id="menu" aria-label="Mobile menu">
   <a href="#ned">Ned Church</a>
   <a href="#tree">Tree of Life</a>
   <a href="#process">Process</a>
   <a href="#studio">Studio</a>
+  <a href="#gallery">Gallery</a>
   <a href="#index">Index</a>
   <a href="#contact">Get in touch</a>
   <a href="more.html">Back to More</a>
@@ -246,7 +364,7 @@ body.menu-open .menu { clip-path: inset(0); visibility: visible; }
 <script>
 (function () {
   var root = document.documentElement, phone = document.getElementById('phone'), menu = document.getElementById('menu');
-  var ids = ['ned', 'tree', 'process', 'studio', 'contact', 'index'];
+  var ids = ['ned', 'tree', 'process', 'studio', 'contact', 'index', 'gallery', 'work', 'series', 'grid'], enter = {};
   var about = [['ned', 'Ned Church'], ['tree', 'Tree of Life'], ['process', 'Process'], ['studio', 'Studio']];
   var chevron = '<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3l3.5 3.5L8 3"/></svg>';
 
@@ -262,9 +380,11 @@ body.menu-open .menu { clip-path: inset(0); visibility: visible; }
 
   /* one screen at a time, by the address's # */
   function show() {
-    var id = location.hash.slice(1); if (ids.indexOf(id) < 0) id = 'ned';
+    var h = location.hash.slice(1).split('='), id = h[0], arg = h[1] ? decodeURIComponent(h[1]) : ''; if (ids.indexOf(id) < 0) id = 'ned';
+    if (enter[id]) enter[id](arg);
     ids.forEach(function (s) { document.getElementById(s).classList.toggle('on', s === id); });
     phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
+    phone.classList.toggle('bd', document.getElementById(id).hasAttribute('data-bd')); phone.classList.toggle('cine', id === 'gallery');
     [].forEach.call(menu.querySelectorAll('a'), function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     closeMenu(); closeLists(); window.scrollTo(0, 0);
   }
@@ -299,7 +419,7 @@ body.menu-open .menu { clip-path: inset(0); visibility: visible; }
     [true, false].forEach(function (v) {
       var set = mine.filter(function (w) { return !!w.v === v; }); if (!set.length) return;
       html += '<div class="grid ' + (v ? 'v' : 'h') + '">' + set.map(function (w) {
-        return '<a href="Gallery.dc.html#' + encodeURIComponent(w.f) + '" data-t="' + esc(w.t.toLowerCase()) + '"><img src="assets/thumbs-m70/' + esc(w.f) + '" alt="' + esc(w.t) + '" loading="lazy" width="' + (v ? 400 : 600) + '" height="' + (v ? 600 : 380) + '"></a>';
+        return '<a href="#work=' + encodeURIComponent(w.f) + '" data-t="' + esc(w.t.toLowerCase()) + '"><img src="assets/thumbs-m70/' + esc(w.f) + '" alt="' + esc(w.t) + '" loading="lazy" width="' + (v ? 400 : 600) + '" height="' + (v ? 600 : 380) + '"></a>';
       }).join('') + '</div>';
     });
     html += '</section>';
@@ -342,6 +462,96 @@ body.menu-open .menu { clip-path: inset(0); visibility: visible; }
     location.href = 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Website Inquiry') + '&body=' + encodeURIComponent(message + '\n\n' + name + '\n' + email);
     note.textContent = 'Thank you. Your mail app should open with your message.';
   });
+
+  /* ---- Gallery and the artwork ----
+     The works in series order, Series 1 to 8, opening on the first work in the data (Brilliance; Aurora follows it). sel is the chosen series ('' = all), cur the
+     chosen work. Moving on changes the title, thumbnail and next work at once and leaves the backdrop alone; after 2.5s on one work the
+     backdrop crossfades to it over 1s. Nothing advances by itself. */
+  var gOrder = names;
+  var all = []; gOrder.forEach(function (s) { works.forEach(function (w) { if (w.s === s) all.push(w); }); });
+  var sel = '', cur = works[0], timer = 0, layers = document.querySelectorAll('#backdrop img'), top = 0, shown = '';
+  function $(id) { return document.getElementById(id); }
+  function big(w) { return 'assets/works-m70-2000/' + w.f; }
+  function small(w) { return 'assets/thumbs-m70/' + w.f; }
+  function find(f) { for (var i = 0; i < all.length; i++) if (all[i].f === f) return all[i]; return null; }
+  function set() { return sel ? all.filter(function (w) { return w.s === sel; }) : all; }
+  function step(n) { var s = set(), i = s.indexOf(cur); return s[((i < 0 ? 0 : i + n) % s.length + s.length) % s.length]; }
+  function backdrop(w, now) {
+    clearTimeout(timer);
+    if (!w || shown === w.f) return;
+    timer = setTimeout(function () {
+      var pre = new Image();
+      pre.onload = function () {
+        if (cur !== w) return;
+        var a = layers[top], b = layers[1 - top];
+        b.src = pre.src; b.style.transition = now && !shown ? 'none' : ''; b.offsetWidth; b.classList.add('on'); a.classList.remove('on'); top = 1 - top; shown = w.f;
+      };
+      pre.src = big(w);
+    }, now ? 0 : 2500);
+  }
+  function drawGallery() {
+    var n = step(1);
+    $('gTitle').textContent = cur.t;
+    $('gThumb').src = small(cur); $('gThumb').alt = cur.t + ', the whole sheet'; $('gFull').className = 'fullwork' + (cur.v ? ' v' : ''); $('gFull').href = '#work=' + encodeURIComponent(cur.f);
+    $('gNextThumb').src = small(n); $('gNextName').textContent = 'Next / ' + n.t;
+    try { history.replaceState(null, '', '#gallery=' + encodeURIComponent(cur.f)); } catch (e) {}
+  }
+  function go(n) { cur = step(n); drawGallery(); backdrop(cur, false); }
+  $('gNext').addEventListener('click', function () { go(1); }); $('gFwd').addEventListener('click', function () { go(1); });
+  $('gPrev').addEventListener('click', function () { go(-1); });
+  var x0 = null, y0 = 0, gal = $('gallery');
+  gal.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  gal.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('keydown', function (e) { if (!gal.classList.contains('on')) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+
+  enter.gallery = function (f) {
+    var w = f && find(f); if (w) { cur = w; if (sel && w.s !== sel) sel = ''; }
+    drawGallery(); backdrop(cur, !shown);   /* the first time in, straight to the painting; after that the backdrop waits as above */
+  };
+  enter.work = function (f) {
+    var w = f && find(f); if (w) { cur = w; if (sel && w.s !== sel) sel = ''; }
+    var n = step(1), size = cur.v ? '4\u2033 \u00d7 6\u2033' : '6\u2033 \u00d7 4\u2033';
+    backdrop(cur, true);   /* View full work: the selected painting at once, even during the delay */
+    $('wImg').src = big(cur); $('wImg').alt = cur.t; $('wImg').width = cur.v ? 1281 : 2000; $('wImg').height = cur.v ? 2000 : 1281;
+    $('wYear').textContent = cur.y || ''; $('wTitle').textContent = cur.t;
+    $('wSay').textContent = cur.d ? '\u201c' + cur.d + '\u201d' : ''; $('wSay').hidden = !cur.d;
+    $('wSeries').textContent = 'Series ' + (names.indexOf(cur.s) + 1) + ' / ' + cur.s; $('wSize').textContent = size;
+    $('wMedium').textContent = cur.m || 'Watercolor on paper';
+    $('wBack').href = '#gallery=' + encodeURIComponent(cur.f);
+    $('wPrints').href = 'Gallery.dc.html#' + encodeURIComponent(cur.f);
+    $('wNext').href = '#work=' + encodeURIComponent(n.f); $('wNextThumb').src = small(n); $('wNextName').textContent = n.t;
+  };
+  $('wInquire').addEventListener('click', function () { if (!form.message.value.trim()) form.message.value = 'I am interested in the original of \u201c' + cur.t + '\u201d.'; });
+  var xp = $('expand');
+  function openX(e) { if (e) e.preventDefault(); $('xImg').src = big(cur); $('xImg').alt = cur.t; xp.classList.add('open'); }
+  $('wSheet').addEventListener('click', openX); $('wExpand').addEventListener('click', openX);
+  xp.addEventListener('click', function () { xp.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') xp.classList.remove('open'); });
+
+  enter.series = function () {
+    $('seriesRows').innerHTML = [''].concat(gOrder).map(function (s) {
+      var n = s ? all.filter(function (w) { return w.s === s; }).length : all.length;
+      return '<a href="#gallery" data-s="' + esc(s) + '"' + (s === sel ? ' aria-current="true"' : '') + '><span>' + (s ? 'Series ' + (names.indexOf(s) + 1) + ' / ' + esc(s) : 'All works') + '</span><span>' + n + '</span></a>';
+    }).join('');
+  };
+  $('seriesRows').addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return; e.preventDefault(); sel = a.getAttribute('data-s');
+    if (sel && cur.s !== sel) cur = set()[0];
+    location.hash = '#gallery=' + encodeURIComponent(cur.f);
+  });
+  enter.grid = function () {
+    $('h-grid').textContent = sel || 'All works'; var out = '';
+    [true, false].forEach(function (v) {
+      var s = set().filter(function (w) { return !!w.v === v; }); if (!s.length) return;
+      out += '<div class="grid ' + (v ? 'v' : 'h') + '">' + s.map(function (w) {
+        return '<a href="#gallery=' + encodeURIComponent(w.f) + '"><img src="' + small(w) + '" alt="' + esc(w.t) + '" loading="lazy" width="' + (v ? 400 : 600) + '" height="' + (v ? 600 : 380) + '"></a>';
+      }).join('') + '</div>';
+    });
+    $('gridBox').innerHTML = out;
+  };
 
   show();
 })();
