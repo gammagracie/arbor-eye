@@ -41,9 +41,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .head svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 html[data-theme="dark"] .head .logo img, .phone.over .head .logo img { filter: invert(1); }
 .phone.over .head { color: #FFFFFF; }
+/* (since 2026-12-22, Grace) over a photo or a painting: a dark gradient behind the logo and the icons, fading out under the header. It is
+   the header's own, so every such screen has it, in Dark and in Light. */
+.phone.over .head::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 170px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62) 0, rgba(0, 0, 0, 0.46) 56px, rgba(0, 0, 0, 0.2) 112px, rgba(0, 0, 0, 0) 170px); }
+body.menu-open .head::before { display: none; }
 
 /* the screens */
-.screen { display: none; flex-direction: column; min-height: 100vh; min-height: 100svh; animation: mx-in 0.5s ease both; }
+.screen { display: none; flex-direction: column; min-height: 100vh; min-height: 100svh; animation: mx-in 0.5s ease; }
 .screen.on { display: flex; }
 @keyframes mx-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .screen { animation: none; } * { transition: none !important; } }
@@ -52,7 +57,6 @@ html[data-theme="dark"] .head .logo img, .phone.over .head .logo img { filter: i
 .photo { position: relative; flex: none; overflow: hidden; background: #222; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo.full { height: min(62svh, 560px); min-height: 380px; }
-.photo.full::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto 0; height: 170px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
 .photo.full::after { content: ""; position: absolute; z-index: 1; inset: auto 0 -1px 0; height: 58%;
   background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0%, rgba(var(--bg-rgb), 0.28) 30%, rgba(var(--bg-rgb), 0.72) 62%, rgba(var(--bg-rgb), 0.94) 86%, rgb(var(--bg-rgb)) 100%); transition: background 0.4s ease; }
 /* photo under a plain header */
@@ -124,15 +128,15 @@ form .next button { margin-top: 10px; }
 /* ---- Gallery, cinematic, and the artwork (trial, 2026-12-22, Grace; from Ned's "Mobile design 02 and 03 of 09") ----
    One backdrop behind both screens: an enlarged detail of the painting (the sheet scaled up until its paper is off the edges),
    two layers that crossfade. */
-.backdrop { display: none; position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #151618; }
+.phone { isolation: isolate; }
+.backdrop { display: none; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #151618; }
 .phone.bd .backdrop { display: block; }
 .backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.55); opacity: 0; transition: opacity 1s ease; }
 .backdrop img.on { opacity: 1; }
-.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.12) 150px, rgba(0, 0, 0, 0) 240px); }
-.phone.cine .backdrop::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.12) 150px, rgba(0, 0, 0, 0) 240px, rgba(0, 0, 0, 0) 46%, rgba(8, 10, 14, 0.5) 68%, rgba(8, 10, 14, 0.86) 100%); }
-.screen.bdrop { position: relative; z-index: 1; }
+#gallery::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 10, 14, 0) 46%, rgba(8, 10, 14, 0.5) 68%, rgba(8, 10, 14, 0.86) 100%); }   /* the dark rising behind the title and the next work */
+.screen.bdrop { position: relative; }
 .caps { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
-.bar2 { display: flex; align-items: center; justify-content: space-between; margin-top: var(--head); padding: 2px var(--pad) 0; }
+.bar2 { position: relative; z-index: 31; display: flex; align-items: center; justify-content: space-between; margin-top: var(--head); padding: 2px var(--pad) 0; }
 .bar2 a, .bar2 button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
 .bar2 .arrow { width: 24px; transform: scaleX(-1); }
 
