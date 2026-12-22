@@ -100,7 +100,7 @@
     const pages = D.pages.map(p => ({ p, s: score(p, words, [[p.t, 10], [p.k, 2]]) })).filter(x => x.s).sort((a, b) => b.s - a.s);
     let html = '';
     if (works.length) html += '<h2>Works</h2><ul role="listbox" aria-label="Works">' + works.map(({ w }) =>
-      `<li><a role="option" href="Gallery.dc.html#${encodeURIComponent(w.f)}"><img class="${w.v ? 'v' : ''}" src="assets/thumbs-m70/${esc(w.f)}" alt="" loading="lazy"><span><span class="t">${mark(pair(w.t), words)}</span><span class="d">${mark(w.s, words)}${w.y ? ' · ' + mark(w.y, words) : ''}${w.d ? ' · ' + mark(w.d, words) : ''}</span></span></a></li>`).join('') + '</ul>';
+      `<li><a role="option" href="Gallery.dc.html#${encodeURIComponent(w.f)}"><img class="${w.v ? 'v' : ''}" src="assets/gal-thumbs-m70/${esc(w.f)}" alt="" loading="lazy"><span><span class="t">${mark(pair(w.t), words)}</span><span class="d">${mark(w.s, words)}${w.y ? ' · ' + mark(w.y, words) : ''}${w.d ? ' · ' + mark(w.d, words) : ''}</span></span></a></li>`).join('') + '</ul>';
     if (pages.length) html += '<h2>Pages</h2><ul role="listbox" aria-label="Pages">' + pages.map(({ p }) => `<li><a role="option" href="${esc(p.u)}"><span><span class="t">${mark(pair(p.t), words)}</span></span></a></li>`).join('') + '</ul>';
     list.innerHTML = html || '';
     const n = works.length + pages.length;

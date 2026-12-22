@@ -227,7 +227,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script src="alt-text.js?v=13"></script>
 <script src="search-data.js?v=8" defer></script>
 <script src="steady.js?v=3"></script>
-<script src="search.js?v=14" defer></script>
+<script src="search.js?v=15" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
 <link rel="stylesheet" href="nav-match.css?v=4">
@@ -408,8 +408,8 @@ const $ = id => document.getElementById(id);
 const EVEN = 3200 / 2049, solo = () => count === 1 && !phone.matches;
 // (since 2026-12-21, Grace) one work at a time, every horizontal is on the detail page's sheet, Upwelling's (DET): the same borders as on the detail page
 // (assets/gal-works-detail/ and gal-thumbs-detail/: assets/works-detail/ with the gallery's calmer paper, contrast.py 0.55, SIG 40)
-const DET = 3200 / 2236;
-const shape = w => w.r < 1 ? w.r : solo() ? DET : EVEN;
+const DET = EVEN, ART = 3200 / 1420, artR = f => f === 'core_articulation.jpg' ? ART : EVEN;   // (later on 2026-12-21, Grace) the same paper edge on all four sides of every work, Upwelling's (272 of 3200px), so one sheet everywhere; Articulation, three times as wide as tall, on its own shorter one
+const shape = w => w.r < 1 ? w.r : artR(w.f);
 const workFile = w => (solo() ? (w.r < 1 ? 'assets/gal-works-m70/' : 'assets/gal-works-detail/') : w.r < 1 ? 'assets/works-m70-2000/' : 'assets/works-even/') + w.f;
 const stripFile = w => (w.r < 1 ? 'assets/gal-thumbs-m70/' : 'assets/thumbs-even/') + w.f, smallFile = w => solo() ? (w.r < 1 ? 'assets/gal-thumbs-m70/' : 'assets/gal-thumbs-detail/') + w.f : stripFile(w);
 // marks the page as moving for ms milliseconds (extended by each new movement)
@@ -503,13 +503,14 @@ function fit() {
   const R = s => grid && WORKS[s.idx].r >= 1 ? 1.5 : shape(WORKS[s.idx]);
   // width needed per unit of height: the ratios across the row; in the grid every column is the 3:2 landscape box wide
   // whatever is in it, so portraits sit centred in the same three columns and the grid keeps one size
-  const sumR = grid ? nc * 1.5 : [...Array(nc).keys()].reduce((t, c) => t + Math.max(0, ...slots.filter((s, i) => i % nc === c).map(R)), 0);
+  const sumR = grid ? nc * 1.5 : [...Array(nc).keys()].reduce((t, c) => t + Math.max(0, ...slots.filter((s, i) => i % nc === c).map(s => count === 1 && !phone.matches ? Math.min(R(s), EVEN) : R(s))), 0);
   const W = inner - gap * (nc - 1);   // (three-up, since 2026-10-20: the full width within the arrows, 40px gaps; it was 85% of the content width)
   // three-up 85% of the space; one-up 86% enlarged by 18%; nine-up all of it (within the arrows and its title room)
   let h = Math.min((H - rowGap * (nr - 1)) / nr, W / sumR) * (count === 1 ? 0.86 * 1.18 : 1);
   h = Math.min(h, (inner - gap * (nc - 1)) / sumR);   // never under the arrows
   const lift = count === 1 ? 14 : grid ? 15 : 0;   // three-up: centred on the stage, so the works' middle is level with the arrows (it sat 5% lower for part of 2026-10-20)   // one-up sits 14px above centre, so the title below it has more room; nine-up 15px (10px clear above, 40px below)
   if (count === 1) h = Math.min(h, H - 2 * lift - 40);   // and keeps 40px for the title under it
+  if (count === 1 && !phone.matches && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].f === 'core_articulation.jpg') h *= EVEN / ART;   // (since 2026-12-21, Grace) Articulation as wide as the others, its paper edge the same
   // (since 2026-12-09, Ned via Grace, as gallery.html since 2026-12-04) one-up: Articulation at 80% of its usual size, so it keeps
   // clear of the nav lines the arrows sit on
   // (since 2026-12-21, Grace) Articulation is on the same sheet as the others, so no longer 80%
@@ -847,7 +848,8 @@ function buildStrip() { track.innerHTML = ''; WORKS.forEach((w, k) => {
   b.className = 'thumb'; b.setAttribute('role', 'option'); b.setAttribute('aria-label', w.t); b.title = w.t;
   const im = document.createElement('img');
   im.src = stripFile(w); im.alt = ''; im.loading = 'lazy';
-  im.style.aspectRatio = w.r >= 1 ? String(EVEN) : '2 / 3';   // (since 2026-12-16 every horizontal the even shape) its width is known before it loads, so the strip can be placed straight away
+  im.style.aspectRatio = w.r >= 1 ? String(artR(w.f)) : '2 / 3';   // (since 2026-12-16 every horizontal the even shape) its width is known before it loads, so the strip can be placed straight away
+  if (w.f === 'core_articulation.jpg') { im.style.height = 'calc(var(--thumb-h) * 0.693)'; im.style.marginTop = 'calc(var(--thumb-h) * 0.1535)'; }   // as wide as the others, centred
   b.appendChild(im);
   b.addEventListener('click', () => show(k, false));
   track.appendChild(b);

@@ -61,8 +61,10 @@
   html.hd-m3 main section > a { opacity: 0 !important; }
   .hd-box { position: absolute; box-shadow: 0 6px 16px rgba(20,20,20,0.175); background: center / 100% 100% no-repeat; }
   html.hd-m3 .hd-intro .tr { height: 46%; transform: translateX(25px); transition-duration: 1.6s; }
-  html.hd-m3 .hd-intro .w { position: absolute; width: 45.45%; padding: 2.69% 2.14%; background: rgba(0,0,0,0.24); line-height: 0; opacity: 0; filter: none; transition: opacity 0.9s cubic-bezier(0.45, 0, 0.55, 1); }
-  html.hd-m3 .hd-intro .w img { position: static; width: 100%; opacity: 1; filter: drop-shadow(0 0.1vw 0.35vw rgba(0,0,0,0.55)); }
+  html.hd-m3 .hd-intro .w { position: absolute; width: 45.45%; padding: 2.69% 2.14%; background: none; line-height: 0; opacity: 0; filter: none; transition: opacity 0.9s cubic-bezier(0.45, 0, 0.55, 1); }
+  /* (since 2026-12-21, Grace) the panel as light as the phone's (9.75% black, was 24%), 30px wider on each side, its two side edges fading out softly */
+  html.hd-m3 .hd-intro .w::before { content: ''; position: absolute; top: 0; bottom: 0; left: -30px; right: -30px; background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0.0265) 24px, rgba(0,0,0,0.071) 48px, rgba(0,0,0,0.0975) 76px, rgba(0,0,0,0.0975) calc(100% - 76px), rgba(0,0,0,0.071) calc(100% - 48px), rgba(0,0,0,0.0265) calc(100% - 24px), rgba(0,0,0,0)); }
+  html.hd-m3 .hd-intro .w img { position: relative; width: 100%; opacity: 1; filter: drop-shadow(0 0.1vw 0.35vw rgba(0,0,0,0.55)); }
   .hd-ly img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; filter: saturate(1.12); will-change: transform; user-select: none; -webkit-user-drag: none; }
   .hd-info { position: absolute; z-index: 3; padding: 90px 4% 4%; box-sizing: border-box; background: linear-gradient(to top, rgba(10,10,10,0.55), rgba(10,10,10,0.28) 55%, rgba(10,10,10,0)); color: #FDFDFB; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; text-align: left; }
   .hd-info.show { opacity: 1; }
@@ -394,11 +396,11 @@
       else ned.remove();   // 4a and 4b: the painting is already there, drawn the same in the photo's box
       const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
       if (!(NED && ly.style.opacity === '1')) (getComputedStyle(bx).opacity > 0.5 ? [ly] : [bx, ly]).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
-      root.classList.add('hd-go'); setTimeout(() => root.classList.add('hd-dark'), 1300); play(ly, 0, INTRO / 2);
+      root.classList.add('hd-go'); setTimeout(() => root.classList.add('hd-dark'), 1300); play(ly, 0, INTRO / 2 + 2500);
       const { R } = geo(), w = document.createElement('div'); w.className = 'hd-intro'; Object.assign(w.style, { left: R.x + 'px', right: 'auto', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' });
       w.innerHTML = '<img class="tr" src="uploads/arbor-mark-white.svg" alt=""><span class="w"><img src="uploads/intro-logo-spaced.png" alt=""></span>'; fs.insertBefore(w, hit); introEls = [w];
       const tr = w.firstChild, wd = w.lastChild, T = (ms, f) => setTimeout(f, ms);   // the homepage's own timings
-      T(100, () => tr.style.opacity = 1); T(1800, () => tr.style.opacity = 0); T(2600, () => wd.style.opacity = 1); T(5600, () => wd.style.opacity = 0); T(6600, () => { w.remove(); opened = true; });
+      T(100, () => tr.style.opacity = 1); T(1800, () => tr.style.opacity = 0); T(2600, () => wd.style.opacity = 1); T(8100, () => wd.style.opacity = 0); T(9100, () => { w.remove(); opened = true; });   // (since 2026-12-21, Grace) the words stay 2.5s longer
       if (NED) follow();   // an arrow key pressed while the photo was up
     });
     hit.addEventListener('click', () => { if (NED && !started) return; location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]); });

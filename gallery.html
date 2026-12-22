@@ -334,7 +334,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script src="alt-text.js?v=13"></script>
 <script src="search-data.js?v=8" defer></script>
 <script src="steady.js?v=3"></script>
-<script src="search.js?v=14" defer></script>
+<script src="search.js?v=15" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
 <link rel="stylesheet" href="nav-match.css?v=4">
@@ -518,8 +518,8 @@ const $ = id => document.getElementById(id);
 const EVEN = 3200 / 2049, solo = () => count === 1 && !phone.matches;
 // (since 2026-12-21, Grace) one work at a time, every horizontal is on the detail page's sheet, Upwelling's (DET): the same borders as on the detail page
 // (assets/gal-works-detail/ and gal-thumbs-detail/: assets/works-detail/ with the gallery's calmer paper, contrast.py 0.55, SIG 40)
-const DET = 3200 / 2236;
-const shape = w => w.r < 1 ? w.r : solo() ? DET : EVEN;
+const DET = EVEN, ART = 3200 / 1420, artR = f => f === 'core_articulation.jpg' ? ART : EVEN;   // (later on 2026-12-21, Grace) the same paper edge on all four sides of every work, Upwelling's (272 of 3200px), so one sheet everywhere; Articulation, three times as wide as tall, on its own shorter one
+const shape = w => w.r < 1 ? w.r : artR(w.f);
 const workFile = w => (solo() ? (w.r < 1 ? 'assets/gal-works-m70/' : 'assets/gal-works-detail/') : w.r < 1 ? 'assets/works-m70-2000/' : 'assets/works-even/') + w.f;
 const stripFile = w => (w.r < 1 ? 'assets/gal-thumbs-m70/' : 'assets/thumbs-even/') + w.f, smallFile = w => solo() ? (w.r < 1 ? 'assets/gal-thumbs-m70/' : 'assets/gal-thumbs-detail/') + w.f : stripFile(w);
 // marks the page as moving for ms milliseconds (extended by each new movement)
@@ -658,7 +658,7 @@ function fit() {
   const R = s => grid && WORKS[s.idx].r >= 1 ? 1.5 : shape(WORKS[s.idx]);
   // width needed per unit of height: the ratios across the row; in the grid every column is the 3:2 landscape box wide
   // whatever is in it, so portraits sit centred in the same three columns and the grid keeps one size
-  const sumR = grid ? nc * 1.5 : [...Array(nc).keys()].reduce((t, c) => t + Math.max(0, ...slots.filter((s, i) => i % nc === c).map(R)), 0);
+  const sumR = grid ? nc * 1.5 : [...Array(nc).keys()].reduce((t, c) => t + Math.max(0, ...slots.filter((s, i) => i % nc === c).map(s => count === 1 && !phone.matches ? Math.min(R(s), EVEN) : R(s))), 0);
   const W = inner - gap * (nc - 1);   // (three-up, since 2026-10-20: the full width within the arrows, 40px gaps; it was 85% of the content width)
   // three-up 85% of the space; one-up 86% enlarged by 18%; nine-up all of it (within the arrows and its title room)
   let h = Math.min((H - rowGap * (nr - 1)) / nr, W / sumR) * (count === 1 ? 0.86 * 1.18 : 1);
@@ -669,6 +669,7 @@ function fit() {
   // stage's edges where it needs to (not clipped)
   const big1 = count === 1 && !tab.matches && !phone.matches && innerWidth >= 1280 && innerWidth < 1440 && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].r >= 1;
   if (big1) h *= 1.15;
+  if (count === 1 && !phone.matches && slots[0] && slots[0].idx >= 0 && WORKS[slots[0].idx].f === 'core_articulation.jpg') h *= EVEN / ART;   // (since 2026-12-21, Grace) Articulation as wide as the others, its paper edge the same
   // (since 2026-12-04, Grace) one-up: Articulation at 80% of its usual size, so it keeps clear of the nav lines
   // (since 2026-12-21, Grace) Articulation is on the same sheet as the others, so no longer 80%
   // (since 2026-11-06, Grace) three-up: the works 90% of that size; portraits below are matched to the landscapes (their height
@@ -1136,7 +1137,7 @@ function buildList() {
    set.forEach((w, i) => {
     const a = document.createElement('a'); a.className = 'li' + (w.r < 1 ? ' v' : '') + ((solo && !i) || (i === N - 1 && (N - solo) % 2) ? ' at2-mid' : '') + three(set, i); a.href = 'Gallery.dc.html#' + encodeURIComponent(w.f); a.id = 'li-' + w.f;
     const fr = document.createElement('span'); fr.style.cssText = 'position: relative; display: block; max-width: 100%; width: ' + (w.r >= 1 ? '100%' : 'auto'); fr.dataset.altBox = '';   // the image's own frame, for its alt text
-    const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.loading = 'lazy'; im.dataset.f = w.r >= 1 ? w.f : ''; im.src = im.dataset.f ? listFile(w.f) : workFile(w); im.style.aspectRatio = w.r >= 1 ? String(listOne() ? DET : EVEN) : '2 / 3'; im.style.objectFit = 'cover';   // (since 2026-12-16) every horizontal the even shape
+    const im = document.createElement('img'); im.dataset.altTitle = w.t; im.dataset.altTag = w.g || ''; im.loading = 'lazy'; im.dataset.f = w.r >= 1 ? w.f : ''; im.src = im.dataset.f ? listFile(w.f) : workFile(w); im.style.aspectRatio = w.r >= 1 ? String(artR(w.f)) : '2 / 3'; im.style.objectFit = 'cover';   // (since 2026-12-16) every horizontal the even shape
     fr.appendChild(im);
     const t = document.createElement('span'); t.className = 'li-cap';
     const n = document.createElement('span'); n.className = 'li-title'; n.textContent = w.t.replace(/ (\S+)$/, '\u00A0$1');   // the last two words stay together: never one word alone on the last line
@@ -1152,7 +1153,7 @@ function buildList() {
 // (since 2026-12-21, Grace) the phone list one across: the detail page's sheets; two or three across: the even ones, level across a row
 function listOne() { const c = $('list').classList; return !c.contains('c2') && !c.contains('c3'); }
 function listFile(f) { return (listOne() ? 'assets/gal-works-detail/' : 'assets/works-even/') + f; }
-function listSheets() { document.querySelectorAll('#list img[data-f]').forEach(im => { const f = im.dataset.f; if (!f) return; const to = listFile(f); if (im.getAttribute('src') !== to) { im.src = to; im.style.aspectRatio = String(listOne() ? DET : EVEN); } }); }
+function listSheets() { document.querySelectorAll('#list img[data-f]').forEach(im => { const f = im.dataset.f; if (!f) return; const to = listFile(f); if (im.getAttribute('src') !== to) { im.src = to; im.style.aspectRatio = String(artR(f)); } }); }
 function centerList() { const L = $('list'); if (!L) return; listSheets();
   L.style.paddingBottom = '';
   if (!phone.matches || fSeries === 'All') {   /* (2026-12-16 to 12-18 two across was left out; since 2026-12-18, Grace: every view again, a series shorter than the screen centred up and down) */ L.style.minHeight = ''; L.style.alignContent = ''; L.style.boxSizing = ''; return; }
@@ -1184,7 +1185,8 @@ function buildStrip() { track.innerHTML = ''; WORKS.forEach((w, k) => {
   b.className = 'thumb'; b.setAttribute('role', 'option'); b.setAttribute('aria-label', w.t); b.title = w.t;
   const im = document.createElement('img');
   im.src = stripFile(w); im.alt = ''; im.loading = 'lazy';
-  im.style.aspectRatio = w.r >= 1 ? String(EVEN) : '2 / 3';   // (since 2026-12-16 every horizontal the even shape) its width is known before it loads, so the strip can be placed straight away
+  im.style.aspectRatio = w.r >= 1 ? String(artR(w.f)) : '2 / 3';   // (since 2026-12-16 every horizontal the even shape) its width is known before it loads, so the strip can be placed straight away
+  if (w.f === 'core_articulation.jpg') { im.style.height = 'calc(var(--thumb-h) * 0.693)'; im.style.marginTop = 'calc(var(--thumb-h) * 0.1535)'; }   // as wide as the others, centred
   b.appendChild(im);
   b.addEventListener('click', () => show(k, false));
   track.appendChild(b);
