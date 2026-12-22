@@ -33,6 +33,11 @@
   if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return;
   const MODE = (document.currentScript.dataset.mode || '1').toLowerCase();
   const NAV = MODE === '2b', TOP = MODE === '2a' || NAV, FULL = MODE === '2' || TOP, SPREAD = MODE === '1a', INNER = MODE === '3', NED = /^4/.test(MODE), N4A = MODE === '4a', N4B = MODE === '4b', BARE = MODE === '3a' || NED, BOX = INNER || BARE;
+  // (since 2026-12-21, Grace) the homepage: once Ned's photo has turned into Brilliance, the logo (on any page, in the same tab) opens it straight on Brilliance;
+  // a new visit or a refresh still opens on the photo, and so does home-desk-4.html
+  const SKEY = 'ae-ned-seen', HOME = MODE === '4' && !/home-desk/.test(location.pathname);
+  const SEEN = HOME && (() => { try { const n = performance.getEntriesByType('navigation')[0];
+    return sessionStorage.getItem(SKEY) === '1' && !!n && n.type === 'navigate' && !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { return false; } })();
   const ARTS = [
     ['Brilliance', 'brilliance', 'Series 4 · Select', 'Light reveals what was always there.', [0.118, 0.878, 0.170, 0.830]],
     ['Symbiosis', 'symbiosis', 'Series 3 · Core', 'Distinct forms exist through mutual relationships.', [0.120, 0.883, 0.188, 0.818]],
@@ -387,10 +392,10 @@
     const ned = document.createElement('div'); ned.className = 'hd-ned'; if (NED) fs.insertBefore(ned, hit); let started = false;
     const place = () => { const { R } = geo(); [bx, infoEl, hit, ned].forEach(e => Object.assign(e.style, { left: R.x + 'px', top: R.y + 'px', right: 'auto', bottom: 'auto', width: R.w + 'px', height: R.h + 'px' })); };
     place(); cur = dcIndex(); setInfo(cur); bx.style.opacity = 0;
-    let ly = layer(cur, 0, 0, true), opened = false; const photo = NED ? nedPhoto(bx, ned, cur) : null;
+    let ly = layer(cur, 0, 0, true), opened = false; const photo = NED && !SEEN ? nedPhoto(bx, ned, cur) : null;
     const ready = new Image(); if (INNER) ready.src = 'assets/home-h4/frame/paper.webp'; const edge = new Image(); edge.crossOrigin = 'anonymous'; if (INNER) edge.src = 'assets/home-h4/frame/window.png';
     Promise.all([decoded(ly)].concat(INNER ? [ready, edge].map(i => i.decode().catch(() => {})) : [])).then(() => photo).then(() => {
-      if (!ly.parentNode) return; started = true; place();
+      if (!ly.parentNode) return; started = true; place(); if (HOME) try { sessionStorage.setItem(SKEY, '1'); } catch (e) {}
       if (N4A || N4B) { ly.style.opacity = 1; requestAnimationFrame(() => ned.remove()); }
       else if (NED && getComputedStyle(ned).opacity > 0.5) { ly.style.opacity = 1; ned.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1300, easing: 'cubic-bezier(0.3, 0, 0.3, 1)', fill: 'forwards' }).finished.then(() => ned.remove()); }   // 4: the photo fades off the painting
       else ned.remove();   // 4a and 4b: the painting is already there, drawn the same in the photo's box
