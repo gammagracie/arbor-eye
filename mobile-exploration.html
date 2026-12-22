@@ -45,6 +45,12 @@ html[data-theme="dark"] .head .logo img, .phone.over .head .logo img { filter: i
    the header's own, so every such screen has it, in Dark and in Light. */
 .phone.over .head::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 170px; pointer-events: none;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62) 0, rgba(0, 0, 0, 0.46) 56px, rgba(0, 0, 0, 0.2) 112px, rgba(0, 0, 0, 0) 170px); }
+/* (since 2026-12-22, Grace) the Gallery and artwork screens: 25% black at the very top, multiplied, fading to nothing behind the
+   All works / Grid and Gallery / Expand line; and a dark glow, 25% black feathered over 7px, around the logo, the icons and that line */
+.phone.bd .head::before { height: 124px; mix-blend-mode: multiply; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0, rgba(0, 0, 0, 0) 100%); }
+.phone.bd.over .head .logo img { filter: invert(1) drop-shadow(0 0 7px rgba(0, 0, 0, 0.25)); }
+.phone.bd .head .icons button, .phone.bd .bar2 .arrow { filter: drop-shadow(0 0 7px rgba(0, 0, 0, 0.25)); }
+.phone.bd .bar2 { text-shadow: 0 0 7px rgba(0, 0, 0, 0.25); }
 body.menu-open .head::before { display: none; }
 
 /* the screens */
