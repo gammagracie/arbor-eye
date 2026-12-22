@@ -36,6 +36,7 @@
   // (since 2026-12-21, Grace) the homepage: once Ned's photo has turned into Brilliance, the logo (on any page, in the same tab) opens it straight on Brilliance;
   // a new visit or a refresh still opens on the photo, and so does home-desk-4.html
   const SKEY = 'ae-ned-seen', HOME = MODE === '4' && !/home-desk/.test(location.pathname);
+  const KEEP = HOME;   // (since 2026-12-21, Grace) the homepage and Home Hover 1-3: the painting keeps moving, and the works keep changing, while the pointer rests on it
   const SEEN = HOME && (() => { try { const n = performance.getEntriesByType('navigation')[0];
     return sessionStorage.getItem(SKEY) === '1' && !!n && n.type === 'navigate' && !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { return false; } })();
   const ARTS = [
@@ -224,11 +225,11 @@
     // (2026-12-15, Grace: no jumps) the work going out keeps its place and its movement under the one fading in; it used to spring back to its start here
     const opt = { duration: m.d, fill: 'forwards' };
     lives = [im.animate(m.t, opt)]; if (m.c) lives.push(ly.animate(m.c, opt));   // (a window that stays still is not animated)
-    if (hoverHold) lives.forEach(a => a.pause());
+    if (hoverHold && !KEEP) lives.forEach(a => a.pause());
     const id = cycleId;
     const next = () => { if (id === cycleId && !stopped) step(ly, n, (ly.k + 1) % N, true); };
     if (BOX) { const im2 = new Image(); im2.src = src((ly.k + 1) % N); im2.decode && im2.decode().catch(() => {});   // as 2, but timed by the movement itself, which a hover holds
-      const mv = lives[0], wait = () => { if (id !== cycleId) return; const left = m.up - XFADE - (mv.currentTime || 0); if (left <= 0 && !hoverHold) next(); else setTimeout(wait, Math.max(40, Math.min(250, left))); }; wait(); }
+      const mv = lives[0], wait = () => { if (id !== cycleId) return; const left = m.up - XFADE - (mv.currentTime || 0); if (left <= 0 && (!hoverHold || KEEP)) next(); else setTimeout(wait, Math.max(40, Math.min(250, left))); }; wait(); }
     else if (FULL) { const im2 = new Image(); im2.src = src((ly.k + 1) % N);   // the next one ready in time; it comes in while this one is still moving
       im2.decode && im2.decode().catch(() => {}); setTimeout(next, m.d - XFADE); }
     else lives[0].finished.then(next, () => {});
@@ -247,7 +248,11 @@
   // ---------- 1 and 1a: over the framed painting ----------
   function setInfo(k) {
     if (!infoEl) return; const tag = NAV ? `a tabindex="-1" href="Gallery.dc.html#${encodeURIComponent(ARTS[k][0])}"` : 'span';
-    infoEl.innerHTML = `<p class="k">${ARTS[k][2]}</p><h2 class="t">${ARTS[k][0]}</h2><p class="d">${ARTS[k][3]}</p><${tag} class="v">View this work</${NAV ? 'a' : 'span'}>`;
+    const put = () => { infoEl.innerHTML = `<p class="k">${ARTS[k][2]}</p><h2 class="t">${ARTS[k][0]}</h2><p class="d">${ARTS[k][3]}</p><${tag} class="v">View this work</${NAV ? 'a' : 'span'}>`; };
+    // the words showing as the work changes: they fade over to the new ones with it
+    if (!KEEP || !infoEl.classList.contains('show') || !infoEl.firstChild) return put();
+    const all = (o, d) => [...infoEl.children].map(e => e.animate(o, { duration: d, easing: 'ease', fill: 'forwards' }));
+    all([{ opacity: 1 }, { opacity: 0 }], 450)[0].finished.then(() => { if (cur !== k) return; put(); all([{ opacity: 0 }, { opacity: 1 }], 650); }, () => {});
   }
   function start1() {
     hit.style.display = 'none';   // clicks go to the page's own painting link
@@ -409,7 +414,7 @@
       if (NED) follow();   // an arrow key pressed while the photo was up
     });
     hit.addEventListener('click', () => { if (NED && !started) return; location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]); });
-    addEventListener('mousemove', e => { const on = opened && e.target === hit; if (on === hoverHold) return; hoverHold = on; infoEl.classList.toggle('show', on); lives.forEach(x => on ? x.pause() : x.play()); });   // resting on the painting holds it and shows its title
+    addEventListener('mousemove', e => { const on = opened && e.target === hit; if (on === hoverHold) return; hoverHold = on; infoEl.classList.toggle('show', on); if (!KEEP) lives.forEach(x => on ? x.pause() : x.play()); });   // resting on the painting shows its title (and, but for the homepage, holds it)
     const follow = () => setTimeout(() => { if (NED && !started) return; const k = dcIndex(); if (k !== cur) { introEls.forEach(e => e.remove()); introEls = []; opened = true; step(current(), 0, k, false); } }, 60);
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-rail]')) follow(); }, true);
     addEventListener('keydown', e => { if (e.isTrusted && /^Arrow(Left|Right)$/.test(e.key)) follow(); });

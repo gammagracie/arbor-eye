@@ -581,6 +581,8 @@ const LIMITED = ['ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'asc
 const PRINT_CLEAN = ['structure_still-point.jpg', 'structure_the-geometry-of-time.jpg', 'structure_within.jpg', 'ascent_overlook.jpg', 'ascent_no-8.jpg', 'ascent_ascent-1.jpg'];
 // (since 2026-12-21, Grace) the detail page: every horizontal work on one sheet, Upwelling's (assets/gal-works-detail/)
 // (later on 2026-12-21, Grace) the gallery's calmer paper everywhere here: the page, the zoom and Buy the Print (assets/gal-*; it was works-m70 and print)
+// (since 2026-12-21, Grace: nothing jumps) each work's shape known before its picture has loaded, so the page is laid out right from the first frame
+const shapeOf = d => d.orient === 'Vertical' && !/core_untitled/.test(d.src) ? 2133 / 3200 : /core_articulation/.test(d.src) ? 3200 / 1420 : 3200 / 2049;
 const detailSrc = d => d.src.replace(/^assets\/gal-works-m70\/(?=(core|select|convergence|spectrum|the-turning|tonal)_)/, 'assets/gal-works-detail/');
 const printSrc = d => { const f = d.src.split('/').pop(); return PRINT_CLEAN.includes(f) ? 'assets/gal-print/' + f : d.src; };
 // (since 2026-12-04, Grace) a title over 35 characters breaks onto two lines, as even as the words allow, at least two words on the second
@@ -712,8 +714,21 @@ class Component extends DCLogic {
     const after = k => { const n = this.arts.length; do k = (k + d + n) % n; while (this.arts[k].hidden); return k; };   // (works hidden from the gallery are passed over)
     const to = after(this.nextTo != null ? this.nextTo : this.state.sel || 0), im = new Image();
     this.nextTo = to; im.src = detailSrc(this.arts[to]);
-    const show = () => { if (this.nextTo !== to) return; this.nextTo = null;
-      this.setState(Object.assign({ sel: to, detailView: 0, zoomVid: false }, im.naturalWidth ? { detailRatio: im.naturalWidth / im.naturalHeight } : {}), () => { const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); top(); requestAnimationFrame(() => { top(); requestAnimationFrame(top); }); /* at once, not gliding (since 2026-12-06, Grace: the work slid into place); again for two frames, past a scroll still under way */ new Image().src = detailSrc(this.arts[after(to)]); }); };
+    // (since 2026-12-21, Grace) between a vertical and a horizontal, whose places differ, the work and its text fade out, change unseen and fade in,
+    // once the new picture is really there; between two of a kind nothing moves, so they change at once
+    const grid = () => { const w = document.querySelector('.detail-img'); return w && w.parentElement; };
+    const show = () => { if (this.nextTo !== to) return;
+      const g = grid(), r = im.naturalWidth ? im.naturalWidth / im.naturalHeight : shapeOf(this.arts[to]);
+      if (g && g.animate && !this.state.zoom && (r < 1) !== (this.state.detailRatio < 1) && !this.fadeA) {
+        this.fadeA = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+        setTimeout(() => swap(), 190); return; }
+      if (this.fadeA && this.fadeA.playState !== 'finished') { setTimeout(show, 30); return; }
+      swap(); };
+    const fadeIn = () => { const a = this.fadeA, w = document.querySelector('.detail-img img'); if (!a) return;
+      const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (this.fadeA !== a || this.nextTo != null) return; this.fadeA = null; const g = grid(); a.cancel(); if (g) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' }); }));
+      Promise.race([w && w.decode ? w.decode() : null, new Promise(d => setTimeout(d, 1500))]).then(go, go); };
+    const swap = () => { if (this.nextTo !== to) return; this.nextTo = null; this.shapeFor = im.naturalWidth ? this.arts[to].src : null;
+      this.setState(Object.assign({ sel: to, detailView: 0, zoomVid: false }, im.naturalWidth ? { detailRatio: im.naturalWidth / im.naturalHeight } : {}), () => { fadeIn(); const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); top(); requestAnimationFrame(() => { top(); requestAnimationFrame(top); }); /* at once, not gliding (since 2026-12-06, Grace: the work slid into place); again for two frames, past a scroll still under way */ new Image().src = detailSrc(this.arts[after(to)]); }); };
     Promise.race([im.decode(), new Promise(r => setTimeout(r, 2500))]).then(show, show);
   }
   zoomCentre() {
@@ -1034,6 +1049,7 @@ class Component extends DCLogic {
     const sel = this.state.sel;
     const t = !m && this.state.tablet;
     const oneCol = m || this.state.stackDetail;   // image above the text: phones and tablets, anything below 1024px wide (1280 until 2026-11-24)
+    { const w = this.state.sel != null && this.arts[this.state.sel]; if (w && this.shapeFor !== w.src) { this.shapeFor = w.src; this.state.detailRatio = shapeOf(w); } }   // (since 2026-12-21, Grace) see shapeOf
     const pinV = !oneCol && this.state.detailRatio < 1, pinH = !oneCol && !pinV, vPos = (this.state.detailV || '').split(' ');   // (since 2026-12-06) side by side, a vertical work: the text's left, width and top, from measureDetail(); a horizontal one (pinH): the work's top, the text's top, the height of both
     const custom = this.state.frame === 'custom', frame = custom ? 'none' : this.state.frame;   // (since 2026-11-17) Custom shows the work unframed
     const views = frameViews(sel != null ? this.arts[sel] : null);   // (since 2026-11-08) per work: a wood view where it has one
@@ -1287,8 +1303,8 @@ const nearArt = (e, pad = 20) => {
       detailInfoPad: m ? '0' : '48px',
       detailTitleSize: m ? 'min(34px, 9.4vw)' : '46px',   // (since 2026-11-01) the title on the detail and buy pages alike: 85% of this, less 4px (the buy page's was the full size)
       // never taller than the screen: the framed box is capped at 84vh below the header (about 8% of the screen clear above and below), so vertical works stop at the viewport instead of running off it
-      detailImg: d && React.createElement('img', { src: detailSrc(d), alt: d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ detailRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
-        style: Object.assign({ width: this.state.detailGrow ? 'calc(' + detailW + ' + ' + this.state.detailGrow.toFixed(1) + 'px)' : detailW, height: 'auto', display: 'block', boxSizing: 'border-box', /* stacked (since 2026-12-06, Grace): a work wider than 3:2 keeps a 3:2 work's height, so its text starts where the others' do */ margin: oneCol ? '0 auto' + (this.state.detailRatio > 1.55 ? ' calc(' + detailW + ' * ' + (1 / 1.5002 - 1 / this.state.detailRatio).toFixed(5) + ')' : '') : (this.state.detailRatio < 1 ? VCLEAR + ' 0 0 ' : '0 0 0 ') + this.state.detailImgOff.toFixed(1) + 'px' }, framed((views[this.state.detailView] || views[0])[0], detailShadow)) }),   // desktop / tablet: 88% of the largest that fits, starting on the logo's line
+      detailImg: d && React.createElement('img', { src: detailSrc(d), decoding: 'sync', alt: d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ detailRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
+        style: Object.assign({ width: this.state.detailGrow ? 'calc(' + detailW + ' + ' + this.state.detailGrow.toFixed(1) + 'px)' : detailW, height: 'auto', aspectRatio: 'auto ' + this.state.detailRatio.toFixed(5), color: 'transparent' /* no words in the empty box while it loads */, display: 'block', boxSizing: 'border-box', /* stacked (since 2026-12-06, Grace): a work wider than 3:2 keeps a 3:2 work's height, so its text starts where the others' do */ margin: oneCol ? '0 auto' + (this.state.detailRatio > 1.55 ? ' calc(' + detailW + ' * ' + (1 / 1.5002 - 1 / this.state.detailRatio).toFixed(5) + ')' : '') : (this.state.detailRatio < 1 ? VCLEAR + ' 0 0 ' : '0 0 0 ') + this.state.detailImgOff.toFixed(1) + 'px' }, framed((views[this.state.detailView] || views[0])[0], detailShadow)) }),   // desktop / tablet: 88% of the largest that fits, starting on the logo's line
       detailTextShift: 'translateX(' + ((oneCol ? 0 : 25) - this.state.detailShift).toFixed(1) + 'px)' /* (since 2026-12-21, Grace) desktop: the text 25px further right */ + (oneCol ? '' : ' translateY(-25px)'),   // (since 2026-11-17, Grace) side by side: the text 25px higher
       detailDotsW: this.state.detailDotsW,
       detailDotsL: this.state.detailImgOff.toFixed(1) + 'px',
