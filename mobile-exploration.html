@@ -39,8 +39,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .head .icons { display: flex; align-items: center; gap: 12px; margin-right: -10px; }
 .head .icons button { width: 44px; height: 44px; display: grid; place-items: center; }
 .head svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-html[data-theme="dark"] .head .logo img, .phone.over .head .logo img, .menu .logo img { filter: invert(1); }
-html[data-theme="light"] .menu .logo img { filter: none; }
+html[data-theme="dark"] .head .logo img, .phone.over .head .logo img { filter: invert(1); }
 .phone.over .head { color: #FFFFFF; }
 
 /* the screens */
@@ -122,17 +121,22 @@ form .next button { margin-top: 10px; }
 .grid a[hidden], .series[hidden] { display: none; }
 .empty { margin-top: 30px !important; color: var(--soft); }
 
-/* the menu */
-.menu { position: fixed; z-index: 100; inset: 0; display: none; }
-.menu.open { display: block; }
-.menu-in { position: relative; max-width: 430px; height: 100%; margin: 0 auto; padding: var(--head) var(--pad) calc(28px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); display: flex; flex-direction: column; overflow-y: auto; animation: mx-in 0.3s ease both; }
-.menu .head { position: absolute; }
-.menu nav a { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--line); font-family: "EB Garamond", "Times New Roman", serif; font-size: 30px; line-height: 1.2; }
-.menu nav a[aria-current] { font-style: italic; }
-.menu .foot { margin-top: auto; padding-top: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
-.mode { display: inline-flex; border: 1px solid var(--line); }
-.mode button { min-width: 74px; height: 44px; padding: 0 16px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
-.mode button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+/* the menu, as the site's own mobile menu */
+.burger { display: grid !important; gap: 5px; place-items: center; align-content: center; scale: 1.25; }
+.burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+body.menu-open .burger i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+body.menu-open .burger i:nth-child(2) { opacity: 0; }
+body.menu-open .burger i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+body.menu-open { overflow: hidden; }
+body.menu-open .head { position: fixed; left: 50%; right: auto; width: min(100%, 430px); transform: translateX(-50%); z-index: 110; background: #000; color: #FFFFFF !important; }
+body.menu-open .head .logo img { filter: invert(1) !important; }
+.menu { position: fixed; z-index: 100; top: var(--head); bottom: 0; left: 50%; width: min(100%, 430px); margin-left: calc(min(100%, 430px) / -2); display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+body.menu-open .menu { clip-path: inset(0); visibility: visible; }
+.menu a, .menu .mode { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+.menu a[aria-current] { font-weight: 700; }
+.menu .mode { border-bottom: none; padding: 14px 0; }
+.mode button { height: 44px; letter-spacing: inherit; text-transform: inherit; opacity: 0.6; }
+.mode button[aria-pressed="true"] { font-weight: 700; opacity: 1; }
 
 @media (max-width: 380px) { :root { --pad: 22px; --head: 96px; } h1 { font-size: 46px; } .head .logo { width: 176px; } .quote { font-size: 23px; } }
 </style>
@@ -144,7 +148,7 @@ form .next button { margin-top: 10px; }
     <a class="logo" href="#ned" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
     <div class="icons">
       <button type="button" id="searchBtn" aria-label="Search the works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
-      <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8h22M3 14h22M3 20h22"/></svg></button>
+      <button type="button" class="burger" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
     </div>
   </header>
 
@@ -225,28 +229,18 @@ form .next button { margin-top: 10px; }
   </main>
 </div>
 
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="menu-in">
-    <div class="head">
-      <a class="logo" href="#ned" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
-      <div class="icons"><button type="button" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5l18 18M23 5L5 23"/></svg></button></div>
-    </div>
-    <nav aria-label="Screens">
-      <a href="#ned">Ned Church</a>
-      <a href="#tree">Tree of Life</a>
-      <a href="#process">Process</a>
-      <a href="#studio">Studio</a>
-      <a href="#index">Index</a>
-      <a href="#contact">Get in touch</a>
-    </nav>
-    <div class="foot">
-      <a href="more.html">Back to More</a>
-      <div class="mode" role="group" aria-label="Mode">
-        <button type="button" data-mode="dark">Dark</button><button type="button" data-mode="light">Light</button>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- (since 2026-12-22, Grace) the menu as on the site's own mobile pages: under a black header, 85% black over the page, 13px tracked
+     capitals in 72px rows with a fine line between, the open screen's link bold; plus a Dark / Light row -->
+<nav class="menu" id="menu" aria-label="Mobile menu">
+  <a href="#ned">Ned Church</a>
+  <a href="#tree">Tree of Life</a>
+  <a href="#process">Process</a>
+  <a href="#studio">Studio</a>
+  <a href="#index">Index</a>
+  <a href="#contact">Get in touch</a>
+  <a href="more.html">Back to More</a>
+  <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
+</nav>
 
 <script src="search-data.js?v=8"></script>
 <script>
@@ -271,18 +265,17 @@ form .next button { margin-top: 10px; }
     var id = location.hash.slice(1); if (ids.indexOf(id) < 0) id = 'ned';
     ids.forEach(function (s) { document.getElementById(s).classList.toggle('on', s === id); });
     phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
-    [].forEach.call(menu.querySelectorAll('nav a'), function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    [].forEach.call(menu.querySelectorAll('a'), function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     closeMenu(); closeLists(); window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', show);
 
   /* menu */
   var menuBtn = document.getElementById('menuBtn');
-  function openMenu() { menu.classList.add('open'); menuBtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; document.getElementById('menuClose').focus(); }
-  function closeMenu() { if (!menu.classList.contains('open')) return; menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
-  menuBtn.addEventListener('click', openMenu);
-  document.getElementById('menuClose').addEventListener('click', function () { closeMenu(); menuBtn.focus(); });
+  function closeMenu() { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Menu'); }
+  menuBtn.addEventListener('click', function () { var o = document.body.classList.toggle('menu-open'); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); });
   menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a[href^="#"]')) closeMenu(); });
+  document.getElementById('searchBtn').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeLists(); } });
 
   /* dark and light */
