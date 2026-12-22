@@ -19,7 +19,8 @@
 try { var m = localStorage.getItem('mx-theme'); if (m === 'light' || m === 'dark') document.documentElement.setAttribute('data-theme', m); } catch (e) {}
 </script>
 <style>
-:root { --pad: 24px; --head: 83px; }   /* (since 2026-12-22, Grace) the header as on the site's mobile pages: 83px tall, 24px at the sides, the logo 184px wide and 18px from the top */
+:root { --pad: 24px; --head: 83px; }
+:root.tight { --pad: 16px; }   /* (since 2026-12-22, Grace) the Gallery, artwork, All works and Grid screens: 16px at the sides for everything, the logo, icons, menu and text on the painting's own edges */   /* (since 2026-12-22, Grace) the header as on the site's mobile pages: 83px tall, 24px at the sides, the logo 184px wide and 18px from the top */
 html[data-theme="dark"]  { --bg: #151618; --bg-rgb: 21, 22, 24; --ink: #FFFFFF; --text: #E4E3E0; --soft: #A9A7A2; --line: rgba(255, 255, 255, 0.24); --outer: #E7E4DE; --mat: #F6F4EF; }
 html[data-theme="light"] { --bg: #FDFDFB; --bg-rgb: 253, 253, 251; --ink: #141414; --text: #2B2A28; --soft: #6E6A63; --line: #D9D5CD; --outer: #E7E4DE; --mat: #FFFFFF; }
 * { box-sizing: border-box; }
@@ -163,7 +164,7 @@ form .next button { margin-top: 10px; }
 .step .prev:hover .arrow { transform: scaleX(-1) translateX(5px); }
 
 #work { color: var(--ink); }
-.sheet { display: block; margin: 6px 16px 0; align-self: center; }
+.sheet { display: block; margin: 6px var(--pad) 0; align-self: center; }
 .sheet img { display: block; max-width: 100%; max-height: 54vh; max-height: 54svh; width: auto; height: auto; margin: 0 auto; background: #F6F4EF; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
 .info { position: relative; flex: 1; margin-top: -40px; padding: 76px var(--pad) calc(20px + env(safe-area-inset-bottom));
   background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0, rgba(var(--bg-rgb), 0.5) 90px, rgba(var(--bg-rgb), 0.9) 190px, rgb(var(--bg-rgb)) 260px); }
@@ -180,13 +181,6 @@ html[data-theme="light"] .info { background: linear-gradient(to bottom, rgba(var
 .info .nextwork small { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
 .info .nextwork b { display: block; font-family: "EB Garamond", "Times New Roman", serif; font-weight: 400; font-size: 28px; line-height: 1.2; }
 .info .nextwork .arrow { margin-left: auto; }
-
-/* Expand: the painting alone */
-.expand { position: fixed; z-index: 200; inset: 0; display: none; place-items: center; background: #0C0C0D; cursor: zoom-out; }
-.expand.open { display: grid; }
-.expand img { display: block; max-width: 100%; max-height: 100%; }
-.expand button { position: absolute; top: 20px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; color: #FFFFFF; }
-.expand svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 
 /* All works: the series list. Grid: the current selection. */
 .plain .body { padding-top: calc(var(--head) + 22px); }
@@ -389,8 +383,6 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
 
 <!-- (since 2026-12-22, Grace) the menu as on the site's own mobile pages: under a black header, 85% black over the page, 13px tracked
      capitals in 72px rows with a fine line between, the open screen's link bold; plus a Dark / Light row -->
-<div class="expand" id="expand" role="dialog" aria-modal="true" aria-label="The painting"><img id="xImg" alt=""><button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
-
 <nav class="menu" id="menu" aria-label="Mobile menu">
   <a href="#gallery" data-for="gallery work series grid">Gallery</a>
   <a href="#ned" data-for="ned tree process studio">About</a>
@@ -402,6 +394,9 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
 </nav>
 
 <script src="search-data.js?v=8"></script>
+<link rel="stylesheet" href="zoom-view.css?v=6">
+<script src="touch-zoom.js?v=1"></script>
+<script src="zoom-view.js?v=9"></script>
 <script>
 (function () {
   var root = document.documentElement, phone = document.getElementById('phone'), menu = document.getElementById('menu');
@@ -425,7 +420,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
     if (enter[id]) enter[id](arg);
     ids.forEach(function (s) { document.getElementById(s).classList.toggle('on', s === id); });
     phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
-    phone.classList.toggle('bd', document.getElementById(id).hasAttribute('data-bd')); phone.classList.toggle('cine', id === 'gallery');
+    phone.classList.toggle('bd', document.getElementById(id).hasAttribute('data-bd')); phone.classList.toggle('cine', id === 'gallery'); root.classList.toggle('tight', ['gallery', 'work', 'series', 'grid'].indexOf(id) >= 0);
     [].forEach.call(menu.querySelectorAll('a'), function (a) { if ((' ' + (a.getAttribute('data-for') || '') + ' ').indexOf(' ' + id + ' ') >= 0) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     closeMenu(); closeLists(); window.scrollTo(0, 0);
   }
@@ -566,11 +561,9 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
     $('wNext').href = '#work=' + encodeURIComponent(n.f); $('wNextThumb').src = small(n); $('wNextName').textContent = n.t;
   };
   $('wInquire').addEventListener('click', function () { if (!form.message.value.trim()) form.message.value = 'I am interested in the original of \u201c' + cur.t + '\u201d.'; });
-  var xp = $('expand');
-  function openX(e) { if (e) e.preventDefault(); $('xImg').src = big(cur); $('xImg').alt = cur.t; xp.classList.add('open'); }
+  /* (since 2026-12-22, Grace) the sheet or Expand opens the site's own zoom view (zoom-view.js, as on the artwork page): the slider, + and -, pinch and drag */
+  function openX(e) { if (e) e.preventDefault(); if (window.ZoomView) window.ZoomView.open([{ src: big(cur), alt: cur.t }], 0); }
   $('wSheet').addEventListener('click', openX); $('wExpand').addEventListener('click', openX);
-  xp.addEventListener('click', function () { xp.classList.remove('open'); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') xp.classList.remove('open'); });
 
   enter.series = function () {
     $('seriesRows').innerHTML = [''].concat(gOrder).map(function (s) {
