@@ -138,7 +138,7 @@ form .next button { margin-top: 10px; }
 .phone { isolation: isolate; }
 .backdrop { display: none; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #151618; }
 .phone.bd .backdrop { display: block; }
-.backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.55); opacity: 0; transition: opacity 1s ease; }
+.backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.55); opacity: 0; transition: opacity 0.25s ease; }
 .backdrop img.on { opacity: 1; }
 #gallery::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 10, 14, 0) 46%, rgba(8, 10, 14, 0.5) 68%, rgba(8, 10, 14, 0.86) 100%); }   /* the dark rising behind the title and the next work */
 .screen.bdrop { position: relative; }
@@ -537,18 +537,15 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
   }
   function panRun(on) { [].forEach.call(layers, function (l) { if (l._pan) { if (on) l._pan.play(); else l._pan.pause(); } }); }
   window.mxPan = panRun;
+  /* (since 2026-12-23, Grace: "still sluggish") the backdrop changes at once, with no wait: the painting itself if it has loaded (the next ones load ahead),
+     otherwise the small picture already on the screen, enlarged, which the painting replaces in place the moment it arrives. Crossfade 0.25s (it was 1s). */
   function backdrop(w, now) {
-    clearTimeout(timer);
     if (!w || shown === w.f) return;
-    timer = setTimeout(function () {
-      var pre = new Image();
-      pre.onload = function () {
-        if (cur !== w) return;
-        var a = layers[top], b = layers[1 - top];
-        b.src = pre.src; b.style.transition = now && !shown ? 'none' : ''; b.offsetWidth; b.classList.add('on'); a.classList.remove('on'); top = 1 - top; shown = w.f; pan(b);
-      };
-      pre.src = big(w);
-    }, now ? 0 : 400);   /* (since 2026-12-23, Grace: "a bit of a delay") 0.4s after the last move (it was 2.5s), so flicking through several works still loads only the one stopped on */
+    var a = layers[top], b = layers[1 - top], pre = w._pre || (w._pre = new Image()), ready = pre.complete && pre.naturalWidth;
+    if (!pre.src) pre.src = big(w);
+    b.onload = null; b.src = ready ? big(w) : small(w);
+    b.style.transition = now && !shown ? 'none' : ''; b.offsetWidth; b.classList.add('on'); a.classList.remove('on'); top = 1 - top; shown = w.f; pan(b);
+    if (!ready) pre.addEventListener('load', function () { if (shown === w.f && layers[top] === b) b.src = big(w); });
   }
   function drawGallery() {
     var n = step(1);
