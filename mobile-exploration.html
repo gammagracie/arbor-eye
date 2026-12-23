@@ -434,7 +434,6 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
     phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
     phone.classList.toggle('bd', document.getElementById(id).hasAttribute('data-bd')); phone.classList.toggle('cine', id === 'gallery'); root.classList.toggle('tight', ['gallery', 'work', 'series', 'grid'].indexOf(id) >= 0);
     [].forEach.call(menu.querySelectorAll('a'), function (a) { if ((' ' + (a.getAttribute('data-for') || '') + ' ').indexOf(' ' + id + ' ') >= 0) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (window.mxPan) window.mxPan(id === 'gallery');
     closeMenu(); closeLists(); window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', show);
@@ -526,14 +525,13 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
   function set() { return sel ? all.filter(function (w) { return w.s === sel; }) : all; }
   function step(n) { var s = set(), i = s.indexOf(cur); return s[((i < 0 ? 0 : i + n) % s.length + s.length) % s.length]; }
   /* (since 2026-12-22, Grace) the backdrop moves as the homepage's painting does (home-panel.js: its pace, 24.6s a pass, and its easing): slowly growing by 18% while it pans
-     across, then back again, for as long as the Gallery screen is up. It stops while the full work is open over it (the artwork screen). Still with Reduce Motion on. */
+     across, then back again, for as long as the Gallery screen is up. (since 2026-12-23, Grace) It never stops: it keeps moving behind the full work too (the artwork screen). Still with Reduce Motion on. */
   var panN = 0, CALM = window.matchMedia('(prefers-reduced-motion: reduce)');
   function pan(img) {
     if (img._pan) img._pan.cancel(); if (CALM.matches || !img.animate) return;
     var d = panN++ % 2 ? -1 : 1;
     img._pan = img.animate([{ transform: 'translate(' + 10 * d + '%, 0) scale(1.55)' }, { transform: 'translate(' + -10 * d + '%, 0) scale(1.83)' }],
       { duration: 24600, easing: 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', direction: 'alternate', iterations: Infinity });
-    if (!phone.classList.contains('cine')) img._pan.pause();
   }
   function panRun(on) { [].forEach.call(layers, function (l) { if (l._pan) { if (on) l._pan.play(); else l._pan.pause(); } }); }
   window.mxPan = panRun;
