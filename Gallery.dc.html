@@ -127,7 +127,7 @@ p, h1, h2, h3, li { text-wrap: pretty; }
 .next-work:hover { border-color: #141414; color: #141414; }
 .next-work .chev { display: none; }
 /* (since 2026-12-23, Grace, last) desktop (1024px and wider): the boxed arrows again (the glass circles were tried that day), a little smaller: 44px (50px under 1024px) */
-@media (min-width: 1024px) { .next-work { width: 44px; height: 44px; } }
+@media (min-width: 1024px) { .next-work { width: 26px; height: 26px; } .next-work svg:not(.chev) { width: 14.4px; height: 8.4px; } .work-nav { gap: 5px; } }   /* (later) 60% of the 44px: box 26px, arrow 14.4 x 8.4px, 5px apart */
 /* (later that day, Grace) locked: at any size the arrows keep one place on the screen, just above where the footer sits, whatever the work, the scrolling or the footer */
 @media (max-width: 557px) { .work-nav { right: 24px; bottom: calc(16px + var(--footer-h)); flex-direction: column; } }   /* phones: one above the other, clear of the text */
 /* wider, under 1024px, where the text can run in two columns up to the right edge: a strip of their own, with the footer locked under it */
