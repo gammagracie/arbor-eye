@@ -1410,13 +1410,15 @@ addEventListener('pointermove', e => {
 <script>
 // (since 2026-12-23, Grace) desktop only (1024px and wider): the work's page's back and next squares sit with their right edge on the bag icon's
 // right edge and their bottom edge on the magnify icon's bottom edge, wherever those are. Without a magnify icon on screen they keep their own place.
+// (later that day, Grace) the right edge on the X of INDEX in the top nav (the letter's own edge, without the spacing after it), not the bag icon
 (function () {
   const wide = matchMedia('(min-width: 1024px)');
   (function place() {
     requestAnimationFrame(place);
     const nav = document.querySelector('.work-nav'); if (!nav) return;
-    const bag = document.querySelector('header a[aria-label="Cart"]'), mag = document.querySelector('.mag-btn:not(.print-mag)');
-    const b = bag && bag.getBoundingClientRect(), m = mag && mag.getBoundingClientRect();
+    const ix = document.querySelector('header nav a[href="works-index.html"], header a[href="works-index.html"]'), mag = document.querySelector('.mag-btn:not(.print-mag)');
+    let b = null; if (ix) { const r = document.createRange(); r.selectNodeContents(ix); const q = r.getBoundingClientRect(), ls = parseFloat(getComputedStyle(ix).letterSpacing) || 0; b = { width: q.width, right: q.right - ls }; }
+    const m = mag && mag.getBoundingClientRect();
     if (!wide.matches || !b || !b.width || !m || !m.width) { if (nav.style.right) nav.style.right = nav.style.bottom = ''; return; }
     const r = (document.documentElement.clientWidth - b.right).toFixed(1) + 'px', f = (innerHeight - m.bottom).toFixed(1) + 'px';
     if (nav.style.right !== r) nav.style.right = r; if (nav.style.bottom !== f) nav.style.bottom = f;
