@@ -1216,7 +1216,8 @@ const nearArt = (e, pad = 20) => {
       // frame swatches
       // (since 2026-11-17, Grace) Unframed first, then White, Black, Natural (wood), then Custom: a bar like the others, outlined, brushed-silver
       // (a metallic gradient, since later on 2026-11-17) with five black lines at 45 degrees; Custom shows the work unframed, with Frame and Mount reading Custom
-      frames: [['none', null]].concat(['white', 'black', 'wood'].filter(f => views.some(v => v[0] === f)).map(f => [f, FRAME_COLOUR[f]])).concat([['custom', null]]).map(([f, c]) => ({
+      // (since 2026-12-23, Grace, global) no Custom option: Unframed, White, Black, Natural only
+      frames: [['none', null]].concat(['white', 'black', 'wood'].filter(f => views.some(v => v[0] === f)).map(f => [f, FRAME_COLOUR[f]])).map(([f, c]) => ({
         pick: () => this.setState({ frame: f, printVid: false }), aria: f === 'none' ? 'Unframed' : f === 'custom' ? 'Custom frame' : (f === 'wood' ? 'natural' : f) + ' frame',
         swatchDisplay: c ? 'block' : 'none', textDisplay: f === 'none' ? 'block' : 'none', customDisplay: f === 'custom' ? 'block' : 'none', color: c || 'transparent', caret: this.state.frame === f ? 1 : 0
       })),
@@ -1400,6 +1401,22 @@ addEventListener('pointermove', e => {
     el.style.setProperty('--gx', x.toFixed(1) + '%'); el.style.setProperty('--gy', y.toFixed(1) + '%');
   });
 }, { passive: true });
+</script>
+<script>
+// (since 2026-12-23, Grace) desktop only (1024px and wider): the work's page's back and next squares sit with their right edge on the bag icon's
+// right edge and their bottom edge on the magnify icon's bottom edge, wherever those are. Without a magnify icon on screen they keep their own place.
+(function () {
+  const wide = matchMedia('(min-width: 1024px)');
+  (function place() {
+    requestAnimationFrame(place);
+    const nav = document.querySelector('.work-nav'); if (!nav) return;
+    const bag = document.querySelector('header a[aria-label="Cart"]'), mag = document.querySelector('.mag-btn:not(.print-mag)');
+    const b = bag && bag.getBoundingClientRect(), m = mag && mag.getBoundingClientRect();
+    if (!wide.matches || !b || !b.width || !m || !m.width) { if (nav.style.right) nav.style.right = nav.style.bottom = ''; return; }
+    const r = (document.documentElement.clientWidth - b.right).toFixed(1) + 'px', f = (innerHeight - m.bottom).toFixed(1) + 'px';
+    if (nav.style.right !== r) nav.style.right = r; if (nav.style.bottom !== f) nav.style.bottom = f;
+  })();
+})();
 </script>
 </body>
 </html>
