@@ -828,3 +828,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - **Work's page, back and next on desktop (2026-12-23, Grace):** 60% of the 44px: boxes 26px, arrows 14.4 x 8.4px, 5px apart; still right-aligned under the enquiry link.
 - **Work's page, back and next on desktop (2026-12-23, Grace, final that day):** boxes 32px, the magnify icon's height, arrows 17 x 10px, 6px apart.
 - **Work's page, back and next on desktop (2026-12-23, Grace):** boxes 38px (between the 44px and 32px tried), arrows 20.5 x 12px, 7px apart; bottom edge on the magnify icon's.
+- **Work's page, back and next on desktop (2026-12-23, Grace):** boxes 43.7px (15% over 38px), arrows 23.6 x 13.8px, 14px apart.
