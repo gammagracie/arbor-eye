@@ -32,6 +32,7 @@
 (() => {
   if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return;
   const MODE = (document.currentScript.dataset.mode || '1').toLowerCase();
+  const PAGEFLASH = document.currentScript.dataset.flash === 'page'; let pageFl = null;   // (2026-12-23, Grace; home-flash.html) the flash whitens the whole page, nav and thumbnails too
   const NAV = MODE === '2b', TOP = MODE === '2a' || NAV, FULL = MODE === '2' || TOP, SPREAD = MODE === '1a', INNER = MODE === '3', NED = /^4/.test(MODE), N4A = MODE === '4a', N4B = MODE === '4b', BARE = MODE === '3a' || NED, BOX = INNER || BARE;
   // (since 2026-12-21, Grace) the homepage: once Ned's photo has turned into Brilliance, the logo (on any page, in the same tab) opens it straight on Brilliance;
   // a new visit or a refresh still opens on the photo, and so does home-desk-4.html
@@ -389,7 +390,9 @@
       // (2026-12-19, Grace: smoother, faster, with a white flash) a quick flash to full white (0.35s) while the zoom is still moving, then the white fades off the painting (0.6s)
       // (later that day, Grace: softer, slower) the flash up over 0.8s, the white off the painting over 1.3s, both eased gently
       // (2026-12-21, Grace: more of a flash, faster) up to full white in 0.16s, then off the painting in 0.55s, quickly at first
-      return run(fl, [{ opacity: 0 }, { opacity: 1 }], 160, 5200, 'cubic-bezier(0.4, 0, 1, 1)').finished;
+      // (2026-12-23, Grace: 3x slower, a burst with easing) up to full white in 0.48s, gathering then settling, then off the painting in 1.65s
+      if (PAGEFLASH) { pageFl = document.createElement('div'); pageFl.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#fff;opacity:0;pointer-events:none'; document.body.appendChild(pageFl); run(pageFl, [{ opacity: 0 }, { opacity: 1 }], 480, 5200, 'cubic-bezier(0.55, 0, 0.3, 1)'); }
+      return run(fl, [{ opacity: 0 }, { opacity: 1 }], 480, 5200, 'cubic-bezier(0.55, 0, 0.3, 1)').finished;
     }).catch(() => {});
   }
   function start3() {
@@ -403,8 +406,8 @@
     Promise.all([decoded(ly)].concat(INNER ? [ready, edge].map(i => i.decode().catch(() => {})) : [])).then(() => photo).then(() => {
       if (!ly.parentNode) return; started = true; place(); if (HOME) try { sessionStorage.setItem(SKEY, '1'); } catch (e) {}
       if (N4A || N4B) { ly.style.opacity = 1; requestAnimationFrame(() => ned.remove()); }
-      else if (NED && getComputedStyle(ned).opacity > 0.5) { ly.style.opacity = 1; ned.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 550, easing: 'cubic-bezier(0.2, 0.6, 0.35, 1)', fill: 'forwards' }).finished.then(() => ned.remove()); }   // 4: the photo fades off the painting
-      else ned.remove();   // 4a and 4b: the painting is already there, drawn the same in the photo's box
+      else if (NED && getComputedStyle(ned).opacity > 0.5) { ly.style.opacity = 1; ned.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1650, easing: 'cubic-bezier(0.2, 0.6, 0.35, 1)', fill: 'forwards' }).finished.then(() => ned.remove()); if (pageFl) { const pf = pageFl; pf.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1650, easing: 'cubic-bezier(0.2, 0.6, 0.35, 1)', fill: 'forwards' }).finished.then(() => pf.remove()); } }   // 4: the photo fades off the painting
+      else { ned.remove(); if (pageFl) pageFl.remove(); }   // 4a and 4b: the painting is already there, drawn the same in the photo's box
       const full = new Image(); full.src = src(cur); (full.decode ? full.decode() : Promise.resolve()).then(() => { const im = ly.querySelector('img'); if (!im.src.endsWith(src(ly.k))) im.src = full.src; }).catch(() => {});
       if (!(NED && ly.style.opacity === '1')) (getComputedStyle(bx).opacity > 0.5 ? [ly] : [bx, ly]).forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'forwards' }));   // the painting and the box's shadow together
       root.classList.add('hd-go'); setTimeout(() => root.classList.add('hd-dark'), 1300); play(ly, 0, INTRO / 2 + 2500);
