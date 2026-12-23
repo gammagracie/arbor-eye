@@ -31,8 +31,9 @@ html.hd-m3 body .hd-info { display: grid; justify-content: end; align-content: s
 html.hd-m3 body .hd-info .k { line-height: 1; margin: 0; font-size: 14px; padding: 11px 20px; padding-right: calc(20px - 0.2em); border: 1px solid rgba(255,255,255,0.9); background: rgba(0,0,0,0.12); text-shadow: none; }
 html.hd-m3 body .hd-info .v { display: none; }
 html.hd-m3 body .hd-info .t { margin-right: -0.12em; white-space: nowrap; font-size: calc(clamp(34px, 4vw, 58px) - 5px); }   /* (since 2026-12-23, Grace) the title 5px smaller (2px, then 3px more) */
-/* (since 2026-12-23, Grace) a soft dark patch behind the words: 25% black at its middle (35% at first), tighter (310 x 160px, was 420 x 230), feathered away to nothing */
-html.hd-m3 body .hd-info { background: radial-gradient(ellipse 310px 160px at calc(100% - 215px) 110px, rgba(0,0,0,0.25), rgba(0,0,0,0.14) 45%, rgba(0,0,0,0) 100%), rgba(10,10,10,0.16); }
+/* (since 2026-12-23, Grace) no dark patch: a tight dark glow on the words themselves, 25% black feathered over 3px (the patch looked mucky), and the same round the series box */
+html.hd-m3 body .hd-info { text-shadow: 0 0 3px rgba(0,0,0,0.25); }
+html.hd-m3 body .hd-info .k { box-shadow: 0 0 3px rgba(0,0,0,0.25); text-shadow: 0 0 3px rgba(0,0,0,0.25); }
 </style>
 <!-- (2026-12-16, Grace) desktop homepage trial 4: 3A, opening on the Contact page's photo of Ned, which flashes to white: a copy of home-desk-3a.html, home-drift.js data-mode 4; not linked -->
 <link rel="preload" as="image" imagesrcset="assets/hero-1600.webp 1600w, assets/hero-2400.webp 2400w, assets/hero-3600.webp 3600w" imagesizes="85vw" media="(min-width: 1024px) and (hover: hover) and (pointer: fine)" fetchpriority="high">

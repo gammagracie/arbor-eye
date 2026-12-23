@@ -823,3 +823,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - **Flash (`home-flash.html`, 2026-12-23, later; `home-drift.js?v=37`):** after the flash the white holds 0.18s, then the nav, painting and thumbnails come up quickly, 0 to 100 in 0.45s (1.65s before). Other pages keep the 1.65s.
 - **Flash (`home-flash.html`, `home-drift.js?v=38`):** the fade back from white is 0.22s (0.45s before; 2026-12-23, Grace).
 - **Homepage hover text, the dark patch (2026-12-23, Grace, later):** 25% black at its middle (35% before) and tighter, 310 x 160px (420 x 230 before); `index.html`, `home-flash.html`, `home-hover-2.html`.
+- **Homepage hover text, the glow (2026-12-23, Grace, later still):** the dark patch is gone; the words and the series box carry a tight glow, 25% black over 3px (the 14px, 45% text shadow went with it).
