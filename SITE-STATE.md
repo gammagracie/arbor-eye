@@ -820,3 +820,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - **Work's page, back and next on desktop (2026-12-23, Grace, later):** 32px, the magnify icon's size (About's are 22px).
 - **About, Studio slide 2 (2026-12-23):** the hidden third light-box photo is `aria-hidden`, so `alt-text.js` no longer sets its description over the slide (it never loads, so the words stayed up).
 - **Home Hover 2 (2026-12-23, later):** given the homepage's hover look too (boxed 14px series line, smaller title, no View this work), so it matches `index.html` again.
+- **Flash (`home-flash.html`, 2026-12-23, later; `home-drift.js?v=37`):** after the flash the white holds 0.18s, then the nav, painting and thumbnails come up quickly, 0 to 100 in 0.45s (1.65s before). Other pages keep the 1.65s.
