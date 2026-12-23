@@ -159,6 +159,9 @@ form .next button { margin-top: 10px; }
 .step .to img { display: block; flex: none; width: 86px; height: 55px; object-fit: contain; background: #F6F4EF; }
 /* (since 2026-12-22, Grace) an upright next work: the sheet alone, no white box at its sides, 80px tall (the wide ones are 55px), centred in the same 86px slot and on the text's middle, so it reaches nearer the line above and the foot of the screen */
 .step .to.v img { width: auto; height: 80px; margin: -8px calc((86px - 80px * 2 / 3) / 2); background: none; }
+/* (since 2026-12-23, Grace) no highlight box left on an arrow or link after a tap; the keyboard's focus ring stays */
+.phone a, .phone button, .menu a, .menu button { -webkit-tap-highlight-color: transparent; }
+.phone a:focus:not(:focus-visible), .phone button:focus:not(:focus-visible) { outline: none; }
 .step .prev, .step .fwd { width: 44px; height: 64px; display: grid; place-items: center; }
 .step .prev { opacity: 0.7; }
 .step .fwd { justify-items: end; margin-right: -1px; }
@@ -511,7 +514,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
 
   /* ---- Gallery and the artwork ----
      The works in series order, Series 1 to 8, opening on the first work in the data (Brilliance; Aurora follows it). sel is the chosen series ('' = all), cur the
-     chosen work. Moving on changes the title, thumbnail and next work at once and leaves the backdrop alone; after 2.5s on one work the
+     chosen work. Moving on changes the title, thumbnail and next work at once and leaves the backdrop alone; after 0.4s (2.5s at first) on one work the
      backdrop crossfades to it over 1s. Nothing advances by itself. */
   var gOrder = names;
   var all = []; gOrder.forEach(function (s) { works.forEach(function (w) { if (w.s === s) all.push(w); }); });
@@ -545,12 +548,13 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
         b.src = pre.src; b.style.transition = now && !shown ? 'none' : ''; b.offsetWidth; b.classList.add('on'); a.classList.remove('on'); top = 1 - top; shown = w.f; pan(b);
       };
       pre.src = big(w);
-    }, now ? 0 : 2500);
+    }, now ? 0 : 400);   /* (since 2026-12-23, Grace: "a bit of a delay") 0.4s after the last move (it was 2.5s), so flicking through several works still loads only the one stopped on */
   }
   function drawGallery() {
     var n = step(1);
     $('gTitle').textContent = cur.t;
     $('gThumb').src = small(cur); $('gThumb').alt = cur.t + ', the whole sheet'; $('gFull').className = 'fullwork' + (cur.v ? ' v' : ''); $('gFull').href = '#work=' + encodeURIComponent(cur.f);
+    [n, step(-1), step(2)].forEach(function (w) { if (!w._pre) { w._pre = new Image(); w._pre.src = big(w); } });   /* the next two works' and the previous one's paintings load ahead, so the backdrop has them ready */
     $('gNextThumb').src = small(n); $('gNext').className = 'to caps' + (n.v ? ' v' : ''); $('gNextName').textContent = 'Next / ' + n.t;
     try { history.replaceState(null, '', '#gallery=' + encodeURIComponent(cur.f)); } catch (e) {}
   }
