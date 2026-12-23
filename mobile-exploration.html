@@ -150,6 +150,13 @@ form .next button { margin-top: 10px; }
 #gallery { color: #FFFFFF; height: 100vh; height: 100svh; touch-action: pan-y; }
 #gallery .foot { margin-top: auto; padding: 0 var(--pad) calc(26px + env(safe-area-inset-bottom)); }
 #gallery .kick { margin: 0 0 4px; }
+/* (since 2026-12-23, Grace) Gallery V2 (#gallery_V2): the same screen with Detail, the title, the thumbnail and View full work at the top right, under Grid, all
+   right-aligned, View full work under the thumbnail. The next work stays at the foot, under its line. The dark at the top runs lower, behind them. */
+#gallery.v2 .gtop { position: absolute; z-index: 31; top: 146px; right: var(--pad); left: var(--pad); display: flex; flex-direction: column; align-items: flex-end; text-align: right; text-shadow: 0 0 7px rgba(0, 0, 0, 0.25); }
+#gallery.v2 h1 { margin-bottom: 14px; }
+#gallery.v2 .fullwork { flex-direction: column; align-items: flex-end; gap: 14px; padding-bottom: 0; border-bottom: none; }
+#gallery.v2 .step { border-top: 1px solid rgba(255, 255, 255, 0.85); }
+.phone.v2 .scrim { height: 56vh; height: 56svh; background: linear-gradient(rgba(0,0,0,0.74), rgba(0,0,0,0.48) 22%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0)); }
 #gallery h1 { color: #FFFFFF; margin-bottom: 18px; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.35); }
 .fullwork { display: flex; align-items: center; gap: 22px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.85); }
 .fullwork img { display: block; width: 140px; height: auto; background: #F6F4EF; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); }
@@ -346,9 +353,11 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
     <section class="screen bdrop" id="gallery" data-over data-bd aria-label="Gallery">
       <div class="bar2 caps"><a href="#series">All works</a><a href="#grid">Grid</a></div>
       <div class="foot">
+        <div class="gtop">
         <p class="caps kick">Detail</p>
         <h1 id="gTitle" aria-live="polite"></h1>
         <a class="fullwork" id="gFull" href="#work"><img id="gThumb" alt=""><span class="caps">View full work</span></a>
+        </div>
         <div class="step">
           <button type="button" class="to caps" id="gNext"><img id="gNextThumb" alt=""><span id="gNextName"></span></button>
           <button type="button" class="prev" id="gPrev" aria-label="Previous work"><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button>
@@ -412,7 +421,9 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
 <script>
 (function () {
   var root = document.documentElement, phone = document.getElementById('phone'), menu = document.getElementById('menu');
-  var ids = ['ned', 'tree', 'process', 'studio', 'contact', 'index', 'gallery', 'work', 'series', 'grid'], enter = {};
+  var ids = ['ned', 'tree', 'process', 'studio', 'contact', 'index', 'gallery', 'work', 'series', 'grid'], enter = {}, v2 = false;
+  /* while in V2, every link back to the Gallery goes to V2 */
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#gallery"]'); if (!a || !v2 || e.defaultPrevented) return; var u = a.getAttribute('href'); if (u.indexOf('#gallery_V2') === 0) return; e.preventDefault(); location.hash = '#gallery_V2' + u.slice(8); });
   var about = [['ned', 'Ned Church'], ['tree', 'Tree of Life'], ['process', 'Process'], ['studio', 'Studio']];
   var chevron = '<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3l3.5 3.5L8 3"/></svg>';
 
@@ -428,11 +439,13 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
 
   /* one screen at a time, by the address's # */
   function show() {
-    var h = location.hash.slice(1).split('='), id = h[0], arg = h[1] ? decodeURIComponent(h[1]) : ''; if (ids.indexOf(id) < 0) id = 'ned';
+    var h = location.hash.slice(1).split('='), id = h[0], arg = h[1] ? decodeURIComponent(h[1]) : '';
+    if (id === 'gallery_V2') { id = 'gallery'; v2 = true; } else if (id === 'gallery') v2 = false;   /* Gallery V2 is the Gallery screen in its other layout; it stays V2 through the artwork, list and grid screens */
+    if (ids.indexOf(id) < 0) id = 'ned';
     if (enter[id]) enter[id](arg);
     ids.forEach(function (s) { document.getElementById(s).classList.toggle('on', s === id); });
     phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
-    phone.classList.toggle('bd', document.getElementById(id).hasAttribute('data-bd')); phone.classList.toggle('cine', id === 'gallery'); root.classList.toggle('tight', ['gallery', 'work', 'series', 'grid'].indexOf(id) >= 0);
+    phone.classList.toggle('bd', document.getElementById(id).hasAttribute('data-bd')); phone.classList.toggle('cine', id === 'gallery'); document.getElementById('gallery').classList.toggle('v2', v2); phone.classList.toggle('v2', v2 && id === 'gallery'); root.classList.toggle('tight', ['gallery', 'work', 'series', 'grid'].indexOf(id) >= 0);
     [].forEach.call(menu.querySelectorAll('a'), function (a) { if ((' ' + (a.getAttribute('data-for') || '') + ' ').indexOf(' ' + id + ' ') >= 0) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     closeMenu(); closeLists(); window.scrollTo(0, 0);
   }
@@ -551,7 +564,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
     $('gThumb').src = small(cur); $('gThumb').alt = cur.t + ', the whole sheet'; $('gFull').className = 'fullwork' + (cur.v ? ' v' : ''); $('gFull').href = '#work=' + encodeURIComponent(cur.f);
     [n, step(-1), step(2)].forEach(function (w) { if (!w._pre) { w._pre = new Image(); w._pre.src = big(w); } });   /* the next two works' and the previous one's paintings load ahead, so the backdrop has them ready */
     $('gNextThumb').src = small(n); $('gNext').className = 'to caps' + (n.v ? ' v' : ''); $('gNextName').textContent = 'Next / ' + n.t;
-    try { history.replaceState(null, '', '#gallery=' + encodeURIComponent(cur.f)); } catch (e) {}
+    try { history.replaceState(null, '', (v2 ? '#gallery_V2=' : '#gallery=') + encodeURIComponent(cur.f)); } catch (e) {}
   }
   function go(n) { cur = step(n); drawGallery(); backdrop(cur, false); }
   $('gNext').addEventListener('click', function () { go(1); }); $('gFwd').addEventListener('click', function () { go(1); });
@@ -595,7 +608,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
   $('seriesRows').addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return; e.preventDefault(); sel = a.getAttribute('data-s');
     if (sel && cur.s !== sel) cur = set()[0];
-    location.hash = '#gallery=' + encodeURIComponent(cur.f);
+    location.hash = (v2 ? '#gallery_V2=' : '#gallery=') + encodeURIComponent(cur.f);
   });
   enter.grid = function () {
     $('h-grid').textContent = sel || 'All works'; var out = '';
