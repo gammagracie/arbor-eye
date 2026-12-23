@@ -824,3 +824,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - **Flash (`home-flash.html`, `home-drift.js?v=38`):** the fade back from white is 0.22s (0.45s before; 2026-12-23, Grace).
 - **Homepage hover text, the dark patch (2026-12-23, Grace, later):** 25% black at its middle (35% before) and tighter, 310 x 160px (420 x 230 before); `index.html`, `home-flash.html`, `home-hover-2.html`.
 - **Homepage hover text, the glow (2026-12-23, Grace, later still):** the dark patch is gone; the words and the series box carry a tight glow, 25% black over 3px (the 14px, 45% text shadow went with it).
+- **Work's page, back and next on desktop (2026-12-23, Grace, last):** the boxed arrows again (not the glass circles), 44px (50px under 1024px); the next arrow's right edge under the last letter of "Email to enquire about this piece"; bottom edge still on the magnify icon's.
