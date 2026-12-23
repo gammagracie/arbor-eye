@@ -125,6 +125,22 @@ p, h1, h2, h3, li { text-wrap: pretty; }
 .work-nav { position: fixed; right: 24px; bottom: calc(16px + var(--footer-h)); z-index: 15; display: flex; gap: 8px; }   /* (since 2026-12-06, Grace: temporary) a back button beside the next one; to take it away, delete the .prev-work button */
 .next-work { box-sizing: border-box; width: 50px; height: 50px; padding: 0; border: 1px solid #A8A39A; border-radius: 0; background: #FDFDFB; color: #45423D; cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s ease, color 0.2s ease; }
 .next-work:hover { border-color: #141414; color: #141414; }
+.next-work .chev { display: none; }
+/* (since 2026-12-23, Grace) desktop (1024px and wider): the back and next arrows are About's Process and Studio arrows, the 22px glass circle with a dark chevron, 24px apart as there */
+@media (min-width: 1024px) {
+  .work-nav { gap: 24px; }
+  .next-work { position: relative; isolation: isolate; width: 22px; height: 22px; border: none; border-radius: 9999px; color: #1C1C1C;
+    background: linear-gradient(170deg, rgba(236, 244, 255, 0.40), rgba(214, 228, 250, 0.28));
+    box-shadow: inset 1px 1px 1px -0.25px rgba(255, 255, 255, 1), inset -0.75px -1px 1px -0.25px rgba(190, 210, 240, 0.75),
+      inset 0 1.5px 3px -1px rgba(255, 255, 255, 0.6), inset 0 -3px 5px -2px rgba(40, 70, 120, 0.22),
+      inset 0 0 5px 0.5px rgba(255, 255, 255, 0.3), inset 0 -7px 10px -7px rgba(20, 30, 60, 0.22);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease; }
+  .next-work::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 0.5px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.6));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .next-work:hover { color: #1C1C1C; transform: scale(1.06); } .next-work:active { transform: scale(0.94); transition-duration: 0.12s; }
+  .next-work svg:not(.chev) { display: none; } .next-work .chev { display: block; width: 5px; height: 9px; }
+}
 /* (later that day, Grace) locked: at any size the arrows keep one place on the screen, just above where the footer sits, whatever the work, the scrolling or the footer */
 @media (max-width: 557px) { .work-nav { right: 24px; bottom: calc(16px + var(--footer-h)); flex-direction: column; } }   /* phones: one above the other, clear of the text */
 /* wider, under 1024px, where the text can run in two columns up to the right edge: a strip of their own, with the footer locked under it */
@@ -408,8 +424,8 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         </div>
       </div>
       <div class="work-nav">
-        <button class="next-work prev-work" onClick="{{ prevWork }}" aria-label="Previous work" title="Previous work"><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 7H1M7 1 1 7l6 6"></path></svg></button>
-        <button class="next-work" onClick="{{ nextWork }}" aria-label="Next work" title="Next work"><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 7h23M17 1l6 6-6 6"></path></svg></button>
+        <button class="next-work prev-work" onClick="{{ prevWork }}" aria-label="Previous work" title="Previous work"><svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 7H1M7 1 1 7l6 6"></path></svg></button>
+        <button class="next-work" onClick="{{ nextWork }}" aria-label="Next work" title="Next work"><svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 7h23M17 1l6 6-6 6"></path></svg></button>
       </div>
       <sc-if value="{{ zoomOpen }}" hint-placeholder-val="{{ false }}">
         <div class="zoombox" style="position: fixed; inset: 0; z-index: 40; background: #FFFFFF; overflow: auto; display: flex; align-items: safe center; justify-content: safe center; padding: 56px 32px 200px; box-sizing: border-box">   <!-- (bottom 200px since 2026-11-23, room for the scale; 160 before) -->

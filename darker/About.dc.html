@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=32">
+<link rel="stylesheet" href="nav-index.css?v=33">
 <style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
 @media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="darker/works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
@@ -568,11 +568,11 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
             <!-- the dots hang under the photo, so the copy stays centred on the photo itself -->
             <!-- (since 2026-11-23 evening, Grace) static round dots again, 12px apart: the current one filled light gray, the others a ring with a 2px gray edge. Each a 24px target (a 6px clear border round what it draws). 2026-11-22 to 11-23: animated pill dots -->
             <div style="position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: center; gap: 0; padding-top: 14px">
-              <button class="dot-arrow" onClick="{{ procDeskPrev }}" aria-label="Previous photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
+              <button class="dot-arrow keep-arrow" onClick="{{ procDeskPrev }}" aria-label="Previous photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
               <sc-for list="{{ procDeskDots }}" as="d" hint-placeholder-count="4">
                 <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
               </sc-for>
-              <button class="dot-arrow" onClick="{{ procDeskNext }}" aria-label="Next photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
+              <button class="dot-arrow keep-arrow" onClick="{{ procDeskNext }}" aria-label="Next photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
             </div>
             <!-- (since 2026-11-09) pause / play, at the right under the photo, level with the dots: since 2026-11-28 it stops the slideshow and the film -->
             <button class="ab-films-btn" onClick="{{ filmsToggle }}" aria-label="{{ filmsLabel }}" aria-pressed="{{ filmsPressed }}" title="{{ filmsLabel }}"><svg style="display: {{ pauseIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="1" y="0" width="2.5" height="12"></rect><rect x="6.5" y="0" width="2.5" height="12"></rect></svg><svg style="display: {{ playIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><polygon points="1,0 10,6 1,12"></polygon></svg></button>
@@ -599,8 +599,9 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
               <img src="uploads/about/studio-table.webp" alt="The work table with watercolor palettes and paintings" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 2800 / 2556; object-fit: cover">
             </div>
             <div class="ab-stu-slide" style="width: calc(100% / 3); display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between" aria-hidden="{{ stuDeskHide1 }}">
-              <img src="uploads/about/process-lightbox-1.webp" alt="The camera looking down into a light box, a painting inside it" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
+              <!-- (since 2026-12-23, Grace) these two the other way round: the table in the evening first -->
               <img src="uploads/about/process-lightbox-2.webp" alt="The light box and camera on the table in the evening" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
+              <img src="uploads/about/process-lightbox-1.webp" alt="The camera looking down into a light box, a painting inside it" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
               <img class="ab-stu-out" src="uploads/about/process-lightbox-3.webp" alt="Down the camera rig to the light box, the painting on the camera's screen" loading="lazy" style="display: block; height: var(--stu-h); width: auto; aspect-ratio: 3 / 4; object-fit: cover">
             </div>
             <!-- (since 2026-11-28, Grace) slide 3: Ned at the studio window, the lake and mountains behind, across the room both photos take -->
@@ -613,11 +614,11 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <!-- (since 2026-11-23 evening, Grace) static round dots, as on Process: the current one filled light gray, the others a ring with a 2px gray edge;
              each a 24px target. 2026-11-23 (day): animated pill dots; 2026-11-06 to 11-22: static round dots, the current one black -->
         <div class="ab-stu-dots" style="display: flex; justify-content: center; gap: 0; padding-top: 14px; margin-bottom: -6px">
-          <button class="dot-arrow" onClick="{{ stuDeskPrev }}" aria-label="Previous slide"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
+          <button class="dot-arrow keep-arrow" onClick="{{ stuDeskPrev }}" aria-label="Previous slide"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
           <sc-for list="{{ stuDeskDots }}" as="d" hint-placeholder-count="3">
             <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
           </sc-for>
-          <button class="dot-arrow" onClick="{{ stuDeskNext }}" aria-label="Next slide"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
+          <button class="dot-arrow keep-arrow" onClick="{{ stuDeskNext }}" aria-label="Next slide"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
         </div>
       </div>
       <!-- the tab bar exactly where Contact's is: under the box, from the logo's left edge to the bag icon's right, the labels 14px -->
