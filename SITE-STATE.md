@@ -826,3 +826,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - **Homepage hover text, the glow (2026-12-23, Grace, later still):** the dark patch is gone; the words and the series box carry a tight glow, 25% black over 3px (the 14px, 45% text shadow went with it).
 - **Work's page, back and next on desktop (2026-12-23, Grace, last):** the boxed arrows again (not the glass circles), 44px (50px under 1024px); the next arrow's right edge under the last letter of "Email to enquire about this piece"; bottom edge still on the magnify icon's.
 - **Work's page, back and next on desktop (2026-12-23, Grace):** 60% of the 44px: boxes 26px, arrows 14.4 x 8.4px, 5px apart; still right-aligned under the enquiry link.
+- **Work's page, back and next on desktop (2026-12-23, Grace, final that day):** boxes 32px, the magnify icon's height, arrows 17 x 10px, 6px apart.
