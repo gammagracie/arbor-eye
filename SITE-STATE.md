@@ -819,3 +819,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - **Homepage hover text (2026-12-23, Grace, later; `index.html` and `home-flash.html`):** the series line is 14px (3px larger) in a box like View this work's had; the title another 3px smaller (5px under the trials'); no View this work button. Home Hover 2 keeps the earlier look.
 - **Work's page, back and next on desktop (2026-12-23, Grace, later):** 32px, the magnify icon's size (About's are 22px).
 - **About, Studio slide 2 (2026-12-23):** the hidden third light-box photo is `aria-hidden`, so `alt-text.js` no longer sets its description over the slide (it never loads, so the words stayed up).
+- **Home Hover 2 (2026-12-23, later):** given the homepage's hover look too (boxed 14px series line, smaller title, no View this work), so it matches `index.html` again.
