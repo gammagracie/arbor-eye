@@ -62,7 +62,7 @@
   /* (since 2026-12-24, Grace) Tree of Life opens on the sculpture alone (cut out, the picture Grace sent), centred where the fresco will be:
      it fades in (0.8s), holds 4s, then fades out (1.5s) as the fresco fades in behind it. Runs each time the tab is opened (the
      animations hang on .screen.on). With reduced motion: the fresco at once, no sculpture. */
-  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: 96px 0 auto 0; width: 100%; height: calc(100% - 112px); object-fit: contain; object-position: 50% 50%; opacity: 0; pointer-events: none; transform: translate(-25px, -15px) scale(0.8); }   /* (Grace) 80% of the size that fills the space, 25px left of true centre and 15px up */
+  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: 96px 0 auto 0; width: 100%; height: calc(100% - 112px); object-fit: contain; object-position: 50% 50%; opacity: 0; pointer-events: none; transform: translate(-5px, -15px) scale(0.8); }   /* (Grace) 80% of the size that fills the space, 5px left of true centre and 15px up */
   #mx .photo.tree .fig img:not(.sculpt), #mx .photo.tree .more { opacity: 0; }
   #mx-tree.on .photo.tree .fig img.sculpt { animation: mx-sculpt 6.3s ease 0.2s both; }
   #mx-tree.on .photo.tree .fig img:not(.sculpt), #mx-tree.on .photo.tree .more { animation: mx-in 1.5s ease 5s both; }
