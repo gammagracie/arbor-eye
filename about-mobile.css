@@ -3,6 +3,9 @@
    Nothing here applies at 1024px and wider. Dark to begin with, Light in the menu (remembered, shared with Mobile Exploration). */
 @media (min-width: 1024px) { #mx, #mxMenu, #mxLb { display: none !important; } }
 @media (max-width: 1023px) {
+  /* (since 2026-12-24, Grace) the site keeps every page at least 350px wide (nav-index.css), which cut the right margin off this layout on narrower
+     screens. Here the page is as wide as the screen at every size, so the 24px side margins always show, on every tab. */
+  body { min-width: 0 !important; }
   #dc-root, .shell, body > footer { display: none !important; }   /* the page's own header, tabs, sections and footer */
   html[data-theme="dark"]  { --mx-bg: #151618; --mx-bg-rgb: 21, 22, 24; --mx-ink: #FFFFFF; --mx-text: #E4E3E0; --mx-soft: #A9A7A2; --mx-line: rgba(255, 255, 255, 0.24); }
   html[data-theme="light"] { --mx-bg: #FDFDFB; --mx-bg-rgb: 253, 253, 251; --mx-ink: #141414; --mx-text: #2B2A28; --mx-soft: #6E6A63; --mx-line: #D9D5CD; }
@@ -89,6 +92,8 @@
   #mx .tabs a:last-child { margin-right: -0.18em; }
   #mx .tabs a[aria-current] { color: var(--mx-ink); font-weight: 700; border-bottom-color: currentColor; }
   @media (min-width: 648px) { #mx .tabs { justify-content: flex-start; gap: 40px; } }
+  /* under 350px (the page used to stop shrinking there) the four tabs get smaller, tighter letters so they still fit with space between */
+  @media (max-width: 349px) { #mx .tabs a { font-size: 10.5px; letter-spacing: 0.1em; } #mx .tabs a:last-child { margin-right: -0.1em; } }
 
   /* every screen's text scrolls between its heading and the tabs. It fades out over its last 44px, and over its first 28px once it has been
      scrolled (.up, set by about-mobile.js), so no line is cut off hard under the heading. */
