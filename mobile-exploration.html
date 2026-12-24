@@ -100,10 +100,12 @@ a:hover .arrow, button:hover .arrow { transform: translateX(5px); }
 .tabs a[aria-current] { color: var(--ink); font-weight: 700; border-bottom-color: currentColor; }
 .body > p:last-of-type, .body > .quote { margin-bottom: 44px; }
 .photo.full + .body:has(> .tabs) { margin-top: -72px; }
-#ned { height: 100vh; height: 100svh; }
-#ned .body { min-height: 0; }
-.bio { flex: 1; min-height: 0; margin-bottom: 20px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+#bio { height: 100vh; height: 100svh; }
+#bio .body { min-height: 0; }
+.bio { flex: 1; min-height: 0; margin-bottom: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .bio p:last-child { margin-bottom: 0; }
+/* (since 2026-12-24, Grace) the Biography text fades out over its last 44px, to show there is more below; 44px of room under the last line, so the end of the text clears the fade. The screen is #bio (it was #ned; an old #ned link still opens it). */
+.bio { padding-bottom: 44px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent); }
 /* the lists that drop under a button (the Gallery's filter) */
 .jump-list { display: none; position: absolute; z-index: 20; left: -16px; top: 42px; min-width: 220px; padding: 8px 0; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
 .jump-list a { display: block; padding: 12px 16px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
@@ -280,7 +282,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
 
   <div class="scrim" aria-hidden="true"></div>   <!-- the dark gradient behind the logo and icons, over a photo or painting; an element of its own, just under the header -->
   <header class="head">
-    <a class="logo" href="#ned" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+    <a class="logo" href="#bio" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
     <div class="icons">
       <button type="button" id="searchBtn" aria-label="Search the works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
       <button type="button" class="burger" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -290,7 +292,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
   <div class="backdrop" id="backdrop" aria-hidden="true"><img alt=""><img alt=""></div>
 
   <main>
-    <section class="screen" id="ned" data-over aria-labelledby="h-ned">
+    <section class="screen" id="bio" data-over aria-labelledby="h-ned">
       <div class="photo full"><img src="uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on" style="object-position: 50% 12%"></div>
       <div class="body">
         <h1 id="h-ned">Ned Church</h1>
@@ -299,7 +301,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
           <p>Working with 4 x 6–inch formats, my paintings explore the tension between control and acceptance. Watercolor is a medium that moves on its own terms — bleeding, pooling, and surprising the brush that guides it. The more I work with the medium, the more I recognize a rhythm that feels both familiar and instructive. Over time, I’ve realized that this process — one of discovery and adjustment — has brought me closer to my father’s approach: beginning with a vision, guided by intuition, and allowing the painting to reveal itself. In his words: “The work will tell you what it wants; you just have to be patient enough to listen.” I’ve come to recognize that his words speak more than just painting; they reflect a way of living. They are a reminder that patience and persistence can shape not only the creative process but also the way we meet what life places before us.</p>
           <p>My paintings are less about demonstrating what is seen than about capturing what is felt — a record of time, movement, and response. Each piece becomes both an exploration and a conversation, inviting others to find their own meaning in the shapes and colors that emerge.</p>
         </div>
-        <nav class="tabs" aria-label="About"><a href="#ned" aria-current="page">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
+        <nav class="tabs" aria-label="About"><a href="#bio" aria-current="page">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
 
@@ -308,7 +310,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
       <div class="body">
         <h1 id="h-tree">Tree of Life</h1>
         <p>The Arbor &amp; Eye insignia evolved from a sculpture inspired by imagery in Piero della Francesca’s fresco The Resurrection of Christ in Sansepolcro.</p>
-        <nav class="tabs" aria-label="About"><a href="#ned">Biography</a><a href="#tree" aria-current="page">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
+        <nav class="tabs" aria-label="About"><a href="#bio">Biography</a><a href="#tree" aria-current="page">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
 
@@ -318,7 +320,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
         <h1 id="h-process">Process</h1>
         <p>Each painting develops through layering, revision, and response over time. Using watercolor, I allow the movement of pigment, transparency, and unintended shifts in the material to shape my compositions.</p>
         <p class="quote">“The process remains open and iterative, balancing structure with unpredictability.”</p>
-        <nav class="tabs" aria-label="About"><a href="#ned">Biography</a><a href="#tree">Tree of Life</a><a href="#process" aria-current="page">Process</a><a href="#studio">Studio</a></nav>
+        <nav class="tabs" aria-label="About"><a href="#bio">Biography</a><a href="#tree">Tree of Life</a><a href="#process" aria-current="page">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
 
@@ -327,7 +329,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
       <div class="body">
         <h1 id="h-studio">Studio</h1>
         <p>My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
-        <nav class="tabs" aria-label="About"><a href="#ned">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio" aria-current="page">Studio</a></nav>
+        <nav class="tabs" aria-label="About"><a href="#bio">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio" aria-current="page">Studio</a></nav>
       </div>
     </section>
 
@@ -420,7 +422,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
      capitals in 72px rows with a fine line between, the open screen's link bold; plus a Dark / Light row -->
 <nav class="menu" id="menu" aria-label="Mobile menu">
   <a href="#gallery" data-for="gallery work series grid">Gallery</a>
-  <a href="#ned" data-for="ned tree process studio">About</a>
+  <a href="#bio" data-for="bio tree process studio">About</a>
   <a href="#contact" data-for="contact">Contact</a>
   <a href="#index" data-for="index">Index</a>
   <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
@@ -435,7 +437,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
 <script>
 (function () {
   var root = document.documentElement, phone = document.getElementById('phone'), menu = document.getElementById('menu');
-  var ids = ['ned', 'tree', 'process', 'studio', 'contact', 'index', 'gallery', 'work', 'series', 'grid'], enter = {}, v2 = '';   /* '' (the Gallery), 'V2' or 'V3' */
+  var ids = ['bio', 'tree', 'process', 'studio', 'contact', 'index', 'gallery', 'work', 'series', 'grid'], enter = {}, v2 = '';   /* '' (the Gallery), 'V2' or 'V3' */
   /* while in V2, every link back to the Gallery goes to V2 */
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#gallery"]'); if (!a || !v2 || e.defaultPrevented) return; var u = a.getAttribute('href'); if (u.indexOf('#gallery_V') === 0) return; e.preventDefault(); location.hash = '#gallery_' + v2 + u.slice(8); });
   function closeLists() { [].forEach.call(document.querySelectorAll('.filter.open'), function (el) { el.classList.remove('open'); el.querySelector('button').setAttribute('aria-expanded', 'false'); }); }
@@ -445,7 +447,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
   function show() {
     var h = location.hash.slice(1).split('='), id = h[0], arg = h[1] ? decodeURIComponent(h[1]) : '';
     if (id === 'gallery_V2' || id === 'gallery_V3') { v2 = id.slice(8); id = 'gallery'; } else if (id === 'gallery') v2 = '';   /* Gallery V2 and V3 are the Gallery screen in its other layouts; it stays V2 or V3 through the artwork, list and grid screens */
-    if (ids.indexOf(id) < 0) id = 'ned';
+    if (ids.indexOf(id) < 0) id = 'bio';
     if (enter[id]) enter[id](arg);
     ids.forEach(function (s) { document.getElementById(s).classList.toggle('on', s === id); });
     phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
