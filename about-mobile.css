@@ -45,15 +45,13 @@
   @media (max-height: 560px) { #mx .photo.full, #mx .photo.tree { height: 46svh; min-height: 0; } }
   #mx .photo.full::after { content: ""; position: absolute; z-index: 1; inset: auto 0 -1px 0; height: 58%; pointer-events: none;
     background: linear-gradient(to bottom, rgba(var(--mx-bg-rgb), 0) 0%, rgba(var(--mx-bg-rgb), 0.28) 30%, rgba(var(--mx-bg-rgb), 0.72) 62%, rgba(var(--mx-bg-rgb), 0.94) 86%, rgb(var(--mx-bg-rgb)) 100%); }
-  /* (since 2026-12-24, Grace) Tree of Life: the fresco and sculptures whole, at the left, 25px clear at the right, from the top of the screen
-     behind the logo and icons in Dark (under the header in Light, where it is on white). Its box is as tall as the other screens' photos,
-     so every heading is on the same line. The button on it opens the five sculpture pictures (#mxLb). */
+  /* (since 2026-12-24, Grace) Tree of Life: the Resurrection fresco alone (the picture Grace sent that day), at the left with 25px clear at
+     its right, from the top of the screen behind the logo and icons down to just above the heading, filling that space (its sides trimmed a
+     little where the space is narrower than the painting). Its box is as tall as the other screens' photos, so every heading is on the same
+     line. The button on it opens the five sculpture pictures (#mxLb). */
   #mx .photo.tree { height: min(62svh, 560px); min-height: 380px; background: transparent; cursor: pointer; }
-  #mx .photo.tree .fig { position: absolute; top: 0; left: 0; width: min(calc(100% - 25px), calc((min(62svh, 560px) - 84px) * 1.17)); }
-  html[data-theme="light"] #mx .photo.tree .fig { top: var(--head); width: min(calc(100% - 25px), calc((min(62svh, 560px) - 84px - var(--head)) * 1.4)); }
-  #mx .photo.tree picture { position: static; display: block; }
-  #mx .photo.tree img { position: static; display: block; width: 100%; height: auto; }
-  html[data-theme="dark"] #mx .in-light, html[data-theme="light"] #mx .in-dark { display: none; }
+  #mx .photo.tree .fig { position: absolute; top: 0; left: 0; bottom: 84px; width: min(calc(100% - 25px), calc((max(min(62svh, 560px), 380px) - 84px) * 0.95)); }
+  #mx .photo.tree img { object-fit: cover; object-position: 50% 0; }
   #mx .more { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 10px; border-radius: 17px; background: rgba(0, 0, 0, 0.6); color: #FFFFFF; font-size: 11px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   #mx .more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
 
