@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<!-- (kept 2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) a copy of this page as it was on the site on 2026-12-24, before the Mobile Exploration layouts took over the phone views. Not for search engines. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/neuzeit.css?v=3">   <!-- (since 2026-12-03) the nav font, in the head so it is there with the first frame -->
+<script>/* (since 2026-12-03, Grace) first thing on the page, so the very first frame already has the header: the nav's font is asked for at once, and after a click from another page
+   of the site the copy of the header that nav-hold.js noted there is painted here, before anything else loads. nav-hold.js takes it away once the page's own header is whole. */
+(function () { try {
+  if (document.fonts) { document.fonts.load('400 12px "Neuzeit Grotesk"'); document.fonts.load('700 12px "Neuzeit Grotesk"'); }
+  var d = JSON.parse(sessionStorage.getItem('ae-nav-hold') || 'null'); sessionStorage.removeItem('ae-nav-hold');
+  if (!d || !matchMedia('(min-width: 1025px)').matches || Date.now() - d.t > 8000 || d.w !== innerWidth || d.to !== (location.pathname.split('/').pop() || 'index.html')) return;
+  var b = document.createElement('div'); b.setAttribute('aria-hidden', 'true');
+  b.style.cssText = 'position:fixed;left:' + d.left + 'px;top:' + d.top + 'px;width:0;height:0;z-index:2147483000;pointer-events:none';
+  b.innerHTML = d.html; document.documentElement.appendChild(b); window.__aeNavHold = { d: d, box: b, t0: Date.now() };
+} catch (e) {} })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* (since 2026-12-01, Grace) upright tablets, 768-1024px wide (iPad, iPad Air, iPad Pro 12.9"), get the phone layout: the page is laid out 767px wide, the widest phone layout, and the tablet scales it to fit. On turning to landscape it goes back to the tablet's own width. Desktop browsers ignore the viewport tag, so desktops are unchanged. */
+(function () { var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+  function fit() { var s = Math.min(screen.width, screen.height), o = screen.orientation && screen.orientation.type,
+      up = o ? o.indexOf('portrait') === 0 : (typeof orientation === 'number' ? Math.abs(orientation) !== 90 : screen.height > screen.width);
+    var c = s >= 768 && s <= 1024 && up ? 'width=767' : s < 350 && up ? 'width=350, initial-scale=1' /* (since 2026-12-06, Grace) no page narrower than 350px: smaller screens scroll sideways */ : 'width=device-width, initial-scale=1'; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }
+  fit(); addEventListener('orientationchange', fit); if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fit);
+})();</script>
+<title>Arbor &amp; Eye | Gallery</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<script src="./support.js"></script>
+<script src="alt-text.js?v=13"></script>
+<script src="search-data.js?v=8" defer></script>
+<script src="steady.js?v=3"></script>
+<script src="search.js?v=15" defer></script>
+<link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
+<link rel="stylesheet" href="hover-title.css?v=2">   <!-- one hover-title size site-wide, per screen width (since 2026-11-06) -->
+<link rel="stylesheet" href="nav-match.css?v=4">
+<link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
+<script src="a11y.js?v=3"></script>
+<script src="footer-peek.js?v=5"></script>
+<link rel="stylesheet" href="nav-index.css?v=32">
+<style>/* (since 2026-11-19, Grace) "Go back to gallery": its clickable area larger on every side (the link itself, and its underline, unmoved);
+   (since 2026-12-01, Grace, global: detail and buy views) 15px on every side, and above the work, so a click near it never opens the magnify view */
+.detail-img img, .detail-img video, .print-stage img, .print-stage video { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.2%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6F9FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E3ECFA%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%220.45%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.7%22/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%22a%22%20x%3D%22-2%22%20y%3D%22-2%22%20width%3D%225%22%20height%3D%225%22%3E%3CfeGaussianBlur%20stdDeviation%3D%226%22/%3E%3C/filter%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-1%22%20y%3D%22-1%22%20width%3D%223%22%20height%3D%223%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.8%22/%3E%3C/filter%3E%3Cmask%20id%3D%22m%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2228%22%20r%3D%2211.8%22%20fill%3D%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%3Cg%20mask%3D%22url%28%23m%29%22%20fill%3D%22%23141414%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2212%22%20opacity%3D%220.28%22%20filter%3D%22url%28%23a%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2212%22%20opacity%3D%220.16%22%20filter%3D%22url%28%23b%29%22/%3E%3C/g%3E%3Cg%20opacity%3D%220.73%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2228%22%20r%3D%2212%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2228%22%20r%3D%2211.7%22%20fill%3D%22none%22%20stroke%3D%22url%28%23r%29%22%20stroke-width%3D%220.6%22/%3E%3Cpath%20d%3D%22M32%2023.1v9.8M27.1%2028h9.8%22%20stroke%3D%22%231C1C1C%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") 32 28, zoom-in; }   /* (since 2026-12-01) the zoom-in cursor only over the work; (later on 2026-12-01, Grace) drawn as the + in a circle of the magnify button beside the work; (since 2026-12-04, Grace) at 75% of its first size; (since 2026-12-21, Grace) 78% opaque (85% earlier that day), with a soft drop shadow like the magnify button's */
+.back-link { position: relative; z-index: 15; } .back-link::before { content: ''; position: absolute; inset: -15px -15px -16px; }</style>
+<style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
+<script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
+<style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
+<style>/* (since 2026-12-09, Grace) the series and year: one under the other on desktop as before, side by side on phones */
+.dt-sy { display: contents; }
+@media (max-width: 767px) { .dt-ms { display: flex !important; flex-wrap: wrap; column-gap: 18px; } }   /* (since 2026-12-09, Grace) phones: the size beside the medium */
+@media (max-width: 767px) { .dt-sy { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 18px; row-gap: 8px; } }
+/* (since 2026-12-10, Grace) phones: the lower block tighter, to bring as much as possible above the fold. The + 16px under the work
+   (it was 35px) and 16px above ORIGINAL (it was 28px); 14px between the lines (it was 20px), 4px between medium, certificate and edition
+   (they were 8px); the size on the medium's baseline with more room to its left; the year further right of the series */
+@media (max-width: 767px) {
+  .detail-img .zoom-dock { margin-top: 16px !important; }
+  .detail-img .mag-btn { zoom: 0.7; }   /* (since 2026-12-11, Grace) the + button 70% of its size */
+  .detail-text { margin-top: -22px !important; gap: 14px !important; }
+  .detail-text .facts { padding-top: 2px !important; }
+  .dt-ms { align-items: baseline; column-gap: 28px !important; }
+  .facts-cert { margin-top: -10px !important; gap: 6px !important; }
+  .dt-sy { column-gap: 40px !important; }
+}</style>
+</head>
+<body>
+<script src="nav-hold.js?v=3" data-hold></script>
+<script src="menu-line.js?v=1"></script>
+<script src="swipe.js?v=1"></script>
+<script src="touch-zoom.js?v=1"></script>
+<x-dc>
+<helmet>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* screens over 2000px wide: every font size 25% larger (since 2026-10-19; each font-size is multiplied by --fs; the
+   logo's hidden text and H0's hover title are left out) */
+:root { --fs: 1; }
+@media (min-width: 2001px) { :root { --fs: 1.25; } }
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #FDFDFB; color: #141414; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: #141414; text-decoration: none; }
+a:hover { color: #6E6B66; }
+::selection { background: #E9E6DF; }
+p, h1, h2, h3, li { text-wrap: pretty; }
+.work:hover .work-title { opacity: 1 !important; }
+/* (since 2026-11-02) the grid's hovered work: its shadow 170% as dark (0.10 at rest) */
+.work img { transition: box-shadow 0.9s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.work:hover img { box-shadow: 0 8px 24px rgba(20,20,20,0.17) !important; }
+/* (since 2026-10-21) the buy page's print and the zoom view step through the three framing views too: arrows at the sides on hover, three dots under */
+/* (since 2026-11-25, Grace) a small thin chevron either side of the carousel dots, as tall as a dot (12px), in the rings' gray; each a 24px target */
+.dot-arrow { width: 24px; height: 24px; border: none; background: transparent; padding: 0; display: grid; place-items: center; cursor: pointer; color: #A8A39A; transition: color 0.2s ease; }
+.dot-arrow:hover { color: #6E6B66; }
+.dot-arrow svg { display: block; }
+.pc-arrow { opacity: 0; transition: opacity 0.2s ease; } .print-car:hover .pc-arrow, .pc-arrow:focus-visible { opacity: 1; }
+/* (since 2026-11-23, Grace) the zoom view's scale: a white pill, (later that day) across the foot of the screen just above the previous /
+   close / next buttons, centred on them: -, the slider (1x at the left, 5x at the right; 4x until later on 2026-11-23), + and the level, in the place the hint
+   ("scroll, pinch or use the scale to zoom...") had, the hint gone. It was upright on the right at first */
+.zoom-scale { position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 41; grid-auto-flow: column; align-items: center; justify-items: center; gap: 10px; padding: 7px 18px 7px 8px; border-radius: 9999px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(28, 28, 28, 0.15); }
+/* (since 2026-11-23, Grace: "like Mac Liquid Glass, a translucent, dynamic design") the zoom view's buttons and the scale's pill as
+   liquid glass: mostly clear (30% white) over the work, which shows through blurred, brightened and richer in colour; a curved rim
+   of light (bright on the top-left edge, softer on the lower right) and a faint inner glow; a specular glint that follows the
+   pointer (--gx / --gy, set by the script at the page's foot); a slight swell on hover and a squeeze on press. (For an hour before:
+   60% white with a plain bevel.) True lens refraction is left out: Safari cannot draw it */
+/* (since 2026-11-30, Grace) the detail page's magnify control: a small glass circle with a thin plus, like the zoom view's + button
+   (its rim light and soft drop shadow) but smaller: 32px (the zoom's is 44px); a slight swell on hover, a squeeze on press */
+.mag-btn { position: relative; isolation: isolate; width: 32px; height: 32px; padding: 0; border: none; border-radius: 9999px; cursor: pointer; color: #1C1C1C;
+  background: linear-gradient(170deg, rgba(236, 244, 255, 0.40), rgba(214, 228, 250, 0.28));
+  box-shadow: inset 1.5px 1.5px 1px -0.4px rgba(255, 255, 255, 1), inset -1px -1.5px 1px -0.4px rgba(190, 210, 240, 0.75),
+    inset 0 2px 4px -1.5px rgba(255, 255, 255, 0.6), inset 0 -4px 7px -3px rgba(40, 70, 120, 0.22),
+    inset 0 0 7px 0.7px rgba(255, 255, 255, 0.3), inset 0 -10px 14px -10px rgba(20, 30, 60, 0.22),
+    0 5px 16px rgba(20, 20, 20, 0.14), 0 1px 2px rgba(20, 20, 20, 0.10);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.mag-btn { align-items: center; justify-content: center; }   /* (shown as flex, or none on phones, by zoomDisplay) */
+.mag-btn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 0.7px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.mag-btn:hover { transform: scale(1.06); } .mag-btn:active { transform: scale(0.94); transition-duration: 0.12s; }
+.mag-btn svg { display: block; }
+/* (since 2026-12-06, Grace) under 1024px: the magnify icon on the work's page (under the work) and on Buy the Print (right, on the dots' line), larger for a
+   finger; a tap on the work opens the zoom too. In the zoom, one finger moves the work and two pinch it */
+.print-mag { display: none; }
+/* (since 2026-12-06, Grace) the work's page: a 50px square with a gray border, far bottom right of the window, goes on to the next work's page, through all the works
+   and round to the first. It rises with the footer; under 1024px it stays at the bottom right while the page scrolls and stops above the footer */
+.work-nav { position: fixed; right: 24px; bottom: calc(16px + var(--footer-h)); z-index: 15; display: flex; gap: 8px; }   /* (since 2026-12-06, Grace: temporary) a back button beside the next one; to take it away, delete the .prev-work button */
+.next-work { box-sizing: border-box; width: 50px; height: 50px; padding: 0; border: 1px solid #A8A39A; border-radius: 0; background: #FDFDFB; color: #45423D; cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s ease, color 0.2s ease; }
+.next-work:hover { border-color: #141414; color: #141414; }
+.next-work .chev { display: none; }
+/* (since 2026-12-23, Grace, last) desktop (1024px and wider): the boxed arrows again (the glass circles were tried that day), a little smaller: 44px (50px under 1024px) */
+@media (min-width: 1024px) { .next-work { width: 43.7px; height: 43.7px; } .next-work svg:not(.chev) { width: 23.6px; height: 13.8px; } .work-nav { gap: 14px; } }   /* (later) 15% over the 38px: box 43.7px, arrow 23.6 x 13.8px; 14px apart (7px more, the left box moved left) */
+/* (later that day, Grace) locked: at any size the arrows keep one place on the screen, just above where the footer sits, whatever the work, the scrolling or the footer */
+@media (max-width: 557px) { .work-nav { right: 24px; bottom: calc(16px + var(--footer-h)); flex-direction: column; } }   /* phones: one above the other, clear of the text */
+/* wider, under 1024px, where the text can run in two columns up to the right edge: a strip of their own, with the footer locked under it */
+@media (min-width: 558px) and (max-width: 1023px) {
+  .work-nav { left: 0; right: 0; bottom: var(--footer-h); padding: 12px 24px; justify-content: flex-end; background: #FDFDFB; border-top: 1px solid #E7E4DE; }
+  html:has(.work-nav) footer { position: fixed !important; }
+  html:has(.work-nav) .shell { padding-bottom: calc(75px + var(--footer-h)); box-sizing: border-box; }
+}
+/* (since 2026-12-21, Grace) a phone on its side: no bar behind the arrows (it covered half the painting), just the two squares at the right */
+@media (min-width: 558px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) { .work-nav { left: auto; right: 24px; bottom: calc(12px + var(--footer-h)); padding: 0; background: none; border-top: none; } }
+.zoombox { touch-action: none; }
+@media (max-width: 1023px) {
+  .mag-btn { width: 42px; height: 42px; } .mag-btn svg { width: 17px; height: 17px; }
+  .zoom-dock { margin-top: 26px !important; }
+  .print-mag { display: flex; position: absolute; right: var(--side-pad); top: calc(100% + 8px); }
+  /* Buy the Print: the gray wall reaches both edges of the screen, the print running from the logo's left edge to the menu icon's right edge */
+  .print-car { margin: 0 calc(-1 * var(--side-pad)) 34px; }
+  .print-stage { min-height: 0 !important; padding: 36px var(--side-pad) !important; }
+  .print-stage img, .print-stage video { max-height: 78vh !important; max-height: 78svh !important; }
+}
+.zoom-bar .tp-btn { position: relative; }
+.zoom-bar .tp-btn, .zoom-scale { --gx: 30%; --gy: 0%; isolation: isolate; box-sizing: border-box; border: none;
+  background: linear-gradient(170deg, rgba(236, 244, 255, 0.40), rgba(214, 228, 250, 0.28));   /* (later) a slight blue tint */
+  -webkit-backdrop-filter: blur(7px) saturate(1.9) brightness(1.08); backdrop-filter: blur(7px) saturate(1.9) brightness(1.08);
+  box-shadow: inset 2px 2px 1.5px -0.5px rgba(255, 255, 255, 1), inset -1.5px -2px 1.5px -0.5px rgba(190, 210, 240, 0.75),
+    inset 0 3px 6px -2px rgba(255, 255, 255, 0.6), inset 0 -6px 10px -4px rgba(40, 70, 120, 0.22),
+    inset 0 0 10px 1px rgba(255, 255, 255, 0.3), inset 0 -14px 20px -14px rgba(20, 30, 60, 0.22),
+    0 8px 24px rgba(20, 20, 20, 0.16), 0 1px 3px rgba(20, 20, 20, 0.10);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.12s ease; }
+/* (since 2026-11-23, Grace) while the work is being moved (dragged, scrolled or zoomed) the controls step aside; the moment it stops they are back */
+body.zoom-moving .zoom-bar, body.zoom-moving .zoom-scale { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+.zoom-bar { transition: opacity 0.12s ease; }
+.zoom-bar .tp-btn::before, .zoom-scale::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.12) 38%, rgba(255, 255, 255, 0) 70%); }
+.zoom-bar .tp-btn::after, .zoom-scale::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.zoom-bar .tp-btn:hover { transform: scale(1.06); } .zoom-bar .tp-btn:active { transform: scale(0.94); transition-duration: 0.12s; }
+.zoom-scale > * { position: relative; z-index: 1; }
+.zs-btn:hover { background: rgba(255,255,255,0.35); box-shadow: inset 0 1px 1px rgba(255,255,255,0.9); }
+.zs-btn { width: 30px; height: 30px; border: none; border-radius: 50%; padding: 0; background: transparent; color: #1C1C1C; cursor: pointer; display: grid; place-items: center; }
+.zs-range { width: 200px; height: 20px; margin: 0; accent-color: #141414; cursor: pointer; }
+.zs-val { min-width: 3.2em; text-align: right; font-size: calc(11px * var(--fs)); letter-spacing: 0.08em; color: #6E6B66; font-variant-numeric: tabular-nums; }
+@media (min-width: 2501px) { .zs-range { width: 320px; } }
+.zoom-arrow { opacity: 0; transition: opacity 0.2s ease; } .zoombox:hover ~ .zoom-arrow, .zoom-arrow:hover, .zoom-arrow:focus-visible { opacity: 1; }
+/* Header and footer grow with the viewport from 1280px (72px / 43px) to 1920px (80px / 54px) */
+:root { --header-h: clamp(72px, 57px + 1.172vw, 80px); --footer-h: clamp(30.1px, 13.3px + 1.3013vw, 37.8px);   /* (since 2026-10-28) 70% of the earlier 43 - 54px */ }
+@media (min-width: 1024px) { :root { --header-h: calc(clamp(72px, 57px + 1.172vw, 80px) - 8px); } }   /* (since 2026-11-13, Grace) desktop: 4px less above and below the logo and nav */
+@media (min-width: 2501px) { :root { --header-h: 102px; } }   /* (since 2026-11-06, Grace; every page) screens over 2500px: the header 30px taller, 15px more above and below the logo and nav (80px before; 96px for part of the day) */
+/* Side padding, shared by header, main and footer on every page: 24px phone, 48px tablet, 10% from 1024px up */
+:root { --side-pad: 24px; }
+@media (min-width: 1024px) { :root { --side-pad: 48px; } }
+@media (min-width: 1024px) { :root { --side-pad: 10vw; } }
+/* (since 2026-11-06, every page) screens over 2500px: the header's side margins 8% of the width, as on Home, About and Contact, so the
+   header never moves between pages. The footer's content runs from the same distance in as the last letter of CONTACT over 2500px
+   (body-fit.js sets --body-pad), on the nav's lines below that */
+@media (min-width: 2501px) { :root { --side-pad: 8vw; } }
+/* (since 2026-11-06) the detail page's vertical works over 2500px: 80% of their earlier size, and the framed work never taller than
+   the screen less the header and 50px above and below */
+:root { --vert-k: 1; --vert-cap: 100000px; }
+/* (since 2026-11-09, Grace) 15% larger: 0.8 x 1.15 */
+/* and 32px higher (no gap under the "Go back" link's row, which sits left of the work) so the magnify icon under it stays on screen */
+:root { --vert-gap: 32px; }
+@media (min-width: 2501px) { :root { --vert-gap: 0px; } }
+@media (min-width: 2501px) { :root { --vert-k: 0.92; --vert-cap: calc(100vh - var(--header-h) - 100px); } }
+:root { --body-pad: var(--side-pad); }
+@media (min-width: 2501px) { :root { --body-pad: calc(var(--side-pad) + 140px); } }
+html { scrollbar-gutter: stable; }
+/* (since 2026-12-06, Grace) the text under the work (below 1024px) in two columns where there is room for both and a clear gutter: the edition and
+   certificate lines and the two links on the right, the longest of them ending on the work's right edge. html.dt-two, --dt-w and --dt-x come from
+   place(), at the end of the page. Everywhere else the two wrappers are not there (display: contents) and the text is one column */
+.dt-left, .dt-right { display: contents; }
+.dt-head { display: grid; gap: 20px; align-content: start; justify-items: start; width: 100%; min-height: var(--dt-head, 0px); }   /* (since 2026-12-06, Grace: nothing jumps from work to work) the title and tagline always take the same room, so the lines under them stay put: headRoom(), at the end of the page */
+.facts-cert { margin-top: -12px; }   /* 8px under the size, as the lines above it */
+html.dt-two .detail-text { grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px !important; width: var(--dt-w) !important; margin-left: var(--dt-x) !important; justify-self: start !important; }
+html.dt-two .dt-left, html.dt-two .dt-right { display: grid; gap: 20px; align-content: start; justify-items: start; }
+html.dt-two .dt-left { justify-self: stretch; }
+html.dt-two .facts-cert { margin-top: 0; }
+html.dt-two .dt-left, html.dt-two .dt-right { align-self: end; align-self: last baseline; }   /* (later that day, Grace) the right block at the bottom: BUY THE PRINT on the same line as the size */
+/* Grid-size switcher is hidden on phones only */
+@media (max-width: 1023px) { .layout-switch { display: none !important; } }
+/* TEMP: while G5 / G6 / G7 are in the nav, tighten it at tablet widths so the header stays on one line */
+@media (min-width: 1024px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
+@media (min-width: 1024px) and (max-width: 1023px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
+/* Phones in portrait: footer twice as tall */
+@media (max-width: 1023px) and (orientation: portrait) { :root { --footer-h: 42px; } }
+/* (since 2026-10-29) from 768px up the footer sits just below the fold, as on the homepage: there when you scroll, seen only at the very bottom */
+@media (min-width: 1024px) { .shell { min-height: calc(100vh + var(--footer-h)) !important; } }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .shell { min-height: 100vh !important; } }   /* (since 2026-12-06, as About and Contact) with a mouse the footer slides up by itself: no empty strip to scroll to under a page that fits */
+/* Solid CTA hover: a pale fill sweeps in from the left and the text darkens; on leaving it withdraws out through the right */
+.cta { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #141414 !important; transition: color 0.35s ease; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FDFDFB; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1); }
+.cta:hover { color: #141414 !important; }
+.cta:hover::before { transform: scaleX(1); transform-origin: left; }
+@media (min-width: 1024px) and (max-width: 2000px) { .work-title { font-size: calc(15px * var(--fs) * 0.54 + 2px) !important; } }   /* (since 2026-10-29) desktop up to 2000px: hover titles 2px larger */
+/* (since 2026-11-02) every lightbox's controls, as on Tappan: previous and next in 44px white circles, close in a 56px one
+   between them, 18px apart and 40px above the bottom of the screen; on hover the icon slides out and back in */
+.tp-bar { position: fixed; left: 0; right: 0; bottom: 20px; z-index: 41; display: flex; justify-content: center; align-items: center; gap: 18px; pointer-events: none; }
+/* (since 2026-11-06) the round buttons 20px off the screen's bottom (40px before), so the zoom hint above them clears the frame */
+.tp-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 9999px; background: #FFFFFF; color: #1C1C1C; border: none; padding: 0; box-shadow: 0 2px 10px rgba(28, 28, 28, 0.15); display: grid; place-items: center; cursor: pointer; }
+.tp-ic { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; }
+.tp-btn.xl { width: 56px; height: 56px; }
+.tp-btn svg { display: block; }
+.tp-btn.prev:hover svg { animation: tp-prev 0.45s ease-in-out; }
+.tp-btn.next:hover svg { animation: tp-next 0.45s ease-in-out; }
+.tp-btn.xl:hover svg { animation: tp-close 0.45s ease-in-out; }
+@keyframes tp-prev { 49% { transform: translateX(-26px); } 50% { transform: translateX(26px); } }
+@keyframes tp-next { 49% { transform: translateX(26px); } 50% { transform: translateX(-26px); } }
+@keyframes tp-close { 49% { transform: translateY(-34px); } 50% { transform: translateY(34px); } }
+/* (since 2026-11-02) the replay button on a film that plays once: bottom-right over the film, a 36px white circle */
+.film-replay { position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; border-radius: 9999px; border: none; padding: 0; background: rgba(255, 255, 255, 0.9); color: #1C1C1C; box-shadow: 0 2px 10px rgba(28, 28, 28, 0.15); display: grid; place-items: center; cursor: pointer; opacity: 0.85; transition: opacity 0.2s ease, transform 0.2s ease; }
+.film-replay:hover { opacity: 1; transform: rotate(-30deg); }
+.film-replay svg { display: block; }
+/* (since 2026-11-04) the header nav: each link as wide as its bold self (a hidden bold copy under it), so the current page's bold
+   link never pushes its neighbours and the nav sits identically on every page */
+a[data-t] { display: inline-flex; flex-direction: column; align-items: center; }
+a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; pointer-events: none; user-select: none; }
+.prev-box:hover { background: #4A6247 !important; color: #FFFFFF !important; }
+/* (since 2026-11-04) every arrow (previous / next, on the page and in the lightboxes) takes clicks over an invisible 5px border
+   all round it as well, so it is easier to hit */
+:where(button[aria-label^="Previous"], a[aria-label^="Previous"], button[aria-label^="Next"], a[aria-label^="Next"]) { position: relative; }   /* (no weight: an arrow's own position wins) */
+:where(button[aria-label^="Previous"], a[aria-label^="Previous"], button[aria-label^="Next"], a[aria-label^="Next"])::before { content: ""; position: absolute; inset: -5px; }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#FAF9F5"></rect><text x="50" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#141414">A&amp;E</text></svg></template>
+<div class="shell" style="min-height: 100vh; display: flex; flex-direction: column; position: relative">
+<header style="border-bottom: 1px solid #E7E4DE; position: relative; z-index: 30; background: #FDFDFB" data-screen-label="Header">
+  <div style="width: 100%; box-sizing: border-box; margin: 0 auto; padding: {{ mainPad }}; height: var(--header-h); display: flex; flex-wrap: wrap; align-content: center; align-items: {{ headerAlign }}; justify-content: space-between; gap: 32px">
+    <a href="index.html" aria-label="Arbor &amp; Eye" style="position: relative; display: block; width: 216.43px; overflow: visible; font-family: 'EB Garamond', serif; font-size: 29px; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap"><span style="visibility: hidden">Arbor <span style="font-style: italic; text-transform: none; letter-spacing: 0">&amp;</span> Eye</span><img src="../uploads/logo-tol.svg" alt="" aria-hidden="true" style="position: absolute; left: 0; top: -10.74px; width: 216.43px; height: 58.88px; display: block"></a>
+    <div style="display: flex; gap: 40px; align-items: {{ headerAlign }}">
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <nav style="display: flex; gap: 40px; font-size: calc(13px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase">
+          <a href="gallery.html" data-t="Gallery">Gallery</a>
+          <a href="About.dc.html" data-t="About">About</a>
+          <a href="Contact-tabs.dc.html" data-t="Contact">Contact</a>
+          <a class="nav-index" href="works-index.html" data-t="Index">Index</a>
+        </nav>
+      </sc-if>
+      <div style="display: flex; gap: 20px; align-items: {{ headerAlign }}">
+        <div style="display: {{ headerIconsDisplay }}; gap: 20px; align-items: {{ headerAlign }}">
+        <button type="button" data-search-open aria-label="Search" style="display: flex; border: none; background: transparent; padding: 0; cursor: pointer; color: #141414"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.75"></circle><path d="m15.5 15.5 5.5 5.5" stroke-linecap="round"></path></svg></button>
+        <a href="#" aria-label="Cart" style="display: flex; align-items: center; position: relative; color: #141414">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg>
+          <sc-if value="{{ showCartBadge }}" hint-placeholder-val="{{ true }}">
+            <span style="position: absolute; top: -6px; right: -8px; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #141414; color: #FDFDFB; font-size: calc(9px * var(--fs))">{{ cartCount }}</span>
+          </sc-if>
+        </a>
+        </div>
+        <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ toggleMenu }}" aria-label="Menu" style="border: none; background: transparent; padding: 8px 0 8px 8px; cursor: pointer; display: grid; gap: 5px">
+            <span style="display: block; width: 20px; height: 1.5px; background: #141414; transition: transform 0.2s; transform: {{ barTop }}"></span>
+            <span style="display: block; width: 20px; height: 1.5px; background: #141414; transition: opacity 0.2s; opacity: {{ barMid }}"></span>
+            <span style="display: block; width: 20px; height: 1.5px; background: #141414; transition: transform 0.2s; transform: {{ barBot }}"></span>
+          </button>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</header>
+<nav style="position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; right: 0; z-index: 20; background: #FDFDFB; transform: {{ menuTransform }}; visibility: {{ menuVis }}; transition: transform 0.3s ease, visibility 0.3s; display: grid; align-content: start; padding: 8px 24px 20px; font-size: calc(13px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase" data-screen-label="Mobile menu">
+  <a href="gallery.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery</a>
+  <a href="gallery-option-2.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Gallery Option 2</a>
+  <a href="About.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">About</a>
+  <a href="Contact-tabs.dc.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Contact</a>
+  <a href="works-index.html" style="padding: 28px 0; border-bottom: 1px solid #F0EDE7">Index</a>
+  <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+    <a href="#" aria-label="Cart" style="padding: 28px 0; border-top: 1px solid #F0EDE7; display: flex; align-items: center; gap: 14px">
+      <span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg><span style="position: absolute; top: -6px; right: -8px; display: {{ badgeDisplay }}; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #141414; color: #FDFDFB; font-size: calc(9px * var(--fs))">{{ cartCount }}</span></span>
+    </a>
+  </sc-if>
+</nav>
+
+<main style="width: 100%; box-sizing: border-box; margin: 0 auto; padding: {{ mainPad }}; flex: 1; display: flex; flex-direction: column">
+  <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Gallery — Grid (no boxes)" style="padding: {{ topPad }} 0 80px; display: grid; gap: {{ toolbarGap }}; align-content: start">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px 32px">
+        <div class="layout-switch" style="display: flex; gap: 14px; align-items: center">
+          <button onClick="{{ setL3 }}" aria-label="Small grid" style="border: none; background: transparent; padding: 2px; cursor: pointer; display: flex; color: {{ c3 }}">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor"><rect x="0" y="0" width="8" height="8"></rect><rect x="10" y="0" width="8" height="8"></rect><rect x="0" y="10" width="8" height="8"></rect><rect x="10" y="10" width="8" height="8"></rect></svg>
+          </button>
+          <button onClick="{{ setL2 }}" aria-label="Two-column grid" style="border: none; background: transparent; padding: 2px; cursor: pointer; display: flex; color: {{ c2 }}">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor"><rect x="0" y="0" width="8" height="18"></rect><rect x="10" y="0" width="8" height="18"></rect></svg>
+          </button>
+          <button onClick="{{ setL1 }}" aria-label="Single column" style="border: none; background: transparent; padding: 2px; cursor: pointer; display: flex; color: {{ c1 }}">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor"><rect x="0" y="0" width="18" height="18"></rect></svg>
+          </button>
+        </div>
+        <div style="display: flex; gap: 24px 48px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; position: relative">
+          <div class="filter-menu">
+            <button onClick="{{ toggleSeries }}" aria-haspopup="listbox" aria-expanded="{{ seriesOpen }}" style="display: flex; align-items: center; gap: 8px; border: none; background: transparent; padding: 0 0 5px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; color: #141414; cursor: pointer">
+              <svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="#141414" stroke-width="1.2"><path d="m1 1 3.5 4L8 1"></path></svg>
+              {{ seriesLabel }}
+            </button>
+            <sc-if value="{{ seriesOpen }}" hint-placeholder-val="{{ false }}">
+              <div role="listbox" style="position: absolute; top: 100%; right: 0; z-index: 25; width: 240px; margin-top: 6px; background: #FDFDFB; border-top: 1.5px solid #141414; box-shadow: 0 14px 36px rgba(20,20,20,0.12); padding: 14px 0 12px; display: grid">
+                <sc-for list="{{ seriesOptions }}" as="o" hint-placeholder-count="4">
+                  <button onClick="{{ o.pick }}" role="option" aria-selected="{{ o.selected }}" style="text-align: left; border: none; background: transparent; padding: 11px 32px; font-family: inherit; font-size: calc(14px * var(--fs)); font-weight: 300; letter-spacing: 0.08em; color: {{ o.color }}; cursor: pointer; white-space: nowrap" style-hover="color: #6E6B66">{{ o.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div class="filter-menu">
+            <button onClick="{{ toggleAvail }}" aria-haspopup="listbox" aria-expanded="{{ availOpen }}" style="display: flex; align-items: center; gap: 8px; border: none; background: transparent; padding: 0 0 5px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; color: #141414; cursor: pointer">
+              <svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="#141414" stroke-width="1.2"><path d="m1 1 3.5 4L8 1"></path></svg>
+              {{ availLabel }}
+            </button>
+            <sc-if value="{{ availOpen }}" hint-placeholder-val="{{ false }}">
+              <div role="listbox" style="position: absolute; top: 100%; right: 0; z-index: 25; width: 240px; margin-top: 6px; background: #FDFDFB; border-top: 1.5px solid #141414; box-shadow: 0 14px 36px rgba(20,20,20,0.12); padding: 14px 0 12px; display: grid">
+                <sc-for list="{{ availOptions }}" as="o" hint-placeholder-count="4">
+                  <button onClick="{{ o.pick }}" role="option" aria-selected="{{ o.selected }}" style="text-align: left; border: none; background: transparent; padding: 11px 32px; font-family: inherit; font-size: calc(14px * var(--fs)); font-weight: 300; letter-spacing: 0.08em; color: {{ o.color }}; cursor: pointer; white-space: nowrap" style-hover="color: #6E6B66">{{ o.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: {{ gridCols }}; gap: {{ gridGap }}">
+        <sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
+          <div class="work" data-file="{{ c.src }}" style="position: relative; width: 100%; max-width: {{ cardMax }}; margin: 0 auto; aspect-ratio: {{ cellRatio }}; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0; transition: transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1)" style-hover="transform: scale(1.075)">
+            {{ c.img }}
+            <button onClick="{{ c.open }}" aria-label="{{ c.aria }}" style="position: absolute; inset: 0; width: 100%; border: none; background: transparent; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding: 24px; opacity: 0; transition: opacity 0.25s ease" style-hover="opacity: 1">
+            </button>
+            <p class="work-title" style="position: absolute; top: 100%; left: 0; right: 0; margin: 37px 0 0; display: {{ chipDisplay }}; text-align: center; font-family: 'EB Garamond', serif; font-style: normal; font-size: calc(15px * var(--fs) * 0.54); letter-spacing: 0.1em; text-transform: uppercase; color: #141414; opacity: 0; transition: opacity 0.6s cubic-bezier(0.45, 0, 0.55, 1); pointer-events: none">{{ c.title }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 24px 0 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.06em; color: #6E6B66">No works match the selected filters.</p>
+      </sc-if>
+    </section>
+  </sc-if>
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Gallery — Artwork detail" style="padding: {{ topPad }} 0 {{ detailFoot }}; flex: 1; display: grid; grid-template-rows: auto 1fr; gap: {{ detailGap }}; align-content: start">
+      <div>
+        <button class="back-link" onClick="{{ back }}" style="border: none; background: transparent; cursor: pointer; padding: 0 0 3px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; color: #141414; border-bottom: 1px solid #141414" style-hover="color: #6E6B66">&lt; Go back to gallery</button>
+      </div>
+      <div style="display: grid; grid-template-columns: {{ detailCols }}; column-gap: {{ printGap }}; row-gap: {{ detailRowGap }}; align-items: {{ detailItems }}; min-height: {{ detailMinH }}; align-self: {{ detailAlign }}; position: relative; top: {{ detailLift }}; left: {{ detailRight }}">
+        <div class="detail-img" onClick="{{ detailDblClick }}" style="grid-column: 1; grid-row: 1; margin-top: {{ detailImgTop }}; position: relative; cursor: {{ detailCursor }}">
+          {{ detailImg }}
+          <div class="zoom-dock" style="position: absolute; top: 100%; left: {{ detailDotsL }}; width: {{ detailDotsW }}; margin-top: 36px; display: grid; justify-items: center; gap: 10px">
+            <button class="mag-btn" onClick="{{ toggleZoom }}" aria-label="{{ zoomLabel }}" style="display: {{ zoomDisplay }}">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"></path></svg>
+            </button>
+          </div>
+        </div>
+        <div class="detail-text" style="grid-column: {{ detailInfoCol }}; grid-row: {{ detailInfoRow }}; display: grid; gap: 20px; align-content: start; justify-items: start; transform: {{ detailTextShift }}; width: {{ detailTextW }}; max-width: {{ detailTextMax }}; justify-self: {{ detailTextJustify }}; margin: {{ detailTextPos }}">
+          <!-- (since 2026-10-22) in this order: ORIGINAL, the title, the description in quotation marks, the series (a link to G5
+               showing that series), medium and size, the edition and certificate lines, then the two links -->
+          <div class="dt-left">
+          <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Original</p>
+          <div class="dt-head">
+          <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          </div>
+          <!-- (since 2026-12-09, Grace) phones: the year on the series' line, beside it -->
+          <div class="dt-sy">
+          <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
+          <a href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
+          </sc-if>
+          <p class="dt-year" style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">{{ detailYearLine }}</p>
+          </div>
+          <div class="facts" style="width: 100%; display: grid; column-gap: 32px; row-gap: 8px; font-size: calc(14px * var(--fs)); color: #6E6B66; padding-top: 8px">
+            <div class="dt-ms" style="display: grid; gap: 8px">
+              <p style="margin: 0">{{ detailMedium }}</p>
+              <p style="margin: 0">Size: {{ detailSize }}</p>
+            </div>
+          </div>
+          </div>
+          <div class="dt-right">
+            <div class="facts-cert" style="display: grid; gap: 8px; font-size: calc(14px * var(--fs)); color: #6E6B66">
+              <p style="margin: 0; display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M9.001 4.45002C9.70182 4.4501 10.3884 4.64762 10.9822 5.01995C11.5759 5.39227 12.0527 5.92433 12.358 6.55516C12.6633 7.18598 12.7847 7.89006 12.7083 8.5867C12.6319 9.28334 12.3608 9.94436 11.926 10.494V15.841L9 14.281L6.076 15.841V10.494C5.64118 9.94429 5.37004 9.28318 5.29367 8.58645C5.21729 7.88972 5.33878 7.18557 5.64419 6.55471C5.9496 5.92384 6.42658 5.39179 7.02046 5.01955C7.61435 4.6473 8.3001 4.44991 9.001 4.45002ZM11.028 14.346V11.31C10.4247 11.7019 9.72044 11.91 9.001 11.909C8.254 11.909 7.557 11.689 6.974 11.31V14.346L9.001 13.263L11.028 14.346ZM14.658 2.00002C15.4 2.00002 16.003 2.60202 16.003 3.34502V11.857C16.003 12.601 15.4 13.203 14.657 13.203L12.864 13.202V12.305H14.657C14.905 12.305 15.106 12.105 15.106 11.857V3.34502C15.106 3.09802 14.905 2.89702 14.657 2.89702H3.345C3.098 2.89702 2.897 3.09702 2.897 3.34502V11.857C2.897 12.105 3.097 12.306 3.345 12.306L5.137 12.305V13.202H3.345C2.98846 13.202 2.6465 13.0604 2.39429 12.8084C2.14209 12.5564 2.00027 12.2146 2 11.858V3.34502C2 2.60202 2.602 2.00002 3.345 2.00002H14.657H14.658ZM9 5.34702C8.62355 5.33994 8.24947 5.40798 7.89962 5.54715C7.54977 5.68632 7.23117 5.89383 6.96245 6.15755C6.69372 6.42128 6.48026 6.73592 6.33455 7.08309C6.18883 7.43026 6.11378 7.803 6.11378 8.17952C6.11378 8.55603 6.18883 8.92877 6.33455 9.27594C6.48026 9.62311 6.69372 9.93776 6.96245 10.2015C7.23117 10.4652 7.54977 10.6727 7.89962 10.8119C8.24947 10.9511 8.62355 11.0191 9 11.012C9.74201 10.9981 10.4489 10.6935 10.9687 10.1638C11.4886 9.63416 11.7798 8.92166 11.7798 8.17952C11.7798 7.43738 11.4886 6.72487 10.9687 6.19519C10.4489 5.66551 9.74201 5.36096 9 5.34702Z"></path></svg><span style="text-box: trim-both cap alphabetic">Includes a Certificate of Authenticity</span></p>
+              <p style="margin: 0; visibility: {{ limitedVis }}; display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M5.688 6.00002L9.047 2.24402L12.314 6.00002H15V15H3V6.00002H5.688ZM7.03 6.00002H10.988L9.036 3.75602L7.03 6.00002ZM4 7.00002V14H14V7.00002H4ZM6 9.00002V12H12V9.00002H6ZM5 8.00002H13V13H5V8.00002Z"></path></svg><span style="text-box: trim-both cap alphabetic">Part of a limited edition set</span></p>   <!-- (since 2026-12-07, Grace) only on the fourteen Limited Edition works; last, its room kept on the others, so nothing moves from work to work -->
+            </div>
+          <div class="dt-links" style="display: grid; gap: 22px; justify-items: start; padding-top: 40px; font-size: calc(11px * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase">
+            <a href="{{ enquireHref }}" style="border-bottom: 1px solid #141414; padding-bottom: 3px; font-weight: 600">Email to enquire about this piece</a>
+            <button onClick="{{ openPrint }}" style="border: none; background: transparent; cursor: pointer; padding: 0 0 3px; font-family: inherit; font-size: calc(11px * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; color: #141414; border-bottom: 1px solid #141414; font-weight: 600" style-hover="color: #6E6B66">Buy the print</button>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="work-nav">
+        <button class="next-work prev-work" onClick="{{ prevWork }}" aria-label="Previous work" title="Previous work"><svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 7H1M7 1 1 7l6 6"></path></svg></button>
+        <button class="next-work" onClick="{{ nextWork }}" aria-label="Next work" title="Next work"><svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 7h23M17 1l6 6-6 6"></path></svg></button>
+      </div>
+      <sc-if value="{{ zoomOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="zoombox" style="position: fixed; inset: 0; z-index: 40; background: #FFFFFF; overflow: auto; display: flex; align-items: safe center; justify-content: safe center; padding: 56px 32px 200px; box-sizing: border-box">   <!-- (bottom 200px since 2026-11-23, room for the scale; 160 before) -->
+          {{ zoomImg }}
+        </div>
+        <!-- (since 2026-11-25, Grace) the previous / next arrows under the scale removed; the close X stays where it was (the arrow keys still step through the framing views) -->
+        <!-- (since 2026-11-25, Grace, trial) glass - and + either side of the X: each steps the zoom to the next of seven even levels from 1x to 5x -->
+        <div class="tp-bar zoom-bar">
+          <!-- (since 2026-12-03, Grace) chevrons at the ends of the bar: the previous / next work's large image, through all the works, wrapping -->
+          <button class="tp-btn prev" onClick="{{ zoomWorkPrev }}" aria-label="Previous work"><span class="tp-ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M11 1 3 9l8 8" stroke="currentColor" stroke-linecap="square"></path></svg></span></button>
+          <button class="tp-btn zstep" style="display: {{ zoomScaleDisplay }}" onClick="{{ zoomStepOut }}" aria-label="Zoom out"><span class="tp-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14" stroke="currentColor"></path></svg></span></button>
+          <button class="tp-btn xl" onClick="{{ closeZoom }}" aria-label="Close"><span class="tp-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m1 1 14 14M1 15 15 1" stroke="currentColor"></path></svg></span></button>
+          <button class="tp-btn zstep" style="display: {{ zoomScaleDisplay }}" onClick="{{ zoomStepIn }}" aria-label="Zoom in"><span class="tp-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor"></path></svg></span></button>
+          <button class="tp-btn next" onClick="{{ zoomWorkNext }}" aria-label="Next work"><span class="tp-ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="m5 17 8-8-8-8" stroke="currentColor" stroke-linecap="square"></path></svg></span></button>
+        </div>
+        <div class="zoom-scale" style="display: {{ zoomScaleDisplay }}">
+          <button class="zs-btn" onClick="{{ zoomOut }}" aria-label="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M0 7h14" stroke="currentColor"></path></svg></button>
+          <input class="zs-range" type="range" min="1" max="5" step="0.05" value="{{ zoomScaleVal }}" onChange="{{ zoomScaleInput }}" aria-label="Zoom level">
+          <button class="zs-btn" onClick="{{ zoomIn }}" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 0v14M0 7h14" stroke="currentColor"></path></svg></button>
+          <span class="zs-val">{{ zoomScaleLabel }}</span>
+        </div>
+      </sc-if>
+    </section>
+  </sc-if>
+  <sc-if value="{{ isPrint }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Gallery — Print detail" style="padding: {{ topPad }} 0 72px; display: grid; gap: 32px; align-content: start">
+      <div>
+        <button class="back-link" onClick="{{ viewOriginal }}" style="border: none; background: transparent; cursor: pointer; padding: 0 0 3px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; color: #141414; border-bottom: 1px solid #141414" style-hover="color: #6E6B66">View original</button>
+      </div>
+      <div style="display: grid; grid-template-columns: {{ printCols }}; gap: {{ printColGap }}; align-items: {{ printAlign }}; container-type: inline-size">
+        <div class="print-car" style="order: {{ printMainOrder }}; position: relative">
+          <div class="print-stage" onClick="{{ openLightbox }}" role="button" aria-label="View framing options" style="position: relative; background: #F0F2EF; display: flex; align-items: center; justify-content: center; padding: {{ printWallPad }}; box-sizing: border-box; min-height: {{ printStageMin }}; height: {{ printWallH }}; cursor: default">
+            {{ printImg }}
+          </div>
+          <!-- (since 2026-11-06) the dots 30px apart (2.5 times the 12px they were) and each one a 24px target, twice the 12px dot it draws (a 6px clear border round it) -->
+          <div style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 12px; display: flex; justify-content: center; gap: 0">   <!-- (since 2026-11-25, Grace) Studio's dots: current filled light gray, the others a 2px gray ring, 12px apart -->
+            <button class="dot-arrow" onClick="{{ pcPrev }}" aria-label="Previous view"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
+            <sc-for list="{{ pcDots }}" as="dt" hint-placeholder-count="3">
+              <button onClick="{{ dt.pick }}" aria-label="{{ dt.aria }}" aria-current="{{ dt.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ dt.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ dt.ring }}; padding: 0; cursor: pointer"></button>
+            </sc-for>
+            <button class="dot-arrow" onClick="{{ pcNext }}" aria-label="Next view"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
+          </div>
+          <button class="mag-btn print-mag" onClick="{{ openLightbox }}" aria-label="Enlarge print"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"></path></svg></button>
+        </div>
+        <div style="order: {{ printInfoOrder }}; display: grid; gap: 20px; align-content: start; justify-items: start; padding-top: {{ printInfoPad }}">
+          <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Print</p>
+          <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
+          <!-- (since 2026-10-24) under the title, as on the detail page: the description in quotation marks, then the series (a link to
+               G5 showing that series), then the price -->
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
+          <a href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
+          </sc-if>
+          <sc-if value="{{ hasYear }}" hint-placeholder-val="{{ true }}">
+          <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">{{ detailYear }}</p>
+          </sc-if>
+          <p style="margin: 0; font-size: calc(16px * var(--fs)); letter-spacing: 0.08em">{{ printPrice }}</p>
+          <div style="display: grid; gap: 14px; padding-top: 16px">
+            <p style="margin: 0; font-size: calc(12px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase">Size</p>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap">
+              <sc-for list="{{ sizes }}" as="sz" hint-placeholder-count="3">
+                <button onClick="{{ sz.pick }}" style="border: 1px solid #141414; background: {{ sz.bg }}; color: {{ sz.color }}; padding: 10px 22px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.08em; cursor: pointer">{{ sz.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div class="frame-pick" style="display: grid; gap: 18px; padding-top: 20px; width: 100%; max-width: 420px">
+            <p style="margin: 0; font-size: calc(14px * var(--fs)); font-weight: 400; letter-spacing: 0.1em">Choose Your Frame Color</p>
+            <!-- (since 2026-11-22, Grace) the options spread across the column: Unframed on the left edge, the last swatch's right side on the Add to Cart button's -->
+            <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: space-between">
+              <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="3">
+                <button onClick="{{ fr.pick }}" aria-label="{{ fr.aria }}" style="position: relative; border: none; background: transparent; padding: 0 0 16px; cursor: pointer; display: block; font-family: inherit">
+                  <!-- (since 2026-11-22, Grace) the frame swatches at 60% of their earlier 100 x 12px --><span style="display: {{ fr.swatchDisplay }}; width: 60px; height: 7.2px; background: {{ fr.color }}; border: 1px solid #141414; box-sizing: border-box"></span>
+                  <span style="display: {{ fr.textDisplay }}; font-size: calc(14px * var(--fs)); letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A63; line-height: 14px">Unframed</span>
+                  <svg width="60" height="7.2" viewBox="0 0 100 12" fill="none" stroke="#141414" stroke-width="1.667" aria-hidden="true" style="display: {{ fr.customDisplay }}"><defs><linearGradient id="ae-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E9196"></stop><stop offset="0.22" stop-color="#E9EBEE"></stop><stop offset="0.45" stop-color="#A4A8AE"></stop><stop offset="0.62" stop-color="#F4F5F7"></stop><stop offset="0.82" stop-color="#9A9EA4"></stop><stop offset="1" stop-color="#D5D8DC"></stop></linearGradient></defs><rect x="0.5" y="0.5" width="99" height="11" fill="url(#ae-metal)"></rect><line x1="4" y1="12" x2="16" y2="0"></line><line x1="24" y1="12" x2="36" y2="0"></line><line x1="44" y1="12" x2="56" y2="0"></line><line x1="64" y1="12" x2="76" y2="0"></line><line x1="84" y1="12" x2="96" y2="0"></line></svg>
+                  <span aria-hidden="true" style="position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); display: block; line-height: 0; color: #141414; opacity: {{ fr.caret }}"><svg width="16" height="7" viewBox="0 0 16 7" fill="none" stroke="currentColor" stroke-width="1.1" style="display: block"><polyline points="1 6.5 8 1 15 6.5"></polyline></svg></span>
+                </button>
+              </sc-for>
+            </div>
+            <div style="display: grid; gap: 10px; font-size: calc(14px * var(--fs)); font-weight: 400; letter-spacing: 0.1em">
+              <p style="margin: 0">Frame: {{ frameLabel }}</p>
+              <p style="margin: 0">Mount: {{ mountLabel }}</p>
+            </div>
+          </div>
+          <button class="cta" onClick="{{ addToCart }}" style="align-self: start; width: 100%; max-width: 420px; background: #141414; color: #FFFFFF; border: none; padding: 16px 24px; font-family: inherit; font-size: calc(13px * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; margin-top: 28px">Add to cart</button>
+        </div>
+      </div>
+      <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="lightbox" onClick="{{ closeLightbox }}" style="position: fixed; inset: 0; z-index: 40; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 24px 24px 128px; box-sizing: border-box; cursor: zoom-out">
+          {{ lightboxImg }}
+        </div>
+        <div class="tp-bar">
+          <button class="tp-btn prev" onClick="{{ lbPrev }}" aria-label="Previous"><span class="tp-ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M11 1 3 9l8 8" stroke="currentColor" stroke-linecap="square"></path></svg></span></button>
+          <button class="tp-btn xl" onClick="{{ closeLightbox }}" aria-label="Close"><span class="tp-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m1 1 14 14M1 15 15 1" stroke="currentColor"></path></svg></span></button>
+          <button class="tp-btn next" onClick="{{ lbNext }}" aria-label="Next"><span class="tp-ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="m5 17 8-8-8-8" stroke="currentColor" stroke-linecap="square"></path></svg></span></button>
+        </div>
+      </sc-if>
+    </section>
+  </sc-if>
+</main>
+
+<footer style="position: {{ footerPos }}; left: 0; right: 0; bottom: 0; z-index: 20; border-top: 1px solid #E7E4DE; background: #FAF9F5; height: var(--footer-h); box-sizing: border-box; margin-top: auto" data-screen-label="Footer">
+  <div style="width: 100%; height: 100%; box-sizing: border-box; margin: 0 auto; padding: 0 var(--body-pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: calc(12px * var(--fs)); color: #0F0F0F">
+    <p style="margin: 0">Copyright © 2026 <span style="white-space: nowrap">Arbor &amp; Eye</span></p>
+    <div style="display: flex; gap: 16px; align-items: center">
+      <a href="https://www.instagram.com/arbor.eye/" target="_blank" rel="noopener" aria-label="Instagram" style="display: flex; opacity: 0.85" style-hover="opacity: 1">
+        <img src="../uploads/social_IG.png" alt="Instagram" style="display: block; width: 27.5px; height: 27.5px">
+      </a>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;cartCount&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 0, &quot;min&quot;: 0, &quot;max&quot;: 9, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Header&quot;},
+  &quot;hoverTitles&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Grid&quot;}
+}">
+// Works whose details differ from the default (watercolour on paper; every original is 4 x 6 in, set by orientation below)
+const SERIES_NO = { 'Ascent': 1, 'Convergence': 2, 'Core': 3, 'Select': 4, 'Spectrum': 5, 'Structure': 6, 'The Turning': 7, 'Tonal': 8 };
+// (since 2026-11-02) works with a short film of the framed print in a room: the last slide of the buy page's framing carousel and
+// its lightbox (cropped to the picture, muted, looping; from `Videos/Archive 2.zip`)
+const VIDEOS = ['ascent_living-current.jpg', 'structure_framework.jpg', 'ascent_inner-eclipse.jpg', 'structure_within.jpg'];
+// (since 2026-11-02) films that play once instead of looping: Inner Eclipse's runs forward, then in reverse back to its first frame, and stops
+const FILM_ONCE = ['../assets/videos/ascent_inner-eclipse'];
+// (since 2026-11-08, Grace) works with photographs of the framed print on a wall: the buy page shows the photograph for that frame
+// (its framing carousel, the frame swatches and the enlarged view)
+const MOCKUPS = {
+  'ascent_koi.jpg': { white: '../assets/frames/ascent_koi-white.webp', wood: '../assets/frames/ascent_koi-wood.webp', black: '../assets/frames/ascent_koi-black.webp' }
+};
+// the framing views of every work, in carousel order (since 2026-11-08 a wood frame on every work, drawn in #BB8958 where there is
+// no photograph): unframed, white, wood, black
+const frameViews = a => [['none', 'Unframed'], ['white', 'White frame'], ['wood', 'Wood frame'], ['black', 'Black frame']];
+const FRAME_COLOUR = { white: '#FFFFFF', wood: '#BB8958', black: '#141414' };
+const DETAILS = {
+  'Script': { medium: 'Acrylic and pastel on canvas', desc: 'Repeated strokes form a visual language.' },
+  'Brilliance': { medium: 'Acrylic and pastel on canvas', desc: 'Light reveals what was always there' },
+  'Canopy': { medium: 'Acrylic and pastel on canvas', desc: 'Life surrounds us.' },
+  'Passage': { medium: 'Acrylic and pastel on canvas', desc: 'The journey continues.' },
+  'Conduit': { medium: 'Acrylic and pastel on canvas', desc: 'Pathways connect a shared structure.' },
+  'Symbiosis': { medium: 'Acrylic and pastel on canvas', desc: 'Distinct forms exist through mutual relationships.' },
+  'Chamber': { medium: 'Acrylic and pastel on canvas', desc: 'Defined spaces establish internal relationships.' },
+  'Upwelling': { medium: 'Acrylic and pastel on canvas', desc: 'Parallel forms organize a living field.' },
+  'Outliers 1': { medium: 'Acrylic and pastel on canvas' },
+  'Outliers 3': { medium: 'Acrylic and pastel on canvas' },
+  'Outliers 4': { medium: 'Acrylic and pastel on canvas' },
+  'Coastal Silence': { medium: 'Acrylic and pastel on canvas', desc: 'Stillness settles as movement comes to rest.' },
+  'Habitat': { medium: 'Acrylic and pastel on canvas', desc: 'Living forms establish a shared environment.' },
+  'Crossings': { medium: 'Acrylic and pastel on canvas', desc: 'Color settles where forms overlap and diverge.' },
+  'Aurora': { medium: 'Acrylic and pastel on canvas', desc: 'Creation unfolds through harmony.' },
+  'Resonance': { medium: 'Acrylic and pastel on canvas', desc: 'Connection amplifies possibility.' }
+};
+// (since 2026-11-29, Grace) each work's year, shown under the series on the original's page and the buy page; the same years as
+// gallery.html's "y" (keep the two in step). Works not listed (Spectrum, the Outliers, Ascent 1) have no year yet and show none
+const YEARS = {};
+['ascent_living-current.jpg', 'structure_cubicle.jpg', 'structure_within.jpg', 'structure_cadence.jpg', 'structure_crossings.jpg', 'structure_framework.jpg', 'structure_no-1.jpg', 'structure_no-2.jpg', 'structure_no-3.jpg', 'structure_no-4.jpg', 'structure_still-point.jpg', 'structure_the-geometry-of-time.jpg', 'ascent_canyons.jpg', 'ascent_verdance.jpg', 'ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'ascent_shared-orbit.jpg', 'ascent_inner-eclipse.jpg', 'ascent_origin.jpg', 'ascent_koi.jpg', 'ascent_overlook.jpg', 'ascent_no-1.jpg', 'ascent_no-2.jpg', 'ascent_no-3.jpg', 'ascent_no-4.jpg', 'ascent_no-5.jpg', 'ascent_no-6.jpg', 'ascent_no-7.jpg', 'ascent_no-8.jpg', 'ascent_no-9.jpg'].forEach(f => { YEARS[f] = '2025'; });
+['select_brilliance.jpg', 'the-turning_passage.jpg', 'select_aurora.jpg', 'select_confluence.jpg', 'select_emanation.jpg', 'select_singularity.jpg', 'select_grove.jpg', 'select_meridian.jpg', 'select_resonance.jpg', 'the-turning_character.jpg', 'the-turning_discovery.jpg', 'the-turning_momentum.jpg', 'the-turning_the-calling.jpg', 'the-turning_horizon.jpg', 'the-turning_revelation.jpg', 'tonal_current.jpg', 'tonal_firelight.jpg', 'tonal_vesper-2.jpg', 'tonal_vesper-1.jpg', 'convergence_counterform.jpg', 'convergence_synthesis.jpg', 'convergence_counterline.jpg', 'convergence_counterpart.jpg', 'convergence_counterpoint.jpg', 'convergence_convergence-7.jpg', 'tonal_canopy.jpg'].forEach(f => { YEARS[f] = '2024'; });
+['core_script.jpg', 'core_symbiosis.jpg', 'core_conduit.jpg', 'core_chamber.jpg', 'core_untitled.jpg', 'core_habitat.jpg', 'core_affinity.jpg', 'core_emergence.jpg'].forEach(f => { YEARS[f] = '2003'; });
+['core_upwelling.jpg'].forEach(f => { YEARS[f] = '1994'; });
+YEARS['core_articulation.jpg'] = '2023';   // (since 2026-12-10, Grace)
+// (since 2026-12-02, Grace) paint bleeds and Overlook's straight edges on the Buy the Print page only: its cleaned copies in ../assets/print/;
+// the original's page, the galleries, Index and search show the works with their bleeds and rough edges
+// (since 2026-12-07, Grace) the Limited Edition works (the same list as gallery.html): only these say "Part of a limited edition set"
+const LIMITED = ['ascent_living-current.jpg', 'ascent_coastal-silence.jpg', 'ascent_no-5.jpg', 'ascent_no-4.jpg', 'ascent_no-6.jpg', 'structure_cadence.jpg',
+  'core_script.jpg', 'core_chamber.jpg', 'select_brilliance.jpg', 'select_meridian.jpg', 'the-turning_revelation.jpg', 'the-turning_the-calling.jpg', 'the-turning_passage.jpg', 'tonal_firelight.jpg'];
+const PRINT_CLEAN = ['structure_still-point.jpg', 'structure_the-geometry-of-time.jpg', 'structure_within.jpg', 'ascent_overlook.jpg', 'ascent_no-8.jpg', 'ascent_ascent-1.jpg'];
+// (since 2026-12-21, Grace) the detail page: every horizontal work on one sheet, Upwelling's (../assets/gal-works-detail/)
+// (later on 2026-12-21, Grace) the gallery's calmer paper everywhere here: the page, the zoom and Buy the Print (../assets/gal-*; it was works-m70 and print)
+// (since 2026-12-21, Grace: nothing jumps) each work's shape known before its picture has loaded, so the page is laid out right from the first frame
+const shapeOf = d => d.orient === 'Vertical' && !/core_untitled/.test(d.src) ? 2133 / 3200 : /core_articulation/.test(d.src) ? 3200 / 1420 : 3200 / 2049;
+const detailSrc = d => d.src.replace(/^assets\/gal-works-m70\/(?=(core|select|convergence|spectrum|the-turning|tonal)_)/, '../assets/gal-works-detail/');
+const printSrc = d => { const f = d.src.split('/').pop(); return PRINT_CLEAN.includes(f) ? '../assets/gal-print/' + f : d.src; };
+// (since 2026-12-04, Grace) a title over 35 characters breaks onto two lines, as even as the words allow, at least two words on the second
+const twoLine = t => {
+  if (!t || t.length <= 35) return t;
+  const w = t.split(' ');
+  if (w.length < 3) return t;
+  let best = t, bd = Infinity;
+  for (let i = 1; i <= w.length - 2; i++) {
+    const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), d = Math.abs(a.length - b.length);
+    if (d < bd) { bd = d; best = a + '\n' + b; }
+  }
+  return best;
+};
+// (trial, 2026-12-08, Grace, for Ned) ?paper=0 to 4: Brilliance on today's paper (0) or another (4: the original image, live 2026-11-24 to 12-06), linked from paper-tones.html; the arrows step through the five. To end it: delete PAPER and the lines that use it
+const PAPER = (/[?&]paper=([0-4])\b/.exec(location.search) || [])[1];
+class Component extends DCLogic {
+  state = { mobile: typeof window !== 'undefined' && window.innerWidth < 1024, tablet: typeof window !== 'undefined' && window.innerWidth < 1024, stackDetail: typeof window !== 'undefined' && window.innerWidth < 1024, narrowGrid: typeof window !== 'undefined' && window.innerWidth < 1024, menuOpen: false, layout: 'g3', series: 'All', avail: 'All', sel: null, zoom: false, zoomLevel: 1, printView: false, openMenu: null, size: 0, added: 0, frame: 'white', lightbox: false, lbIndex: 0, lbRatio: 1.5, detailRatio: 1.5, detailShift: 0, detailDotsW: '100%', detailImgOff: 0, detailTextW: 'auto', detailTextMax: 'none', detailView: 0 };
+  // [file in ../assets/works (2400px; the grid shows the 600px copy in ../assets/thumbs), series, title, tagline, vertical, hidden]
+  arts = [
+    ['select_brilliance.jpg', 'Select', 'Brilliance', 'Light reveals what was always there.', false], // first in the gallery, per Ned
+    ['core_script.jpg', 'Core', 'Script', 'Repeated strokes form a visual language.', false],
+    ['core_symbiosis.jpg', 'Core', 'Symbiosis', 'Distinct forms exist through mutual relationships.', false],
+    ['core_conduit.jpg', 'Core', 'Conduit', 'Pathways connect a shared structure.', false],
+    ['core_articulation.jpg', 'Core', 'Articulation', 'Individual forms define a shared rhythm.', false], // (since 2026-12-01, Grace) back in Core; was hidden at Ned's request
+    ['core_chamber.jpg', 'Core', 'Chamber', 'Defined spaces establish internal relationships.', false],
+    ['core_untitled.jpg', 'Core', 'Recurrence', 'The interplay between rhythm and impulse, revealing continuity without uniformity.', true],
+    ['core_habitat.jpg', 'Core', 'Habitat', 'Living forms establish a shared environment.', false],
+    ['core_affinity.jpg', 'Core', 'Affinity', 'Related forms create a unified field.', false],
+    ['core_upwelling.jpg', 'Core', 'Upwelling', 'Parallel forms organize a living field.', false],
+    ['core_emergence.jpg', 'Core', 'Emergence', 'Variation gives rise to complexity.', false],
+    ['the-turning_passage.jpg', 'The Turning', 'Passage', 'The journey continues.', false],
+    ['outliers_outliers-1.jpg', 'Outliers', 'Outliers 1', '', false],
+    ['outliers_outliers-2.jpg', 'Outliers', 'Outliers 2', '', false],
+    ['outliers_outliers-3.jpg', 'Outliers', 'Outliers 3', '', false],
+    ['outliers_outliers-4.jpg', 'Outliers', 'Outliers 4', '', false],
+    ['outliers_outliers-5.jpg', 'Outliers', 'Outliers 5', '', false],
+    ['outliers_outliers-6.jpg', 'Outliers', 'Outliers 6', '', false],
+    ['outliers_outliers-7.jpg', 'Outliers', 'Outliers 7', '', false],
+    ['select_aurora.jpg', 'Select', 'Aurora', 'Creation unfolds through harmony.', false],
+    ['select_confluence.jpg', 'Select', 'Confluence', 'Movement gives rise to a shared course.', false],
+    ['select_emanation.jpg', 'Select', 'Emanation', 'Unity creates renewal.', false],
+    ['select_singularity.jpg', 'Select', 'Singularity', 'Creation begins from within.', false],
+    ['select_grove.jpg', 'Select', 'Grove', 'Rooted in nature, shared by connection.', false],
+    ['select_meridian.jpg', 'Select', 'Meridian', 'Growth follows an unseen order.', false],
+    ['select_resonance.jpg', 'Select', 'Resonance', 'Connection amplifies possibility.', false],
+    ['spectrum_biome.jpg', 'Spectrum', 'Biome', 'Diversity shapes the whole.', false],
+    ['spectrum_archipelago.jpg', 'Spectrum', 'Archipelago', 'Separation reveals connection.', false],
+    ['spectrum_opalescence.jpg', 'Spectrum', 'Opalescence', 'Light reveals the unseen.', false],
+    ['spectrum_chroma.jpg', 'Spectrum', 'Chroma', 'Color gives form to diversity.', false],
+    ['the-turning_discovery.jpg', 'Spectrum', 'Discovery', 'Possibility unfolds.', false],   // (since 2026-11-30, Grace: moved from The Turning; file name kept)
+    ['structure_cubicle.jpg', 'Structure', 'Cubicle', 'Planes construct an implied volume.', true],
+    ['structure_within.jpg', 'Structure', 'Within', 'Line defines a space for color.', true],
+    ['structure_cadence.jpg', 'Structure', 'Cadence', 'Color follows an arc of repeating forms.', true],
+    ['structure_crossings.jpg', 'Structure', 'Crossings', 'Color settles where forms overlap and diverge.', true],
+    ['structure_framework.jpg', 'Structure', 'Framework', 'Color settles within a framework of line and form.', true],
+    ['structure_no-1.jpg', 'Structure', 'Equilibrium', 'Geometry and color coexist with suspended harmony.', true],
+    ['structure_no-2.jpg', 'Structure', 'Periodicity', 'The recurrence of form establishes a measure of time and space.', true],
+    ['structure_no-3.jpg', 'Structure', 'Divergence', 'Distinct forms follow separate paths from a shared origin.', true],
+    ['structure_no-4.jpg', 'Structure', 'Reciprocity', 'The original relationship between form and framework is reversed, challenging the distinction between the two.', true],
+    ['structure_still-point.jpg', 'Structure', 'Still Point', 'A vivid concentration of color, anchored within a composition defined by movement.', true],
+    ['structure_the-geometry-of-time.jpg', 'Structure', 'The Geometry of Time', 'Through repetition, overlap and diminishing scale, the composition gives physical dimension to the passage of time.', true],
+    ['the-turning_character.jpg', 'The Turning', 'Character', 'Every mark leaves its mark.', false],
+    ['the-turning_momentum.jpg', 'The Turning', 'Momentum', 'Movement creates possibility.', false],
+    ['the-turning_the-calling.jpg', 'The Turning', 'The Calling', 'Purpose awaits.', false],
+    ['the-turning_horizon.jpg', 'The Turning', 'Horizon', 'Beyond awaits.', false],
+    ['the-turning_revelation.jpg', 'The Turning', 'Revelation', 'The ordinary made extraordinary.', false],
+    ['tonal_current.jpg', 'Tonal', 'Current', 'Everything flows.', false],
+    ['tonal_firelight.jpg', 'Tonal', 'Firelight', 'Warmth endures.', false],
+    ['tonal_vesper-2.jpg', 'Tonal', 'Vesper', 'The quiet deepens.', false],
+    ['tonal_vesper-1.jpg', 'Tonal', 'Vesper', 'Stillness remains.', false],
+    ['convergence_counterform.jpg', 'Convergence', 'Counterform', 'Complementary forms establish a shared structure.', false],
+    ['convergence_synthesis.jpg', 'Convergence', 'Synthesis', 'Independent elements become something greater.', false],
+    ['convergence_counterline.jpg', 'Convergence', 'Counterline', 'A shared boundary preserves distinction.', false],
+    ['convergence_counterpart.jpg', 'Convergence', 'Counterpart', 'Corresponding forms mirror across a shared divide.', false],
+    ['convergence_counterpoint.jpg', 'Convergence', 'Counterpoint', 'Independent gestures create a shared rhythm.', false],
+    ['convergence_convergence-7.jpg', 'Convergence', 'Convergence 7', '', false],
+    ['ascent_ascent-1.jpg', 'Ascent', 'Ascent 1', '', true, true],   // (hidden since 2026-12-06: it is not in the Gallery, so the next-work button passes it over)
+    ['ascent_canyons.jpg', 'Ascent', 'Canyons', 'Ancient channels carve the landscape, exposing a terrain shaped from within.', true],
+    ['ascent_verdance.jpg', 'Ascent', 'Verdance', 'Layers of green and violet gather into a landscape alive with quiet renewal.', true],
+    ['ascent_living-current.jpg', 'Ascent', 'Living Current', 'Movement gathers, divides, and begins again, revealing a form that is never fixed.', true],
+    ['ascent_coastal-silence.jpg', 'Ascent', 'Coastal Silence', 'Stillness settles as movement comes to rest.', true],
+    ['ascent_shared-orbit.jpg', 'Ascent', 'Shared Orbit', 'Separate forms move within the same field, each shaped by the gravity of the whole.', true],
+    ['ascent_inner-eclipse.jpg', 'Ascent', 'Inner Eclipse', 'Light returns to its center, where every passage alters what remains.', true],
+    ['ascent_origin.jpg', 'Ascent', 'Origin', 'The first instructions unfold within a single helix.', true],
+    ['ascent_koi.jpg', 'Ascent', 'Koi', 'Beneath still waters, crimson forms weave through a landscape of quiet motion.', true],
+    ['ascent_overlook.jpg', 'Ascent', 'Overlook', 'From above, land and water trace a landscape shaped by quiet movement.', true],
+    ['ascent_no-1.jpg', 'Ascent', 'The Weight of Light', 'A moment of alignment, suspended between its border and the light that surrounds it.', true],
+    ['ascent_no-2.jpg', 'Ascent', 'Within and Without', 'Defined by layers of enclosure, the composition explores the relationship between interior space and its surroundings.', true],
+    ['ascent_no-3.jpg', 'Ascent', 'A Light Across the Water', 'Drawn from “the green light” in The Great Gatsby, this is a reflection on our experience as humans—our inclination to look toward the future while remaining inextricably tethered to the past.\n\n“So we beat on, boats against the current, borne back ceaselessly into the past.”\n\n— F. Scott Fitzgerald, The Great Gatsby, 1925', true],
+    ['ascent_no-4.jpg', 'Ascent', 'The Architecture of Chance', 'Finding order within the unexpected, not by eliminating uncertainty, but by discovering the possibilities within it.', true],
+    ['ascent_no-5.jpg', 'Ascent', 'Beautiful Discord', 'Contrasting colors and expressive gestures find cohesion and balance in a framework of geometry.', true],
+    ['ascent_no-6.jpg', 'Ascent', 'Latitude', 'The intersection of natural formations and imagined boundaries—a reminder that the world does not always conform to the lines we draw upon it.', true],
+    ['ascent_no-7.jpg', 'Ascent', 'Tributaries', 'Distinct paths converge, blurring the lines between the individual and the collective.', true],
+    ['ascent_no-8.jpg', 'Ascent', 'Nascent', 'The beginning of something soon to be defined, suspended between possibility and form.', true],
+    ['ascent_no-9.jpg', 'Ascent', 'Ephemeral', 'The space between experiencing something and remembering it.', true],
+    ['tonal_canopy.jpg', 'Tonal', 'Canopy', 'Life surrounds us.', false]
+  ].map(([f, s, t, tag, vertical, hidden]) => ({
+    hidden: !!hidden || s === 'Outliers',   // (since 2026-10-24 the Outliers are hidden from the site for now)
+    orient: vertical ? 'Vertical' : 'Horizontal',
+    src: (PAPER > 0 && f === 'select_brilliance.jpg' ? '../assets/paper-trial/' + PAPER + '/' : '../assets/gal-works-m70/') + f,
+    video: VIDEOS.includes(f) ? '../assets/videos/' + f.replace('.jpg', '') : null,   // (+ .mp4 / .jpg poster)
+    mock: MOCKUPS[f] || null,   // (since 2026-11-08) photographs of the framed print, by frame
+    title: t,
+    series: s,
+    avail: 'Available',
+    medium: (DETAILS[t] || {}).medium || 'Watercolor on paper',
+    size: vertical ? '6\u2033 x 4\u2033' : '4\u2033 x 6\u2033',   // (since 2026-10-22) every original: 4" x 6" for horizontals, 6" x 4" for verticals
+    desc: tag || (DETAILS[t] || {}).desc || '',
+    year: YEARS[f] || ''
+  }));
+  // (since 2026-11-28, Grace) the zoom view opens at its smallest (1x; it was 2x from 2026-11-23), centred on the work; the scale on the right, the wheel or a
+  // pinch change it (1x to 5x) and a drag moves the work; clicks on the work do nothing (the double-click steps are gone)
+  setZoom(open, then) {
+    cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null;
+    document.body.style.overflow = open ? 'hidden' : '';
+    this.setState({ zoom: open, zoomLevel: 1, zoomVid: false }, () => { if (open) this.zoomCentre(); if (then) then(); });
+  }
+  // (since 2026-12-03, Grace) in the magnified view: step to the previous / next work's large image, through all the works,
+  // wrapping; it opens unframed at 1x, centred, and the page behind moves to that work too
+  zoomWorkStep(d) {
+    cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null;
+    this.setState(s => ({ sel: ((s.sel || 0) + d + this.arts.length) % this.arts.length, detailView: 0, zoomVid: false, zoomLevel: 1 }),
+      () => { window.scrollTo(0, 0); this.zoomCentre(); });
+  }
+  // (since 2026-12-06, Grace) the square button at the bottom right: the next work's page, its picture loaded first so nothing jumps
+  nextWork(d = 1) {   // d = -1: the work before
+    if (PAPER) { location.replace('Gallery.dc.html?paper=' + ((+PAPER + d + 5) % 5) + '#select_brilliance.jpg'); return; }
+    const after = k => { const n = this.arts.length; do k = (k + d + n) % n; while (this.arts[k].hidden); return k; };   // (works hidden from the gallery are passed over)
+    const to = after(this.nextTo != null ? this.nextTo : this.state.sel || 0), im = new Image();
+    this.nextTo = to; im.src = detailSrc(this.arts[to]);
+    // (since 2026-12-21, Grace) between a vertical and a horizontal, whose places differ, the work and its text fade out, change unseen and fade in,
+    // once the new picture is really there; between two of a kind nothing moves, so they change at once
+    const grid = () => { const w = document.querySelector('.detail-img'); return w && w.parentElement; };
+    const show = () => { if (this.nextTo !== to) return;
+      const g = grid(), r = im.naturalWidth ? im.naturalWidth / im.naturalHeight : shapeOf(this.arts[to]);
+      if (g && g.animate && !this.state.zoom && (r < 1) !== (this.state.detailRatio < 1) && !this.fadeA) {
+        this.fadeA = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+        setTimeout(() => swap(), 190); return; }
+      if (this.fadeA && this.fadeA.playState !== 'finished') { setTimeout(show, 30); return; }
+      swap(); };
+    const fadeIn = () => { const a = this.fadeA, w = document.querySelector('.detail-img img'); if (!a) return;
+      const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (this.fadeA !== a || this.nextTo != null) return; this.fadeA = null; const g = grid(); a.cancel(); if (g) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' }); }));
+      Promise.race([w && w.decode ? w.decode() : null, new Promise(d => setTimeout(d, 1500))]).then(go, go); };
+    const swap = () => { if (this.nextTo !== to) return; this.nextTo = null; this.shapeFor = im.naturalWidth ? this.arts[to].src : null;
+      this.setState(Object.assign({ sel: to, detailView: 0, zoomVid: false }, im.naturalWidth ? { detailRatio: im.naturalWidth / im.naturalHeight } : {}), () => { fadeIn(); const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); top(); requestAnimationFrame(() => { top(); requestAnimationFrame(top); }); /* at once, not gliding (since 2026-12-06, Grace: the work slid into place); again for two frames, past a scroll still under way */ new Image().src = detailSrc(this.arts[after(to)]); }); };
+    Promise.race([im.decode(), new Promise(r => setTimeout(r, 2500))]).then(show, show);
+  }
+  zoomCentre() {
+    if (this.tz) { this.tz.reset(); return; }   // (since 2026-12-08, Grace) touch screens: touch-zoom.js does all the zooming and moving
+    let n = 0; const go = () => { const box = document.querySelector('.zoombox'), img = box && box.querySelector('img');
+      if (img && img.complete && img.naturalWidth) { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = (box.scrollHeight - box.clientHeight) / 2; }
+      if (++n < 12) requestAnimationFrame(go); };
+    requestAnimationFrame(go);
+  }
+  // (since 2026-11-26) zoom about the middle of the view (the scale and its + / - buttons): the point of the work at the middle of
+  // what is showing (above the 104px toolbar) stays put. The scroll is set as soon as the new size is drawn, in the same update,
+  // so nothing jumps
+  zoomFocus() {
+    const box = document.querySelector('.zoombox'), img = box && box.querySelector('img'); if (!img || !img.offsetWidth) return null;
+    const cx = box.clientWidth / 2, cy = (box.clientHeight - 104) / 2;
+    return { box, img, cx, cy, fx: (box.scrollLeft + cx - img.offsetLeft) / img.offsetWidth, fy: (box.scrollTop + cy - img.offsetTop) / img.offsetHeight };
+  }
+  zoomAt(level, F) {
+    level = Math.max(1, Math.min(5, level)); if (!F) return;
+    this.setState({ zoomLevel: level }, () => {
+      F.box.scrollLeft = F.img.offsetLeft + F.fx * F.img.offsetWidth - F.cx;
+      F.box.scrollTop = F.img.offsetTop + F.fy * F.img.offsetHeight - F.cy;
+    });
+  }
+  zoomMid(level) { if (this.tz) { const b = document.querySelector('.zoombox'); if (b) this.tz.to(level, b.clientWidth / 2, (b.clientHeight - 104) / 2); return; } this.zoomAt(level, this.zoomFocus()); }
+  // (since 2026-11-26, Ned via Grace) the + and - glide to the next level, passing through every size in between (about 0.45s,
+  // eased), about the point that was in the middle when the glide began; a further click while it glides heads on from the level it
+  // was heading for, about the same point
+  zoomGlide(to) {
+    if (this.tz) { this.tz.glide(to); return; }
+    cancelAnimationFrame(this.zgRaf);
+    const F = (this.zgTo != null && this.zgF) || this.zoomFocus(); if (!F) return;
+    this.zgF = F; this.zgTo = to = Math.max(1, Math.min(5, to));
+    const from = this.state.zoomLevel, t0 = performance.now(), D = 450;
+    const tick = now => {
+      const t = Math.min(1, (now - t0) / D), k = 1 - Math.pow(1 - t, 3);
+      this.zoomAt(from + (to - from) * k, F);
+      if (t < 1) this.zgRaf = requestAnimationFrame(tick); else { this.zgTo = null; this.zgF = null; }
+    };
+    this.zgRaf = requestAnimationFrame(tick);
+  }
+  zoomAim() { if (this.tz) return this.tz.aim; return this.zgTo != null ? this.zgTo : this.state.zoomLevel; }
+  // step the zoom level, then scroll the lightbox so the point that was clicked stays in view
+  zoomStep(e, level) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    this.setState({ zoomLevel: level });
+    setTimeout(() => {
+      const box = document.querySelector('.zoombox'); const img = box && box.querySelector('img'); if (!img) return;
+      box.scrollLeft = img.offsetLeft + fx * img.offsetWidth - box.clientWidth / 2;
+      box.scrollTop = img.offsetTop + fy * img.offsetHeight - box.clientHeight / 2;
+    }, 30);
+  }
+  // Tap / click zones and finger swipes on the framing carousels: right half or swipe left = next, left half or swipe right = previous
+  side(e) { const r = e.currentTarget.getBoundingClientRect(); return (e.clientX - r.left) > r.width / 2 ? 1 : 2; } // +1 next, +2 = previous (mod 3)
+  viewTouchStart(e) { this.touchX = e.touches[0].clientX; }
+  viewSwipe(e, go) { const dx = e.changedTouches[0].clientX - this.touchX; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }
+  // Fallback if an artwork file is missing: a light green box
+  ph(a) { return e => { e.currentTarget.src = a.orient === 'Vertical' ? '../assets/placeholder-portrait.svg' : '../assets/placeholder-landscape.svg'; }; }
+  // Open menu: page scroll locked at the top, menu fixed below the header, footer pinned to the bottom of the screen
+  setMenu(open) {
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) window.scrollTo({ top: 0, behavior: 'instant' });
+    this.setState({ menuOpen: open });
+  }
+  // detail view (desktop and tablet): the text block moves left to the midpoint of the white space between it and the artwork
+  // (since 2026-12-11, Grace) the text's own height, from ORIGINAL's top to the last line's bottom (the block itself stretches to its grid row)
+  textH(text) { const r = document.createRange(); r.selectNodeContents(text); const b = r.getBoundingClientRect(); return b.height ? b.bottom - text.getBoundingClientRect().top : 0; }
+  measureDetail() {
+    if (this.state.zoom) return;   // (since 2026-11-23) not under the zoom view: opening it hides the page's scrollbar, and re-measuring the hidden page then looped
+    const img = document.querySelector('[data-screen-label="Gallery \u2014 Artwork detail"] img');
+    const text = img && img.parentElement.nextElementSibling;
+    // the text block sits 105px to the right of the artwork on desktop (120px on tablet), and the framing dots centre under the
+    // artwork. Every work, landscape or portrait: the artwork and its text are centred together as one block in the content area
+    // (landscapes since 2026-10-13, portraits since 2026-10-24; a portrait used to end just left of the centre line with its text
+    // just right of it, which left the whole block sitting left of centre).
+    // (since 2026-12-02, Grace) never more than 75px between the work and its text, landscape or vertical (was 105, 85 beside a vertical; 120 on tablet)
+    const GAP = 74.5;
+    const V_TEXT_H = [502, 528], V_TEXT_W = 335, H_TEXT_H = 457;   // (since 2026-12-21, Grace) the text sizes every work is placed by, whatever its own text: the usual height (beside a vertical: up to 2000px wide, over it), and the verticals' middling line length
+    // Stacked (below 1280px, not phones; below 1330px until 2026-11-23, when Grace had 1280 desktops side by side): the artwork is centred and its text sits underneath, as wide as the artwork and lined up with it.
+    let x = 0, dots = '100%', off = 0, tw = 'auto', tmax = 'none', g = 0, vt = null;
+    if (img && text && !this.state.mobile && this.state.stackDetail) tw = img.offsetWidth + 'px';
+    else if (img && text && !this.state.mobile && this.state.detailRatio < 1) {
+      // (since 2026-12-06, Grace) every vertical work and its text in exactly the same place, whatever the title's length: placed as if each text were
+      // the usual 367 x 457px (the size most have), so nothing jumps from work to work; a title too long for the space beside the work wraps
+      const wrap = img.parentElement, iw = img.offsetWidth, cw = wrap.parentElement.clientWidth, fs = parseFloat(getComputedStyle(text.querySelector('p')).fontSize) / 13 || 1;
+      off = Math.max(0, (cw - (iw + GAP + 367 * fs)) / 2); dots = iw + 'px';
+      const l = off + iw + GAP; vt = [l, Math.min(Math.max(367 * fs, cw - l - (window.innerWidth >= 1280 ? 35 : 0)), Math.max(300 * fs, document.documentElement.clientWidth - 24 - text.getBoundingClientRect().left)) /* (since 2026-12-21, Grace) never past the window's side: a long title wraps */, Math.max(0, (() => { const ir = img.getBoundingClientRect(), base = text.getBoundingClientRect().top - (parseFloat((this.state.detailV || '').split(' ')[2]) || 0); return ir.top + ir.height / 2 - base - V_TEXT_H[fs > 1 ? 1 : 0] / 2; })())]   /* (since 2026-12-21, Grace) one height for every text, so it always starts at the same place (from 12-11 it was centred by its real height) */.map(v => v.toFixed(1)).join(' ') + (document.documentElement.clientWidth - text.getBoundingClientRect().left < 440 * fs ? ' tight' : '');   // tight: a two-word title may break, so it stays on the screen
+    }
+    else if (img && text && !this.state.mobile) {
+      const wrap = img.parentElement, grow = this.state.detailGrow || 0, iw = img.offsetWidth - grow;
+      off = Math.max(0, (wrap.parentElement.clientWidth - (iw + GAP + text.offsetWidth)) / 2);
+      // (since 2026-11-13, Grace) a landscape work starts on the logo's line (and the Back link's): it grows leftward by the space
+      // the centring left there; its right edge, the text and the dots' centre stay where they were
+      g = this.state.detailRatio >= 1 ? off : 0; if (g) off = 0;
+      // (since 2026-11-30, Grace) a vertical work 40px further right and its text 20px (the gap between them 20px narrower); where a
+      // long title leaves the text no room to move (narrow desktops), the work moves only as far as keeps 64px between them
+      const room = text.offsetLeft - (wrap.offsetLeft + off + iw + g), x0 = Math.max(0, room - GAP);
+      const tM = 0, vR = this.state.detailRatio < 1 ? Math.min(40, Math.max(0, room - x0 + tM - 74.5)) : 0;
+      off += vR; x = x0 - tM;
+      dots = (iw + g) + 'px';
+      // (later on 2026-12-06, Grace: the horizontals too) the text column is always 367px (every title and tagline fits), so the work's width and the text's left never
+      // change; the tops are placed as if every work were 3:2 and every text 457px tall (506 over 2000px wide), the tallest, so Articulation and the longer texts start there as well
+      const fs = parseFloat(getComputedStyle(text.querySelector('p')).fontSize) / 13 || 1, h = (iw + g) / 1.5, T = fs > 1 ? 506 : 457, H = Math.max(h, T);
+      // (since 2026-12-10, Grace) the work's top level with the top of the capitals of ORIGINAL above the title (it had sat about 20px higher)
+      const p0 = text.querySelector('p'), cs0 = getComputedStyle(p0), cx = this.capCtx || (this.capCtx = document.createElement('canvas').getContext('2d'));
+      cx.font = cs0.fontWeight + ' ' + cs0.fontSize + ' ' + cs0.fontFamily; const mt = cx.measureText('ORIGINAL');
+      const capOff = (p0.getBoundingClientRect().top - text.getBoundingClientRect().top) + (p0.getBoundingClientRect().height - mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2 + mt.fontBoundingBoxAscent - mt.actualBoundingBoxAscent;
+      const iw0 = img.parentElement, colGap = (iw0.getBoundingClientRect().top - parseFloat(getComputedStyle(iw0).marginTop)) - (text.getBoundingClientRect().top - parseFloat(cs0.marginTop && getComputedStyle(text).marginTop));   // (the work's column starts lower than the text's)
+      // (since 2026-12-11, Grace) the text centred on the work again, from both blocks' real heights (the 12-10 top alignment undone)
+      // (since 2026-12-21, Grace) every text at the same place: C from the shared sheet's height (Articulation's is shorter) and one text height
+      const ih = img.offsetHeight || h, sh = (iw + g) * 2049 / 3200, th = H_TEXT_H * fs, C = Math.max(colGap + sh / 2, th / 2), iT = Math.max(0, C - colGap - ih / 2), tT = Math.max(0, C - th / 2), H2 = Math.max(C - colGap + sh / 2, tT + th); void capOff; void H; void T;
+      vt = [iT, tT, H2].map(v => v.toFixed(1)).join(' ');
+    }
+    // (since 2026-12-21, Grace) desktop, a vertical work: the work and its text centred on the screen as one block, every one in exactly the
+    // same place: centred as if each text were V_TEXT_W wide (for a few hours it went by each text's own longest line, and the works jumped)
+    if (img && text && !this.state.mobile && !this.state.stackDetail && this.state.detailRatio < 1) {
+      const fs = parseFloat(getComputedStyle(text.querySelector('p')).fontSize) / 13 || 1, right = text.getBoundingClientRect().left + V_TEXT_W * fs;
+      const c0 = this.state.detailC || 0, c = c0 + document.documentElement.clientWidth / 2 - (img.getBoundingClientRect().left + right) / 2;
+      if (Math.abs(c - c0) > 0.5) this.setState({ detailC: c });
+    }
+    // (since 2026-11-23) sizes compared to the pixel, so a sub-pixel wobble (a scrollbar coming and going) cannot loop
+    const diffPx = (a, b) => { const p = parseFloat(a), q = parseFloat(b); return isNaN(p) || isNaN(q) ? a !== b : Math.abs(p - q) > 1; };
+    // (since 2026-12-01, Grace) the description may run as wide as the work's title (never narrower than 24em), so a long one breaks on fewer lines
+    const h1 = text && text.querySelector('h1'), titleW = h1 ? Math.ceil(h1.getBoundingClientRect().width) : 0;
+    if (Math.abs(titleW - (this.state.detailTitleW || 0)) > 1) this.setState({ detailTitleW: titleW });
+    if (vt !== (this.state.detailV || null)) this.setState({ detailV: vt });
+    if (Math.abs(x - this.state.detailShift) > 0.5 || Math.abs(off - this.state.detailImgOff) > 0.5 || Math.abs(g - (this.state.detailGrow || 0)) > 0.5 || diffPx(dots, this.state.detailDotsW) || diffPx(tw, this.state.detailTextW) || tmax !== this.state.detailTextMax) this.setState({ detailGrow: g, detailShift: x, detailDotsW: dots, detailImgOff: off, detailTextW: tw, detailTextMax: tmax });
+  }
+  shows(a, st) { return !a.hidden && (st.series === 'All' || a.series === st.series || a.orient === st.series) && (st.avail === 'All' || a.avail === st.avail); }
+  // ---- Filter change (desktop and tablet): the works leaving shrink away first; then the ones that stay glide to their new
+  // places while the newcomers rise in behind them, each a beat after the last
+  shuffleTo(patch) {
+    const next = Object.assign({}, this.state, patch);
+    const cards = [...document.querySelectorAll('.work[data-file]')];
+    if (this.state.mobile || !cards.length) { this.setState(Object.assign({ openMenu: null }, patch)); return; }
+    this.flipFrom = new Map(cards.map(c => [c.dataset.file, c.getBoundingClientRect()]));
+    let leaving = 0;
+    cards.forEach((c, i) => {
+      if (this.arts.some(a => a.src === c.dataset.file && this.shows(a, next))) return;
+      leaving++; c.style.transition = 'opacity 0.3s ease, transform 0.3s ease'; c.style.transitionDelay = Math.min(i * 10, 150) + 'ms';
+      c.style.opacity = '0'; c.style.transform = 'scale(0.9)'; c.style.pointerEvents = 'none';
+    });
+    clearTimeout(this.flipT);
+    this.flipT = setTimeout(() => this.setState(Object.assign({ openMenu: null }, patch)), leaving ? 320 : 0);
+  }
+  flip() {
+    const from = this.flipFrom; this.flipFrom = null;
+    const cards = [...document.querySelectorAll('.work[data-file]')];
+    let n = 0;
+    cards.forEach(c => {
+      const was = from.get(c.dataset.file), now = c.getBoundingClientRect();
+      c.style.transition = 'none'; c.style.pointerEvents = 'none';
+      if (was) { c.style.transform = 'translate(' + (was.left - now.left) + 'px, ' + (was.top - now.top) + 'px)'; c.style.opacity = '1'; }
+      else { c.style.transform = 'translateY(28px) scale(0.94)'; c.style.opacity = '0'; }
+      c.style.transitionDelay = ((was ? 0 : 140) + Math.min(n++ * 26, 400)) + 'ms';
+    });
+    void document.body.offsetWidth;
+    cards.forEach(c => { c.style.transition = 'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease'; c.style.transform = ''; c.style.opacity = ''; });
+    clearTimeout(this.flipDone);
+    this.flipDone = setTimeout(() => cards.forEach(c => { c.style.transition = ''; c.style.transitionDelay = ''; c.style.pointerEvents = ''; }), 1400);
+  }
+  // ---- Eased scrolling (mouse wheel and trackpad): the page glides toward where the wheel asks instead of stepping
+  easeScroll() {
+    let target = 0, gliding = false, last = 0;
+    const max = () => document.documentElement.scrollHeight - window.innerHeight;
+    const glide = () => {
+      if (gliding) return; gliding = true; last = performance.now();
+      const step = now => {
+        const dt = Math.min(64, now - last); last = now;
+        const cur = window.scrollY, d = target - cur;
+        if (Math.abs(d) < 0.5) { window.scrollTo({ top: target, behavior: 'instant' }); gliding = false; return; }
+        window.scrollTo({ top: cur + d * (1 - Math.exp(-dt / 110)), behavior: 'instant' });
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    this.onWheel = e => {
+      if (window.innerWidth < 1024 || document.querySelector('.zv:not([hidden])')) return;   // (since 2026-12-06) under 1024px the browser's own scrolling
+      if (e.ctrlKey || this.state.zoom || this.state.lightbox || this.state.menuOpen) return;   // pinch zoom; overlays and the menu scroll on their own
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1;
+      if (!gliding) target = window.scrollY;
+      target = Math.max(0, Math.min(max(), target + e.deltaY * unit));
+      glide();
+    };
+    window.addEventListener('wheel', this.onWheel, { passive: false });
+  }
+  componentDidMount() {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.easeScroll();   // no eased wheel scrolling with reduce motion on (since 2026-11-09)
+    this.onResize = () => this.measureDetail(); window.addEventListener('resize', this.onResize);
+    // (since 2026-12-02, Grace) the work and its text re-measured whenever the page's width changes without a resize (a scrollbar coming or going
+    // as the page loads, steady.js's scrollbar room) and once the fonts and images are in, so the gap never stays wider than 75px
+    if (window.ResizeObserver) { this.roDetail = new ResizeObserver(() => { if (this.state.sel != null) this.measureDetail(); }); this.roDetail.observe(document.documentElement); }
+    if (document.fonts) document.fonts.ready.then(() => this.measureDetail());
+    window.addEventListener('load', () => this.measureDetail());
+    this.mqB = window.matchMedia('(max-width: 1024px)'); this.onMqB = () => this.setState({ burger: this.mqB.matches, menuOpen: this.mqB.matches && this.state.menuOpen }); this.mqB.addEventListener('change', this.onMqB); this.onMqB();   // (since 2026-12-01, Grace) the hamburger header at 1024px wide and narrower
+    this.mq = window.matchMedia('(max-width: 1023px)');
+    this.onMq = () => { document.body.style.overflow = ''; this.setState({ mobile: this.mq.matches, menuOpen: false }); };
+    this.mq.addEventListener('change', this.onMq);
+    this.setState({ mobile: this.mq.matches });
+    this.mqTablet = window.matchMedia('(max-width: 1023px)');
+    this.onMqTablet = () => this.setState({ tablet: this.mqTablet.matches });
+    this.mqTablet.addEventListener('change', this.onMqTablet);
+    this.mqGrid = window.matchMedia('(max-width: 1023px)');
+    this.onMqGrid = () => this.setState({ narrowGrid: this.mqGrid.matches });
+    this.mqGrid.addEventListener('change', this.onMqGrid);
+    this.setState({ narrowGrid: this.mqGrid.matches });
+    this.setState({ tablet: this.mqTablet.matches });
+    // below 1280px (tablets) the detail view stacks: the artwork centred, its text underneath (as on phones). (since 2026-11-23, Grace)
+    // desktops from 1280px have the text beside the artwork; it stacked below 1330px before
+    this.mqStack = window.matchMedia('(max-width: 1023px)');
+    this.onMqStack = () => this.setState({ stackDetail: this.mqStack.matches });
+    this.mqStack.addEventListener('change', this.onMqStack);
+    this.setState({ stackDetail: this.mqStack.matches });
+    // Open the work named in the URL hash (linked from the home carousel).
+    const want = decodeURIComponent(location.hash.slice(1));
+    const k = this.arts.findIndex(a => a.title === want || a.src.split('/').pop() === want); // by title or by file name
+    if (k >= 0) this.setState({ sel: k });
+    /* (since 2026-11-15, Grace) a search result clicked while a work is already open changes only the hash: open that work too */
+    addEventListener('hashchange', () => {
+      const w = decodeURIComponent(location.hash.slice(1)); if (!w) return;
+      const j = this.arts.findIndex(a => a.title === w || a.src.split('/').pop() === w);
+      if (j >= 0) { this.setState({ sel: j, zoom: false, printView: false, lightbox: false, openMenu: null }); window.scrollTo(0, 0); }
+    });
+    this.onKey = (e) => {
+      if (this.state.lightbox) {
+        if (e.key === 'Escape') this.setState({ lightbox: false });
+        const a0 = this.arts[this.state.sel], n = frameViews(a0).length + (a0 && a0.video ? 1 : 0);   // (a work's film is the last slide)
+        if (e.key === 'ArrowLeft') this.setState(s => ({ lbIndex: (s.lbIndex + n - 1) % n }));
+        if (e.key === 'ArrowRight') this.setState(s => ({ lbIndex: (s.lbIndex + 1) % n }));
+      } else if (e.key === 'Escape' && this.state.openMenu) this.setState({ openMenu: null });
+      else if (this.state.zoom) {
+        if (e.key === 'Escape') this.setZoom(false);
+        const a = this.arts[this.state.sel], V = frameViews(a).length, n = V + (a && a.video ? 1 : 0), i = n > V && this.state.zoomVid ? V : this.state.detailView;   // (a work's film last)
+        const go = j => this.setState(j === V ? { zoomVid: true, zoomLevel: 1 } : { detailView: j, zoomVid: false });
+        if (e.key === 'ArrowLeft') go((i + n - 1) % n);
+        if (e.key === 'ArrowRight') go((i + 1) % n);
+      } else if (this.state.printView && this.state.sel != null && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('input, textarea, select'))) {
+        // (since 2026-11-02) the buy page's print carousel: the arrow keys step it as its arrows do (the frame colour follows; a work's film last)
+        const fs = frameViews(this.arts[this.state.sel]).map(v => v[0]), n = fs.length + (this.arts[this.state.sel].video ? 1 : 0);
+        const i = n > fs.length && this.state.printVid ? fs.length : Math.max(0, fs.indexOf(this.state.frame)), j = (i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n;
+        this.setState(j === fs.length ? { printVid: true } : { frame: fs[j], printVid: false });
+      }
+    };
+    window.addEventListener('keydown', this.onKey);
+    // (since 2026-12-07, Grace) under 1024px a swipe (swipe.js) steps the buy page's print, and at 1x the magnified view's works
+    this.tz = window.TouchZoom && window.TouchZoom({ box: '.zoombox', range: '.zs-range', val: '.zs-val', bars: '.zoom-bar, .zoom-scale' });
+    if (this.tz) this.tz.pinchFrom('.detail-img', then => this.setZoom(true, then));
+    if (this.tz) { const buy = () => window.ZoomView.pinch('.print-stage', () => { const b = document.querySelector('.print-mag'); if (b) b.click(); }); if (window.ZoomView) buy(); else window.addEventListener('load', buy, { once: true }); }   // (since 2026-12-08, Grace) two fingers on the work open it and go on enlarging it
+    if (window.Swipe) {
+      const media = el => el.querySelector('img, video');
+      window.Swipe.add('.print-stage', { media, go: d => { const a = this.arts[this.state.sel], fs = frameViews(a).map(v => v[0]), n = fs.length + (a.video ? 1 : 0), i = a.video && this.state.printVid ? fs.length : Math.max(0, fs.indexOf(this.state.frame)), j = (i + d + n) % n; this.setState(j === fs.length ? { printVid: true } : { frame: fs[j], printVid: false }); } });
+      window.Swipe.add('.zoombox', { media, noTouch: true, can: () => this.tz ? this.tz.level <= 1.01 && !this.tz.busy : this.state.zoomLevel <= 1.01 && !this.pinch, go: d => this.zoomWorkStep(d) });
+    }
+    // (since 2026-10-21) magnifying by trackpad pinch (and Safari's pinch gesture) and by the mouse wheel: in the zoom view the
+    // wheel or a pinch zooms smoothly between 1x and 5x about the point under the pointer, and a drag pans the enlarged work;
+    // pinching out over the original's image on the detail page opens the zoom view
+    this.zoomTo = (level, cx, cy) => {
+      if (this.tz) { this.tz.to(level, cx, cy); return; }
+      const box = document.querySelector('.zoombox'), img = box && box.querySelector('img'); if (!img) return;
+      const r = img.getBoundingClientRect(), fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height, b = box.getBoundingClientRect();
+      level = Math.max(1, Math.min(5, level));   // (the most 5x since 2026-11-23, Grace: 25% more than the 4x it was)
+      if (Math.abs(level - this.state.zoomLevel) < 0.001) return;
+      this.setState({ zoomLevel: level }, () => requestAnimationFrame(() => {
+        box.scrollLeft = img.offsetLeft + fx * img.offsetWidth - (cx - b.left);
+        box.scrollTop = img.offsetTop + fy * img.offsetHeight - (cy - b.top);
+      }));
+    };
+    this.onZoomWheel = (e) => {
+      const inZoom = this.state.zoom && e.target.closest && (e.target.closest('.zoombox') || e.target.closest('.zoom-scale'));
+      if (inZoom) {
+        e.preventDefault();
+        const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1), to = (this.tz ? this.tz.level : this.state.zoomLevel) * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002));
+        if (e.target.closest('.zoom-scale')) this.zoomMid(to); else this.zoomTo(to, e.clientX, e.clientY);
+      } else if (e.ctrlKey && e.deltaY < 0 && !this.state.zoom && !this.state.mobile && e.target.closest && e.target.closest('.detail-img')) {
+        e.preventDefault(); this.setZoom(true);
+      }
+    };
+    window.addEventListener('wheel', this.onZoomWheel, { passive: false });
+    this.onGestureStart = (e) => { if (this.tz) return; if (this.pinch) { e.preventDefault(); return; } if (this.state.zoom) { e.preventDefault(); this.gestureBase = this.state.zoomLevel; } };
+    this.onGestureChange = (e) => {
+      if (this.tz) return;
+      if (this.pinch) { e.preventDefault(); return; }
+      if (this.state.zoom) { e.preventDefault(); this.zoomTo((this.gestureBase || 1) * e.scale, e.clientX, e.clientY); }
+      else if (e.scale > 1.08 && e.target.closest && e.target.closest('.detail-img')) { e.preventDefault(); this.setZoom(true); }
+    };
+    window.addEventListener('gesturestart', this.onGestureStart, { passive: false });
+    window.addEventListener('gesturechange', this.onGestureChange, { passive: false });
+    // (since 2026-12-06, Grace) two fingers on a touch screen pinch the work (every phone; Safari's own gesture events stand aside)
+    const two = t => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+    window.addEventListener('touchstart', (e) => { if (this.tz || !this.state.zoom || e.touches.length !== 2 || !e.target.closest('.zoombox')) return; e.preventDefault(); cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null; this.pan = null; this.pinch = { d: two(e.touches).d, l: this.state.zoomLevel }; }, { passive: false });
+    window.addEventListener('touchmove', (e) => { if (!this.pinch || e.touches.length < 2) return; e.preventDefault(); this.pan = null; const c = two(e.touches); this.zoomTo(this.pinch.l * c.d / this.pinch.d, c.x, c.y); }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(ev => window.addEventListener(ev, (e) => { if (e.touches.length < 2) { this.pinch = null; this.pan = null; } }));
+    this.onPanDown = (e) => {
+      const box = e.target.closest && e.target.closest('.zoombox');
+      if (!box || this.pinch || e.isPrimary === false || e.button !== 0 || this.state.zoomLevel <= 1) return;
+      this.pan = { box, x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop };
+    };
+    this.onPanMove = (e) => { if (!this.pan) return; e.preventDefault(); this.pan.box.scrollLeft = this.pan.l - (e.clientX - this.pan.x); this.pan.box.scrollTop = this.pan.t - (e.clientY - this.pan.y); };
+    this.onPanUp = () => { this.pan = null; };
+    window.addEventListener('pointerdown', this.onPanDown); window.addEventListener('pointermove', this.onPanMove); window.addEventListener('pointerup', this.onPanUp);
+    this.onDocClick = (e) => { if (this.state.openMenu && !e.target.closest('.filter-menu')) this.setState({ openMenu: null }); };
+    document.addEventListener('click', this.onDocClick);
+  }
+  componentDidUpdate() { this.measureDetail(); if (this.flipFrom) this.flip(); this.keepHash(); }
+  /* (since 2026-11-19, Grace) the open work is kept in the address (#file), so a reload reopens it rather than the first work */
+  keepHash() {
+    const a = this.arts && this.arts[this.state.sel], h = a ? '#' + encodeURIComponent(a.src.split('/').pop()) : '';
+    if (h && location.hash !== h) history.replaceState(history.state, '', location.pathname + location.search + h);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('wheel', this.onZoomWheel); window.removeEventListener('gesturestart', this.onGestureStart); window.removeEventListener('gesturechange', this.onGestureChange); window.removeEventListener('pointerdown', this.onPanDown); window.removeEventListener('pointermove', this.onPanMove); window.removeEventListener('pointerup', this.onPanUp); if (this.mq) this.mq.removeEventListener('change', this.onMq); if (this.mqTablet) this.mqTablet.removeEventListener('change', this.onMqTablet); if (this.mqGrid) this.mqGrid.removeEventListener('change', this.onMqGrid); if (this.mqStack) this.mqStack.removeEventListener('change', this.onMqStack); window.removeEventListener('keydown', this.onKey); document.removeEventListener('click', this.onDocClick); }
+  renderVals() {
+    const cartCount = (this.props.cartCount ?? 0) + this.state.added;
+    const hoverTitles = this.props.hoverTitles ?? true;
+    const bm = this.state.burger ?? this.state.mobile; const m = this.state.mobile;
+    const L = this.state.layout;
+    const sel = this.state.sel;
+    const t = !m && this.state.tablet;
+    const oneCol = m || this.state.stackDetail;   // image above the text: phones and tablets, anything below 1024px wide (1280 until 2026-11-24)
+    { const w = this.state.sel != null && this.arts[this.state.sel]; if (w && this.shapeFor !== w.src) { this.shapeFor = w.src; this.state.detailRatio = shapeOf(w); } }   // (since 2026-12-21, Grace) see shapeOf
+    const pinV = !oneCol && this.state.detailRatio < 1, pinH = !oneCol && !pinV, vPos = (this.state.detailV || '').split(' ');   // (since 2026-12-06) side by side, a vertical work: the text's left, width and top, from measureDetail(); a horizontal one (pinH): the work's top, the text's top, the height of both
+    const custom = this.state.frame === 'custom', frame = custom ? 'none' : this.state.frame;   // (since 2026-11-17) Custom shows the work unframed
+    const views = frameViews(sel != null ? this.arts[sel] : null);   // (since 2026-11-08) per work: a wood view where it has one
+    const detailFrame = views[this.state.detailView][0] === 'none' ? 0 : 76; // frame (16px) + mount (22px) on each side
+    // (since 2026-10-26, desktop and tablet) horizontals 12% smaller than before (77.4% of the largest that fits); verticals are the same
+    // box turned on its side (as tall as a horizontal is wide), but never so tall that the magnify icon under them leaves the screen
+    // and the page never scrolls (the screen's height less the header and 218px)
+    // (since 2026-11-30, Grace) side by side, a vertical work never touches the "Go back to gallery" link: its top 12px below the
+    // link's underline (the 1.09vh the 11-23 lift raised it by, plus 12px), the work that much shorter so its bottom stays put
+    // (since 2026-12-01, Grace, global) a click opens the magnified view / framing views only on the work and 20px round it, never the
+    // white (or wall) space beside it; with no event (a keyboard call) it always counts
+    // (since 2026-12-01, Grace) a long description (over 60 characters) breaks onto a second line after the comma nearest its middle
+// (since 2026-12-06, Grace) taglines break naturally: no forced break after a comma any more (splitAtComma, removed), lines of even length (text-wrap: balance),
+// and each paragraph's last two words stay together, so no last line holds a single word
+const keepEnd = t => t.replace(/ +(\S+)(?=\s*(\n|$))/g, '\u00a0$1');
+const longTag = d => (d.desc || '').length > 60;   // side by side these may run wider (30em), so they take two lines
+const nearArt = (e, pad = 20) => {
+      if (!e || e.clientX == null || !e.currentTarget) return true;
+      if (e.detail === 0) return true;
+      const el = [...e.currentTarget.querySelectorAll('img, video')].find(x => x.offsetWidth > 40);
+      if (!el) return true;
+      const r = el.getBoundingClientRect();
+      return e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
+    };
+    const VCLEAR = 'calc(1.0905vh + 12px)';
+    const detailW = (() => {
+      const r = Math.min(1.5002, this.state.detailRatio), f = detailFrame;   // (since 2026-12-06) Articulation, the one wider than 3:2, as wide as the others
+      if (m) return 'min(100%, calc((84vh - var(--header-h) - ' + f + 'px) * ' + r + ' + ' + f + 'px))';
+      // (since 2026-11-04) 12% larger again: 0.85184 x 1.12
+      // (since 2026-12-21, Grace) in-between windows, where the header's margins are under 50px: the work gives up what the text's 25px shift takes, so the text keeps clear of the window's edge
+      const RES = n => oneCol ? '0px' : 'clamp(0px, ' + n + ' * (50px - var(--nav-hp, 50px)), ' + n * 25 + 'px)';
+      if (r >= 1) return 'min(calc(100% - ' + RES(2) + '), calc(0.95406 * min(100%, calc((84vh - var(--header-h) - ' + f + 'px) * ' + r + ' + ' + f + 'px))))';   // (since 2026-10-30) 10% larger
+      // (since 2026-10-30) 15% larger than the 2026-10-27 size (0.9 x 1.15), still never past the screen cap
+      const longSide = 'min(calc(1.1592 * 0.7744 * calc((84vh - var(--header-h) - ' + f + 'px) * 1.5 + ' + f + 'px)), calc(1.12 * (100vh - var(--header-h) - 218px)))';   // (since 2026-11-04) 12% larger: 1.035 x 1.12, and the screen cap 12% larger too
+      // (since 2026-11-06, Grace; screens over 2500px for now, the narrower ones to follow) 80% of that, and never taller than the
+      // screen less the header and 50px clear above and below (--vert-k and --vert-cap, set in the stylesheet)
+      // (since 2026-11-17, Grace) side by side: a vertical work's top on the bottom of the "Go back" link's underline and as tall as
+      // leaves the same space under it (to the screen's bottom) as there is above it (header to underline); --v-hb and --v-gap are
+      // measured by the script after body-fit.js
+      if (!oneCol) return 'min(calc(100% - 74.5px - 367px * var(--fs) - ' + RES(1) + '), calc((100vh - var(--v-hb, var(--header-h)) - 2 * var(--v-gap, 58px) - ' + VCLEAR + ' - ' + f + 'px) * ' + r + ' + ' + f + 'px))';
+      return 'min(100%, calc((min(calc(var(--vert-k) * ' + longSide + '), var(--vert-cap)) - ' + f + 'px) * ' + r + ' + ' + f + 'px))';
+    })();
+    // A frame is drawn around the print: coloured border with a white mount inside; 'none' is just the artwork
+    const wallShadow = '0 6px 24px rgba(20,20,20,0.20)';
+    // both states share numeric border/padding values so switching frames animates smoothly
+    const ease = { boxSizing: 'border-box', transition: 'border 0.5s ease, padding 0.5s ease, background-color 0.5s ease, box-shadow 0.5s ease' };
+    const framed = (f, sh = wallShadow) => Object.assign({}, ease, f === 'none' ? { border: '0 solid transparent', padding: 0, background: 'transparent', boxShadow: sh } : { border: '16px solid ' + FRAME_COLOUR[f], padding: '22px', background: '#FBFAF7', boxShadow: '0 0 0 1px rgba(20,20,20,0.12), ' + sh });
+    const detailShadow = '0 6px 16px rgba(20,20,20,0.14), 6px 9px 16px rgba(20,20,20,0.392)';   // (since 2026-11-13, Grace) the original's detail image: GX2's shadow on its works
+    const printShadow = '0 13.5px 54px rgba(20,20,20,0.45)';   // the buy (print) page and the original's detail image (since 2026-10-21): 2.25 times the wall shadow (three times, then 75% of that)
+    const d = sel != null ? this.arts[sel] : null;
+    // (since 2026-11-08) the photograph of the framed print for frame f, where the work has one (shown as it is: no drawn frame or shadow)
+    const mockOf = f => (d && d.mock && d.mock[f]) || null;
+    const mockAlt = f => d.title + ', ' + (views.find(v => v[0] === f) || ['', ''])[1].toLowerCase() + ', on a wall';
+    // the framing carousels' slides: the three framing views, then the work's film where it has one (since 2026-11-02)
+    const vid = !!(d && d.video), nPc = views.length + (vid ? 1 : 0);
+    const pcI = vid && this.state.printVid ? views.length : Math.max(0, views.findIndex(v => v[0] === frame));
+    const zI = vid && this.state.zoomVid ? views.length : this.state.detailView;   // the zoom view's slide (its film last, since 2026-11-02)
+    const zGo = i => this.setState(i === views.length ? { zoomVid: true, zoomLevel: 1 } : { detailView: i, zoomVid: false });
+    const pcGo = i => this.setState(i === views.length ? { printVid: true } : { frame: views[i][0], printVid: false });
+    const filmEl = (style, onClick) => React.createElement('video', { key: d.video, onClick, src: d.video + '.mp4', poster: d.video + '.jpg', autoPlay: true, loop: !FILM_ONCE.includes(d.video), muted: true, playsInline: true, 'aria-label': d.title + ', framed, in a room', ref: v => { if (v && !v.ended) { v.muted = true; const p = v.play && v.play(); if (p && p.catch) p.catch(() => {}); } }, style: Object.assign({ display: 'block' }, style) });
+    // (since 2026-11-02) a film that plays once has a replay button over its bottom-right corner (a circular arrow in a white circle);
+    // it starts the film again from the beginning
+    const film = (style, onClick) => {
+      if (!FILM_ONCE.includes(d.video)) return filmEl(style, onClick);
+      const fill = style.position === 'absolute';   // the buy page's wall: the film fits the wall's height, centred, so the button sits on its corner
+      const replay = React.createElement('button', { className: 'film-replay', 'aria-label': 'Play the film again', onClick: (e) => { e.stopPropagation(); const v = e.currentTarget.parentNode.querySelector('video'); if (v) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } } },
+        React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' },
+          React.createElement('path', { d: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8' }), React.createElement('path', { d: 'M3 3v5h5' })));
+      const inner = React.createElement('span', { style: fill ? { position: 'relative', display: 'block', height: '100%' } : { position: 'relative', display: 'inline-block', flex: 'none', lineHeight: 0 } },
+        filmEl(fill ? { height: '100%', width: 'auto', maxWidth: '100%' } : style, onClick), replay);
+      return fill ? React.createElement('div', { key: d.video, style: { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } }, inner) : React.createElement('span', { key: d.video, style: { display: 'contents' } }, inner);
+    };
+    const vertical = this.state.series === 'Vertical';
+    // columns: phone 2 (or 1 in single-column mode); three-column mode is 3, or 2 under 1000px; +1 when filtered to vertical works
+    const baseCols = m ? (L === 'g3' ? 2 : 1) : L === 'g3' ? (this.state.narrowGrid ? 2 : 3) : L === 'g2' ? 2 : 1;
+    const cols = baseCols === 1 ? 1 : baseCols + (vertical ? 1 : 0);
+    const filtered = this.arts.map((a, k) => ({ a, k })).filter(({ a }) => this.shows(a, this.state));
+    const quoteOf = d => { const t = keepEnd((d.desc || 'Description text goes here').trim()), n = t.indexOf('\n'); return n < 0 ? '\u201c' + t + '\u201d' : '\u201c' + t.slice(0, n) + '\u201d' + t.slice(n); };
+    if (!window.dtWorks) window.dtWorks = this.arts.filter(a => !a.hidden).map(a => ({ src: a.src, v: a.orient === 'Vertical' && !/core_untitled/.test(a.src) /* Recurrence: listed vertical, its picture is wide */, t: keepEnd(twoLine(a.title)), q: quoteOf(a), long: longTag(a), open: /\n/.test(a.desc || '') }));   // for headRoom(), at the end of the page
+    return {
+      cartCount,
+      showCartBadge: cartCount > 0,
+      isMobile: bm,
+      headerAlign: bm ? 'center' : 'baseline', // phones have no nav text to align to
+      isDesktop: !bm,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setMenu(!this.state.menuOpen),
+      footerPos: this.state.menuOpen ? 'fixed' : 'static',
+      barTop: this.state.menuOpen ? 'translateY(6.5px) rotate(45deg)' : 'none',
+      barMid: this.state.menuOpen ? 0 : 1,
+      barBot: this.state.menuOpen ? 'translateY(-6.5px) rotate(-45deg)' : 'none',
+      menuTransform: this.state.menuOpen ? 'translateY(0)' : 'translateY(-100%)',
+      menuVis: this.state.menuOpen ? 'visible' : 'hidden',
+      narrow: bm, // whenever the hamburger shows, the account and cart icons move into the menu
+      headerIconsDisplay: bm ? 'none' : 'flex',
+      badgeDisplay: cartCount > 0 ? 'inline-flex' : 'none',
+      mainPad: '0 var(--side-pad)',
+      topPad: m ? '24px' : '36px',
+      toolbarGap: m ? '32px' : '48px',
+      isGrid: sel == null,
+      isDetail: sel != null && !this.state.printView,
+      isPrint: sel != null && this.state.printView,
+      c3: L === 'g3' ? '#141414' : '#C9C5BD',
+      c2: L === 'g2' ? '#141414' : '#C9C5BD',
+      c1: L === 'g1' ? '#141414' : '#C9C5BD',
+      setL3: () => this.setState({ layout: 'g3' }),
+      setL2: () => this.setState({ layout: 'g2' }),
+      setL1: () => this.setState({ layout: 'g1' }),
+      // filter dropdowns
+      seriesOpen: this.state.openMenu === 'series',
+      availOpen: this.state.openMenu === 'avail',
+      toggleSeries: (e) => { e.stopPropagation(); this.setState(s => ({ openMenu: s.openMenu === 'series' ? null : 'series' })); },
+      toggleAvail: (e) => { e.stopPropagation(); this.setState(s => ({ openMenu: s.openMenu === 'avail' ? null : 'avail' })); },
+      seriesLabel: this.state.series === 'All' ? 'Series' : this.state.series,
+      availLabel: this.state.avail === 'All' ? 'Availability' : this.state.avail,
+      seriesOptions: [['All', 'All Series'], ['Ascent'], ['Convergence'], ['Core'], ['Select'], ['Spectrum'], ['Structure'], ['The Turning'], ['Tonal'], ['Horizontal'], ['Vertical']].map(([v, label]) => ({
+        label: label || v, selected: this.state.series === v, color: this.state.series === v ? '#6E6A63' : '#141414',
+        pick: (e) => { e.stopPropagation(); this.shuffleTo({ series: v }); }
+      })),
+      availOptions: [['All', 'All Works'], ['Available'], ['Sold']].map(([v, label]) => ({
+        label: label || v, selected: this.state.avail === v, color: this.state.avail === v ? '#6E6A63' : '#141414',
+        pick: (e) => { e.stopPropagation(); this.shuffleTo({ avail: v }); }
+      })),
+      // Vertical filter: one more column than usual, taller row gaps, square cells so the tall works keep their size
+      gridCols: 'repeat(' + cols + ', minmax(0, 1fr))',
+      gridGap: m ? (vertical ? '56px 20px' : '32px 20px') : L === 'g1' ? '88px' : vertical ? '120px 56px' : '72px 56px',
+      cellRatio: vertical ? '1 / 1' : '4 / 3',
+      cardMax: L === 'g1' && !m ? '880px' : 'none',
+      chipDisplay: hoverTitles ? 'block' : 'none',
+      noResults: filtered.length === 0,
+      cards: filtered.map(({ a, k }) => ({
+        title: a.title, src: a.src,
+        aria: 'View ' + a.title,
+        img: React.createElement('img', { src: a.src.replace('../assets/gal-works-m70/', '../assets/gal-thumbs-m70/'), alt: a.title, 'data-alt-title': a.title, 'data-alt-tag': a.desc, onError: this.ph(a), style: Object.assign({ maxWidth: '100%', maxHeight: '100%', display: 'block', boxShadow: '0 8px 24px rgba(20,20,20,0.10)' }, a.orient === 'Vertical' ? { height: '100%', width: 'auto' } : { width: '100%', height: 'auto' }) }),   // every work fills its cell (landscapes the full width, portraits the full height), whatever the thumbnail file's own pixel size
+        open: () => { this.setState({ sel: k, zoom: false }); window.scrollTo(0, 0); }
+      })),
+      // back: to the gallery version the visitor came from (G5, G6, G7, the homepage...), at the work they left, when they
+      // arrived from another page of this site; otherwise to this grid. QA before the Shopify move: once a single gallery
+      // is chosen, this should simply return to that gallery.
+      back: () => {
+        let fromOtherPage = false;
+        try { const u = new URL(document.referrer); fromOtherPage = u.origin === location.origin && !/Gallery\.dc\.html$/.test(u.pathname); } catch (e) {}
+        try { sessionStorage.setItem('ae-gallery-return', '1'); } catch (e) {}   /* (since 2026-11-15) the gallery reopens as it was left */
+        if (fromOtherPage && history.length > 1) { history.back(); return; }
+        if (PAPER) { location.href = 'paper-tones.html'; return; }
+        location.href = 'gallery.html';   // (since 2026-11-13, Grace) otherwise to GALLERY (GX3)
+      },
+      openPrint: () => { this.setState({ printView: true, printVid: false }); window.scrollTo(0, 0); },
+      viewOriginal: () => { this.setState({ printView: false }); window.scrollTo(0, 0); },
+      // buy page, desktop (the same proportions at every screen size): the wall about 61% of the content width and a little taller
+      // than wide, the print filling it inside a 12.5% margin, a 6% gap, then the text column, centred on the wall's height
+      printCols: m ? '1fr' : 'minmax(0, 61fr) minmax(0, 33fr)',
+      printColGap: m ? '28px' : '6%',
+      printAlign: m ? 'start' : 'center',
+      printWallPad: m ? 'clamp(24px, 6vw, 96px)' : '12.5%',
+      // the wall keeps its column's full width (61% of the row) and is a little taller than wide (820:773), but never taller than
+      // the screen leaves under the header and the View original link
+      printWallH: m ? 'auto' : 'min(calc(61cqw * 820 / 773), calc(100vh - var(--header-h) - 150px))',
+      printInfoPad: '0',
+      printGap: m ? '28px' : 'clamp(40px, 4.5vw, 90px)',
+      printRailDir: m ? 'row' : 'column',
+      printRailOrder: m ? 2 : 0,
+      printMainOrder: m ? 1 : 0,
+      printInfoOrder: m ? 3 : 0,
+      printThumbSize: m ? '72px' : '104px',
+      printStageMin: m ? '320px' : '0',
+      printThumb: d && React.createElement('img', { src: d.src, alt: '', onError: this.ph(d), style: { maxWidth: '100%', maxHeight: '100%', display: 'block' } }),
+      printImg: d && (vid && this.state.printVid ? film(m ? { maxWidth: '100%', maxHeight: 'min(58vh, 680px)', width: 'auto', height: 'auto' } : { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }) : mockOf(frame) ? React.createElement('img', { key: 'mock-' + frame, src: mockOf(frame), alt: mockAlt(frame), style: Object.assign({ display: 'block' }, m ? { maxWidth: '100%', maxHeight: 'min(58vh, 680px)', width: 'auto', height: 'auto' } : { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }) }) : React.createElement('img', { src: printSrc(d), alt: d ? d.title : '', 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), style: Object.assign({ maxWidth: '100%', maxHeight: m ? 'min(58vh, 680px)' : '100%', width: 'auto', height: 'auto', display: 'block', boxSizing: 'border-box' }, !m && d.orient === 'Vertical' ? { maxHeight: 'none', height: 'min(45.75cqw, calc(min(calc(61cqw * 820 / 773), calc(100vh - var(--header-h) - 150px)) - 48px))' } : {}, framed(frame, printShadow)) })),   // (since 2026-10-24) a portrait print as tall as a landscape print is wide (the wall's width less its 12.5% margins), 24px clear of the wall's top and bottom at least   // desktop: the print fills the wall inside its margin
+      // frame swatches
+      // (since 2026-11-17, Grace) Unframed first, then White, Black, Natural (wood), then Custom: a bar like the others, outlined, brushed-silver
+      // (a metallic gradient, since later on 2026-11-17) with five black lines at 45 degrees; Custom shows the work unframed, with Frame and Mount reading Custom
+      // (since 2026-12-23, Grace, global) no Custom option: Unframed, White, Black, Natural only
+      frames: [['none', null]].concat(['white', 'black', 'wood'].filter(f => views.some(v => v[0] === f)).map(f => [f, FRAME_COLOUR[f]])).map(([f, c]) => ({
+        pick: () => this.setState({ frame: f, printVid: false }), aria: f === 'none' ? 'Unframed' : f === 'custom' ? 'Custom frame' : (f === 'wood' ? 'natural' : f) + ' frame',
+        swatchDisplay: c ? 'block' : 'none', textDisplay: f === 'none' ? 'block' : 'none', customDisplay: f === 'custom' ? 'block' : 'none', color: c || 'transparent', caret: this.state.frame === f ? 1 : 0
+      })),
+      frameLabel: custom ? 'Custom' : frame === 'none' ? 'None' : frame === 'white' ? 'White' : frame === 'wood' ? 'Wood' : 'Black',
+      mountLabel: custom ? 'Custom' : frame === 'none' ? 'None' : 'Reveal',
+      // lightbox carousel of the framing views
+      lightboxOpen: this.state.lightbox,
+      // (since 2026-11-25, Grace) the print opens in the shared zoom view (zoom-view.js), the original's slider zoom, not the plain lightbox
+      openLightbox: (e) => nearArt(e) && window.ZoomView.open(views.map(([f, label]) => mockOf(f) ? { src: mockOf(f), alt: mockAlt(f) } : { src: printSrc(d), alt: d.title + ', ' + label.toLowerCase(), style: framed(f, '0 6px 24px rgba(20,20,20,0.20)') }).concat(vid ? [{ src: d.video + '.mp4', poster: d.video + '.jpg', video: true, alt: d.title + ', framed, in a room' }] : []), pcI),
+      // the buy page's print: arrows and dots step through the framing views (the frame colour choice follows)
+      pcPrev: (e) => { e.stopPropagation(); pcGo((pcI + nPc - 1) % nPc); },
+      pcNext: (e) => { e.stopPropagation(); pcGo((pcI + 1) % nPc); },
+      pcDots: views.concat(vid ? [['film', 'Film']] : []).map(([f, label], i) => ({ pick: (e) => { e.stopPropagation(); pcGo(i); }, aria: label, cur: i === pcI ? 'true' : 'false', sbg: i === pcI ? '#B4C4E0' : 'transparent', ring: i === pcI ? '#B4C4E0' : '#B4C4E0' /* (since 2026-12-11, Grace) the dots the arrows' pale glass blue */ })),
+      // the zoom view: the same for the original's framing views
+      zoomPrev: () => zGo((zI + nPc - 1) % nPc),
+      zoomNext: () => zGo((zI + 1) % nPc),
+      // (since 2026-12-03, Grace) the magnified view's outer chevrons: the previous / next work's large image (all the works, wrapping)
+      nextWork: () => this.nextWork(),
+      prevWork: () => this.nextWork(-1),
+      zoomWorkPrev: () => this.zoomWorkStep(-1),
+      zoomWorkNext: () => this.zoomWorkStep(1),
+      closeLightbox: () => this.setState({ lightbox: false }),
+      lbPrev: (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + nPc - 1) % nPc })); },
+      lbNext: (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + 1) % nPc })); },
+      // sized from the image's own ratio so it fills the overlay without distortion
+      lightboxImg: d && (vid && this.state.lbIndex === views.length ? film({ height: 'calc(100vh - 152px)', width: 'auto', maxWidth: 'calc(100vw - 48px)', boxShadow: '0 6px 24px rgba(20,20,20,0.20)' }, (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + (this.side(e) === 1 ? 1 : nPc - 1)) % nPc })); }) : React.createElement('img', { src: mockOf((views[this.state.lbIndex] || views[0])[0]) || d.src, alt: mockOf((views[this.state.lbIndex] || views[0])[0]) ? mockAlt(views[this.state.lbIndex][0]) : d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onClick: (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + (this.side(e) === 1 ? 1 : nPc - 1)) % nPc })); }, onTouchStart: (e) => this.viewTouchStart(e), onTouchEnd: (e) => this.viewSwipe(e, d2 => this.setState(s => ({ lbIndex: (s.lbIndex + d2 + nPc) % nPc }))), onLoad: (e) => this.setState({ lbRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }), style: Object.assign({ width: 'min(calc(100vw - 48px), calc((100vh - 152px) * ' + this.state.lbRatio + '))', height: 'auto', display: 'block', cursor: 'default' }, mockOf((views[this.state.lbIndex] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.lbIndex] || views[0])[0])) })),
+      hasDesc: !!(d && d.desc),
+      printPrice: ['$225', '$425', '$595'][this.state.size],   // (since 2026-12-10, Grace) 12 x 18 added at $425; 24 x 36 ($1,195) dropped
+      sizes: ['8 \u00d7 12\u2033', '12 \u00d7 18\u2033', '16 \u00d7 24\u2033'].map((label, idx) => ({
+        label,
+        bg: this.state.size === idx ? '#141414' : '#FFFFFF',
+        color: this.state.size === idx ? '#FFFFFF' : '#141414',
+        pick: () => this.setState({ size: idx })
+      })),
+      addToCart: () => this.setState(s => ({ added: s.added + 1 })),
+      toggleZoom: () => this.setZoom(true),
+      // double-clicking the artwork opens the magnified view too (desktop and tablet, where the zoom button shows)
+      detailDblClick: (e) => { if (nearArt(e) && !e.target.closest('.mag-btn')) this.setZoom(true); },   // (since 2026-12-01, Grace, global) only on the work and 20px round it (the + icon has its own button), never the white space beside it   // (since 2026-11-06) a single click on the work opens the magnified view, as the magnify icon does (it took a double click)
+      detailCursor: 'default',   // (since 2026-12-01) the zoom-in cursor only over the work itself (.detail-img img / video)
+      zoomLabel: 'Enlarge artwork',
+      // magnified view: white lightbox with the framing dots; opens at 1x; the scale on the right, the wheel or a pinch zoom it (1x-5x)
+      zoomOpen: this.state.zoom,
+      closeZoom: () => this.setZoom(false),
+      zoomHint: vid && this.state.zoomVid ? 'esc to close' : 'scroll, pinch or use the scale to zoom \u00b7 drag to move \u00b7 esc to close',
+      zoomScaleDisplay: vid && this.state.zoomVid ? 'none' : 'grid',
+      zoomScaleVal: String(Math.round((this.tz ? Math.max(1, Math.min(5, this.tz.level)) : this.state.zoomLevel) * 100) / 100),
+      zoomScaleLabel: (Math.round((this.tz ? Math.max(1, Math.min(5, this.tz.level)) : this.state.zoomLevel) * 10) / 10) + 'x',
+      zoomScaleInput: (e) => { cancelAnimationFrame(this.zgRaf); this.zgTo = null; this.zgF = null; this.zoomMid(parseFloat(e.target.value)); },
+      // the seven zoom levels the - and + beside the X step between, evenly from 1x to 5x: 1, 1.7, 2.3, 3, 3.7, 4.3, 5
+      zoomStepIn: () => { const st = 4 / 6, z = this.zoomAim(); this.zoomGlide(Math.min(5, 1 + (Math.floor((z - 1) / st + 0.001) + 1) * st)); },
+      zoomStepOut: () => { const st = 4 / 6, z = this.zoomAim(); this.zoomGlide(Math.max(1, 1 + (Math.ceil((z - 1) / st - 0.001) - 1) * st)); },
+      zoomIn: () => this.zoomGlide(Math.min(5, Math.floor(this.zoomAim() * 2 + 0.001) / 2 + 0.5)),
+      zoomOut: () => this.zoomGlide(Math.max(1, Math.ceil(this.zoomAim() * 2 - 0.001) / 2 - 0.5)),
+      zoomImg: d && (vid && this.state.zoomVid ? film({ height: 'calc(100vh - 256px)', width: 'auto', maxWidth: '90vw', flex: 'none', boxShadow: '0 6px 24px rgba(20,20,20,0.20)' }) : React.createElement('img', { src: mockOf((views[this.state.detailView] || views[0])[0]) || (this.state.printView ? printSrc(d) : d.src), alt: mockOf((views[this.state.detailView] || views[0])[0]) ? mockAlt(views[this.state.detailView][0]) : d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ lbRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
+        draggable: false,
+
+        style: Object.assign(this.tz ? { height: 'auto', display: 'block' } : { width: 'calc(min(90vw, (100vh - 256px) * ' + this.state.lbRatio + ') * ' + this.state.zoomLevel + ')', height: 'auto', display: 'block', flex: 'none', touchAction: 'manipulation', cursor: this.state.zoomLevel > 1 ? 'grab' : 'default' }, mockOf((views[this.state.detailView] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.detailView] || views[0])[0])) })),
+      detailCols: oneCol || pinV ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
+      detailFoot: pinV ? '40px' : '72px',   // (verticals: 72px made the page 15px taller than the screen)
+      detailItems: oneCol ? 'center' : 'start',
+      detailImgTop: pinH ? (vPos[0] || 0) + 'px' : '0',
+      detailMinH: pinH ? (vPos[2] || 0) + 'px' : '0',
+      detailTextPos: pinV ? (vPos[2] || 0) + 'px 0 0 ' + (vPos[0] || 0) + 'px' : pinH ? (vPos[1] || 0) + 'px 0 0' : '0',
+      detailRowGap: m ? '96px' : oneCol ? '116px' : '0', // room below the image for the zoom button when the text stacks underneath (the framing dots live on the buy page only since 2026-10-13)
+      detailInfoCol: oneCol || pinV ? '1' : '2',
+      detailInfoRow: oneCol ? '2' : '1',
+      detailTextW: m ? 'auto' : pinV ? (vPos[1] || 367) + 'px' : pinH ? 'calc(367px * var(--fs))' : this.state.detailTextW,
+      detailTextJustify: !m && oneCol ? 'center' : pinV ? 'start' : 'stretch',
+      detailTextMax: oneCol ? 'none' : this.state.detailTextMax,
+      detailDescMax: pinV && d && /\n/.test(d.desc || '') ? 'none' : !oneCol ? 'max(' + (pinV && d && longTag(d) ? 30 : 24) + 'em, calc(' + (this.state.detailTitleW || 0) + 'px - 0.444em))' : 'none',   // side by side: a long tagline breaks onto a second line (Overlook: after "landscape"); landscapes too since 2026-12-01 (Grace), so a long one no longer widens the text and shrinks the work
+      zoomDisplay: 'flex',   // (since 2026-12-06, Grace) phones too
+      // framing views carousel (dots below the image)
+      viewTouchStart: (e) => this.viewTouchStart(e),
+      enquireHref: 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + (d ? d.title : '')),
+      detailGap: !m && this.state.detailRatio < 1 ? (oneCol ? 'var(--vert-gap)' : '0px') : '32px',   // (since 2026-11-17) side by side, verticals start right on the underline
+      detailAlign: oneCol || this.state.detailRatio < 1 ? 'start' : 'center',   // (since 2026-12-06, Grace) stacked: always from the top; centred in a tall window, a work with a longer text started higher
+      detailRight: pinV ? (this.state.detailC || 0).toFixed(1) + 'px' : '0px',   // (since 2026-12-21, Grace) side by side, a vertical work and its text centred on the screen as one block, by measureDetail() (a visual offset: the other measuring is unaffected; it was 35px)
+      detailLift: this.state.tablet ? '0px' : '-1.0905vh',   // (since 2026-11-23, Grace) desktop: the artwork and its text 20px higher on Ned's 3840 x 1834, the same share of the height on other desktops (about 8px at 1280 x 720)   // (2026-11-15 to 11-17 verticals sat 15px higher to keep the magnify icon on screen; undone once the icon moved beside the work)   // (since 2026-11-09) verticals over 2500px sit 32px higher, see --vert-gap
+      detailInfoPad: m ? '0' : '48px',
+      detailTitleSize: m ? 'min(34px, 9.4vw)' : '46px',   // (since 2026-11-01) the title on the detail and buy pages alike: 85% of this, less 4px (the buy page's was the full size)
+      // never taller than the screen: the framed box is capped at 84vh below the header (about 8% of the screen clear above and below), so vertical works stop at the viewport instead of running off it
+      detailImg: d && React.createElement('img', { src: detailSrc(d), decoding: 'sync', alt: d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ detailRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
+        style: Object.assign({ width: this.state.detailGrow ? 'calc(' + detailW + ' + ' + this.state.detailGrow.toFixed(1) + 'px)' : detailW, height: 'auto', aspectRatio: 'auto ' + this.state.detailRatio.toFixed(5), color: 'transparent' /* no words in the empty box while it loads */, display: 'block', boxSizing: 'border-box', /* stacked (since 2026-12-06, Grace): a work wider than 3:2 keeps a 3:2 work's height, so its text starts where the others' do */ margin: oneCol ? '0 auto' + (this.state.detailRatio > 1.55 ? ' calc(' + detailW + ' * ' + (1 / 1.5002 - 1 / this.state.detailRatio).toFixed(5) + ')' : '') : (this.state.detailRatio < 1 ? VCLEAR + ' 0 0 ' : '0 0 0 ') + this.state.detailImgOff.toFixed(1) + 'px' }, framed((views[this.state.detailView] || views[0])[0], detailShadow)) }),   // desktop / tablet: 88% of the largest that fits, starting on the logo's line
+      detailTextShift: 'translateX(' + ((oneCol ? 0 : 25) - this.state.detailShift).toFixed(1) + 'px)' /* (since 2026-12-21, Grace) desktop: the text 25px further right */ + (oneCol ? '' : ' translateY(-25px)'),   // (since 2026-11-17, Grace) side by side: the text 25px higher
+      detailDotsW: this.state.detailDotsW,
+      detailDotsL: this.state.detailImgOff.toFixed(1) + 'px',
+      // series number and name, as in Ned's documentation decks (Series 1, Ascent ... Series 8, Tonal); works outside the eight series keep "Original"
+      detailSeries: d && SERIES_NO[d.series] ? 'Series ' + SERIES_NO[d.series] + ', ' + d.series : d ? d.series : '',   // the series line (Outliers has no number)
+      hasSeries: !!(d && d.series),
+      seriesHref: d ? 'gallery.html?view=9&series=' + encodeURIComponent(d.series) : '#',   // (since 2026-11-13) GALLERY's (GX3's) grid, filtered to that series
+      detailTitle: d ? (pinV && vPos[3] ? twoLine(d.title) : keepEnd(twoLine(d.title))) : '',   // (since 2026-12-07, Grace) at least two words on the last line
+      detailYear: d ? d.year : '',
+      detailYearLine: d && d.year ? d.year : '\u00a0',   // (since 2026-12-06, Grace: nothing jumps) a work without a year keeps the line's room on the detail page
+      limitedVis: d && LIMITED.includes(d.src.split('/').pop()) ? 'visible' : 'hidden',
+      hasYear: !!(d && d.year),
+      detailMedium: d ? d.medium : '',
+      detailSize: d ? d.size : '',
+      detailDesc: d ? d.desc : '',
+      quoteDisplay: d ? 'block' : 'none',
+      // (since 2026-12-01, Grace) a description in paragraphs (A Light Across the Water's Gatsby quote and its source, as in Ned's sheet):
+      // only the first paragraph is in quotation marks, the rest follow on their own lines
+      detailQuote: d ? quoteOf(d) : '',   // the description in quotation marks (since 2026-10-22; its lines after the first hang under the first letter, past the opening mark, since 2026-10-24); a work without one shows placeholder text (FPO, since 2026-10-24) until Ned's arrives
+    };
+  }
+}
+</script>
+<link rel="stylesheet" href="zoom-view.css?v=6">
+<script src="zoom-view.js?v=9"></script>
+<script src="body-fit.js?v=12" data-nav="home"></script>
+<script>
+// (since 2026-11-17, Grace) side by side (desktop): the magnify icon sits right of the work, its ink left-aligned with the text above it
+// and its bottom level with the bottom of the work; stacked layouts keep it centred under the work. Placed every frame from what is on
+// screen, so it follows the work and the text whatever their size.
+// (since 2026-12-06, Grace) the room the title and tagline take, the same for every horizontal (and for every vertical) at a given width: that of the
+// tallest, measured off screen; a much longer one (A Light Across the Water's quotation) is left out and simply runs on
+const headRooms = {};
+function headRoom(text, vert) {
+  const head = text.querySelector('.dt-head'), W = window.dtWorks; if (!head || !W || !head.clientWidth) return;
+  const side = innerWidth >= 1024, h1 = head.querySelector('h1'), q = head.querySelector('p');
+  const key = [vert, side, head.clientWidth, getComputedStyle(h1).fontSize, getComputedStyle(q).fontSize, document.fonts ? document.fonts.status : ''].join();
+  if (!(key in headRooms)) {
+    const box = document.createElement('div'); box.style.cssText = 'position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; width: ' + head.clientWidth + 'px';
+    box.setAttribute('aria-hidden', 'true');
+    const all = W.filter(w => w.v === vert).map(w => { const c = head.cloneNode(true); c.style.minHeight = '0'; c.querySelector('h1').textContent = w.t; c.querySelector('p').textContent = w.q; box.appendChild(c); return [w, c]; });
+    head.parentElement.parentElement.appendChild(box);
+    if (side) all.map(([w, c]) => [w, c, Math.ceil(c.querySelector('h1').getBoundingClientRect().width)]).forEach(([w, c, t]) => { c.querySelector('p').style.maxWidth = vert && w.open ? 'none' : 'max(' + (vert && w.long ? 30 : 24) + 'em, calc(' + t + 'px - 0.444em))'; });
+    const hs = all.map(([, c]) => c.offsetHeight).sort((a, b) => a - b), mid = hs[hs.length >> 1];
+    headRooms[key] = Math.max(...hs.filter(h => h <= mid + 50)); box.remove();
+  }
+  const v = headRooms[key] + 'px', rs = document.documentElement.style; if (rs.getPropertyValue('--dt-head') !== v) rs.setProperty('--dt-head', v);
+}
+(function place() {
+  // (since 2026-11-17) for the vertical works' height: the header's bottom and the gap from it to the "Go back" link's underline
+  const hd = document.querySelector('header'), bk = [...document.querySelectorAll('button')].find(b => /go back/i.test(b.textContent));
+  if (hd && bk) { const hb = hd.getBoundingClientRect().bottom, gp = bk.getBoundingClientRect().bottom + scrollY - hb, rs = document.documentElement.style;
+    if (scrollY === 0 && rs.getPropertyValue('--v-gap') !== gp.toFixed(1) + 'px') { rs.setProperty('--v-hb', hb.toFixed(1) + 'px'); rs.setProperty('--v-gap', gp.toFixed(1) + 'px'); } }
+  const dock = document.querySelector('.zoom-dock'), img = document.querySelector('.detail-img img'), text = document.querySelector('.detail-text');
+  // (since 2026-12-06, Grace) below 1024px: two columns of text where 510px fit between the page's left margin and the work's right edge. They run
+  // the work's width; under a narrower work they start further left, still ending on its right edge
+  const de = document.documentElement; let two = false;
+  if (img && text && innerWidth < 1024 && img.offsetWidth) {
+    const pr = text.parentElement.getBoundingClientRect(), r = img.getBoundingClientRect(), end = r.right - pr.left, w = Math.max(r.width, 510);
+    two = end >= 510;
+    if (two) { de.style.setProperty('--dt-w', w.toFixed(1) + 'px'); de.style.setProperty('--dt-x', (end - w).toFixed(1) + 'px'); }
+  }
+  if (two !== de.classList.contains('dt-two')) de.classList.toggle('dt-two', two);
+  if (text && img && img.offsetWidth) headRoom(text, img.offsetHeight > img.offsetWidth);
+  if (dock && img && text) {
+    const box = dock.parentElement.getBoundingClientRect(), ir = img.getBoundingClientRect(), tr = text.getBoundingClientRect(), svg = dock.querySelector('svg');
+    if (svg && tr.left > ir.right && ir.height) {
+      const sr = svg.closest('button').getBoundingClientRect(), dr = dock.getBoundingClientRect();
+      const inkL = sr.left - dr.left, inkB = dr.bottom - sr.bottom;   // (since 2026-11-30, Grace) the glass circle's left edge and its foot
+      if (!dock._orig) dock._orig = dock.style.cssText;
+      // (since 2026-12-01, Grace: never over the links) where the text runs lower than the work, the icon sits 28px under the text's last line instead
+      const last = tr.bottom;
+      const foot = Math.max(ir.bottom, last + (ir.height > ir.width ? 12 : 28) + sr.height);
+      Object.assign(dock.style, { top: 'auto', marginTop: '0px', width: 'auto', justifyItems: 'start', left: (tr.left - box.left - inkL).toFixed(1) + 'px', bottom: (box.bottom - foot - inkB).toFixed(1) + 'px' });
+    } else if (dock._orig) { dock.style.cssText = dock._orig; dock._orig = null; }
+  }
+  requestAnimationFrame(place);
+})();
+</script>
+<script>
+// (since 2026-11-23, Grace) moving the work (dragging it, scrolling or zooming over it) hides the zoom controls; they are back the instant it stops
+(function () {
+  let t = 0;
+  const moving = e => {
+    if (window.TouchZoom || !document.querySelector('.zoombox') || (e.target.closest && e.target.closest('.zoom-bar, .zoom-scale'))) return;
+    if (e.type === 'pointermove' && !e.buttons) return;
+    document.body.classList.add('zoom-moving'); clearTimeout(t); t = setTimeout(() => document.body.classList.remove('zoom-moving'), 140);
+  };
+  addEventListener('pointermove', moving, { passive: true }); addEventListener('wheel', moving, { passive: true });
+  addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('zoombox')) moving(e); }, { passive: true, capture: true });
+  addEventListener('pointerup', () => { clearTimeout(t); document.body.classList.remove('zoom-moving'); });
+})();
+// (since 2026-11-23) the zoom view's glass: each control's glint sits where the pointer's light would fall on it
+addEventListener('pointermove', e => {
+  document.querySelectorAll('.zoom-bar .tp-btn, .zoom-scale').forEach(el => {
+    const b = el.getBoundingClientRect(); if (!b.width) return;
+    const x = Math.max(-20, Math.min(120, (e.clientX - b.left) / b.width * 100)), y = Math.max(-40, Math.min(140, (e.clientY - b.top) / b.height * 100));
+    el.style.setProperty('--gx', x.toFixed(1) + '%'); el.style.setProperty('--gy', y.toFixed(1) + '%');
+  });
+}, { passive: true });
+</script>
+<script>
+// (since 2026-12-23, Grace) desktop only (1024px and wider): the work's page's back and next squares sit with their right edge on the bag icon's
+// right edge and their bottom edge on the magnify icon's bottom edge, wherever those are. Without a magnify icon on screen they keep their own place.
+// (later that day, Grace) the right edge on the X of INDEX in the top nav, not the bag icon; (last) on the last letter of "Email to enquire about this piece" instead
+(function () {
+  const wide = matchMedia('(min-width: 1024px)');
+  (function place() {
+    requestAnimationFrame(place);
+    const nav = document.querySelector('.work-nav'); if (!nav) return;
+    const ix = document.querySelector('a[href^="mailto:"][href*="Inquiry"]'), mag = document.querySelector('.mag-btn:not(.print-mag)');
+    let b = null; if (ix) { const r = document.createRange(); r.selectNodeContents(ix); const q = r.getBoundingClientRect(), ls = parseFloat(getComputedStyle(ix).letterSpacing) || 0; b = { width: q.width, right: q.right - ls }; }
+    const m = mag && mag.getBoundingClientRect();
+    if (!wide.matches || !b || !b.width || !m || !m.width) { if (nav.style.right) nav.style.right = nav.style.bottom = ''; return; }
+    const r = (document.documentElement.clientWidth - b.right).toFixed(1) + 'px', f = (innerHeight - m.bottom).toFixed(1) + 'px';
+    if (nav.style.right !== r) nav.style.right = r; if (nav.style.bottom !== f) nav.style.bottom = f;
+  })();
+})();
+</script>
+</body>
+</html>

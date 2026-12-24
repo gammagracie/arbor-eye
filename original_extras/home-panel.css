@@ -1,0 +1,99 @@
+/* (since 2026-11-26, Grace) Home on phones held upright (under 768px wide; tablets keep the framed painting, since 26 Nov): in place of the framed
+   painting and tray, one painting fills the screen as a close view, under the header, with its series, title, tagline and a
+   "View the work" link over it, and the four Home works as thumbnails along the bottom to change it. The header sits over the
+   painting with a white logo and menu icon. Wider and landscape screens are untouched: everything here is inside the media query. */
+.hp { display: none; }
+@media (max-width: 1023px) {   /* (since 2026-12-03, Grace) every screen under 1024px wide, upright or not (was phones held upright) */
+  main[data-screen-label="Home — Gallery"] { padding: 0 !important; }
+  main[data-screen-label="Home — Gallery"] > section { display: none !important; }
+  .hp { display: grid; place-items: center; position: relative; height: 100vh; height: 100svh; margin-top: calc(-1 * var(--header-h) - 1px); overflow: hidden; text-align: center; color: #fff; }
+  /* (since 2026-12-07, Grace) the whole scan, as wide as it is at the screen's height, so it can pan right across; at rest where the slideshow's
+     first move starts (Brilliance at its full height, its left part showing: home-panel.js), so nothing jumps */
+  .hp-bg { position: absolute; left: 50%; top: 50%; width: max(100%, 150vh); width: max(100%, 150svh); height: max(100%, 66.667vw); max-width: none; object-fit: cover; translate: -50% -50%; transform: translate(calc(max(0px, min(50vw, 86vh - 50vw)) + 0.385%), -0.154%) scale(1.5385); transition: opacity 0.5s ease; will-change: transform; }
+  @supports (height: 1svh) { .hp-bg { transform: translate(calc(max(0px, min(50vw, 86svh - 50vw)) + 0.385%), -0.154%) scale(1.5385); } }
+  /* faint shading: 30% black at the top fading out behind the logo and menu, the same flipped behind the thumbnails, and a light
+     overall tint so the white type reads */
+  .hp::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(10,10,10,0.16); }   /* (since 2026-11-28) the light overall tint only: the top and bottom shading moved onto the header and the thumbnails (below), so it stays behind them when the page slides up for the footer */
+  .hp-tx { position: relative; z-index: 2; padding: 0 10%; text-shadow: 0 1px 14px rgba(0,0,0,0.45); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+  /* the type shows on a tap of the painting and fades after 2s (home-panel.js); it comes back while its link has keyboard focus */
+  .hp.tx-on .hp-tx, .hp-tx:focus-within { opacity: 1; }
+  .hp.tx-on .hp-tx a { pointer-events: auto; }
+  .hp { cursor: pointer; touch-action: pan-y; }   /* a tap on the painting shows its title and link (home-panel.js) */
+  /* arrows either side of the title: shown for a second when the page opens and after each swipe, then fade */
+  .hp-arr { position: absolute; top: 50%; z-index: 2; transform: translateY(-50%); padding: 14px 10px; border: none; background: none; color: #fff; cursor: pointer; opacity: 0; transition: opacity 0.5s ease; filter: drop-shadow(0 1px 6px rgba(0,0,0,0.45)); display: flex; }
+  .hp-arr.prev { left: max(8px, 2vw); } .hp-arr.next { right: max(8px, 2vw); }
+  .hp-arr svg { width: clamp(13px, 1.2vw + 8px, 18px); height: auto; }
+  .hp.arr-on .hp-arr { opacity: 1; }   /* (since 2026-11-26 late) the arrows take taps even while faded, so a tap at the edge always moves on */
+  .hp-arr { padding: 40px 14px; }
+  /* (since 2026-11-26, Grace) phones: no tagline; the series, title and link show only when the painting is tapped */
+  .hp-d { display: none; }
+  /* (since 2026-11-26, Grace) the intro, as on desktop: the white Tree of Life fades in (3.2s) and away, then the wordmark on its faint
+     panel (1.8s in, 6s held, 1.8s out); home-panel.js sets the steps. Over the painting, under the type */
+  /* the tree sits 25px right of centre (Grace, 26 Nov late) */
+  .hp-intro { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  /* (since 2026-12-22, Grace: "not dead center, globally, forever") the tree and the wordmark sit a little above the middle, at 45% of the height; do not put them back at 50% */
+  .hp-tree { position: absolute; left: calc(50% + 25px); top: 45%; height: min(36svh, 72vw); width: auto; transform: translate(-48%, -50%); opacity: 0; transition: opacity 3.2s cubic-bezier(0.4, 0, 0.6, 1); }
+  .hp-word { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: 78vw; padding: 4.6vw 3.7vw; background: rgba(0, 0, 0, 0.0975); line-height: 0; opacity: 0; transition: opacity 1.8s cubic-bezier(0.45, 0, 0.55, 1); }
+  .hp-word img { display: block; width: 100%; height: auto; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, 0.55)); }
+  .hp.i-tree .hp-tree, .hp.i-mark .hp-word { opacity: 1; }
+  .hp.i-skip .hp-tree, .hp.i-skip .hp-word { transition-duration: 0.4s; }
+  .hp-k { margin: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .hp-t { margin: 14px 0 0; font: 400 clamp(34px, 7vw, 58px)/1.05 'EB Garamond', serif; letter-spacing: 0.12em; text-transform: uppercase; }
+  .hp-d { margin: 12px auto 0; font: italic 400 clamp(17px, 2.6vw, 21px)/1.4 'EB Garamond', serif; max-width: 26em; }
+  a.hp-btn, a.hp-btn:hover { display: inline-block; margin-top: 26px; padding: 11px 20px; border: 1px solid rgba(255,255,255,0.9); color: #fff; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; text-shadow: none; background: rgba(0,0,0,0.12); }
+  /* thumbnails as on Home: each scan zoomed so a thin edge of its paper shows, 3:2, all on one line */
+  .hp-strip { position: absolute; left: 0; right: 0; bottom: clamp(16px, 1.5vw + 10px, 26px); z-index: 2; display: flex; justify-content: center; align-items: center; gap: clamp(12px, 1.4vw + 6px, 18px); }
+  /* (Grace, 26 Nov) 51 x 34 on a phone, growing a little with the width: about 72 x 48 on an iPad held upright (820px) */
+  .hp-strip button { --th: clamp(34px, 3.3vw + 21px, 50px); height: var(--th); width: calc(var(--th) * 1.5); padding: 0; border: none; background: none; cursor: pointer; overflow: hidden; opacity: 0.75; transition: opacity 0.3s ease; box-shadow: 0 0 6px 3px rgba(0,0,0,0.33), 0 3px 12px rgba(0,0,0,0.385); }   /* (since 2026-12-09, Grace) an outer glow behind each thumbnail: 6px spread, 30% black */
+  .hp-strip button[aria-current="true"] { opacity: 1; }
+  /* (since 2026-12-09, Grace) three thumbnails at a time (the strip still steps through every work): each 5/3 the size, so the three span what the five did, twice the space between them */
+  .hp-strip { gap: calc(2 * 1.45 * clamp(12px, 1.4vw + 6px, 18px) - 7px); }   /* (later on 2026-12-11, Grace: 30% more space between them, then 45%) */
+  .hp-strip button { --th: calc(clamp(34px, 3.3vw + 21px, 50px) * 5 / 3 * 1.14); }   /* (and 14% larger again, Grace) */
+  .hp-strip { bottom: calc(clamp(16px, 1.5vw + 10px, 26px) + 15px) !important; }   /* (since 2026-12-09, Grace) 15px higher */
+  .hp-strip::before { bottom: calc(-1 * clamp(16px, 1.5vw + 10px, 26px) - 15px) !important; }   /* (the shading still to the screen's foot) */
+  .hp-strip button[data-slot="-2"], .hp-strip button[data-slot="2"] { display: none; }
+  /* (since 2026-11-28, Grace) the thumbnails 14px lower, on a 25% black shading that fades out upward behind them */
+  .hp-strip::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(-1 * clamp(16px, 1.5vw + 10px, 26px)); height: 24vh; height: 24svh; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.39), rgba(0,0,0,0.25) 35%, rgba(0,0,0,0.08) 72%, rgba(0,0,0,0)); }   /* (since 2026-12-06, Grace) taller and darker: 78% black over 24% of the height (it was 40% over 8%) */
+  .hp-strip img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.12); transform-origin: 0 0; }
+  /* Panels Flow (trial, index.html?flow=1): the painting drifts, growing, shrinking and panning over about 48s, until the
+     visitor first touches, scrolls or presses a key (home-panel.js adds .still), then holds where it is */
+  @keyframes hp-drift {
+    0%   { transform: scale(2) translate(-1.8%, 1.2%); }
+    22%  { transform: scale(2.1) translate(-5%, 3%); }
+    48%  { transform: scale(1.55) translate(4%, -3%); }
+    74%  { transform: scale(1.95) translate(5%, 5%); }
+    100% { transform: scale(2) translate(-1.8%, 1.2%); }
+  }
+  .hp.flow .hp-bg { animation: hp-drift 48s ease-in-out infinite; will-change: transform; }
+  .hp.flow.still .hp-bg { animation-play-state: paused; }
+  /* the header over the painting: no background or rule, the logo and menu icon white (back to normal while the menu is open) */
+  html:not(.hp-menu) header { background: transparent !important; border-bottom-color: transparent !important; }
+  /* (since 2026-11-28, Grace) 25% black shading behind the logo and menu icon, fading out below the header; on the header itself, so it stays behind them */
+  /* (since 2026-11-29, Grace) the top shading 25% black fading to clear at 10% of the screen's height; the bottom one, behind the
+     thumbnails, 25% black at the screen's foot fading to clear 8% of the screen's height up (they were the header + 60px, and 150px) */
+  html:not(.hp-menu) header::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 24vh; height: 24svh; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.74), rgba(0,0,0,0.48) 35%, rgba(0,0,0,0.15) 72%, rgba(0,0,0,0)); }   /* (since 2026-12-06, Grace) 74% black over 24% of the height (it was 40% over 10%) */
+  html:not(.hp-menu) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
+  html:not(.hp-menu) header button[aria-label="Menu"] { filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
+  html:not(.hp-menu) header [data-search-open] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }   /* (since 2026-12-06, Grace) the search icon white too */
+  html:not(.hp-menu) header button[aria-label="Menu"] span { background: #fff !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hp.flow .hp-bg { animation: none !important; } }
+/* (since 2026-12-11, Grace) every thumbnail as translucent as the others, the current one too; the current one marked instead by a
+   white line 3px high with rounded ends under the middle slot; and the paper's grain stronger on every thumbnail */
+@media (max-width: 1023px) {
+  .hp-strip button, .hp-strip button[aria-current="true"] { opacity: 1; position: relative; }
+  .hp-strip button { box-shadow: 0 0 6px 6px rgba(0,0,0,0.33), 0 3px 12px rgba(0,0,0,0.385); }   /* (later on 2026-12-11, Grace) the glow 3px wider (its spread was 3px) */   /* (later on 2026-12-11, Grace: no transparency at all) */
+  .hp-strip button { --th: calc(clamp(34px, 3.3vw + 21px, 50px) * 5 / 3 * 1.14 * 0.896 * 1.1); }   /* (later on 2026-12-11, Grace) 20% smaller, then 12% larger again, then 10% larger */
+  .hp-strip::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: calc(var(--th, 66px) * 1.5); --th: calc(clamp(34px, 3.3vw + 21px, 50px) * 5 / 3 * 1.14 * 0.896 * 1.1); height: 0.5px; border-radius: 0.5px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+  .hp-strip button::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url(../uploads/paper-grain-thumb.jpg) center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.3; }
+}
+/* (since 2026-12-18, Grace) under 1024px: the first thumbnail's left edge on the logo's, the last one's right edge on the menu button's (24px in), the others spread evenly between */
+@media (max-width: 1023px) { .hp-strip { padding: 0 24px; justify-content: space-between; gap: 0; } .hp-strip button { flex: none; width: min(calc(var(--th) * 1.5), calc((100vw - 68px) / 3)); height: auto; aspect-ratio: 3 / 2; } .hp-strip::after { width: min(calc(var(--th) * 1.5), calc((100vw - 68px) / 3)); }   /* (a screen too narrow for all three at full size with 12px between: all a little smaller, same shape) */   /* (no set gap and no squeezing: a narrow phone once pressed the thumbnails narrower, cutting their paper) */ }   /* (since 2026-12-21 the menu button's bars end 24px in too) */
+/* (since 2026-12-16, Grace) a phone on its side (844 x 390): five thumbnails, the size they are on an upright phone (96 x 64; they were three
+   at 137 x 91), their feet 10px lower; the shading still reaches the screen's foot */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  .hp-strip button, .hp-strip::after { --th: 64px; }
+  .hp-strip { gap: 28px; bottom: calc(clamp(16px, 1.5vw + 10px, 26px) + 5px) !important; }
+  .hp-strip::before { bottom: calc(-1 * clamp(16px, 1.5vw + 10px, 26px) - 5px) !important; }
+  .hp-strip button[data-slot="-2"], .hp-strip button[data-slot="2"] { display: block; }
+}

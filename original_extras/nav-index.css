@@ -1,0 +1,124 @@
+/* (since 2026-11-23, Grace, global) the header nav reads GALLERY · ABOUT · INDEX · CONTACT: INDEX in the line-up as a plain link, (later
+   that day) the same size and weight as the others (for a few hours it was 90% of their size with a fine 0.3px outline); on the Index
+   page itself bold like any current page. Before: from 2026-11-18 a small boxed button just before the search icon. Desktop and
+   tablet; phones keep INDEX in their menu. */
+header nav { align-items: baseline; }
+/* (since 2026-11-18, Grace) the header icons (search, account, bag: the 19px icons) centred on the middle of the nav's capitals; they
+   sat with their foot on the text's baseline, 5px too high at 1920 and 4px at 2560 and up (the nav letters grow with --fs) */
+@media (min-width: 1024px) { header svg[width="19"] { transform: translate(7.8125%, calc(9.5px - 0.339 * 13px * var(--fs, 1))); } }   /* (since 2026-12-21, Grace: the same margin left and right) with sticky-nav.css's 7.8125% to the right, which this rule had been undoing: the bag's ink as far from the right as the logo's from the left */
+@media (max-width: 1023px) { header a.nav-index { display: none !important; } }
+/* (since 2026-11-22, Grace, from 1728; every size since 2026-11-23) the links further apart than the old tightening rules had them;
+   CONTACT ends the nav, the header's 40px before the search icon. Per size band: 1920 and up 46px apart (was 40); 900-1919 32px
+   (was 16); 768-899 28px (was 9). */
+@media (min-width: 1920px) { html header nav { gap: 46px !important; } }
+@media (min-width: 1024px) and (max-width: 1919px) { html header nav { gap: 32px !important; } }
+@media (min-width: 1024px) and (max-width: 1023px) { html header nav { gap: 28px !important; } }
+/* (since 2026-11-23, Grace, at 1440) the header logo at 85% (216 x 59px becomes 184 x 50) on 1440-class screens, 1280-1511px wide;
+   scaled from its left edge and vertical middle, so it keeps its line and stays centred on the nav. 1512px and up unchanged. */
+@media (min-width: 1024px) and (max-width: 1511px) { html header a[aria-label="Arbor & Eye"] { transform: scale(0.85); transform-origin: 0 50%; } }
+/* (since 2026-11-23, Grace, at 1280) desktops 1280-1439px wide: the page's side margins at 80% (--nav-hp, which every page's header,
+   content and footer sit on: 114px at 1280 x 720, was 142). 1440px and up unchanged. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  html:root:root { --nav-hp: calc(0.8 * max(24px, calc((100vw - 1.1 * (0.86 * (100vh - var(--header-h)) - 32.9px) * 1.7048) / 2))); }
+}
+/* (since 2026-11-24, Grace) desktops 1024-1279px wide (the desktop layout since that day): the margins never less than 8.9% of the width
+   (80% of 11.1%), as at 1280 x 720, where the painting's own sum leaves almost none */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html:root:root { --nav-hp: calc(0.8 * max(24px, 11.1vw, calc((100vw - 1.1 * (0.86 * (100vh - var(--header-h)) - 32.9px) * 1.7048) / 2))); }
+}
+/* (since 2026-11-25, Grace) the word INDEX in the top nav carries a soft drop shadow, a little down and to the right (the hidden bold copy under it too, so its width is unchanged) */
+header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20, 20, 20, 0.35); }
+/* (since 2026-11-25, Grace, trial) INDEX22 after INDEX in the header nav (works-index22.html); phones leave it out, as they do INDEX */
+@media (max-width: 1023px) { header a.nav-index22 { display: none !important; } }
+/* (since 2026-11-28, Grace, global) the nav reads GALLERY · ABOUT · CONTACT · INDEX: INDEX ends the line-up at the usual link gap
+   (from 2026-11-28 for a few hours 25px further; saved as tag nav-index-25px-2026-11-28), 2px smaller than the other links, and lowered so the foot of its letters sits on the foot of the header icons
+   (the 19px icons are centred on the capitals' middle, 0.339 x 13px x --fs above the baseline, so their foot is 9.5px below that) */
+@media (min-width: 1024px) {
+  header a.nav-index { font-size: calc(1em - 2px); transform: translateY(calc(7.5px - (0.339 * 13px + 2px) * var(--fs, 1))); }
+}
+/* (since 2026-11-28, Grace: "all top nav items should always be in the same exact position") (1) the header row aligned on the
+   baseline from the very first frame: on the pages drawn by script (About, Contact, the artwork page) its align-items is a
+   placeholder until the script runs, so the nav and icons showed 10px high for a frame or two, then dropped; the page's own
+   value replaces this as soon as it is set, and it is the same. (2) 1024-1439px wide: the homepage's header on the same 80% side
+   margins as every other page (--nav-hp above); the homepage's painting keeps its own margins. */
+@media (min-width: 1024px) { header > div { align-items: baseline; } }
+@media (min-width: 1024px) and (max-width: 1439px) { html header > div { padding-left: var(--nav-hp) !important; padding-right: var(--nav-hp) !important; } }
+/* (since 2026-11-28, Grace) PHONES (under 768px), every page:
+   - the logo 7px lower;
+   - the hamburger 25% larger, its middle bar on the middle bar of the E in EYE (39.31px down the 58.88px logo image, the image
+     6.52px from the top, plus the 7px: 52.82px from the top). The static pages' .burger has its middle bar at 40.75px, the
+     templated pages' at 36.00px, so each moves its own distance; both grow about that bar;
+   - the open menu: see the dark menu below;
+   - the footer without the copyright line, and the Instagram icon followed by arbor.eye (since later on 2026-11-28; for an hour the address instagram.com/arbor.eye/ in place of the icon) */
+@media (max-width: 1023px) {
+  header a[aria-label="Arbor & Eye"] { translate: 0 0.6px; }
+  header button.burger { scale: 1.25; translate: -3.5px 5.67px; }   /* (since 2026-12-21, Grace) the menu and search icons 3.5px left: the same 24px margin on both sides */
+  header button[aria-label="Menu"]:not(.burger) { scale: 1.25; translate: -3.5px 10.42px; }
+  footer > div > p:first-child { display: none !important; }
+  footer > div > :last-child { margin-left: auto; }   /* the Instagram address stays on the right where the icon was */
+  footer a[aria-label="Instagram"] { display: inline-flex !important; align-items: center; gap: 7px; }
+  footer a[aria-label="Instagram"]::after { content: "arbor.eye"; font-size: 12px; letter-spacing: 0.06em; color: inherit; white-space: nowrap; }
+}
+/* (since 2026-11-28, Grace) PHONES, the open menu goes dark: the header black with the white logo and a white X, the menu over the
+   page on 85% black with white words, icons and fine white rules (earlier that day 80%, then 90%, white). The open menu is
+   body.menu-open on the static pages and the visible "Mobile menu" nav on the templated ones (Home, About, Contact, the artwork page) */
+@media (max-width: 1023px) {
+  body.menu-open header, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header { background: #000 !important; border-bottom-color: #000 !important; }
+  body.menu-open header a[aria-label="Arbor & Eye"] img, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) !important; }
+  body.menu-open header button.burger span, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header button[aria-label="Menu"] span { background: #fff !important; }
+  body.menu-open [data-search-open], body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) [data-search-open] { color: #fff !important; }
+  body.menu-open .menu, nav[data-screen-label="Mobile menu"] { background: rgba(0, 0, 0, 0.85) !important; color: #fff !important; }
+  body.menu-open .menu *, nav[data-screen-label="Mobile menu"] * { color: #fff !important; border-color: rgba(255, 255, 255, 0.22) !important; }
+  body.menu-open .menu svg, nav[data-screen-label="Mobile menu"] svg { stroke: #fff !important; }
+  body.menu-open .menu img, nav[data-screen-label="Mobile menu"] img { filter: brightness(0) invert(1); }
+}
+/* (since 2026-12-01, Grace) phones: no green "older pages" box; search sits level with the menu button, beside it */
+@media (max-width: 1023px) {
+  .prev-box { display: none !important; }
+  header :has(> [data-search-open]):has(> button[aria-label="Menu"]) { align-items: center !important; }
+  header :has(> button.burger) > [data-search-open] { translate: -3.5px 5.67px; scale: 1.15; }   /* level with the menu button (moved by the same distance) */
+  /* templated pages (Home, About, Contact, the work's page): their icon group was hidden on phones; it shows again with only search */
+  header div:has(> [data-search-open]) { display: flex !important; }
+  header div:not(.icons) > [data-search-open] { translate: -3.5px 10.42px; scale: 1.15; }
+  header div:has(> [data-search-open]) > a[aria-label="Account"], header div:has(> [data-search-open]) > a[aria-label="Cart"] { display: none !important; }
+}
+/* (since 2026-12-06, Grace) phones: the search icon a little bolder (white over the homepage's painting: home-panel.css) */
+@media (max-width: 1023px) { header [data-search-open] svg, header [data-search-open] svg * { stroke-width: 1.8; } }
+/* (since 2026-12-06, Grace) under 1024px, every page: the logo, search and menu button always on one line, and 10px or more clear under the logo. The header is
+   82px tall (it was 72, the logo's foot on its line; everything in it sits 6.4px higher within it). The row never wraps; where the screen is
+   too narrow for all three (under about 356px) the logo shrinks to fit (--logo-w), the middle bar of its E staying on the menu button's */
+@media (max-width: 1023px) {
+  html:root { --header-h: 82px; --logo-w: min(183.97px, calc(100vw - 140px)); }   /* (since 2026-12-18, Grace) the logo 85% of its old 216.43px, its left edge where it was */
+  header > div { flex-wrap: nowrap !important; gap: 16px !important; }
+  header > div > a[aria-label="Arbor & Eye"] { flex: none; width: var(--logo-w) !important; }
+  header > div > a[aria-label="Arbor & Eye"] > img { width: var(--logo-w) !important; height: auto !important; aspect-ratio: 216.43 / 58.88; top: calc(28.57px - 0.18163 * var(--logo-w)) !important; }
+  header > div > div { flex: none; }
+}
+/* (since 2026-12-06, Grace: "always") desktop too: 10px or more clear under the logo. The logo is centred, so the header grows: 70px where the logo is at 85%
+   (was 64 - 67), 79px with the full-size logo (was 67 - 72). Over 2500px it has 21px already */
+@media (min-width: 1024px) and (max-width: 1511px) { html:root { --header-h: 70px; } }
+@media (min-width: 1512px) and (max-width: 2500px) { html:root { --header-h: 79px; } }
+/* (since 2026-12-06) exactly 1024px (tablets on their side), which has the menu button but the desktop logo: search beside the button on every page, level with it */
+@media (width: 1024px) {
+  header div:has(> [data-search-open]) { display: flex !important; }
+  header div:has(> [data-search-open]) > a[aria-label="Account"], header div:has(> [data-search-open]) > a[aria-label="Cart"] { display: none !important; }
+  header :has(> [data-search-open]):has(> button[aria-label="Menu"]) { align-items: center !important; }
+}
+/* (since 2026-12-06, Grace) no page is ever narrower than 350px: on anything smaller it scrolls left and right. Phones get it from the viewport tag's script in each
+   page (laid out 350px wide); this is for a browser window that small */
+@media (max-width: 349px) {
+  html:root { overflow-x: auto; --logo-w: 210px; }
+  body { min-width: 350px; overflow-x: clip !important; }
+}
+/* (since 2026-12-15, Grace) the back and forward arrows are hidden everywhere, for now: the homepage, the Gallery, the Index's larger view (index-archive.html),
+   the work and buy pages, About's photos and the enlarged views. They keep their room, so nothing else moves; swipes, the arrow keys, the
+   thumbnails and the dots still work. TO BRING THEM BACK: delete this rule.
+   (2026-12-16, Grace) not on the Index page itself (body.arrows): Ascent's and Core's row arrows are back, as works were out of reach without them */
+body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]):not(.next-work):not(.keep-arrow) { visibility: hidden !important; pointer-events: none !important; }
+body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]):not(.next-work):not(.keep-arrow) * { visibility: hidden !important; }
+/* (since 2026-12-21, Grace) the detail pages' back and next squares (.next-work, in .work-nav) are shown again */
+/* (since 2026-12-23, Grace) About's Process and Studio: the glass arrows either side of the dots are shown again (.keep-arrow) */
+/* (2026-12-19, Grace: "the main image on desktop always left and right aligns with the top nav") 1025-1439px wide, where the other pages'
+   nav sits on the 80% margins above: on the homepage the nav moves in to the painting's own margins instead (the painting keeps its size,
+   so the thumbnails still fit on short laptop screens) */
+@media (min-width: 1025px) and (max-width: 1439px) { html:has(main[data-screen-label="Home — Gallery"]) header > div { padding-left: var(--h77-pad) !important; padding-right: var(--h77-pad) !important; } }

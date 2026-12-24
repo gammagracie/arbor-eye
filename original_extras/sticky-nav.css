@@ -1,0 +1,15 @@
+/* (since 2026-11-06, Grace; kept for good since 2026-11-14) the header stays at the top of the screen while the page scrolls.
+   Linked from every page with the site header. */
+header { position: sticky !important; top: 0; z-index: 30; }
+html { scroll-padding-top: var(--header-h, 80px); }   /* jump links (About, Contact tabs) land below the header, not under it */
+
+/* (since 2026-11-14, Grace) the icons' visible ink on the right line: the bag's outline ends 1.875 of its 24 viewBox units short
+   of the svg's right edge (its path stops at x 21.5, half the 1.25 stroke past it), so all three icons shift right by that much
+   (7.8125% of their own width), keeping their spacing. The logo's ink already starts on the left line. Desktop lines only. */
+@media (min-width: 1024px) {
+  header [aria-label="Search"] svg, header [aria-label="Account"] svg, header [aria-label="Cart"] svg { transform: translateX(7.8125%); }
+}
+
+/* (since 2026-12-03, Grace) the green "Older pages" box is fixed to the window's right edge, so where scrollbars take room it sat 15px further right
+   on pages that don't scroll than on pages that do. It now keeps the scrollbar's room too (--steady-pad, from steady.js; 0 where scrollbars float). */
+.prev-box { right: calc(10px + var(--steady-pad, 0px)) !important; }

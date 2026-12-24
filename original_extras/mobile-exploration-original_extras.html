@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<!-- (kept 2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) a copy of this page as it was on the site on 2026-12-24, before the Mobile Exploration layouts took over the phone views. Not for search engines. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arbor &amp; Eye | Mobile Exploration</title>
+<meta name="robots" content="noindex">
+<!-- (kept 2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) Mobile Exploration as it was on 2026-12-23, before the About tabs went to the foot of the About screens: the "ABOUT / 01 OF 04" list, the Next links and the short Ned Church text. On More as original_extras. -->
+<!-- (trial, 2026-12-22, Grace; chat: "mobile exploration") Ned's mobile layouts as screens in one page: Ned Church, Tree of Life,
+     Process, Studio, Get in touch, Index, and the cinematic Gallery with its artwork, series list and grid. Dark to begin with, Light in the menu (remembered). On a desktop screen it shows as a
+     phone-width column. Listed on More. The works on Index come from search-data.js. -->
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/neuzeit.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>
+/* the chosen mode, set before the page draws */
+try { var m = localStorage.getItem('mx-theme'); if (m === 'light' || m === 'dark') document.documentElement.setAttribute('data-theme', m); } catch (e) {}
+</script>
+<style>
+:root { --pad: 24px; --head: 83px; }
+:root.tight { --pad: 16px; }   /* (since 2026-12-22, Grace) the Gallery, artwork, All works and Grid screens: 16px at the sides for everything, the logo, icons, menu and text on the painting's own edges */   /* (since 2026-12-22, Grace) the header as on the site's mobile pages: 83px tall, 24px at the sides, the logo 184px wide and 18px from the top */
+html[data-theme="dark"]  { --bg: #151618; --bg-rgb: 21, 22, 24; --ink: #FFFFFF; --text: #E4E3E0; --soft: #A9A7A2; --line: rgba(255, 255, 255, 0.24); --outer: #E7E4DE; --mat: #F6F4EF; }
+html[data-theme="light"] { --bg: #FDFDFB; --bg-rgb: 253, 253, 251; --ink: #141414; --text: #2B2A28; --soft: #6E6A63; --line: #D9D5CD; --outer: #E7E4DE; --mat: #FFFFFF; }
+* { box-sizing: border-box; }
+html { background: var(--outer); }
+body { margin: 0; color: var(--text); font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* the phone: full width on a phone, a 430px column on anything wider */
+.phone { position: relative; max-width: 430px; min-height: 100vh; min-height: 100svh; margin: 0 auto; background: var(--bg); color: var(--text); overflow: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
+
+/* header: logo, search, menu. White over a photo; the page's ink on a plain screen. */
+.head { position: absolute; z-index: 30; top: 0; left: 0; right: 0; height: var(--head); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); color: var(--ink); }
+.head .logo { display: block; width: 184px; translate: 0 1.5px; }
+.head .logo img { display: block; width: 100%; height: auto; }
+.head .icons { display: flex; align-items: center; gap: 4.5px; margin-right: -9.5px; translate: 0 9px; }
+.head .icons button { width: 44px; height: 44px; display: grid; place-items: center; }
+.head svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+html[data-theme="dark"] .head .logo img, .phone.over .head .logo img { filter: invert(1); }
+.phone.over .head { color: #FFFFFF; }
+/* (since 2026-12-22, Grace) over a photo or a painting: a dark gradient behind the logo and the icons, fading out under the header. It is
+   one element under the header (.scrim), so every such screen has it, in Dark and in Light. */
+.scrim { display: none; position: absolute; z-index: 29; top: 0; left: 0; right: 0; height: 24vh; height: 24svh; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,0.74), rgba(0,0,0,0.48) 35%, rgba(0,0,0,0.15) 72%, rgba(0,0,0,0)); }   /* (since 2026-12-22, Grace) the mobile homepage's own gradient, copied from home-panel.css (header::before): 74% black over 24% of the height */
+.phone.over .scrim { display: block; }
+.sheet { position: relative; z-index: 31; }   /* the painting's sheet stays above the gradient, undarkened */
+/* the Gallery and artwork screens: a dark glow, 25% black feathered over 7px, around the logo, the icons and the All works / Grid line */
+.phone.bd.over .head .logo img { filter: invert(1) drop-shadow(0 0 7px rgba(0, 0, 0, 0.25)); }
+.phone.bd .head .icons button, .phone.bd .bar2 .arrow { filter: drop-shadow(0 0 7px rgba(0, 0, 0, 0.25)); }
+.phone.bd .bar2 { text-shadow: 0 0 7px rgba(0, 0, 0, 0.25); }
+body.menu-open .scrim { display: none; }
+
+/* the screens */
+.screen { display: none; flex-direction: column; min-height: 100vh; min-height: 100svh; animation: mx-in 0.5s ease; }
+.screen.on { display: flex; }
+@keyframes mx-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } * { transition: none !important; } }
+
+/* photo behind the header, the page's colour rising over its lower part */
+.photo { position: relative; flex: none; overflow: hidden; background: #222; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo.full { height: min(62svh, 560px); min-height: 380px; }
+.photo.full::after { content: ""; position: absolute; z-index: 1; inset: auto 0 -1px 0; height: 58%;
+  background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0%, rgba(var(--bg-rgb), 0.28) 30%, rgba(var(--bg-rgb), 0.72) 62%, rgba(var(--bg-rgb), 0.94) 86%, rgb(var(--bg-rgb)) 100%); transition: background 0.4s ease; }
+/* photo under a plain header */
+.photo.boxed { margin-top: var(--head); }
+.photo.boxed.tree { aspect-ratio: 490 / 418; }
+html[data-theme="dark"] .in-light, html[data-theme="light"] .in-dark { display: none; }
+html[data-theme="light"] .photo.boxed.tree { background: #FFFFFF; aspect-ratio: 843 / 600; }   /* light: the fresco and sculptures on white, whole */
+.photo.boxed.touch { aspect-ratio: 490 / 330; }
+
+/* text over the foot of the photo */
+.body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad); }
+.photo.full + .body { margin-top: -112px; }
+.photo.boxed + .body { padding-top: 26px; }
+.photo.boxed.touch + .body { padding-top: 14px; }
+.kicker { display: inline-flex; align-items: center; gap: 9px; height: 44px; margin: 0 0 -4px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.kicker svg, .filter svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+h1 { margin: 0 0 22px -1px; font-family: "EB Garamond", "Times New Roman", serif; font-weight: 400; font-size: 54px; line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); }
+.body p { margin: 0 0 20px; max-width: 36ch; }
+.quote { margin: 34px 0 0; padding: 30px 0 0; border-top: 1px solid var(--line); font-family: "EB Garamond", "Times New Roman", serif; font-style: italic; font-size: 26px; line-height: 1.38; color: var(--ink); max-width: none !important; }
+
+/* the line and the next link at the foot of each screen */
+.next { margin-top: auto; }
+.next a, .next button { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 44px; padding: 34px 0 calc(34px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); text-align: left; }
+.arrow { flex: none; width: 30px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s ease; }
+a:hover .arrow, button:hover .arrow { transform: translateX(5px); }
+
+/* the About sections list, under "ABOUT / 01 OF 04" */
+.jump { position: relative; align-self: flex-start; }
+.jump-list { display: none; position: absolute; z-index: 20; left: -16px; top: 42px; min-width: 220px; padding: 8px 0; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+.jump.open .jump-list { display: block; }
+.jump-list a { display: block; padding: 12px 16px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.jump-list a[aria-current] { color: var(--ink); }
+
+/* Get in touch */
+.mail { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; padding: 14px 0 16px; border-bottom: 1px solid var(--line); font-size: 19px; color: var(--ink); }
+form { margin-top: 12px; display: flex; flex-direction: column; flex: 1; }
+.field { display: block; border-bottom: 1px solid var(--line); }
+.field span { display: block; padding-top: 24px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.field input, .field textarea { display: block; width: 100%; padding: 6px 0 12px; border: 0; border-radius: 0; background: transparent; color: var(--ink); font: inherit; font-size: 17px; outline: none; resize: none; }
+.field:focus-within { border-bottom-color: var(--ink); }
+.field textarea { min-height: 92px; }
+.note { min-height: 26px; margin: 14px 0 0 !important; font-size: 15px; color: var(--soft); }
+form .next button { margin-top: 10px; }
+.botcheck { position: absolute; left: -9999px; }
+
+/* Index */
+#index .body { padding-top: calc(var(--head) + 22px); }
+.idx-top { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.idx-top h1 { margin-bottom: 0; }
+.filter { position: relative; }
+.filter > button { display: inline-flex; align-items: center; gap: 9px; height: 44px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.filter .jump-list { left: auto; right: -16px; }
+.filter.open .jump-list { display: block; }
+.filter .jump-list button { display: block; width: 100%; padding: 12px 16px; text-align: left; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.filter .jump-list button[aria-pressed="true"] { color: var(--ink); }
+.find { display: none; margin-top: 4px; }
+.find.open { display: block; }
+.series h2 { margin: 30px 0 18px; font-weight: 400; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.grid { display: grid; gap: 10px; }
+.grid.v { grid-template-columns: repeat(5, 1fr); }
+.grid.h { grid-template-columns: repeat(3, 1fr); }
+.grid + .grid { margin-top: 10px; }
+.grid a { display: block; background: var(--mat); }
+.grid img { display: block; width: 100%; height: auto; transition: opacity 0.3s ease; }
+.grid a:hover img { opacity: 0.85; }
+.grid a[hidden], .series[hidden] { display: none; }
+.empty { margin-top: 30px !important; color: var(--soft); }
+
+/* ---- Gallery, cinematic, and the artwork (trial, 2026-12-22, Grace; from Ned's "Mobile design 02 and 03 of 09") ----
+   One backdrop behind both screens: an enlarged detail of the painting (the sheet scaled up until its paper is off the edges),
+   two layers that crossfade. */
+.phone { isolation: isolate; }
+.backdrop { display: none; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #151618; }
+.phone.bd .backdrop { display: block; }
+.backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.55); opacity: 0; transition: opacity 0.25s ease; }
+.backdrop img.on { opacity: 1; }
+#gallery::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 10, 14, 0) 46%, rgba(8, 10, 14, 0.5) 68%, rgba(8, 10, 14, 0.86) 100%); }   /* the dark rising behind the title and the next work */
+.screen.bdrop { position: relative; }
+.caps { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+.bar2 { position: relative; z-index: 31; display: flex; align-items: center; justify-content: space-between; margin-top: var(--head); padding: 2px var(--pad) 0; }
+.bar2 a, .bar2 button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+.bar2 .arrow { width: 24px; transform: scaleX(-1); }
+
+#gallery { color: #FFFFFF; height: 100vh; height: 100svh; touch-action: pan-y; }
+#gallery .foot { margin-top: auto; padding: 0 var(--pad) calc(26px + env(safe-area-inset-bottom)); }
+#gallery .kick { margin: 0 0 4px; }
+/* (since 2026-12-23, Grace) Gallery V2 (#gallery_V2): the same screen with Detail, the title, the thumbnail and View full work at the top right, under Grid, all
+   right-aligned, View full work under the thumbnail. The next work stays at the foot, under its line. The dark at the top runs lower, behind them. */
+#gallery.v2 .gtop { position: absolute; z-index: 31; top: 146px; right: var(--pad); left: var(--pad); display: flex; flex-direction: column; align-items: flex-end; text-align: right; text-shadow: 0 0 7px rgba(0, 0, 0, 0.25); }
+/* Gallery V3 (#gallery_V3, since 2026-12-23, Grace): the same right-aligned stack, at the bottom right, just above the line and the next work */
+#gallery.v3 .gtop { display: flex; flex-direction: column; align-items: flex-end; text-align: right; padding-bottom: 26px; text-shadow: 0 0 7px rgba(0, 0, 0, 0.25); }
+#gallery.v2 h1, #gallery.v3 h1 { margin-bottom: 14px; }
+#gallery.v2 .fullwork, #gallery.v3 .fullwork { flex-direction: column; align-items: flex-end; gap: 14px; padding-bottom: 0; border-bottom: none; }
+#gallery.v2 .step, #gallery.v3 .step { border-top: 1px solid rgba(255, 255, 255, 0.85); }
+.phone.v2 .scrim { height: 56vh; height: 56svh; background: linear-gradient(rgba(0,0,0,0.74), rgba(0,0,0,0.48) 22%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0)); }
+#gallery h1 { color: #FFFFFF; margin-bottom: 18px; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.35); }
+.fullwork { display: flex; align-items: center; gap: 22px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.85); }
+.fullwork img { display: block; width: 140px; height: auto; background: #F6F4EF; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); }
+.fullwork.v img { width: 86px; }
+.step { display: flex; align-items: center; gap: 4px; padding-top: 14px; }
+.step .to { flex: 1; display: flex; align-items: center; gap: 18px; min-height: 64px; text-align: left; }
+.step .to img { display: block; flex: none; width: 86px; height: 55px; object-fit: contain; background: #F6F4EF; }
+/* (since 2026-12-22, Grace) an upright next work: the sheet alone, no white box at its sides, 80px tall (the wide ones are 55px), centred in the same 86px slot and on the text's middle, so it reaches nearer the line above and the foot of the screen */
+.step .to.v img { width: auto; height: 80px; margin: -8px calc((86px - 80px * 2 / 3) / 2); background: none; }
+/* (since 2026-12-23, Grace) no highlight box left on an arrow or link after a tap; the keyboard's focus ring stays */
+.phone a, .phone button, .menu a, .menu button { -webkit-tap-highlight-color: transparent; }
+.phone a:focus:not(:focus-visible), .phone button:focus:not(:focus-visible) { outline: none; }
+.step .prev, .step .fwd { width: 44px; height: 64px; display: grid; place-items: center; }
+.step .prev { opacity: 0.7; }
+.step .fwd { justify-items: end; margin-right: -1px; }
+.step .prev .arrow { transform: scaleX(-1); width: 24px; }
+.step .prev:hover .arrow { transform: scaleX(-1) translateX(5px); }
+
+#work { color: var(--ink); }
+.sheet { display: block; margin: 6px var(--pad) 0; align-self: center; }
+.sheet img { display: block; max-width: 100%; max-height: 54vh; max-height: 54svh; width: auto; height: auto; margin: 0 auto; background: #F6F4EF; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
+.info { position: relative; flex: 1; margin-top: -40px; padding: 76px var(--pad) calc(20px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0, rgba(var(--bg-rgb), 0.5) 90px, rgba(var(--bg-rgb), 0.9) 190px, rgb(var(--bg-rgb)) 260px); }
+html[data-theme="light"] .info { background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0, rgba(var(--bg-rgb), 0.86) 44px, rgb(var(--bg-rgb)) 84px); }
+.info .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.info h1 { margin: 6px 0 4px -1px; }
+.info .say { margin: 0; max-width: none; font-family: "EB Garamond", "Times New Roman", serif; font-style: italic; font-size: 21px; line-height: 1.4; color: var(--ink); }
+.info .facts { margin-top: 26px; padding: 22px 0 24px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.info .facts p { margin: 0; max-width: none; }
+.info .facts .row { margin-bottom: 8px; color: var(--ink); }
+.info .act { display: flex; align-items: center; justify-content: space-between; min-height: 58px; border-top: 1px solid var(--line); color: var(--ink); }
+.info .nextwork { display: flex; align-items: center; gap: 20px; padding: 26px 0 10px; border-top: 1px solid var(--line); color: var(--ink); }
+.info .nextwork img { display: block; width: 92px; height: 59px; object-fit: contain; background: var(--mat); }
+.info .nextwork small { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.info .nextwork b { display: block; font-family: "EB Garamond", "Times New Roman", serif; font-weight: 400; font-size: 28px; line-height: 1.2; }
+.info .nextwork .arrow { margin-left: auto; }
+
+/* All works: the series list. Grid: the current selection. */
+.plain .body { padding-top: calc(var(--head) + 22px); }
+.plain h1 { padding-bottom: 20px; margin-bottom: 0; border-bottom: 1px solid var(--line); }
+.rows a { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.rows a[aria-current] { font-weight: 700; }
+.rows a span:last-child { color: var(--soft); font-weight: 400; }
+#grid .grid:first-of-type { margin-top: 26px; }
+/* (since 2026-12-22, Grace) the series list: its title in the sans-serif; the rows share the height left on the screen evenly, so Back to the Gallery sits at the foot
+   and shows without scrolling on a screen 800px tall or more (rows never under 44px); its line 2px under the last row's (5px, then 12px before) */
+#series #h-series { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0; padding: 0; margin: 0; }   /* (later that day) no title on screen: the list starts with All works; the heading stays for screen readers */
+#series .body { padding-top: calc(var(--head) + 4px); }
+#series .rows { flex: 1; display: flex; flex-direction: column; }
+#series .rows a { flex: 1; min-height: 44px; padding: 0; }
+#series .next a { margin-top: 2px; padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); }
+
+/* the menu, as the site's own mobile menu */
+.burger { display: grid !important; gap: 5px; place-items: center; align-content: center; scale: 1.25; }
+.burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+body.menu-open .burger i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+body.menu-open .burger i:nth-child(2) { opacity: 0; }
+body.menu-open .burger i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+body.menu-open { overflow: hidden; }
+body.menu-open .head { position: fixed; left: 50%; right: auto; width: min(100%, 430px); transform: translateX(-50%); z-index: 110; background: #000; color: #FFFFFF !important; }
+body.menu-open .head .logo img { filter: invert(1) !important; }
+.menu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 50%; width: min(100%, 430px); margin-left: calc(min(100%, 430px) / -2); display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+body.menu-open .menu { clip-path: inset(0); visibility: visible; }
+.menu a, .menu .mode { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+.menu a[aria-current] { font-weight: 700; }
+.menu .mode { border-bottom: none; padding: 14px 0; }
+.mode button { height: 44px; letter-spacing: inherit; text-transform: inherit; opacity: 0.6; }
+.mode button[aria-pressed="true"] { font-weight: 700; opacity: 1; }
+
+/* ---- (since 2026-12-22, Grace) type as on the site's own mobile pages, measured there at 393px:
+   headings EB Garamond 24px capitals tracked 0.14em (About's), "Get in touch" 30px as written; work titles EB Garamond capitals tracked
+   0.1em at min(34px, 9.4vw) x 0.85 - 4px in grey; text Neuzeit Grotesk 15px on 1.75 (Contact's 14px on 1.6); the quote EB Garamond 20px
+   capitals; a work's line Neuzeit 15px semibold; labels Neuzeit capitals, 12px tracked 0.16em, "Original" 13px tracked 0.3em, form
+   labels 11px tracked 0.22em, series names 12px tracked 0.2em, the links under a work 11px semibold tracked 0.14em ---- */
+html[data-theme="dark"]  { --title: #FFFFFF; --grey: #B9B7B2; }
+html[data-theme="light"] { --title: #646464; --grey: #6E6A63; }
+body { font-size: 15px; line-height: 1.75; }
+.body p { font-size: 15px; line-height: 1.75; max-width: none; color: var(--ink); }
+h1 { margin: 0 0 20px; font-size: 24px; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; }
+#h-contact { font-size: 30px; line-height: 1.1; letter-spacing: normal; text-transform: none; margin-bottom: 14px; }
+#contact .body > p { font-size: 14px; line-height: 1.6; color: var(--grey); }
+.mail { font-size: 14px; }
+.quote { font-style: normal; font-size: 20px; line-height: 1.75; letter-spacing: 0.1em; text-transform: uppercase; }
+.kicker, .caps, .next a, .next button, .jump-list a, .filter > button, .filter .jump-list button { font-size: 12px; letter-spacing: 0.16em; }
+.series h2, #h-grid + #gridBox h2 { font-size: 12px; letter-spacing: 0.2em; line-height: 20px; }
+.field span { font-size: 11px; letter-spacing: 0.22em; color: var(--grey); }
+.field input, .field textarea { font-size: 16px; }   /* 16px: under that, iPhones zoom the page when a field is tapped */
+form .next button { letter-spacing: 0.2em; }
+.note { font-size: 14px; }
+/* works */
+#gallery h1, .info h1 { font-size: calc(min(34px, 9.4vw) * 0.85 - 4px); line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; }
+.info h1 { color: var(--title); margin: 10px 0 8px; }
+.info .row.caps > span:first-child { font-size: 13px; letter-spacing: 0.3em; color: var(--grey); }
+html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); }   /* over the painting in Dark: white, to be read */
+.info .say { font-family: inherit; font-style: normal; font-weight: 600; font-size: 15px; line-height: 1.5; letter-spacing: 0.01em; color: var(--title); }
+.info .facts { font-size: 14px; color: var(--grey); }
+.info .facts .row { color: var(--grey); }
+.info .facts .caps { color: var(--ink); }
+.info .act { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; }
+.info .nextwork b { font-size: 13px; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; }
+.info .nextwork small { font-size: 11px; letter-spacing: 0.16em; margin-bottom: 4px; }
+.rows a { font-size: 12px; letter-spacing: 0.16em; }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <div class="scrim" aria-hidden="true"></div>   <!-- the dark gradient behind the logo and icons, over a photo or painting; an element of its own, just under the header -->
+  <header class="head">
+    <a class="logo" href="#ned" aria-label="Arbor &amp; Eye"><img src="../uploads/logo-tol.svg" alt=""></a>
+    <div class="icons">
+      <button type="button" id="searchBtn" aria-label="Search the works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
+      <button type="button" class="burger" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true"><img alt=""><img alt=""></div>
+
+  <main>
+    <section class="screen" id="ned" data-over aria-labelledby="h-ned">
+      <div class="photo full"><img src="../uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on" style="object-position: 50% 12%"></div>
+      <div class="body">
+        <div class="jump" data-jump="1"></div>
+        <h1 id="h-ned">Ned Church</h1>
+        <p>I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible.</p>
+        <div class="next"><a href="#tree"><span>Next / Tree of Life</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen" id="tree" aria-labelledby="h-tree">
+      <div class="photo boxed tree"><img class="in-dark" src="../uploads/about/pierodellafrancesca-sculptures-2.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"><img class="in-light" src="../uploads/about/pierodellafrancesca.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-fit: contain; object-position: 0% 50%"></div>
+      <div class="body">
+        <div class="jump" data-jump="2"></div>
+        <h1 id="h-tree">Tree of Life</h1>
+        <p>The Arbor &amp; Eye insignia evolved from a sculpture inspired by imagery in Piero della Francesca’s fresco The Resurrection of Christ in Sansepolcro.</p>
+        <div class="next"><a href="#process"><span>Next / Process</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen" id="process" data-over aria-labelledby="h-process">
+      <div class="photo full" style="height: min(50svh, 450px); min-height: 330px"><img src="../uploads/about/studio-table.webp" alt="Pans of watercolor and a roll of blue tape on the studio table" style="width: 215%; height: 215%; inset: auto auto -6% -22%"></div>
+      <div class="body">
+        <div class="jump" data-jump="3"></div>
+        <h1 id="h-process">Process</h1>
+        <p>Each painting develops through layering, revision, and response over time. Using watercolor, I allow the movement of pigment, transparency, and unintended shifts in the material to shape my compositions.</p>
+        <p class="quote">“The process remains open and iterative, balancing structure with unpredictability.”</p>
+        <div class="next"><a href="#studio"><span>Next / Studio</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen" id="studio" data-over aria-labelledby="h-studio">
+      <div class="photo full"><img src="../uploads/about/studio-table.webp" alt="Small paintings, pans of watercolor and tape laid out on the studio table" style="object-position: 40% 50%"></div>
+      <div class="body">
+        <div class="jump" data-jump="4"></div>
+        <h1 id="h-studio">Studio</h1>
+        <p>My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
+        <div class="next"><a href="#gallery"><span>Explore the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen" id="contact" aria-labelledby="h-contact">
+      <div class="photo boxed touch"><img src="../uploads/about/studio-room.webp" alt="Ned Church painting at his table by the windows, Lake Champlain beyond" style="object-position: 62% 50%"></div>
+      <div class="body">
+        <h1 id="h-contact">Get in touch</h1>
+        <p style="margin-bottom: 0; max-width: none">Questions about a painting, print, or commission? Send a note and I will reply as soon as I can.</p>
+        <a class="mail" href="mailto:NSChurch@gmail.com?subject=Website%20Inquiry"><span>NSChurch@gmail.com</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a>
+        <form id="form" novalidate>
+          <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+          <label class="field" style="border-bottom: 0"><span>Message</span><textarea name="message" rows="3"></textarea></label>
+          <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+          <p class="note" id="formNote" role="status"></p>
+          <div class="next"><button type="submit"><span>Send Message</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen" id="index" aria-labelledby="h-index">
+      <div class="body">
+        <div class="idx-top">
+          <h1 id="h-index">Index</h1>
+          <div class="filter" id="filter">
+            <button type="button" id="filterBtn" aria-expanded="false"><span id="filterName">All Series</span><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3l3.5 3.5L8 3"/></svg></button>
+            <div class="jump-list" id="filterList"></div>
+          </div>
+        </div>
+        <label class="field find" id="find"><span>Search</span><input type="search" id="findInput" placeholder="Title" autocomplete="off"></label>
+        <div id="works"></div>
+        <p class="empty" id="empty" hidden>No works match.</p>
+        <div class="next"><a href="#contact"><span>Get in touch</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen bdrop" id="gallery" data-over data-bd aria-label="Gallery">
+      <div class="bar2 caps"><a href="#series">All works</a><a href="#grid">Grid</a></div>
+      <div class="foot">
+        <div class="gtop">
+        <p class="caps kick">Detail</p>
+        <h1 id="gTitle" aria-live="polite"></h1>
+        <a class="fullwork" id="gFull" href="#work"><img id="gThumb" alt=""><span class="caps">View full work</span></a>
+        </div>
+        <div class="step">
+          <button type="button" class="to caps" id="gNext"><img id="gNextThumb" alt=""><span id="gNextName"></span></button>
+          <button type="button" class="prev" id="gPrev" aria-label="Previous work"><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button>
+          <button type="button" class="fwd" id="gFwd" aria-label="Next work"><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen bdrop" id="work" data-over data-bd aria-labelledby="wTitle">
+      <div class="bar2 caps" style="color: #FFFFFF"><a href="#gallery" id="wBack"><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg><span>Gallery</span></a><button type="button" class="caps" id="wExpand">Expand</button></div>
+      <a class="sheet" id="wSheet" href="#" aria-label="Expand the painting"><img id="wImg" alt=""></a>
+      <div class="info">
+        <div class="row caps"><span>Original</span><span id="wYear"></span></div>
+        <h1 id="wTitle"></h1>
+        <p class="say" id="wSay"></p>
+        <div class="facts">
+          <div class="row"><span class="caps" id="wSeries"></span><span id="wSize"></span></div>
+          <p id="wMedium"></p>
+          <p>Includes a certificate of authenticity</p>
+        </div>
+        <a class="act caps" id="wInquire" href="#contact"><span>Inquire about the original</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a>
+        <a class="act caps" id="wPrints" href="Gallery.dc.html"><span>View limited edition prints</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a>
+        <a class="nextwork" id="wNext" href="#work"><img id="wNextThumb" alt=""><span><small>Next work</small><b id="wNextName"></b></span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a>
+      </div>
+    </section>
+
+    <section class="screen plain" id="series" aria-labelledby="h-series">
+      <div class="body">
+        <h1 id="h-series">All Works by Series</h1>
+        <nav class="rows caps" id="seriesRows" aria-label="Series"></nav>
+        <div class="next"><a href="#gallery"><span>Back to the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="screen plain" id="grid" aria-labelledby="h-grid">
+      <div class="body">
+        <h1 id="h-grid"></h1>
+        <div id="gridBox"></div>
+        <div class="next"><a href="#gallery"><span>Back to the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- (since 2026-12-22, Grace) the menu as on the site's own mobile pages: under a black header, 85% black over the page, 13px tracked
+     capitals in 72px rows with a fine line between, the open screen's link bold; plus a Dark / Light row -->
+<nav class="menu" id="menu" aria-label="Mobile menu">
+  <a href="#gallery" data-for="gallery work series grid">Gallery</a>
+  <a href="#ned" data-for="ned tree process studio">About</a>
+  <a href="#contact" data-for="contact">Contact</a>
+  <a href="#index" data-for="index">Index</a>
+  <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
+  <a href="more.html">Back to More</a>
+  <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
+</nav>
+
+<script src="search-data.js?v=8"></script>
+<link rel="stylesheet" href="zoom-view.css?v=6">
+<script src="touch-zoom.js?v=1"></script>
+<script src="zoom-view.js?v=9"></script>
+<script>
+(function () {
+  var root = document.documentElement, phone = document.getElementById('phone'), menu = document.getElementById('menu');
+  var ids = ['ned', 'tree', 'process', 'studio', 'contact', 'index', 'gallery', 'work', 'series', 'grid'], enter = {}, v2 = '';   /* '' (the Gallery), 'V2' or 'V3' */
+  /* while in V2, every link back to the Gallery goes to V2 */
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#gallery"]'); if (!a || !v2 || e.defaultPrevented) return; var u = a.getAttribute('href'); if (u.indexOf('#gallery_V') === 0) return; e.preventDefault(); location.hash = '#gallery_' + v2 + u.slice(8); });
+  var about = [['ned', 'Ned Church'], ['tree', 'Tree of Life'], ['process', 'Process'], ['studio', 'Studio']];
+  var chevron = '<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3l3.5 3.5L8 3"/></svg>';
+
+  /* "ABOUT / 01 OF 04" and its list of the four About screens */
+  [].forEach.call(document.querySelectorAll('.jump'), function (el) {
+    var n = +el.getAttribute('data-jump');
+    el.innerHTML = '<button type="button" class="kicker" aria-expanded="false">About / 0' + n + ' of 04 ' + chevron + '</button><div class="jump-list">' +
+      about.map(function (a, i) { return '<a href="#' + a[0] + '"' + (i + 1 === n ? ' aria-current="page"' : '') + '>0' + (i + 1) + ' / ' + a[1] + '</a>'; }).join('') + '</div>';
+    el.firstChild.addEventListener('click', function (e) { e.stopPropagation(); var o = el.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+  });
+  function closeLists() { [].forEach.call(document.querySelectorAll('.jump.open, .filter.open'), function (el) { el.classList.remove('open'); el.querySelector('button').setAttribute('aria-expanded', 'false'); }); }
+  document.addEventListener('click', closeLists);
+
+  /* one screen at a time, by the address's # */
+  function show() {
+    var h = location.hash.slice(1).split('='), id = h[0], arg = h[1] ? decodeURIComponent(h[1]) : '';
+    if (id === 'gallery_V2' || id === 'gallery_V3') { v2 = id.slice(8); id = 'gallery'; } else if (id === 'gallery') v2 = '';   /* Gallery V2 and V3 are the Gallery screen in its other layouts; it stays V2 or V3 through the artwork, list and grid screens */
+    if (ids.indexOf(id) < 0) id = 'ned';
+    if (enter[id]) enter[id](arg);
+    ids.forEach(function (s) { document.getElementById(s).classList.toggle('on', s === id); });
+    phone.classList.toggle('over', document.getElementById(id).hasAttribute('data-over'));
+    phone.classList.toggle('bd', document.getElementById(id).hasAttribute('data-bd')); phone.classList.toggle('cine', id === 'gallery'); document.getElementById('gallery').classList.toggle('v2', v2 === 'V2'); document.getElementById('gallery').classList.toggle('v3', v2 === 'V3'); phone.classList.toggle('v2', v2 === 'V2' && id === 'gallery'); root.classList.toggle('tight', ['gallery', 'work', 'series', 'grid'].indexOf(id) >= 0);
+    [].forEach.call(menu.querySelectorAll('a'), function (a) { if ((' ' + (a.getAttribute('data-for') || '') + ' ').indexOf(' ' + id + ' ') >= 0) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    closeMenu(); closeLists(); window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+
+  /* menu */
+  var menuBtn = document.getElementById('menuBtn');
+  function closeMenu() { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Menu'); }
+  menuBtn.addEventListener('click', function () { var o = document.body.classList.toggle('menu-open'); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); });
+  menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') === '#') { e.preventDefault(); return; } if (e.target === menu || a) closeMenu(); });
+  document.getElementById('searchBtn').addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeLists(); } });
+
+  /* dark and light */
+  function setMode(m) {
+    root.setAttribute('data-theme', m);
+    [].forEach.call(document.querySelectorAll('.mode button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m); });
+    try { localStorage.setItem('mx-theme', m); } catch (e) {}
+  }
+  [].forEach.call(document.querySelectorAll('.mode button'), function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  setMode(root.getAttribute('data-theme'));
+
+  /* Index: the works by series, upright ones five to a row, wide ones three */
+  var order = ['Ascent', 'Convergence', 'Core', 'Select', 'Spectrum', 'Structure', 'The Turning', 'Tonal'];
+  var works = (window.SEARCH_DATA && window.SEARCH_DATA.works) || [], box = document.getElementById('works'), pick = '', html = '';
+  works.forEach(function (w) { if (order.indexOf(w.s) < 0) order.push(w.s); });
+  var names = order.filter(function (s) { return works.some(function (w) { return w.s === s; }); });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  names.forEach(function (s, i) {
+    var mine = works.filter(function (w) { return w.s === s; });
+    html += '<section class="series" data-s="' + esc(s) + '"><h2>Series ' + (i < 9 ? '0' : '') + (i + 1) + ' / ' + esc(s) + '</h2>';
+    [true, false].forEach(function (v) {
+      var set = mine.filter(function (w) { return !!w.v === v; }); if (!set.length) return;
+      html += '<div class="grid ' + (v ? 'v' : 'h') + '">' + set.map(function (w) {
+        return '<a href="#work=' + encodeURIComponent(w.f) + '" data-t="' + esc(w.t.toLowerCase()) + '"><img src="../assets/thumbs-m70/' + esc(w.f) + '" alt="' + esc(w.t) + '" loading="lazy" width="' + (v ? 400 : 600) + '" height="' + (v ? 600 : 380) + '"></a>';
+      }).join('') + '</div>';
+    });
+    html += '</section>';
+  });
+  box.innerHTML = html;
+
+  var filter = document.getElementById('filter'), list = document.getElementById('filterList'), findInput = document.getElementById('findInput');
+  list.innerHTML = [''].concat(names).map(function (s) { return '<button type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === '') + '">' + (s ? esc(s) : 'All Series') + '</button>'; }).join('');
+  function apply() {
+    var q = findInput.value.trim().toLowerCase(), any = false;
+    [].forEach.call(box.querySelectorAll('.series'), function (sec) {
+      var seen = 0;
+      [].forEach.call(sec.querySelectorAll('a'), function (a) { var ok = !q || a.getAttribute('data-t').indexOf(q) >= 0; a.hidden = !ok; if (ok) seen++; });
+      [].forEach.call(sec.querySelectorAll('.grid'), function (g) { g.style.display = g.querySelector('a:not([hidden])') ? '' : 'none'; });
+      sec.hidden = !seen || (pick && sec.getAttribute('data-s') !== pick); if (!sec.hidden) any = true;
+    });
+    document.getElementById('empty').hidden = any;
+  }
+  document.getElementById('filterBtn').addEventListener('click', function (e) { e.stopPropagation(); var o = filter.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; pick = b.getAttribute('data-s');
+    [].forEach.call(list.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    document.getElementById('filterName').textContent = pick || 'All Series'; apply();
+  });
+  findInput.addEventListener('input', apply);
+  /* the search icon opens Index with its search line */
+  document.getElementById('searchBtn').addEventListener('click', function () {
+    document.getElementById('find').classList.add('open');
+    if (location.hash !== '#index') location.hash = '#index';
+    setTimeout(function () { findInput.focus(); }, 60);
+  });
+
+  /* Get in touch: as the Contact page does, the visitor's mail app until the site has a form key */
+  var form = document.getElementById('form'), note = document.getElementById('formNote');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), email = form.email.value.trim(), message = form.message.value;
+    if (!name || !email || !message.trim()) { note.textContent = 'Please fill in your name, email and message.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'Please check your email address.'; return; }
+    location.href = 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Website Inquiry') + '&body=' + encodeURIComponent(message + '\n\n' + name + '\n' + email);
+    note.textContent = 'Thank you. Your mail app should open with your message.';
+  });
+
+  /* ---- Gallery and the artwork ----
+     The works in series order, Series 1 to 8, opening on the first work in the data (Brilliance; Aurora follows it). sel is the chosen series ('' = all), cur the
+     chosen work. Moving on changes the title, thumbnail and next work at once and leaves the backdrop alone; after 0.4s (2.5s at first) on one work the
+     backdrop crossfades to it over 1s. Nothing advances by itself. */
+  var gOrder = names;
+  var all = []; gOrder.forEach(function (s) { works.forEach(function (w) { if (w.s === s) all.push(w); }); });
+  var sel = '', cur = works[0], timer = 0, layers = document.querySelectorAll('#backdrop img'), top = 0, shown = '';
+  function $(id) { return document.getElementById(id); }
+  function big(w) { return '../assets/works-m70-2000/' + w.f; }
+  function small(w) { return '../assets/thumbs-m70/' + w.f; }
+  function find(f) { for (var i = 0; i < all.length; i++) if (all[i].f === f) return all[i]; return null; }
+  function set() { return sel ? all.filter(function (w) { return w.s === sel; }) : all; }
+  function step(n) { var s = set(), i = s.indexOf(cur); return s[((i < 0 ? 0 : i + n) % s.length + s.length) % s.length]; }
+  /* (since 2026-12-22, Grace) the backdrop moves as the homepage's painting does (home-panel.js: its pace, 24.6s a pass, and its easing): slowly growing by 18% while it pans
+     across, then back again, for as long as the Gallery screen is up. (since 2026-12-23, Grace) It never stops: it keeps moving behind the full work too (the artwork screen). Still with Reduce Motion on. */
+  var panN = 0, CALM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function pan(img) {
+    if (img._pan) img._pan.cancel(); if (CALM.matches || !img.animate) return;
+    var d = panN++ % 2 ? -1 : 1;
+    img._pan = img.animate([{ transform: 'translate(' + 10 * d + '%, 0) scale(1.55)' }, { transform: 'translate(' + -10 * d + '%, 0) scale(1.83)' }],
+      { duration: 24600, easing: 'cubic-bezier(0.3, 0.12, 0.7, 0.88)', direction: 'alternate', iterations: Infinity });
+  }
+  function panRun(on) { [].forEach.call(layers, function (l) { if (l._pan) { if (on) l._pan.play(); else l._pan.pause(); } }); }
+  window.mxPan = panRun;
+  /* (since 2026-12-23, Grace: "still sluggish") the backdrop changes at once, with no wait: the painting itself if it has loaded (the next ones load ahead),
+     otherwise the small picture already on the screen, enlarged, which the painting replaces in place the moment it arrives. Crossfade 0.25s (it was 1s). */
+  function backdrop(w, now) {
+    if (!w || shown === w.f) return;
+    var a = layers[top], b = layers[1 - top], pre = w._pre || (w._pre = new Image()), ready = pre.complete && pre.naturalWidth;
+    if (!pre.src) pre.src = big(w);
+    b.onload = null; b.src = ready ? big(w) : small(w);
+    b.style.transition = now && !shown ? 'none' : ''; b.offsetWidth; b.classList.add('on'); a.classList.remove('on'); top = 1 - top; shown = w.f; pan(b);
+    if (!ready) pre.addEventListener('load', function () { if (shown === w.f && layers[top] === b) b.src = big(w); });
+  }
+  function drawGallery() {
+    var n = step(1);
+    $('gTitle').textContent = cur.t;
+    $('gThumb').src = small(cur); $('gThumb').alt = cur.t + ', the whole sheet'; $('gFull').className = 'fullwork' + (cur.v ? ' v' : ''); $('gFull').href = '#work=' + encodeURIComponent(cur.f);
+    [n, step(-1), step(2)].forEach(function (w) { if (!w._pre) { w._pre = new Image(); w._pre.src = big(w); } });   /* the next two works' and the previous one's paintings load ahead, so the backdrop has them ready */
+    $('gNextThumb').src = small(n); $('gNext').className = 'to caps' + (n.v ? ' v' : ''); $('gNextName').textContent = 'Next / ' + n.t;
+    try { history.replaceState(null, '', (v2 ? '#gallery_' + v2 + '=' : '#gallery=') + encodeURIComponent(cur.f)); } catch (e) {}
+  }
+  function go(n) { cur = step(n); drawGallery(); backdrop(cur, false); }
+  $('gNext').addEventListener('click', function () { go(1); }); $('gFwd').addEventListener('click', function () { go(1); });
+  $('gPrev').addEventListener('click', function () { go(-1); });
+  var x0 = null, y0 = 0, gal = $('gallery');
+  gal.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  gal.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('keydown', function (e) { if (!gal.classList.contains('on')) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+
+  enter.gallery = function (f) {
+    var w = f && find(f); if (w) { cur = w; if (sel && w.s !== sel) sel = ''; }
+    drawGallery(); backdrop(cur, !shown);   /* the first time in, straight to the painting; after that the backdrop waits as above */
+  };
+  enter.work = function (f) {
+    var w = f && find(f); if (w) { cur = w; if (sel && w.s !== sel) sel = ''; }
+    var n = step(1), size = cur.v ? '4\u2033 \u00d7 6\u2033' : '6\u2033 \u00d7 4\u2033';
+    backdrop(cur, true);   /* View full work: the selected painting at once, even during the delay */
+    $('wImg').src = big(cur); $('wImg').alt = cur.t; $('wImg').width = cur.v ? 1281 : 2000; $('wImg').height = cur.v ? 2000 : 1281;
+    $('wYear').textContent = cur.y || ''; $('wTitle').textContent = cur.t;
+    $('wSay').textContent = cur.d ? '\u201c' + cur.d + '\u201d' : ''; $('wSay').hidden = !cur.d;
+    $('wSeries').textContent = 'Series ' + (names.indexOf(cur.s) + 1) + ' / ' + cur.s; $('wSize').textContent = size;
+    $('wMedium').textContent = cur.m || 'Watercolor on paper';
+    $('wBack').href = '#gallery=' + encodeURIComponent(cur.f);
+    $('wPrints').href = 'Gallery.dc.html#' + encodeURIComponent(cur.f);
+    $('wNext').href = '#work=' + encodeURIComponent(n.f); $('wNextThumb').src = small(n); $('wNextName').textContent = n.t;
+  };
+  $('wInquire').addEventListener('click', function () { if (!form.message.value.trim()) form.message.value = 'I am interested in the original of \u201c' + cur.t + '\u201d.'; });
+  /* (since 2026-12-22, Grace) the sheet or Expand opens the site's own zoom view (zoom-view.js, as on the artwork page): the slider, + and -, pinch and drag */
+  function openX(e) { if (e) e.preventDefault(); if (window.ZoomView) window.ZoomView.open([{ src: big(cur), alt: cur.t }], 0); }
+  $('wSheet').addEventListener('click', openX); $('wExpand').addEventListener('click', openX);
+
+  enter.series = function () {
+    $('seriesRows').innerHTML = [''].concat(gOrder).map(function (s) {
+      var n = s ? all.filter(function (w) { return w.s === s; }).length : all.length;
+      return '<a href="#gallery" data-s="' + esc(s) + '"' + (s === sel ? ' aria-current="true"' : '') + '><span>' + (s ? 'Series ' + (names.indexOf(s) + 1) + ' / ' + esc(s) : 'All works') + '</span><span>' + n + '</span></a>';
+    }).join('');
+  };
+  $('seriesRows').addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return; e.preventDefault(); sel = a.getAttribute('data-s');
+    if (sel && cur.s !== sel) cur = set()[0];
+    location.hash = (v2 ? '#gallery_' + v2 + '=' : '#gallery=') + encodeURIComponent(cur.f);
+  });
+  enter.grid = function () {
+    $('h-grid').textContent = sel || 'All works'; var out = '';
+    [true, false].forEach(function (v) {
+      var s = set().filter(function (w) { return !!w.v === v; }); if (!s.length) return;
+      out += '<div class="grid ' + (v ? 'v' : 'h') + '">' + s.map(function (w) {
+        return '<a href="#gallery=' + encodeURIComponent(w.f) + '"><img src="' + small(w) + '" alt="' + esc(w.t) + '" loading="lazy" width="' + (v ? 400 : 600) + '" height="' + (v ? 600 : 380) + '"></a>';
+      }).join('') + '</div>';
+    });
+    $('gridBox').innerHTML = out;
+  };
+
+  show();
+})();
+</script>
+</body>
+</html>

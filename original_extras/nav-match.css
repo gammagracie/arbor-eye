@@ -1,0 +1,12 @@
+/* (since 2026-11-08, Grace) every page but the homepages, desktop (1280px up): the page's content on the homepage's lines.
+   (since 2026-11-09) The homepage is H77: the lines are its painting's edges, where the logo's left edge and the bag icon's right
+   edge sit, --nav-hp = index.html's --h77-pad, the same sum. Both page margins take it, so whatever was on the nav's old 8% / 10%
+   lines (--side-pad) or under CONTACT (--body-pad) now sits on these. body-fit.js (data-nav="home") puts the header and footer on
+   the same lines. html:root outranks the pages' own :root rules. */
+@media (min-width: 1024px) {
+  html:root { --nav-hp: max(24px, calc((100vw - 1.1 * (0.86 * (100vh - var(--header-h)) - 32.9px) * 1.7048) / 2));
+              --side-pad: var(--nav-hp); --body-pad: var(--nav-hp);
+              /* (since 2026-11-13, Grace) Home, About and Contact start at the same height: the homepage painting's top, the white under
+                 the header that centres H77's painting and thumbnails; the same white is left under About's and Contact's tab bar */
+              --home-top: max(12px, calc((100vh - var(--header-h) - (100vw - 2 * var(--nav-hp)) * 0.58658 - 38.9px) / 2)); --home-bot: calc(var(--home-top) + 1px); }
+}
