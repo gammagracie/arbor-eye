@@ -90,10 +90,22 @@ h1 { margin: 0 0 22px -1px; font-family: "EB Garamond", "Times New Roman", serif
 .arrow { flex: none; width: 30px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s ease; }
 a:hover .arrow, button:hover .arrow { transform: translateX(5px); }
 
-/* the About sections list, under "ABOUT / 01 OF 04" */
-.jump { position: relative; align-self: flex-start; }
+/* (since 2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) the four About screens: the About page's
+   tabs at the foot, under the line, in place of the Next link and of the "ABOUT / 01 OF 04" list above the heading. The heading stays where
+   it was (the list's 40px back in the margin). Ned Church has the whole Biography: the screen is one screen tall and only the text scrolls,
+   between the heading and the tabs. */
+.tabs { display: flex; justify-content: space-between; margin-top: auto; padding: 30px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.tabs a { padding: 0 0 6px; font-size: 12px; line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--soft); border-bottom: 1px solid transparent; }
+.tabs a:last-child { margin-right: -0.18em; }
+.tabs a[aria-current] { color: var(--ink); font-weight: 700; border-bottom-color: currentColor; }
+.body > p:last-of-type, .body > .quote { margin-bottom: 44px; }
+.photo.full + .body:has(> .tabs) { margin-top: -72px; }
+#ned { height: 100vh; height: 100svh; }
+#ned .body { min-height: 0; }
+.bio { flex: 1; min-height: 0; margin-bottom: 20px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.bio p:last-child { margin-bottom: 0; }
+/* the lists that drop under a button (the Gallery's filter) */
 .jump-list { display: none; position: absolute; z-index: 20; left: -16px; top: 42px; min-width: 220px; padding: 8px 0; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
-.jump.open .jump-list { display: block; }
 .jump-list a { display: block; padding: 12px 16px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
 .jump-list a[aria-current] { color: var(--ink); }
 
@@ -281,41 +293,41 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
     <section class="screen" id="ned" data-over aria-labelledby="h-ned">
       <div class="photo full"><img src="uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on" style="object-position: 50% 12%"></div>
       <div class="body">
-        <div class="jump" data-jump="1"></div>
         <h1 id="h-ned">Ned Church</h1>
-        <p>I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible.</p>
-        <div class="next"><a href="#tree"><span>Next / Tree of Life</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+        <div class="bio" tabindex="0" role="region" aria-labelledby="h-ned">
+          <p>I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible. My father, Gilbert “Geebo” Church, an artist himself, recognized in watercolor the possibility of a new form of expression and independence — a practice still physical, yet largely my own — and offered the guidance and encouragement that helped bring it forward.</p>
+          <p>Working with 4 x 6–inch formats, my paintings explore the tension between control and acceptance. Watercolor is a medium that moves on its own terms — bleeding, pooling, and surprising the brush that guides it. The more I work with the medium, the more I recognize a rhythm that feels both familiar and instructive. Over time, I’ve realized that this process — one of discovery and adjustment — has brought me closer to my father’s approach: beginning with a vision, guided by intuition, and allowing the painting to reveal itself. In his words: “The work will tell you what it wants; you just have to be patient enough to listen.” I’ve come to recognize that his words speak more than just painting; they reflect a way of living. They are a reminder that patience and persistence can shape not only the creative process but also the way we meet what life places before us.</p>
+          <p>My paintings are less about demonstrating what is seen than about capturing what is felt — a record of time, movement, and response. Each piece becomes both an exploration and a conversation, inviting others to find their own meaning in the shapes and colors that emerge.</p>
+        </div>
+        <nav class="tabs" aria-label="About"><a href="#ned" aria-current="page">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
 
     <section class="screen" id="tree" aria-labelledby="h-tree">
       <div class="photo boxed tree"><img class="in-dark" src="uploads/about/pierodellafrancesca-sculptures-2.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"><img class="in-light" src="uploads/about/pierodellafrancesca.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-fit: contain; object-position: 0% 50%"></div>
       <div class="body">
-        <div class="jump" data-jump="2"></div>
         <h1 id="h-tree">Tree of Life</h1>
         <p>The Arbor &amp; Eye insignia evolved from a sculpture inspired by imagery in Piero della Francesca’s fresco The Resurrection of Christ in Sansepolcro.</p>
-        <div class="next"><a href="#process"><span>Next / Process</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+        <nav class="tabs" aria-label="About"><a href="#ned">Biography</a><a href="#tree" aria-current="page">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
 
     <section class="screen" id="process" data-over aria-labelledby="h-process">
       <div class="photo full" style="height: min(50svh, 450px); min-height: 330px"><img src="uploads/about/studio-table.webp" alt="Pans of watercolor and a roll of blue tape on the studio table" style="width: 215%; height: 215%; inset: auto auto -6% -22%"></div>
       <div class="body">
-        <div class="jump" data-jump="3"></div>
         <h1 id="h-process">Process</h1>
         <p>Each painting develops through layering, revision, and response over time. Using watercolor, I allow the movement of pigment, transparency, and unintended shifts in the material to shape my compositions.</p>
         <p class="quote">“The process remains open and iterative, balancing structure with unpredictability.”</p>
-        <div class="next"><a href="#studio"><span>Next / Studio</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+        <nav class="tabs" aria-label="About"><a href="#ned">Biography</a><a href="#tree">Tree of Life</a><a href="#process" aria-current="page">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
 
     <section class="screen" id="studio" data-over aria-labelledby="h-studio">
       <div class="photo full"><img src="uploads/about/studio-table.webp" alt="Small paintings, pans of watercolor and tape laid out on the studio table" style="object-position: 40% 50%"></div>
       <div class="body">
-        <div class="jump" data-jump="4"></div>
         <h1 id="h-studio">Studio</h1>
         <p>My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
-        <div class="next"><a href="#gallery"><span>Explore the Gallery</span><svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></a></div>
+        <nav class="tabs" aria-label="About"><a href="#ned">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio" aria-current="page">Studio</a></nav>
       </div>
     </section>
 
@@ -426,17 +438,7 @@ html[data-theme="dark"] .info .row.caps > span:first-child { color: var(--ink); 
   var ids = ['ned', 'tree', 'process', 'studio', 'contact', 'index', 'gallery', 'work', 'series', 'grid'], enter = {}, v2 = '';   /* '' (the Gallery), 'V2' or 'V3' */
   /* while in V2, every link back to the Gallery goes to V2 */
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#gallery"]'); if (!a || !v2 || e.defaultPrevented) return; var u = a.getAttribute('href'); if (u.indexOf('#gallery_V') === 0) return; e.preventDefault(); location.hash = '#gallery_' + v2 + u.slice(8); });
-  var about = [['ned', 'Ned Church'], ['tree', 'Tree of Life'], ['process', 'Process'], ['studio', 'Studio']];
-  var chevron = '<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3l3.5 3.5L8 3"/></svg>';
-
-  /* "ABOUT / 01 OF 04" and its list of the four About screens */
-  [].forEach.call(document.querySelectorAll('.jump'), function (el) {
-    var n = +el.getAttribute('data-jump');
-    el.innerHTML = '<button type="button" class="kicker" aria-expanded="false">About / 0' + n + ' of 04 ' + chevron + '</button><div class="jump-list">' +
-      about.map(function (a, i) { return '<a href="#' + a[0] + '"' + (i + 1 === n ? ' aria-current="page"' : '') + '>0' + (i + 1) + ' / ' + a[1] + '</a>'; }).join('') + '</div>';
-    el.firstChild.addEventListener('click', function (e) { e.stopPropagation(); var o = el.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
-  });
-  function closeLists() { [].forEach.call(document.querySelectorAll('.jump.open, .filter.open'), function (el) { el.classList.remove('open'); el.querySelector('button').setAttribute('aria-expanded', 'false'); }); }
+  function closeLists() { [].forEach.call(document.querySelectorAll('.filter.open'), function (el) { el.classList.remove('open'); el.querySelector('button').setAttribute('aria-expanded', 'false'); }); }
   document.addEventListener('click', closeLists);
 
   /* one screen at a time, by the address's # */
