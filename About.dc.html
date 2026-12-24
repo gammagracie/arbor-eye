@@ -68,7 +68,7 @@
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
 <!-- (2026-12-24, Grace) under 1024px: the Mobile Exploration layouts (#mx, at the end of the page); dark unless Light was chosen in its menu -->
 <script>try { var mxT = localStorage.getItem('mx-theme'); document.documentElement.setAttribute('data-theme', mxT === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
-<link rel="stylesheet" href="about-mobile.css?v=1">
+<link rel="stylesheet" href="about-mobile.css?v=2">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -366,13 +366,13 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <div style="grid-area: 1 / 1; opacity: {{ bioD1 }}; transition: opacity 0.7s ease; aspect-ratio: 3 / 4"><img src="uploads/about/ned-window.webp" alt="Ned Church painting with a mouth-held brush at his window" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
       </div>
       <div style="display: flex; align-items: center; justify-content: center; gap: 12px">
-        <button onClick="{{ bioPrev }}" aria-label="Previous photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
+        <button onClick="{{ bioPrev }}" aria-label="Show the photo before" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
         <div style="display: flex; gap: 0; align-items: center">   <!-- (since 2026-11-25, Grace) Studio's dots -->
           <sc-for list="{{ bioDots }}" as="d" hint-placeholder-count="3">
             <button onClick="{{ d.go }}" aria-label="Go to photo" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
           </sc-for>
         </div>
-        <button onClick="{{ bioNext }}" aria-label="Next photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 1 21 30.66 1 59"></polyline></svg></button>
+        <button onClick="{{ bioNext }}" aria-label="Show the next photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 1 21 30.66 1 59"></polyline></svg></button>
       </div>
     </div>
     <div style="position: relative; left: {{ bioTextShift }}; grid-column: {{ col4 }}; grid-row: {{ bioSpan }}; align-self: {{ bioPair }}; max-width: {{ bioTextMax }}; width: {{ bioTextW }}; box-sizing: border-box; margin: 0 0 0 auto; padding: {{ bioTextPad }}">
@@ -430,13 +430,13 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
       </div>
       <div style="position: relative; display: flex; align-items: center; justify-content: center; gap: 12px">
         <button class="ab-films-btn ab-films-btn-st" onClick="{{ filmsToggle }}" aria-label="{{ filmsLabel }}" aria-pressed="{{ filmsPressed }}" title="{{ filmsLabel }}"><svg style="display: {{ pauseIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="1" y="0" width="2.5" height="12"></rect><rect x="6.5" y="0" width="2.5" height="12"></rect></svg><svg style="display: {{ playIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M1 0v12l9-6z"></path></svg></button>
-        <button onClick="{{ procPrev }}" aria-label="Previous photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
+        <button onClick="{{ procPrev }}" aria-label="Show the photo before" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="21 1 1 30.66 21 59"></polyline></svg></button>
         <div style="display: flex; gap: 0; align-items: center">   <!-- (since 2026-11-25, Grace) Studio's dots -->
           <sc-for list="{{ procDots }}" as="d" hint-placeholder-count="4">
             <button onClick="{{ d.go }}" aria-label="Go to photo" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
           </sc-for>
         </div>
-        <button onClick="{{ procNext }}" aria-label="Next photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 1 21 30.66 1 59"></polyline></svg></button>
+        <button onClick="{{ procNext }}" aria-label="Show the next photo" style="border: none; background: transparent; cursor: pointer; color: #ADA9A2; display: flex; padding: 6px" style-hover="color: #6E6B66"><svg width="13" height="36" viewBox="0 0 22 60" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 1 21 30.66 1 59"></polyline></svg></button>
       </div>
     </div>
     <div style="padding-bottom: {{ procTextLift }}">
@@ -566,11 +566,11 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
             <!-- the dots hang under the photo, so the copy stays centred on the photo itself -->
             <!-- (since 2026-11-23 evening, Grace) static round dots again, 12px apart: the current one filled light gray, the others a ring with a 2px gray edge. Each a 24px target (a 6px clear border round what it draws). 2026-11-22 to 11-23: animated pill dots -->
             <div style="position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: center; gap: 0; padding-top: 14px">
-              <button class="dot-arrow keep-arrow" onClick="{{ procDeskPrev }}" aria-label="Previous photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
+              <button class="dot-arrow keep-arrow" onClick="{{ procDeskPrev }}" aria-label="Show the photo before"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg></button>
               <sc-for list="{{ procDeskDots }}" as="d" hint-placeholder-count="4">
                 <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.cur }}" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; background-color: {{ d.sbg }}; background-clip: padding-box; box-shadow: inset 0 0 0 2px {{ d.ring }}; padding: 0; cursor: pointer"></button>
               </sc-for>
-              <button class="dot-arrow keep-arrow" onClick="{{ procDeskNext }}" aria-label="Next photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
+              <button class="dot-arrow keep-arrow" onClick="{{ procDeskNext }}" aria-label="Show the next photo"><svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg></button>
             </div>
             <!-- (since 2026-11-09) pause / play, at the right under the photo, level with the dots: since 2026-11-28 it stops the slideshow and the film -->
             <button class="ab-films-btn" onClick="{{ filmsToggle }}" aria-label="{{ filmsLabel }}" aria-pressed="{{ filmsPressed }}" title="{{ filmsLabel }}"><svg style="display: {{ pauseIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="1" y="0" width="2.5" height="12"></rect><rect x="6.5" y="0" width="2.5" height="12"></rect></svg><svg style="display: {{ playIcon }}" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><polygon points="1,0 10,6 1,12"></polygon></svg></button>
@@ -916,34 +916,28 @@ class Component extends DCLogic {
       <div class="photo full"><img loading="lazy" src="./uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on" style="object-position: 50% 12%"></div>
       <div class="body">
         <h1 id="mx-h-bio">Ned Church</h1>
-        <div class="bio" tabindex="0" role="region" aria-labelledby="mx-h-bio">
+        <div class="mx-copy" tabindex="0" role="region" aria-labelledby="mx-h-bio">
           <p>I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible. My father, Gilbert “Geebo” Church, an artist himself, recognized in watercolor the possibility of a new form of expression and independence — a practice still physical, yet largely my own — and offered the guidance and encouragement that helped bring it forward.</p>
           <p>Working with 4 x 6–inch formats, my paintings explore the tension between control and acceptance. Watercolor is a medium that moves on its own terms — bleeding, pooling, and surprising the brush that guides it. The more I work with the medium, the more I recognize a rhythm that feels both familiar and instructive. Over time, I’ve realized that this process — one of discovery and adjustment — has brought me closer to my father’s approach: beginning with a vision, guided by intuition, and allowing the painting to reveal itself. In his words: “The work will tell you what it wants; you just have to be patient enough to listen.” I’ve come to recognize that his words speak more than just painting; they reflect a way of living. They are a reminder that patience and persistence can shape not only the creative process but also the way we meet what life places before us.</p>
           <p>My paintings are less about demonstrating what is seen than about capturing what is felt — a record of time, movement, and response. Each piece becomes both an exploration and a conversation, inviting others to find their own meaning in the shapes and colors that emerge.</p>
         </div>
-        <nav class="tabs" aria-label="About"><a href="#biography" aria-current="page">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
-    <section class="screen" id="mx-tree" aria-labelledby="mx-h-tree">
-      <div class="photo boxed car">
-        <picture><img loading="lazy" class="in-dark" src="uploads/about/pierodellafrancesca-sculptures-2.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"><img loading="lazy" class="in-light fit" src="uploads/about/pierodellafrancesca.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"></picture>
-        <img src="assets/works-m70-2000/tree-of-life_1.jpg" alt="The steel Tree of Life sculpture, its leaves and the ampersand round its stem" class="fit" loading="lazy">
-        <img src="assets/works-m70-2000/tree-of-life_2.jpg" alt="The sculpture close up: its leaves and the top of the ampersand" class="fit" loading="lazy">
-        <img src="assets/works-m70-2000/tree-of-life_3.jpg" alt="The original Tree of Life pin" class="fit" loading="lazy">
-        <img src="assets/works-m70-2000/tree-of-life_4.jpg" alt="The Tree of Life sculpture, whole" class="fit" loading="lazy">
-        <img src="assets/works-m70-2000/tree-of-life_5.jpg" alt="The sculpture and the pin side by side" class="fit" loading="lazy">
+    <section class="screen" id="mx-tree" data-over="dark" aria-labelledby="mx-h-tree">
+      <div class="photo tree">
+        <div class="fig"><picture><img loading="lazy" class="in-dark" src="uploads/about/pierodellafrancesca-sculptures-2.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"><img loading="lazy" class="in-light fit" src="uploads/about/pierodellafrancesca.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"></picture>
+        <button type="button" class="more" id="mxLbOpen" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4.5" width="10" height="10"/><path d="M4.5 4.5v-3h10v10h-3"/></svg><span>5 photos</span></button></div>
       </div>
       <div class="body">
-        <div class="hrow"><h1 id="mx-h-tree">Tree of Life</h1><div class="dots"></div></div>
-        <div class="mx-copy">
+        <h1 id="mx-h-tree">Tree of Life</h1>
+        <div class="mx-copy" tabindex="0" role="region" aria-labelledby="mx-h-tree">
           <p>The Arbor &amp; Eye insignia evolved from a sculpture inspired by imagery in Piero della Francesca’s fresco <em>The Resurrection of Christ</em> in Sansepolcro. Its form draws from the living trees, Arbor Vitae, to the right of Christ and combines the vertical line of the tree trunk with the spear held by the sleeping guard.</p>
           <p>The original pin was designed and fabricated by Sharon Church shortly after her nephew Ned was injured in a car accident. Over time, the insignia evolved into the foundation for the name Arbor &amp; Eye and its broader visual identity, gradually coming to embody endurance, renewal, and continuity within Ned Church’s work.</p>
         </div>
-        <nav class="tabs" aria-label="About"><a href="#biography">Biography</a><a href="#tree" aria-current="page">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
     <section class="screen" id="mx-process" data-over aria-labelledby="mx-h-process">
-      <div class="photo full low car">
+      <div class="photo full car">
         <img loading="lazy" src="uploads/about/studio-table.webp" alt="Pans of watercolor and a roll of blue tape on the studio table" style="width: 215%; height: 215%; inset: auto auto -6% -22%">
         <img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" loading="lazy">
         <img src="uploads/about/watercolors.webp" alt="Watercolor palettes and finished postcards laid out on the table" loading="lazy">
@@ -952,11 +946,10 @@ class Component extends DCLogic {
       </div>
       <div class="body">
         <div class="hrow"><h1 id="mx-h-process">Process</h1><div class="dots"></div></div>
-        <div class="mx-copy">
+        <div class="mx-copy" tabindex="0" role="region" aria-labelledby="mx-h-process">
           <p>Each painting develops through layering, revision, and response over time. Using watercolor, I allow the movement of pigment, transparency, and unintended shifts within the material to shape my compositions. The process remains open and iterative, balancing structure with unpredictability.</p>
           <p>The small scale of the work creates a slower and more intimate process, where subtle changes in tone, texture, and balance become increasingly important over time.</p>
         </div>
-        <nav class="tabs" aria-label="About"><a href="#biography">Biography</a><a href="#tree">Tree of Life</a><a href="#process" aria-current="page">Process</a><a href="#studio">Studio</a></nav>
       </div>
     </section>
     <section class="screen" id="mx-studio" data-over aria-labelledby="mx-h-studio">
@@ -969,14 +962,14 @@ class Component extends DCLogic {
       </div>
       <div class="body">
         <div class="hrow"><h1 id="mx-h-studio">Studio</h1><div class="dots"></div></div>
-        <div class="mx-copy">
+        <div class="mx-copy" tabindex="0" role="region" aria-labelledby="mx-h-studio">
           <p>My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
           <p>The table holds what the work needs: a leather roll of brushes, pans of watercolor, and 4 x 6–inch paintings laid out side by side. Seeing them together, I begin to notice how one leads to the next. When a painting is finished, it is photographed in a light box on the same&nbsp;table.</p>
         </div>
-        <nav class="tabs" aria-label="About"><a href="#biography">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio" aria-current="page">Studio</a></nav>
       </div>
     </section>
   </div>
+  <nav class="tabs" aria-label="About"><a href="#biography" data-tab="bio" aria-current="page">Biography</a><a href="#tree" data-tab="tree">Tree of Life</a><a href="#process" data-tab="process">Process</a><a href="#studio" data-tab="studio">Studio</a></nav>
 </div>
 <nav id="mxMenu" aria-label="Mobile menu">
   <a href="gallery.html">Gallery</a>
@@ -986,6 +979,17 @@ class Component extends DCLogic {
   <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
   <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
 </nav>
-<script src="about-mobile.js?v=1"></script>
+<div id="mxLb" role="dialog" aria-modal="true" aria-label="Tree of Life photos" hidden>
+  <div class="lb-slides">
+    <img src="assets/works-m70-2000/tree-of-life_1.jpg" alt="The steel Tree of Life sculpture, its leaves and the ampersand round its stem" loading="lazy">
+    <img src="assets/works-m70-2000/tree-of-life_2.jpg" alt="The sculpture close up: its leaves and the top of the ampersand" loading="lazy">
+    <img src="assets/works-m70-2000/tree-of-life_3.jpg" alt="The original Tree of Life pin" loading="lazy">
+    <img src="assets/works-m70-2000/tree-of-life_4.jpg" alt="The Tree of Life sculpture, whole" loading="lazy">
+    <img src="assets/works-m70-2000/tree-of-life_5.jpg" alt="The sculpture and the pin side by side" loading="lazy">
+  </div>
+  <button type="button" class="lb-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+  <div class="lb-bar"><button type="button" class="lb-prev" aria-label="Show the photo before"><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M29 8H1M8 1L1 8l7 7"/></svg></button><span class="lb-n" aria-live="polite"></span><button type="button" class="lb-next" aria-label="Show the next photo"><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button></div>
+</div>
+<script src="about-mobile.js?v=2"></script>
 </body>
 </html>
