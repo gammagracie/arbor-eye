@@ -66,6 +66,9 @@
   addEventListener('resize', set); addEventListener('load', set); document.addEventListener('DOMContentLoaded', function () { set(); setTimeout(set, 300); setTimeout(set, 1200); });
 })();</script>
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
+<!-- (2026-12-24, Grace) under 1024px: the Mobile Exploration layouts (#mx, at the end of the page); dark unless Light was chosen in its menu -->
+<script>try { var mxT = localStorage.getItem('mx-theme'); document.documentElement.setAttribute('data-theme', mxT === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
+<link rel="stylesheet" href="about-mobile.css?v=1">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -895,5 +898,94 @@ class Component extends DCLogic {
   if (document.fonts) document.fonts.ready.then(go);
 })();
 </script>
+
+<!-- (2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) About under 1024px: the Mobile Exploration layouts,
+     in place of the page's own phone and tablet views above (hidden there by about-mobile.css). Hidden at 1024px and wider. Its text is the
+     page's own: change both when the copy changes. -->
+<div id="mx">
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="head" role="banner">
+    <a class="logo" href="index.html" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+    <div class="icons">
+      <button type="button" data-search-open aria-label="Search"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
+      <button type="button" class="burger" id="mxMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mxMenu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mx-main">
+    <section class="screen on" id="mx-bio" data-over aria-labelledby="mx-h-bio">
+      <div class="photo full"><img loading="lazy" src="./uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on" style="object-position: 50% 12%"></div>
+      <div class="body">
+        <h1 id="mx-h-bio">Ned Church</h1>
+        <div class="bio" tabindex="0" role="region" aria-labelledby="mx-h-bio">
+          <p>I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible. My father, Gilbert “Geebo” Church, an artist himself, recognized in watercolor the possibility of a new form of expression and independence — a practice still physical, yet largely my own — and offered the guidance and encouragement that helped bring it forward.</p>
+          <p>Working with 4 x 6–inch formats, my paintings explore the tension between control and acceptance. Watercolor is a medium that moves on its own terms — bleeding, pooling, and surprising the brush that guides it. The more I work with the medium, the more I recognize a rhythm that feels both familiar and instructive. Over time, I’ve realized that this process — one of discovery and adjustment — has brought me closer to my father’s approach: beginning with a vision, guided by intuition, and allowing the painting to reveal itself. In his words: “The work will tell you what it wants; you just have to be patient enough to listen.” I’ve come to recognize that his words speak more than just painting; they reflect a way of living. They are a reminder that patience and persistence can shape not only the creative process but also the way we meet what life places before us.</p>
+          <p>My paintings are less about demonstrating what is seen than about capturing what is felt — a record of time, movement, and response. Each piece becomes both an exploration and a conversation, inviting others to find their own meaning in the shapes and colors that emerge.</p>
+        </div>
+        <nav class="tabs" aria-label="About"><a href="#biography" aria-current="page">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
+      </div>
+    </section>
+    <section class="screen" id="mx-tree" aria-labelledby="mx-h-tree">
+      <div class="photo boxed car">
+        <picture><img loading="lazy" class="in-dark" src="uploads/about/pierodellafrancesca-sculptures-2.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"><img loading="lazy" class="in-light fit" src="uploads/about/pierodellafrancesca.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ, with the Tree of Life sculptures beside it" style="object-position: 0% 50%"></picture>
+        <img src="assets/works-m70-2000/tree-of-life_1.jpg" alt="The steel Tree of Life sculpture, its leaves and the ampersand round its stem" class="fit" loading="lazy">
+        <img src="assets/works-m70-2000/tree-of-life_2.jpg" alt="The sculpture close up: its leaves and the top of the ampersand" class="fit" loading="lazy">
+        <img src="assets/works-m70-2000/tree-of-life_3.jpg" alt="The original Tree of Life pin" class="fit" loading="lazy">
+        <img src="assets/works-m70-2000/tree-of-life_4.jpg" alt="The Tree of Life sculpture, whole" class="fit" loading="lazy">
+        <img src="assets/works-m70-2000/tree-of-life_5.jpg" alt="The sculpture and the pin side by side" class="fit" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="hrow"><h1 id="mx-h-tree">Tree of Life</h1><div class="dots"></div></div>
+        <div class="mx-copy">
+          <p>The Arbor &amp; Eye insignia evolved from a sculpture inspired by imagery in Piero della Francesca’s fresco <em>The Resurrection of Christ</em> in Sansepolcro. Its form draws from the living trees, Arbor Vitae, to the right of Christ and combines the vertical line of the tree trunk with the spear held by the sleeping guard.</p>
+          <p>The original pin was designed and fabricated by Sharon Church shortly after her nephew Ned was injured in a car accident. Over time, the insignia evolved into the foundation for the name Arbor &amp; Eye and its broader visual identity, gradually coming to embody endurance, renewal, and continuity within Ned Church’s work.</p>
+        </div>
+        <nav class="tabs" aria-label="About"><a href="#biography">Biography</a><a href="#tree" aria-current="page">Tree of Life</a><a href="#process">Process</a><a href="#studio">Studio</a></nav>
+      </div>
+    </section>
+    <section class="screen" id="mx-process" data-over aria-labelledby="mx-h-process">
+      <div class="photo full low car">
+        <img loading="lazy" src="uploads/about/studio-table.webp" alt="Pans of watercolor and a roll of blue tape on the studio table" style="width: 215%; height: 215%; inset: auto auto -6% -22%">
+        <img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" loading="lazy">
+        <img src="uploads/about/watercolors.webp" alt="Watercolor palettes and finished postcards laid out on the table" loading="lazy">
+        <video data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table"></video>
+        <img src="uploads/about/process-ned-window.webp" alt="Ned Church painting with a brush held in his mouth at his window, the painting on a clear easel arm" loading="lazy" style="object-position: 50% 30%">
+      </div>
+      <div class="body">
+        <div class="hrow"><h1 id="mx-h-process">Process</h1><div class="dots"></div></div>
+        <div class="mx-copy">
+          <p>Each painting develops through layering, revision, and response over time. Using watercolor, I allow the movement of pigment, transparency, and unintended shifts within the material to shape my compositions. The process remains open and iterative, balancing structure with unpredictability.</p>
+          <p>The small scale of the work creates a slower and more intimate process, where subtle changes in tone, texture, and balance become increasingly important over time.</p>
+        </div>
+        <nav class="tabs" aria-label="About"><a href="#biography">Biography</a><a href="#tree">Tree of Life</a><a href="#process" aria-current="page">Process</a><a href="#studio">Studio</a></nav>
+      </div>
+    </section>
+    <section class="screen" id="mx-studio" data-over aria-labelledby="mx-h-studio">
+      <div class="photo full car">
+        <img loading="lazy" src="uploads/about/studio-table.webp" alt="Small paintings, pans of watercolor and tape laid out on the studio table" style="object-position: 40% 50%">
+        <img src="uploads/about/watercolors.webp" alt="Watercolor palettes and postcards on the work table" loading="lazy">
+        <img src="uploads/about/tools.webp" alt="Brush roll and watercolor pans on the desk" loading="lazy">
+        <img src="uploads/about/studio-room.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="object-position: 40% 50%">
+        <img src="uploads/about/video_still.webp" alt="Film still — a painter at an easel in the studio" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="hrow"><h1 id="mx-h-studio">Studio</h1><div class="dots"></div></div>
+        <div class="mx-copy">
+          <p>My studio is a table beside a wall of windows, with Lake Champlain and the mountains beyond. I paint there with a brush held in my mouth, the paper on a clear easel fixed to my wheelchair. The light and the water change through the day, and I work alongside them.</p>
+          <p>The table holds what the work needs: a leather roll of brushes, pans of watercolor, and 4 x 6–inch paintings laid out side by side. Seeing them together, I begin to notice how one leads to the next. When a painting is finished, it is photographed in a light box on the same&nbsp;table.</p>
+        </div>
+        <nav class="tabs" aria-label="About"><a href="#biography">Biography</a><a href="#tree">Tree of Life</a><a href="#process">Process</a><a href="#studio" aria-current="page">Studio</a></nav>
+      </div>
+    </section>
+  </div>
+</div>
+<nav id="mxMenu" aria-label="Mobile menu">
+  <a href="gallery.html">Gallery</a>
+  <a href="About.dc.html" aria-current="page">About</a>
+  <a href="Contact-tabs.dc.html">Contact</a>
+  <a href="works-index.html">Index</a>
+  <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
+  <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
+</nav>
+<script src="about-mobile.js?v=1"></script>
 </body>
 </html>
