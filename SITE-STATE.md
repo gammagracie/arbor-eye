@@ -847,3 +847,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - **About on phones, Tree of Life intro sculpture 20px right (2026-12-24, Grace):** now 5px left of true centre and 15px up, at 80%.
 - **About on phones, Tree of Life intro sculpture centred on its stem (2026-12-24, Grace):** the stem (37.2% across the picture) sits on the centre line of the fresco area at every width, in place of the pixel nudges above. Still 80% tall and 15px up.
 - **About on phones, Tree of Life intro sculpture 6px right (2026-12-24, Grace):** the stem now sits 6px right of the centre line.
+- **About on phones, Tree of Life intro sculpture 10px more to the right (2026-12-24, Grace):** the stem now sits 16px right of the centre line.

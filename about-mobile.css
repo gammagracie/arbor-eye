@@ -64,7 +64,7 @@
      animations hang on .screen.on). With reduced motion: the fresco at once, no sculpture. */
   /* (Grace) 80% of the height that fills the space, 15px up, and its STEM on the screen's centre line: the stem is 37.2% across the picture, so the picture's own
      middle (which the ampersand's tail pulls right) made it look off to the left */
-  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: calc(81px + (100% - 112px) * 0.1) auto auto 50%; width: auto; height: calc((100% - 112px) * 0.8); opacity: 0; pointer-events: none; transform: translateX(calc(-37.2% + 6px)); }   /* + 6px right of the stem-centred place (Grace, a tad more) */
+  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: calc(81px + (100% - 112px) * 0.1) auto auto 50%; width: auto; height: calc((100% - 112px) * 0.8); opacity: 0; pointer-events: none; transform: translateX(calc(-37.2% + 16px)); }   /* 16px right of the stem-centred place (Grace: 6px, then 10px more) */
   #mx .photo.tree .fig img:not(.sculpt), #mx .photo.tree .more { opacity: 0; }
   #mx-tree.on .photo.tree .fig img.sculpt { animation: mx-sculpt 6.3s ease 0.2s both; }
   #mx-tree.on .photo.tree .fig img:not(.sculpt), #mx-tree.on .photo.tree .more { animation: mx-in 1.5s ease 5s both; }
