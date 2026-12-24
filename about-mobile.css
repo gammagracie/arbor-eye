@@ -26,6 +26,8 @@
   #mx.over .head { color: #FFFFFF; }
   #mx .scrim { display: none; position: absolute; z-index: 29; top: 0; left: 0; right: 0; height: 27vh; height: 27svh; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.3) 72%, rgba(0,0,0,0)); }   /* (since 2026-12-24, Grace) stronger and a little taller than Mobile Exploration's (74% over 24%), for the logo and icons */
   #mx.over .scrim { display: block; }
+  /* (since 2026-12-24, Grace) on Tree of Life the gradient is shallow, ending above Christ's face in the fresco */
+  #mx:has(#mx-tree.on) .scrim { height: 92px; background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.72) 55%, rgba(0,0,0,0)); }
   body.mx-menu-open #mx .scrim { display: none; }
 
   /* (since 2026-12-24, Grace) the four screens, one over another in the space above the tabs; the one leaving fades out fast (0.18s), then the
@@ -52,14 +54,12 @@
   #mx .photo.tree { height: min(62svh, 560px); min-height: 380px; background: transparent; cursor: pointer; }
   #mx .photo.tree .fig { position: absolute; top: 0; left: 0; bottom: 84px; width: min(calc(100% - 25px), calc((max(min(62svh, 560px), 380px) - 84px) * 0.95)); }
   /* (since 2026-12-24, Grace) on phones the fresco touches both sides of the screen (no 25px strip); wider screens keep the rule above, or the fresco's lower half would be cut */
-  @media (max-width: 599px) { #mx .photo.tree .fig { width: 100%; overflow: hidden; }
-    /* (since 2026-12-24, Grace) the fresco 12px to the right: its box is 24px wider than the screen, so the picture's middle sits 12px right and both sides stay covered */
-    #mx .photo.tree .fig img:not(.sculpt) { width: calc(100% + 24px); } }
+  @media (max-width: 599px) { #mx .photo.tree .fig { width: 100%; } }
   #mx .photo.tree img { object-fit: cover; object-position: 50% 0; }
   /* (since 2026-12-24, Grace) Tree of Life opens on the sculpture alone (cut out, the picture Grace sent), centred where the fresco will be:
      it fades in (0.8s), holds 4s, then fades out (1.5s) as the fresco fades in behind it. Runs each time the tab is opened (the
      animations hang on .screen.on). With reduced motion: the fresco at once, no sculpture. */
-  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: 96px 0 auto 0; width: 100%; height: calc(100% - 112px); object-fit: contain; object-position: 50% 50%; opacity: 0; pointer-events: none; }
+  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: 96px 0 auto 0; width: 100%; height: calc(100% - 112px); object-fit: contain; object-position: 50% 50%; opacity: 0; pointer-events: none; transform: translateX(15px); }   /* 15px right (Grace): the ampersand's tail makes the true centre look left of centre */
   #mx .photo.tree .fig img:not(.sculpt), #mx .photo.tree .more { opacity: 0; }
   #mx-tree.on .photo.tree .fig img.sculpt { animation: mx-sculpt 6.3s ease 0.2s both; }
   #mx-tree.on .photo.tree .fig img:not(.sculpt), #mx-tree.on .photo.tree .more { animation: mx-in 1.5s ease 5s both; }
