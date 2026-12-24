@@ -52,7 +52,10 @@
   #mx .photo.tree { height: min(62svh, 560px); min-height: 380px; background: transparent; cursor: pointer; }
   #mx .photo.tree .fig { position: absolute; top: 0; left: 0; bottom: 84px; width: min(calc(100% - 25px), calc((max(min(62svh, 560px), 380px) - 84px) * 0.95)); }
   #mx .photo.tree img { object-fit: cover; object-position: 50% 0; }
-  #mx .more { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 10px; border-radius: 17px; background: rgba(0, 0, 0, 0.6); color: #FFFFFF; font-size: 11px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  /* (since 2026-12-24, Grace) the Tree of Life sculpture (cut out, the picture Grace sent) over the fresco's right edge: 17px past it, so 8px
+     from the screen's edge on a phone; its foot on the fresco's, its top clear of the header icons */
+  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: auto -17px 0 auto; width: auto; height: calc(100% - 96px); object-fit: contain; filter: drop-shadow(3px 5px 10px rgba(0, 0, 0, 0.45)); pointer-events: none; }
+  #mx .more { position: absolute; z-index: 3; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 10px; border-radius: 17px; background: rgba(0, 0, 0, 0.6); color: #FFFFFF; font-size: 11px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   #mx .more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
 
   /* text over the foot of the photo */
