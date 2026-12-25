@@ -209,11 +209,12 @@ html.dt-two .facts-cert { margin-top: 0; }
 html.dt-two .dt-left, html.dt-two .dt-right { align-self: end; align-self: last baseline; }   /* (later that day, Grace) the right block at the bottom: BUY THE PRINT on the same line as the size */
 /* Grid-size switcher is hidden on phones only */
 @media (max-width: 1023px) { .layout-switch { display: none !important; } }
-/* (since 2026-12-25, Grace) work page under 1024px: no "Part of a limited edition set" line or its icon; "Ltd. Ed." at the right end of the ORIGINAL line instead (Limited Edition works only). Desktop unchanged: the span is hidden there. */
-.dt-ltd { display: none; }
-@media (max-width: 1023px) { .dt-limited { display: none !important; } .dt-orig { display: flex; justify-content: space-between; align-items: baseline; justify-self: stretch; align-self: stretch; } .dt-ltd { display: inline; margin-right: -0.3em; } }
-/* (since 2026-12-25, Grace) where the text is in two columns (wide phones and tablets, html.dt-two) it reads ORIGINAL | LTD. ED. on one run, not spread apart */
-@media (max-width: 1023px) { html.dt-two .dt-orig { justify-content: flex-start; } html.dt-two .dt-ltd { margin-right: 0; } html.dt-two .dt-ltd::before { content: "|"; margin: 0 0.6em 0 0.6em; } }
+/* (since 2026-12-25, Grace) work page: the Limited Edition works read ORIGINAL | LTD. ED. on the top line, at every size. On narrow phones (text in one column)
+   there is no bar and Ltd. Ed. sits at the right end of the line. Under 1024px the "Part of a limited edition set" line and its icon are gone. */
+.dt-ltd::before { content: "|"; margin: 0 0.6em 0 0.6em; }
+@media (max-width: 1023px) { .dt-limited { display: none !important; }
+  html:not(.dt-two) .dt-orig { display: flex; justify-content: space-between; align-items: baseline; justify-self: stretch; align-self: stretch; }
+  html:not(.dt-two) .dt-ltd { margin-right: -0.3em; } html:not(.dt-two) .dt-ltd::before { content: none; } }
 /* TEMP: while G5 / G6 / G7 are in the nav, tighten it at tablet widths so the header stays on one line */
 @media (min-width: 1024px) and (max-width: 1919px) { header nav { gap: 16px !important; font-size: calc(12px * var(--fs)) !important; letter-spacing: 0.08em !important; } }
 @media (min-width: 1024px) and (max-width: 1023px) { header nav { gap: 9px !important; font-size: calc(11px * var(--fs)) !important; letter-spacing: 0.03em !important; } }
