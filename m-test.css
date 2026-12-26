@@ -37,11 +37,11 @@ body.mx-menu-open #mxMenu { clip-path: inset(0); visibility: visible; }
 #mxMenu .mode button[aria-pressed="true"] { font-weight: 700; opacity: 1; }
 
 /* the moving picture behind a screen: a work much enlarged (its paper out of sight), drifting slowly; it fades into the page's ground below */
-#mx .bg { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 66vh; height: 66svh; overflow: hidden; background: #1c1d20; }
+#mx .bg { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 66vh; height: 66svh; overflow: hidden; background: var(--mx-bg); }
 #mx .bg img { position: absolute; top: 50%; left: 50%; width: 340%; max-width: none; height: auto; opacity: 0; transition: opacity 0.9s ease; animation: mx-pan 46s ease-in-out infinite alternate; will-change: transform; }
 #mx .bg img.tall { width: 230%; }
 #mx .bg img.on { opacity: 1; }
-#mx .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 46%, rgba(var(--mx-bg-rgb), 0.72) 76%, var(--mx-bg) 97%); }
+#mx .bg::after { content: ""; position: absolute; inset: 0 0 -2px; background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 46%, rgba(var(--mx-bg-rgb), 0.72) 74%, var(--mx-bg) 92%); }   /* (since 2026-12-26, Grace) solid ground over the last 8% and 2px past the foot, so the picture's lower edge never shows as a hairline across the list */
 @keyframes mx-pan { from { transform: translate(-58%, -56%) scale(1); } to { transform: translate(-42%, -44%) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { #mx .bg img { animation: none; transform: translate(-50%, -50%); } #mx *, #mxMenu { transition: none !important; } }
 
