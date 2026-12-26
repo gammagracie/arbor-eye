@@ -215,6 +215,14 @@ html.dt-two .dt-left, html.dt-two .dt-right { align-self: end; align-self: last 
 /* (since 2026-12-26, Grace) work page, every size: no "Part of a limited edition set" line or icon (ORIGINAL | LTD. ED. says it). Desktop: the lines of
    the details closer together (20px between groups was 14px now, 28px above the links was 40px, 16px between the two links was 22px). */
 .dt-limited { display: none !important; }
+/* (since 2026-12-26, Grace) work page under 1024px: back and next are two plain arrows (no box, half the size: 12 x 7px in a 32px tap area) at the top right,
+   on the line of "Go back to gallery", and they scroll away with it. The script at the foot of the page sets their top. No bar or squares at the bottom. */
+@media (max-width: 1023px) {
+  .work-nav { position: absolute !important; top: 96px; left: auto !important; right: 14px !important; bottom: auto !important; padding: 0 !important; background: none !important; border: 0 !important; flex-direction: row !important; gap: 2px !important; }
+  .work-nav .next-work { width: 32px; height: 32px; border: 0; background: none; }
+  .work-nav .next-work svg:not(.chev) { width: 12px; height: 7px; }
+  html:has(.work-nav) .shell { padding-bottom: var(--footer-h) !important; }
+}
 @media (min-width: 1024px) { .detail-text { gap: 14px !important; } .detail-text .dt-links { padding-top: 28px !important; gap: 16px !important; } }
 @media (max-width: 1023px) { .dt-limited { display: none !important; }
   html:not(.dt-two) .dt-orig { display: flex; justify-content: space-between; align-items: baseline; justify-self: stretch; align-self: stretch; }
@@ -1439,13 +1447,19 @@ addEventListener('pointermove', e => {
    separate "translate" property, so the page's own placing (transform, margins) is left alone. Stacked layouts (text under the work) are not touched. */
 (function () {
   var q = false;
-  function fit() { q = false;
+  function fit() { q = false; arrows();
     var img = document.querySelector('.detail-img'), text = document.querySelector('.detail-text'); if (!img || !text) return;
     var art = img.querySelector('img, canvas') || img, a = art.getBoundingClientRect(), t = text.getBoundingClientRect(), cur = parseFloat(text.dataset.mid || '0') || 0;
     if (!a.height || !t.height) return;
     if (t.left < a.right - 4) { if (cur) { text.style.translate = ''; text.dataset.mid = ''; } return; }   // stacked: leave it
     var y = Math.round((a.top + a.height / 2) - (t.top - cur + t.height / 2));
     if (y !== cur) { text.style.translate = '0 ' + y + 'px'; text.dataset.mid = y; } }
+  /* under 1024px: the back and next arrows on the middle of the "Go back to gallery" line */
+  function arrows() { var nav = document.querySelector('.work-nav'); if (!nav) return;
+    if (innerWidth >= 1024) { if (nav.style.top) nav.style.top = ''; return; }
+    var back = [].filter.call(document.querySelectorAll('.back-link'), function (b) { return b.getBoundingClientRect().height; })[0], op = nav.offsetParent || document.body; if (!back) return;
+    var b = back.getBoundingClientRect(), o = op.getBoundingClientRect(), t = Math.round(b.top + b.height / 2 - o.top - nav.offsetHeight / 2) + 'px';
+    if (nav.style.top !== t) nav.style.top = t; }
   function ask() { if (!q) { q = true; requestAnimationFrame(fit); } }
   new MutationObserver(ask).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'src'] });
   addEventListener('resize', ask); addEventListener('load', ask, true); setInterval(ask, 500);
