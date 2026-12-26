@@ -34,7 +34,7 @@
   /* the row of the work in the picture says View full work, and opens its page at once */
   function markRow() { each(list.children, function (a) { var on = a.getAttribute('data-f') === bgFile;
     a.querySelector('.sub').hidden = !on; a.style.fontWeight = on ? '700' : ''; a.setAttribute('href', (on ? '#work=' : '#look=') + a.getAttribute('data-f')); }); }
-  function rowIntoView() { var a = list.querySelector('a[data-f="' + bgFile + '"]'); if (a) list.scrollTop = Math.max(0, a.offsetTop - list.offsetTop - 30); }
+  function rowIntoView() { var a = list.querySelector('a[data-f="' + bgFile + '"]'); if (a) list.scrollTop = Math.max(0, a.offsetTop - list.offsetTop); }
 
   /* the series menu */
   var drop = $('mxDrop'), sBtn = $('mxSeries');
