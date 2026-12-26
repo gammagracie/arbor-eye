@@ -856,3 +856,4 @@ Artifact (Ascent), Convergence 6 and The Turning 6 are off the site: out of ever
 - **Work page, desktop: back and next boxes at 70% (2026-12-26, Grace):** 30.6px boxes with a 16.5 x 9.7px arrow, 10px apart (were 43.7px, 23.6 x 13.8px, 14px).
 - **Work page under 1024px: larger arrows with a boxed hover (2026-12-26, Grace):** the top right back and next arrows are 24 x 14px (twice the 12 x 7px). On hover, tap or keyboard focus a 1px box shows round the arrow, 10px clear of it on every side.
 - **Work page under 1024px: arrow hover box 7px clear (2026-12-26, Grace):** was 10px. The arrows keep their places.
+- **Work page under 1024px: arrow hover box 5px clear (2026-12-26, Grace):** was 7px. The arrows keep their places.
