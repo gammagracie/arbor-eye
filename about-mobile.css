@@ -31,6 +31,9 @@
   #mx.over .scrim { display: block; }
   /* (since 2026-12-24, Grace) on Tree of Life the gradient is shallow, ending above Christ's face in the fresco */
   #mx:has(#mx-tree.on) .scrim { height: 92px; background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.72) 55%, rgba(0,0,0,0)); }
+  /* (since 2026-12-26, Grace) while the sculpture stands alone at the opening of Tree of Life there is no gradient: it comes in with the fresco (same 1.5s fade, 5s in). Dark only: on the light ground the white logo needs it from the start. */
+  html[data-theme="dark"] #mx:has(#mx-tree.on) .scrim { animation: mx-in 1.5s ease 5s both; }
+  @media (prefers-reduced-motion: reduce) { html[data-theme="dark"] #mx:has(#mx-tree.on) .scrim { animation: none; } }
   body.mx-menu-open #mx .scrim { display: none; }
 
   /* (since 2026-12-24, Grace) the four screens, one over another in the space above the tabs; the one leaving fades out fast (0.18s), then the
