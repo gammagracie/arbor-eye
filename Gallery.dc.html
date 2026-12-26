@@ -212,6 +212,10 @@ html.dt-two .dt-left, html.dt-two .dt-right { align-self: end; align-self: last 
 /* (since 2026-12-25, Grace) work page: the Limited Edition works read ORIGINAL | LTD. ED. on the top line, at every size. On narrow phones (text in one column)
    there is no bar and Ltd. Ed. sits at the right end of the line. Under 1024px the "Part of a limited edition set" line and its icon are gone. */
 .dt-ltd::before { content: "|"; margin: 0 0.6em 0 0.6em; }
+/* (since 2026-12-26, Grace) work page, every size: no "Part of a limited edition set" line or icon (ORIGINAL | LTD. ED. says it). Desktop: the lines of
+   the details closer together (20px between groups was 14px now, 28px above the links was 40px, 16px between the two links was 22px). */
+.dt-limited { display: none !important; }
+@media (min-width: 1024px) { .detail-text { gap: 14px !important; } .detail-text .dt-links { padding-top: 28px !important; gap: 16px !important; } }
 @media (max-width: 1023px) { .dt-limited { display: none !important; }
   html:not(.dt-two) .dt-orig { display: flex; justify-content: space-between; align-items: baseline; justify-self: stretch; align-self: stretch; }
   html:not(.dt-two) .dt-ltd { margin-right: -0.3em; } html:not(.dt-two) .dt-ltd::before { content: none; } }
@@ -1427,6 +1431,24 @@ addEventListener('pointermove', e => {
     const r = (document.documentElement.clientWidth - b.right).toFixed(1) + 'px', f = (innerHeight - m.bottom).toFixed(1) + 'px';
     if (nav.style.right !== r) nav.style.right = r; if (nav.style.bottom !== f) nav.style.bottom = f;
   })();
+})();
+</script>
+<script>
+/* (since 2026-12-26, Grace) work page, wherever the details stand BESIDE the artwork: the whole block of details (ORIGINAL down to the last link) is always on
+   the artwork's vertical middle, whatever the work's shape or the length of its text. It measures both after every change and moves the block with the
+   separate "translate" property, so the page's own placing (transform, margins) is left alone. Stacked layouts (text under the work) are not touched. */
+(function () {
+  var q = false;
+  function fit() { q = false;
+    var img = document.querySelector('.detail-img'), text = document.querySelector('.detail-text'); if (!img || !text) return;
+    var art = img.querySelector('img, canvas') || img, a = art.getBoundingClientRect(), t = text.getBoundingClientRect(), cur = parseFloat(text.dataset.mid || '0') || 0;
+    if (!a.height || !t.height) return;
+    if (t.left < a.right - 4) { if (cur) { text.style.translate = ''; text.dataset.mid = ''; } return; }   // stacked: leave it
+    var y = Math.round((a.top + a.height / 2) - (t.top - cur + t.height / 2));
+    if (y !== cur) { text.style.translate = '0 ' + y + 'px'; text.dataset.mid = y; } }
+  function ask() { if (!q) { q = true; requestAnimationFrame(fit); } }
+  new MutationObserver(ask).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'src'] });
+  addEventListener('resize', ask); addEventListener('load', ask, true); setInterval(ask, 500);
 })();
 </script>
 </body>
