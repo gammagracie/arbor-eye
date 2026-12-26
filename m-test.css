@@ -37,7 +37,7 @@ body.mx-menu-open #mxMenu { clip-path: inset(0); visibility: visible; }
 #mxMenu .mode button[aria-pressed="true"] { font-weight: 700; opacity: 1; }
 
 /* the moving picture behind a screen: a work much enlarged (its paper out of sight), drifting slowly; it fades into the page's ground below */
-#mx .bg { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 66vh; height: 66svh; overflow: hidden; background: var(--mx-bg); }
+#mx .bg { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 66vh; height: 66svh; overflow: hidden; background: var(--mx-bg); -webkit-mask-image: linear-gradient(#000 88%, transparent 96%); mask-image: linear-gradient(#000 88%, transparent 96%); }   /* (since 2026-12-26, Grace) the mask takes the picture itself away over its last few percent (the fade above it is solid ground there already), so no edge of the moving picture can show as a hairline at its foot */
 #mx .bg img { position: absolute; top: 50%; left: 50%; width: 340%; max-width: none; height: auto; opacity: 0; transition: opacity 0.9s ease; animation: mx-pan 46s ease-in-out infinite alternate; will-change: transform; }
 #mx .bg img.tall { width: 230%; }
 #mx .bg img.on { opacity: 1; }
