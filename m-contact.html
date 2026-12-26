@@ -24,9 +24,9 @@
 #mx .photo { position: relative; flex: none; height: min(43vh, 520px); height: min(43svh, 520px); min-height: 250px; overflow: hidden; background: #222; }
 #mx .photo img { position: absolute; left: 0; top: -30px; width: 100%; height: calc(100% + 30px); object-fit: cover; object-position: 46% 42%; filter: brightness(1.14); }   /* Triptych Profile, Enhanced (Grace, 2026-12-26), 4:3. (since 2026-12-26, Grace) 30px taller and raised by as much: the ceiling band above the windows is out of sight, so sky runs to the top and Ned sits 20px higher. A little brighter. */
 #mx .scrim { height: 132px; background: linear-gradient(rgba(0,0,0,0.84), rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.24) 78%, rgba(0,0,0,0)); }   /* (since 2026-12-26, Grace) the dark gradient behind the logo and icons again, as strong as the Gallery's but ending just under the header, so the sky below stays bright */
-#mx .photo.tol { --tol: min(84vw, 520px, 50vh); --tol: min(84vw, 520px, 50svh); height: calc(62px + var(--tol)); min-height: 0; background: #BDBEC9; }
-#mx .photo.tol img { top: 62px; left: 50%; width: var(--tol); height: var(--tol); translate: -50% 0; object-fit: cover; filter: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); }   /* (since 2026-12-26, Grace) Shipping: the Tree of Life sculpture, the image Shipping has on desktop. The photo area is as tall as the whole picture plus 62px above it, so the full sculpture shows, leaves under the logo to the foot of the stem; the picture's sides melt into a ground of its own grey. */
-#mx .photo.tol::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 84%, rgba(var(--mx-bg-rgb), 0.55) 94%, var(--mx-bg)); }
+#mx .photo.tol { --tol: min(250px, 32vh); --tol: min(250px, 32svh); height: calc(88px + var(--tol) + 26px); min-height: 0; background: radial-gradient(120% 90% at 50% 45%, #D6D7DF, #B9BAC4 70%, #A9AAB3); }
+#mx .photo.tol img { top: 88px; left: 50%; width: auto; height: var(--tol); translate: -37.2% 0; object-fit: contain; filter: none; }   /* (since 2026-12-26, Grace) Shipping: the Tree of Life sculpture, whole and smaller, from under the header to the foot of its stem. It is the cut-out copy (uploads/about/tree-of-life-sculpture.webp, the same sculpture as desktop's Shipping picture) on a plain grey ground, so it is crisp: the desktop picture's mottled studio backdrop read as blur at this size. Centred on its stem (37.2% across the cut-out). */
+#mx .photo.tol::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 88%, var(--mx-bg)); }
 #mx .photo.tol + .body { margin-top: -6px; }
 #mx .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 58%, rgba(var(--mx-bg-rgb), 0.78) 86%, var(--mx-bg)); }
 #mx .body { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: -34px; padding: 0 var(--pad); }
@@ -83,7 +83,7 @@
       </div>
     </section>
     <section class="screen" id="mx-shipping" aria-label="Shipping">
-      <div class="photo tol"><img src="uploads/tol-sculpture-square.webp" alt="Arbor &amp; Eye Tree of Life sculpture" loading="lazy"></div>
+      <div class="photo tol"><img src="uploads/about/tree-of-life-sculpture.webp" alt="Arbor &amp; Eye Tree of Life sculpture"></div>
       <div class="body">
         <p class="cap">Contact</p>
         <h1>Shipping</h1>
