@@ -29,7 +29,7 @@
 #mx .series svg { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform 0.2s ease; }
 #mx.drop-open .series svg { transform: rotate(180deg); }
 #mx .views { display: flex; gap: 0; margin-right: -5px; }
-#mx .views button { width: 38px; justify-content: center; opacity: 0.5; }   /* (since 2026-12-26, Grace) the two icons 12px apart (were 28px) */
+#mx .views button { width: 38px; justify-content: center; opacity: 0.8; }   /* (since 2026-12-26, Grace) the two icons 12px apart (were 28px) */
 #mx .views button[aria-pressed="true"] { opacity: 1; }
 #mx .views svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; }   /* (since 2026-12-26, Grace) 130% of the 20px icons; drawn 1:1, so a unit is a pixel */
 #mx .views svg .fill { fill: currentColor; stroke: none; }
@@ -54,7 +54,7 @@
 #v-list { justify-content: flex-end; }
 /* (since 2026-12-26, Grace) all or nothing: every row is one fixed height, the list is a whole number of rows tall and it snaps to a row's top when
    the scrolling stops, so no work ever shows in part (no feathered edges now: they would half-hide the first and last rows) */
-#mx .list { --row: 80px; height: calc(var(--row) * 4); height: round(down, 46vh, var(--row)); height: round(down, 46svh, var(--row)); flex: none; margin-bottom: calc(22px + env(safe-area-inset-bottom)); padding: 0 var(--pad); scroll-snap-type: y mandatory; }
+#mx .list { --row: 72px; height: calc(var(--row) * 4); height: round(down, 46vh, var(--row)); height: round(down, 46svh, var(--row)); flex: none; margin-bottom: calc(22px + env(safe-area-inset-bottom)); padding: 0 var(--pad); scroll-snap-type: y mandatory; }
 #mx .list a { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 22px; height: var(--row); color: var(--mx-ink); scroll-snap-align: start; scroll-snap-stop: normal; }
 #mx .th { display: grid; place-items: center; width: 92px; height: 62px; }
 #mx .th img { display: block; width: auto; height: auto; max-width: 92px; max-height: 62px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
@@ -71,7 +71,7 @@
 #mx .grid .box { display: grid; place-items: center; aspect-ratio: 3 / 2; margin-bottom: 12px; }
 #mx .grid .box img { display: block; max-width: 100%; max-height: 100%; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4); }
 #mx .grid .t { font-size: 14px; letter-spacing: 0.18em; }
-@media (min-width: 700px) { #mx .grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .list { --row: 98px; } #mx .list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } }
+@media (min-width: 700px) { #mx .grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .list { --row: 90px; } #mx .list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } }
 
 /* one work picked from the list */
 #v-look { justify-content: flex-end; padding: 0 var(--pad) calc(18px + env(safe-area-inset-bottom)); }
