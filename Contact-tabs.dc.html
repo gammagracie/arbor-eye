@@ -57,6 +57,8 @@
     var d = document.documentElement; d.style.setProperty('--bio-l', Math.round(l.getBoundingClientRect().left) + 'px'); d.style.setProperty('--bio-r', Math.round(d.clientWidth - m.getBoundingClientRect().right) + 'px'); }
   addEventListener('resize', set); addEventListener('load', set); document.addEventListener('DOMContentLoaded', function () { set(); setTimeout(set, 300); setTimeout(set, 1200); });
 })();</script>
+<script>try { var mxT = localStorage.getItem('mx-theme'); document.documentElement.setAttribute('data-theme', mxT === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
+<link rel="stylesheet" href="contact-mobile.css?v=1">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -508,5 +510,67 @@ class Component extends DCLogic {
 }
 </script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
+<!-- (since 2026-12-26, Grace; chat: "mobile exploration part 2", made in a cloud coding session) PHONES AND TABLETS, under 1024px: the new layout
+     in place of the page's own phone and tablet views above (hidden there by contact-mobile.css). Hidden at 1024px and wider. Two views with the
+     tabs locked at the foot: Contact (Get in Touch, the form) and Shipping. Shipping's text is the page's own, repeated here. -->
+<div id="mx">
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="head" role="banner">
+    <a class="logo" href="index.html" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+    <div class="icons">
+      <button type="button" data-search-open aria-label="Search"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
+      <button type="button" class="burger" id="mxMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mxMenu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mx-main">
+    <section class="screen" id="mx-contact" aria-label="Contact">
+      <div class="photo"><img src="uploads/contact-ned-window.webp" alt="Ned Church painting at his window overlooking the lake"></div>
+      <div class="body">
+        <p class="cap">Contact</p>
+        <h1>Get in Touch</h1>
+        <div class="copy" tabindex="0" role="region" aria-label="Contact form">
+          <p>Questions about a painting, print, or commission? Send a note and I will reply as soon as I can.</p>
+          <a class="row" href="mailto:NSChurch@gmail.com?subject=Website%20Inquiry"><span>NSChurch@gmail.com</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
+          <form id="mxForm" novalidate>
+            <label><span>Name</span><input type="text" name="name" autocomplete="name"></label>
+            <label><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+            <label><span>Message</span><textarea name="message"></textarea></label>
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+            <button class="row send cap" type="submit"><span>Send Message</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></button>
+            <p class="note" id="mxNote" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="mx-shipping" aria-label="Shipping">
+      <div class="photo tol"><img src="uploads/about/tree-of-life-sculpture.webp" alt="Arbor &amp; Eye Tree of Life sculpture"></div>
+      <div class="body">
+        <p class="cap">Contact</p>
+        <h1>Shipping</h1>
+        <div class="copy" tabindex="0" role="region" aria-label="Shipping">
+          <p>Our prints are dispatched within 2–3 business days.</p>
+          <p>Every order includes tracking. Tracking details will be sent to your email once your order ships.</p>
+          <h2>Good to know</h2>
+          <p>Once your item ships, you will receive an email with your tracking information. Please keep an eye on your tracking, especially for international orders.</p>
+          <p>Arbor &amp; Eye works with production partners with facilities in the USA, EU, and Australia. Your order will be produced at the facility closest to your shipping address.</p>
+          <p>If your order shows as delivered but you have not received your parcel, please contact your local postal service first using the tracking number provided in your shipping notification. In many cases, parcels are held at your local post office for collection. If they are unable to locate your parcel, please contact Arbor &amp; Eye at <a class="u" href="mailto:hello@arboreye.com">hello@arboreye.com</a> so we can see if there is anything further we can do.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <nav class="tabs" aria-label="Contact sections">
+    <a href="#contact" data-tab="contact">Contact</a>
+    <a href="#shipping" data-tab="shipping">Shipping</a>
+  </nav>
+</div>
+<nav id="mxMenu" aria-label="Mobile menu">
+  <a href="gallery.html">Gallery</a>
+  <a href="About.dc.html">About</a>
+  <a href="Contact-tabs.dc.html" aria-current="page">Contact</a>
+  <a href="works-index.html">Index</a>
+  <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
+  <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
+</nav>
+<script src="contact-mobile.js?v=1"></script>
 </body>
 </html>
