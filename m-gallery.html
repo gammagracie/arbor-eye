@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- (2026-12-26, Grace; chat: "mobile exploration part 2", made in a cloud coding session) TEST page: the new phone and tablet Gallery and work page,
+     after Ned's mobile design (gallery.pdf). One page, four screens by the address:
+       #list  the moving picture with the scrolling list of works under it      #grid  two columns
+       #look=FILE  one work picked from the list (Detail, View full work, Browse series)      #work=FILE  the work's own page
+     m-gallery.html?nav=arrows shows the work page with back and next arrows above the picture in place of the NEXT WORK row.
+     Data in m-works.js, script in m-gallery.js, shared styles in m-test.css. Not linked from the site and not for search engines. Desktop is not part of this. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gallery, mobile test | Arbor &amp; Eye</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="assets/fonts/neuzeit.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>try { var t = localStorage.getItem('mx-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="m-test.css?v=1">
+<script src="search-data.js?v=8" defer></script>
+<script src="search.js?v=15" defer></script>
+<style>
+/* the line under the header: the series menu and the two view icons; on a work's page, Gallery and Expand */
+#mx .bar { position: absolute; z-index: 20; top: calc(var(--head) + 6px); left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); color: #FFFFFF; }
+#mx .bar > div { display: none; align-items: center; width: 100%; justify-content: space-between; }
+#mx[data-mode="list"] .bar .b-browse, #mx[data-mode="grid"] .bar .b-browse, #mx[data-mode="look"] .bar .b-browse, #mx[data-mode="work"] .bar .b-work { display: flex; }
+#mx .bar .cap { font-weight: 700; letter-spacing: 0.2em; font-size: 13px; }
+#mx .bar button, #mx .bar a { display: flex; align-items: center; gap: 10px; height: 44px; }
+#mx .series svg { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform 0.2s ease; }
+#mx.drop-open .series svg { transform: rotate(180deg); }
+#mx .views { display: flex; gap: 4px; margin-right: -11px; }
+#mx .views button { width: 44px; justify-content: center; opacity: 0.5; }
+#mx .views button[aria-pressed="true"] { opacity: 1; }
+#mx .views svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+#mx .b-work .right { display: flex; align-items: center; gap: 6px; }
+#mx .b-work .nav { display: none; gap: 2px; margin-right: 8px; }
+#mx.arrows .b-work .nav { display: flex; }
+#mx .b-work .nav button { width: 40px; justify-content: center; }
+#mx .b-work .nav .arr { width: 22px; height: 13px; }
+/* the series menu */
+#mx .drop { position: absolute; z-index: 25; top: calc(var(--head) + 52px); left: calc(var(--pad) - 14px); min-width: 220px; padding: 8px 0; background: #0C0D0F; color: #FFFFFF; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 0.2s ease, translate 0.2s ease, visibility 0.2s; }
+#mx.drop-open .drop { opacity: 1; visibility: visible; translate: 0 0; }
+#mx .drop button { display: block; width: 100%; padding: 12px 22px 12px 14px; text-align: left; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+#mx .drop button[aria-current] { opacity: 1; font-weight: 700; }
+
+/* the screens under that line */
+#mx .view { position: absolute; z-index: 5; top: calc(var(--head) + 56px); left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
+#mx[data-mode="list"] #v-list, #mx[data-mode="grid"] #v-grid, #mx[data-mode="look"] #v-look, #mx[data-mode="work"] #v-work { opacity: 1; visibility: visible; transition: opacity 0.45s ease 0.2s, visibility 0s 0.2s; }
+#mx .scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+#mx .scroll::-webkit-scrollbar { display: none; }
+
+/* list: the works roll in the lower part of the screen, soft at the top and bottom edges */
+#v-list { justify-content: flex-end; }
+#mx .list { height: 47vh; height: 47svh; padding: 26px var(--pad) calc(40px + env(safe-area-inset-bottom));
+  -webkit-mask-image: linear-gradient(transparent, #000 34px, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(transparent, #000 34px, #000 calc(100% - 46px), transparent); }
+#mx .list a { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 22px; padding: 9px 0; color: var(--mx-ink); }
+#mx .th { display: grid; place-items: center; width: 92px; height: 62px; }
+#mx .th img { display: block; width: auto; height: auto; max-width: 92px; max-height: 62px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+#mx .list .sub { display: block; margin-top: 4px; font-weight: 400; }
+#mx .list .sub[hidden] { display: none; }
+#mx .list .t, #mx .grid .t { font-family: "EB Garamond", "Times New Roman", serif; font-size: 17px; line-height: 1.25; letter-spacing: 0.2em; text-transform: uppercase; }
+
+/* two columns */
+#mx[data-mode="grid"] .bg { height: 34vh; height: 34svh; }
+#mx[data-mode="grid"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0.45), rgba(var(--mx-bg-rgb), 0.8) 60%, var(--mx-bg) 96%); }
+#mx .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 20px; align-content: start; padding: 34px var(--pad) calc(60px + env(safe-area-inset-bottom));
+  -webkit-mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 46px), transparent); }
+#mx .grid a { display: block; text-align: center; color: var(--mx-ink); }
+#mx .grid .box { display: grid; place-items: center; aspect-ratio: 3 / 2; margin-bottom: 12px; }
+#mx .grid .box img { display: block; max-width: 100%; max-height: 100%; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4); }
+#mx .grid .t { font-size: 14px; letter-spacing: 0.18em; }
+@media (min-width: 700px) { #mx .grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } }
+
+/* one work picked from the list */
+#v-look { justify-content: flex-end; padding: 0 var(--pad) calc(18px + env(safe-area-inset-bottom)); }
+#v-look .cap { color: var(--mx-ink); margin: 0 0 8px; font-weight: 700; }
+#v-look h1 { margin: 0 0 22px -1px; font-size: 30px; }
+#v-look .go { display: grid; grid-template-columns: 108px 1fr auto; align-items: center; gap: 22px; padding-bottom: 30px; border-bottom: 1px solid var(--mx-line); color: var(--mx-ink); }
+#v-look .go .th { width: 108px; height: 72px; }
+#v-look .go .th img, #v-work .next .th img { max-width: 108px; max-height: 72px; }
+#v-look .go .cap { margin: 0; }
+#v-look .up { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; padding: 22px 0 8px; color: var(--mx-ink); font-weight: 700; }
+#v-look .up svg { width: 13px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the work's own page: the work on its paper with a soft glow, over the same work enlarged and drifting */
+#mx[data-mode="work"] .bg { height: 100%; }
+#mx[data-mode="work"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0.25), rgba(var(--mx-bg-rgb), 0.5) 26%, rgba(var(--mx-bg-rgb), 0.93) 44%, var(--mx-bg) 58%); }
+#v-work .scroll { flex: 1; min-height: 0; padding: 6px var(--pad) calc(44px + env(safe-area-inset-bottom)); }
+#v-work .frame { display: grid; place-items: center; margin: 0 0 26px; }
+#v-work .frame img { display: block; max-width: 100%; max-height: 58vh; max-height: 58svh; cursor: zoom-in; box-shadow: 0 0 34px 6px var(--mx-glow), 0 0 90px 18px var(--mx-glow), 0 10px 30px rgba(0, 0, 0, 0.35); }
+#v-work .l1, #v-work .l2 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--mx-ink); }
+#v-work .l1 .bar-sep { margin: 0 0.6em; }
+#v-work h1 { margin: 8px 0 8px -1px; }
+#v-work .q { margin: 0 0 22px; font-size: 17px; color: var(--mx-ink); text-wrap: balance; }
+#v-work .l2 { padding-top: 20px; border-top: 1px solid var(--mx-line); font-weight: 700; }
+#v-work .facts { margin: 8px 0 22px; font-size: 15px; line-height: 1.5; }
+#v-work .facts p { margin: 0; }
+#v-work .links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid var(--mx-line); color: var(--mx-ink); font-weight: 700; }
+#v-work .links a:last-child { border-bottom: 1px solid var(--mx-line); }
+#v-work .next { display: grid; grid-template-columns: 108px 1fr auto; align-items: center; gap: 22px; margin-top: 28px; color: var(--mx-ink); }
+#v-work .next .th { width: 108px; height: 72px; }
+#v-work .next .cap { display: block; margin-bottom: 4px; }
+#v-work .next .t { font-family: "EB Garamond", "Times New Roman", serif; font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; }
+#mx.arrows #v-work .next { display: none; }
+
+/* Expand: the work alone, as large as the screen; a tap enlarges it to drag about, another tap fits it again */
+#mxZoom { position: fixed; z-index: 200; inset: 0; background: #0A0B0D; display: grid; place-items: center; overflow: auto; }
+#mxZoom[hidden] { display: none; }
+#mxZoom img { display: block; max-width: 100%; max-height: 100vh; max-height: 100svh; cursor: zoom-in; }
+#mxZoom.big { display: block; }
+#mxZoom.big img { max-width: none; max-height: none; width: 260%; cursor: zoom-out; }
+#mxZoom button { position: fixed; top: 16px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; color: #FFFFFF; background: rgba(0, 0, 0, 0.45); border-radius: 50%; }
+#mxZoom button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+</style>
+</head>
+<body>
+<div id="mx" data-mode="list">
+  <div class="bg" aria-hidden="true"><img alt=""><img alt=""></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="head" role="banner">
+    <a class="logo" href="index.html" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+    <div class="icons">
+      <button type="button" data-search-open aria-label="Search"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
+      <button type="button" class="burger" id="mxMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mxMenu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="b-browse">
+      <button type="button" class="series cap" id="mxSeries" aria-haspopup="true" aria-expanded="false"><span>All Works</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="list" aria-label="List view" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button>
+        <button type="button" data-view="grid" aria-label="Two columns" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="6" height="12"/><rect x="11.5" y="4" width="6" height="12"/></svg></button>
+      </div>
+    </div>
+    <div class="b-work">
+      <a class="cap" id="mxBack" href="#list"><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M25 7.5H1M7.5 1 1 7.5 7.5 14"/></svg><span>Gallery</span></a>
+      <div class="right">
+        <div class="nav"><button type="button" id="mxPrev" aria-label="The work before"><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M25 7.5H1M7.5 1 1 7.5 7.5 14"/></svg></button><button type="button" id="mxNext" aria-label="The next work"><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></button></div>
+        <button type="button" class="cap" id="mxExpand">Expand</button>
+      </div>
+    </div>
+  </div>
+  <div class="drop" id="mxDrop" role="menu"></div>
+
+  <section class="view" id="v-list" aria-label="Works, list"><div class="list scroll" id="mxList"></div></section>
+  <section class="view" id="v-grid" aria-label="Works, two columns"><div class="grid scroll" id="mxGrid"></div></section>
+  <section class="view" id="v-look" aria-label="Detail">
+    <p class="cap">Detail</p>
+    <h1 id="lookTitle"></h1>
+    <a class="go" id="lookGo" href="#"><span class="th"><img id="lookThumb" alt=""></span><span class="cap">View full work</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
+    <button type="button" class="up cap" id="lookUp"><span id="lookUpText">Browse series</span><svg viewBox="0 0 13 22" aria-hidden="true"><path d="M6.5 21V1M1 6.5 6.5 1 12 6.5"/></svg></button>
+  </section>
+  <section class="view" id="v-work" aria-label="Work">
+    <div class="scroll" id="workScroll">
+      <div class="frame"><img id="workImg" alt=""></div>
+      <p class="l1 cap"><span><span>Original</span><span id="workLtd"><span class="bar-sep">|</span>Ltd. Ed.</span></span><span id="workYear"></span></p>
+      <h1 id="workTitle"></h1>
+      <p class="q" id="workQuote"></p>
+      <p class="l2 cap"><span id="workSeries"></span><span id="workSize"></span></p>
+      <div class="facts"><p id="workMedium"></p><p>Includes a certificate of authenticity</p></div>
+      <div class="links">
+        <a class="cap" id="workMail" href="#"><span>Inquire about the original</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
+      </div>
+      <a class="next" id="workNext" href="#"><span class="th"><img id="nextThumb" alt=""></span><span><span class="cap">Next work</span><span class="t" id="nextTitle"></span></span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
+    </div>
+  </section>
+</div>
+<nav id="mxMenu" aria-label="Mobile menu">
+  <a href="m-gallery.html" aria-current="page">Gallery</a>
+  <a href="About.dc.html">About</a>
+  <a href="m-contact.html">Contact</a>
+  <a href="works-index.html">Index</a>
+  <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
+  <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
+</nav>
+<div id="mxZoom" hidden><img alt=""><button type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
+<script src="m-works.js?v=1"></script>
+<script src="m-gallery.js?v=1"></script>
+</body>
+</html>

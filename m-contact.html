@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- (2026-12-26, Grace; chat: "mobile exploration part 2", made in a cloud coding session) TEST page: the new phone and tablet Contact layout, after
+     Ned's mobile design. Two views with the tabs locked at the foot, as on About: Contact (Get in Touch, the form) and Shipping. The photo is the
+     Contact page's own (Ned at his window). Not linked from the site and not for search engines. Desktop is not part of this. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Contact, mobile test | Arbor &amp; Eye</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="assets/fonts/neuzeit.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>try { var t = localStorage.getItem('mx-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="m-test.css?v=1">
+<script src="search-data.js?v=8" defer></script>
+<script src="search.js?v=15" defer></script>
+<style>
+#mx .mx-main { position: relative; flex: 1; min-height: 0; }
+#mx .screen { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s 0.18s; }
+#mx .screen.on { opacity: 1; visibility: visible; transition: opacity 0.4s ease 0.18s, visibility 0s 0.18s; }
+/* the photo: Ned at his window, from the top of the screen, fading into the ground */
+#mx .photo { position: relative; flex: none; height: min(41vh, 400px); height: min(41svh, 400px); min-height: 250px; overflow: hidden; background: #222; }
+#mx .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; }
+#mx .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 58%, rgba(var(--mx-bg-rgb), 0.78) 86%, var(--mx-bg)); }
+#mx .body { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: -34px; padding: 0 var(--pad); }
+#mx .body .cap { color: var(--mx-ink); margin: 0 0 8px; }
+#mx .body h1 { margin: 0 0 14px -1px; }
+/* only this part scrolls, with a soft fade at its foot (and at its top once it has moved) */
+#mx .copy { --f0: 0px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 40px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--f0), #000 calc(100% - 40px), transparent); mask-image: linear-gradient(transparent, #000 var(--f0), #000 calc(100% - 40px), transparent); }
+#mx .copy::-webkit-scrollbar { display: none; }
+#mx .copy.up { --f0: 26px; }
+#mx .copy p { margin: 0 0 16px; }
+#mx .copy h2 { margin: 26px 0 10px; font: inherit; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mx-ink); }
+#mx .copy a.u { border-bottom: 1px solid var(--mx-line); }
+#mx .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 6px 0 16px; border-bottom: 1px solid var(--mx-line); color: var(--mx-ink); text-align: left; }
+#mx form { display: grid; gap: 0; margin: 0; }
+#mx label { display: block; padding-top: 18px; border-bottom: 1px solid var(--mx-line); }
+#mx label span { display: block; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mx-ink); }
+#mx input, #mx textarea { display: block; width: 100%; margin: 0; padding: 8px 0 10px; border: 0; border-radius: 0; outline: 0; background: none; color: var(--mx-ink); font: inherit; font-size: 16px; line-height: 1.5; -webkit-appearance: none; appearance: none; resize: none; }
+#mx textarea { height: 150px; }
+#mx label:focus-within { border-bottom-color: var(--mx-ink); }
+#mx .send { padding: 22px 0 6px; border-bottom: 0; }
+#mx .note { margin: 4px 0 0; min-height: 1.6em; font-size: 13px; color: var(--mx-soft); }
+#mx .hp { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<div id="mx">
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="head" role="banner">
+    <a class="logo" href="index.html" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+    <div class="icons">
+      <button type="button" data-search-open aria-label="Search"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
+      <button type="button" class="burger" id="mxMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mxMenu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mx-main">
+    <section class="screen" id="mx-contact" aria-label="Contact">
+      <div class="photo"><img src="assets/hero-1600.webp" alt="Ned Church painting at his window overlooking the lake"></div>
+      <div class="body">
+        <p class="cap">Contact</p>
+        <h1>Get in Touch</h1>
+        <div class="copy" tabindex="0" role="region" aria-label="Contact form">
+          <p>Questions about a painting, print, or commission? Send a note and I will reply as soon as I can.</p>
+          <a class="row" href="mailto:NSChurch@gmail.com?subject=Website%20Inquiry"><span>NSChurch@gmail.com</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
+          <form id="mxForm" novalidate>
+            <label><span>Name</span><input type="text" name="name" autocomplete="name"></label>
+            <label><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+            <label><span>Message</span><textarea name="message"></textarea></label>
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+            <button class="row send cap" type="submit"><span>Send Message</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></button>
+            <p class="note" id="mxNote" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="mx-shipping" aria-label="Shipping">
+      <div class="photo"><img src="assets/hero-1600.webp" alt="" loading="lazy"></div>
+      <div class="body">
+        <p class="cap">Contact</p>
+        <h1>Shipping</h1>
+        <div class="copy" tabindex="0" role="region" aria-label="Shipping">
+          <p>Our prints are dispatched within 2–3 business days.</p>
+          <p>Every order includes tracking. Tracking details will be sent to your email once your order ships.</p>
+          <h2>Good to know</h2>
+          <p>Once your item ships, you will receive an email with your tracking information. Please keep an eye on your tracking, especially for international orders.</p>
+          <p>Arbor &amp; Eye works with production partners with facilities in the USA, EU, and Australia. Your order will be produced at the facility closest to your shipping address.</p>
+          <p>If your order shows as delivered but you have not received your parcel, please contact your local postal service first using the tracking number provided in your shipping notification. In many cases, parcels are held at your local post office for collection. If they are unable to locate your parcel, please contact Arbor &amp; Eye at <a class="u" href="mailto:hello@arboreye.com">hello@arboreye.com</a> so we can see if there is anything further we can do.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <nav class="tabs" aria-label="Contact sections">
+    <a href="#contact" data-tab="contact">Contact</a>
+    <a href="#shipping" data-tab="shipping">Shipping</a>
+  </nav>
+</div>
+<nav id="mxMenu" aria-label="Mobile menu">
+  <a href="m-gallery.html">Gallery</a>
+  <a href="About.dc.html">About</a>
+  <a href="m-contact.html" aria-current="page">Contact</a>
+  <a href="works-index.html">Index</a>
+  <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
+  <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement, mx = document.getElementById('mx'), menu = document.getElementById('mxMenu');
+  function each(l, f) { Array.prototype.forEach.call(l, f); }
+  /* the two views, by the address: #contact (also nothing) and #shipping */
+  function show() { var id = location.hash.replace('#', '') === 'shipping' ? 'shipping' : 'contact';
+    each(mx.querySelectorAll('.screen'), function (s) { var on = s.id === 'mx-' + id; s.classList.toggle('on', on); if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+    each(mx.querySelectorAll('.tabs a'), function (a) { if (a.getAttribute('data-tab') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+  addEventListener('hashchange', show); show();
+  each(mx.querySelectorAll('.copy'), function (c) { c.addEventListener('scroll', function () { c.classList.toggle('up', c.scrollTop > 2); }, { passive: true }); });
+  /* the form, as on the Contact page today: with no sending key it opens the visitor's mail app, headed "Website Inquiry" */
+  var form = document.getElementById('mxForm'), note = document.getElementById('mxNote');
+  form.addEventListener('submit', function (e) { e.preventDefault();
+    var n = form.name.value.trim(), m = form.email.value.trim(), t = form.message.value.trim();
+    if (!n || !m || !t) { note.textContent = 'Please fill in your name, email and message.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { note.textContent = 'Please check your email address.'; return; }
+    location.href = 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Website Inquiry') + '&body=' + encodeURIComponent(t + '\n\n' + n + '\n' + m);
+    note.textContent = 'Thank you. Your mail app has your note ready to send.'; });
+  /* menu, Dark / Light (remembered, shared with the About pages) */
+  var btn = document.getElementById('mxMenuBtn');
+  function closeMenu() { document.body.classList.remove('mx-menu-open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu'); }
+  btn.addEventListener('click', function () { var o = document.body.classList.toggle('mx-menu-open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); });
+  menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') === '#') { e.preventDefault(); return; } if (e.target === menu || a) closeMenu(); });
+  mx.querySelector('[data-search-open]').addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  function setMode(m) { root.setAttribute('data-theme', m); each(menu.querySelectorAll('.mode button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m); }); try { localStorage.setItem('mx-theme', m); } catch (e) {} }
+  each(menu.querySelectorAll('.mode button'), function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  setMode(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+})();
+</script>
+</body>
+</html>
