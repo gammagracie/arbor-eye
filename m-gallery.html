@@ -28,7 +28,7 @@
 #mx .bar button, #mx .bar a { display: flex; align-items: center; gap: 10px; height: 44px; }
 #mx .series svg { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform 0.2s ease; }
 #mx.drop-open .series svg { transform: rotate(180deg); }
-#mx .views { display: flex; gap: 0; margin-right: -5px; }
+#mx .views { display: flex; gap: 0; margin-right: -9px; }   /* (since 2026-12-26, Grace) the column icon's right edge on the hamburger's right edge */
 #mx .views button { width: 38px; justify-content: center; opacity: 0.8; }   /* (since 2026-12-26, Grace) the two icons 12px apart (were 28px) */
 #mx .views button[aria-pressed="true"] { opacity: 1; }
 #mx .views svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; }   /* (since 2026-12-26, Grace) 130% of the 20px icons; drawn 1:1, so a unit is a pixel */
