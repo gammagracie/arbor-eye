@@ -5,7 +5,7 @@
   function $(id) { return document.getElementById(id); }
   function each(l, f) { Array.prototype.forEach.call(l, f); }
   var THUMB = 'assets/gal-thumbs-m70/', FULL = 'assets/works-m70-2000/';
-  var ARROW = '<svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg>';
+  var ARROW = '<svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg>';
   var byFile = {}; MX_WORKS.forEach(function (w) { byFile[w.f] = w; });
   if (/[?&]nav=arrows/.test(location.search)) mx.classList.add('arrows');
 

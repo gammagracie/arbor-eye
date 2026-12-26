@@ -37,7 +37,9 @@
 #mx .b-work .nav { display: none; gap: 2px; margin-right: 8px; }
 #mx.arrows .b-work .nav { display: flex; }
 #mx .b-work .nav button { width: 40px; justify-content: center; }
-#mx .b-work .nav .arr { width: 22px; height: 13px; }
+#mx .b-work .nav .arr { width: 14.9px; height: 13px; }
+/* (since 2026-12-26, Grace) every arrow on the Gallery screens has a line 65% as long (15.6px, was 24px); the head is the same size and stays where it was */
+#mx .arr { width: 17.6px; }
 /* the series menu */
 #mx .drop { position: absolute; z-index: 25; top: calc(var(--head) + 52px); left: calc(var(--pad) - 14px); min-width: 220px; padding: 8px 0; background: #0C0D0F; color: #FFFFFF; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 0.2s ease, translate 0.2s ease, visibility 0.2s; }
 #mx.drop-open .drop { opacity: 1; visibility: visible; translate: 0 0; }
@@ -82,7 +84,7 @@
 #v-look .go .th img, #v-work .next .th img { max-width: 108px; max-height: 72px; }
 #v-look .go .cap { margin: 0; }
 #v-look .up { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; padding: 22px 0 8px; color: var(--mx-ink); font-weight: 700; }
-#v-look .up svg { width: 13px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+#v-look .up svg { width: 13px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* the work's own page: the work on its paper with a soft glow, over the same work enlarged and drifting */
 #mx[data-mode="work"] .bg { height: 100%; }
@@ -135,9 +137,9 @@
       </div>
     </div>
     <div class="b-work">
-      <a class="cap" id="mxBack" href="#list"><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M25 7.5H1M7.5 1 1 7.5 7.5 14"/></svg><span>Gallery</span></a>
+      <a class="cap" id="mxBack" href="#list"><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M16.6 7.5H1M7.5 1 1 7.5 7.5 14"/></svg><span>Gallery</span></a>
       <div class="right">
-        <div class="nav"><button type="button" id="mxPrev" aria-label="The work before"><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M25 7.5H1M7.5 1 1 7.5 7.5 14"/></svg></button><button type="button" id="mxNext" aria-label="The next work"><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></button></div>
+        <div class="nav"><button type="button" id="mxPrev" aria-label="The work before"><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M16.6 7.5H1M7.5 1 1 7.5 7.5 14"/></svg></button><button type="button" id="mxNext" aria-label="The next work"><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg></button></div>
         <button type="button" class="cap" id="mxExpand">Expand</button>
       </div>
     </div>
@@ -149,8 +151,8 @@
   <section class="view" id="v-look" aria-label="Detail">
     <p class="cap">Detail</p>
     <h1 id="lookTitle"></h1>
-    <a class="go" id="lookGo" href="#"><span class="th"><img id="lookThumb" alt=""></span><span class="cap">View full work</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
-    <button type="button" class="up cap" id="lookUp"><span id="lookUpText">Browse series</span><svg viewBox="0 0 13 22" aria-hidden="true"><path d="M6.5 21V1M1 6.5 6.5 1 12 6.5"/></svg></button>
+    <a class="go" id="lookGo" href="#"><span class="th"><img id="lookThumb" alt=""></span><span class="cap">View full work</span><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg></a>
+    <button type="button" class="up cap" id="lookUp"><span id="lookUpText">Browse series</span><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M6.5 14V1M1 6.5 6.5 1 12 6.5"/></svg></button>
   </section>
   <section class="view" id="v-work" aria-label="Work">
     <div class="scroll" id="workScroll">
@@ -161,9 +163,9 @@
       <p class="l2 cap"><span id="workSeries"></span><span id="workSize"></span></p>
       <div class="facts"><p id="workMedium"></p><p>Includes a certificate of authenticity</p></div>
       <div class="links">
-        <a class="cap" id="workMail" href="#"><span>Inquire about the original</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
+        <a class="cap" id="workMail" href="#"><span>Inquire about the original</span><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg></a>
       </div>
-      <a class="next" id="workNext" href="#"><span class="th"><img id="nextThumb" alt=""></span><span><span class="cap">Next work</span><span class="t" id="nextTitle"></span></span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
+      <a class="next" id="workNext" href="#"><span class="th"><img id="nextThumb" alt=""></span><span><span class="cap">Next work</span><span class="t" id="nextTitle"></span></span><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg></a>
     </div>
   </section>
 </div>
@@ -177,6 +179,6 @@
 </nav>
 <div id="mxZoom" hidden><img alt=""><button type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
 <script src="m-works.js?v=1"></script>
-<script src="m-gallery.js?v=2"></script>
+<script src="m-gallery.js?v=3"></script>
 </body>
 </html>
