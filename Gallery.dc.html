@@ -218,9 +218,11 @@ html.dt-two .dt-left, html.dt-two .dt-right { align-self: end; align-self: last 
 /* (since 2026-12-26, Grace) work page under 1024px: back and next are two plain arrows (no box, half the size: 12 x 7px in a 32px tap area) at the top right,
    on the line of "Go back to gallery", and they scroll away with it. The script at the foot of the page sets their top. No bar or squares at the bottom. */
 @media (max-width: 1023px) {
-  .work-nav { position: absolute !important; top: 96px; left: auto !important; right: 14px !important; bottom: auto !important; padding: 0 !important; background: none !important; border: 0 !important; flex-direction: row !important; gap: 2px !important; }
-  .work-nav .next-work { width: 32px; height: 32px; border: 0; background: none; }
-  .work-nav .next-work svg:not(.chev) { width: 12px; height: 7px; }
+  .work-nav { position: absolute !important; top: 96px; left: auto !important; right: 13px !important; bottom: auto !important; padding: 0 !important; background: none !important; border: 0 !important; flex-direction: row !important; gap: 2px !important; }
+  /* (later that day, Grace) the arrows twice that size (24 x 14px). On hover, tap or keyboard focus: a 1px box round the arrow, 10px clear of it on every side */
+  .work-nav .next-work { box-sizing: content-box; width: 24px; height: 14px; padding: 10px; border: 1px solid transparent; background: none; }
+  .work-nav .next-work:hover, .work-nav .next-work:active, .work-nav .next-work:focus-visible { border-color: #45423D; }
+  .work-nav .next-work svg:not(.chev) { width: 24px; height: 14px; }
   html:has(.work-nav) .shell { padding-bottom: var(--footer-h) !important; }
 }
 @media (min-width: 1024px) { .detail-text { gap: 14px !important; } .detail-text .dt-links { padding-top: 28px !important; gap: 16px !important; } }
