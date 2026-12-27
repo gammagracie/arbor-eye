@@ -1,6 +1,7 @@
 /* (2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) About under 1024px: the Mobile Exploration layouts
    in place of the page's own phone and tablet views. The markup is the block #mx at the end of About.dc.html, the script about-mobile.js.
    Nothing here applies at 1024px and wider. Dark to begin with, Light in the menu (remembered, shared with Mobile Exploration). */
+@property --mx-soft-edge { syntax: "<number>"; inherits: false; initial-value: 0; }   /* the Tree of Life trial below: how far the fresco's edges have faded, 0 to 1 */
 @media (min-width: 1024px) { #mx, #mxMenu { display: none !important; } }
 @media (max-width: 1023px) {
   /* (since 2026-12-24, Grace) the site keeps every page at least 350px wide (nav-index.css), which cut the right margin off this layout on narrower
@@ -71,6 +72,25 @@
   #mx-tree.on .photo.tree .fig img:not(.sculpt) { animation: mx-in 1.5s ease 5s both; }
   @keyframes mx-sculpt { 0% { opacity: 0; } 12.7% { opacity: 1; } 76.2% { opacity: 1; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { #mx .photo.tree .fig img:not(.sculpt) { opacity: 1; animation: none !important; } #mx .photo.tree .fig img.sculpt { display: none; } }
+
+  /* TRIAL (since 2026-12-27, Grace), only at About.dc.html?tol=2#tree: another opening. The sculpture fades in and holds as above; the fresco fades in behind it;
+     then the fresco moves left, a little smaller, its right side and foot fading into the ground, as the sculpture shrinks to 80% and settles over its right edge,
+     and the small steel tree fades in beside it. --h2: the sculpture's height at the end; --stem: where its stem stands; --edge: the fresco's right edge.
+     The small tree's place beside the sculpture is that of the picture pierodellafrancesca-sculptures.webp. */
+  #mx.tol2 .photo.tree .fig { container-type: size; }
+  #mx.tol2 .photo.tree .fig img { --h2: calc((100cqh - 112px) * 0.8); --stem: calc(100cqw - 14px - 0.266 * var(--h2)); --edge: calc(var(--stem) - 0.12 * var(--h2)); --small: 0.86; }
+  @media (min-width: 600px) { #mx.tol2 .photo.tree .fig img { --stem: calc(100cqw + 0.12 * var(--h2)); --small: 1; } }
+  #mx.tol2 .photo.tree .fig img:not(.sculpt):not(.pin) { --clear: rgba(0, 0, 0, calc(1 - var(--mx-soft-edge))); transform-origin: 100% 100%;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 25% * var(--mx-soft-edge)), var(--clear) calc(100% - 3% * var(--mx-soft-edge))), linear-gradient(var(--clear), #000 calc(14% * var(--mx-soft-edge)), #000 calc(100% - 26% * var(--mx-soft-edge)), var(--clear)); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, #000 calc(100% - 25% * var(--mx-soft-edge)), var(--clear) calc(100% - 3% * var(--mx-soft-edge))), linear-gradient(var(--clear), #000 calc(14% * var(--mx-soft-edge)), #000 calc(100% - 26% * var(--mx-soft-edge)), var(--clear)); mask-composite: intersect; }
+  #mx.tol2 .photo.tree .fig img.sculpt { transform-origin: 37.2% 0; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55)); }
+  #mx.tol2 .photo.tree .fig img.pin { z-index: 2; inset: calc(100px + 0.388 * var(--h2)) auto auto calc(var(--stem) + 0.1 * var(--h2)); width: auto; height: calc(0.455 * var(--h2)); object-fit: contain; pointer-events: none; filter: brightness(1.7); }
+  #mx.tol2 #mx-tree.on .photo.tree .fig img.sculpt { animation: mx-in 0.8s ease 0.2s both, mx-tol2-sculpt 2s cubic-bezier(0.45, 0, 0.2, 1) 7.3s both; }
+  #mx.tol2 #mx-tree.on .photo.tree .fig img:not(.sculpt):not(.pin) { animation: mx-in 1.5s ease 5s both, mx-tol2-fresco 2s cubic-bezier(0.45, 0, 0.2, 1) 7.3s both; }
+  #mx.tol2 #mx-tree.on .photo.tree .fig img.pin { animation: mx-in 1s ease 8.8s both; }
+  @keyframes mx-tol2-sculpt { from { transform: translateX(calc(-37.2% - 4px)); } to { transform: translate(calc(-37.2% + var(--stem) - 50cqw), 19px) scale(0.8); } }
+  @keyframes mx-tol2-fresco { from { transform: none; --mx-soft-edge: 0; } to { transform: translateX(calc(var(--edge) - 100cqw)) scale(var(--small)); --mx-soft-edge: 1; } }
+  @media (prefers-reduced-motion: reduce) { #mx.tol2 #mx-tree.on .photo.tree .fig img { display: block; animation-duration: 0.01s !important; animation-delay: 0s !important; } }
 
   /* text over the foot of the photo */
   #mx .body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad); }
