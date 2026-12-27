@@ -105,11 +105,18 @@ var MX_WORKS = [
   /* (since 2026-12-27, Grace: no widows, no orphans) the last two words of a title or a paragraph of three words or more stay together, so no word is ever alone on the last line */
   function keep(s) { return String(s).split('\n').map(function (p) { return p.trim().split(/\s+/).length > 2 ? p.replace(/\s+(\S+)\s*$/, '\u00a0$1') : p; }).join('\n'); }
   function build() { var ws = shown();
-    list.innerHTML = ws.map(function (w) { return '<a href="#look=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(keep(w.t)) + '</span><span class="cap sub" hidden>View full work</span></span>' + ARROW + '</a>'; }).join('');
+    list.innerHTML = ws.map(function (w) { return '<a' + (w.r < 1 ? ' class="v"' : '') + ' href="#look=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(keep(w.t)) + '</span><span class="cap sub" hidden>View full work</span></span>' + ARROW + '</a>'; }).join('');
     grid.innerHTML = ws.map(function (w) { return '<a href="#work=' + w.f + '"><span class="box"><img src="' + THUMB + w.f + '" alt="' + esc(w.t) + '" loading="lazy"></span><span class="mx-t">' + esc(keep(w.t)) + '</span></a>'; }).join('');
     $('mxSeries').firstElementChild.textContent = series === 'All' ? 'All Works' : series;
     each($('mxDrop').children, function (b) { if (b.getAttribute('data-s') === series) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    markRow(); }
+    markRow(); fit(); }
+  /* (since 2026-12-27, Grace) a row holds two lines of title and View full work: a title that would take three (measured bold, as it is in the picture's row)
+     gets closer letters, then a slightly smaller size, until it takes two, so rows never run into each other */
+  function fit() { if (!list.offsetWidth) return; each(list.querySelectorAll('.mx-t'), function (t) { var box = t.parentNode, W = box.clientWidth; t.style.cssText = 'display:block;font-weight:700';
+    var ls = [0.2, 0.16, 0.12, 0.08], i = 0, px = 17;
+    while ((t.offsetHeight > px * 1.25 * 2.5 || t.scrollWidth > W + 12) && px > 12) { if (i < 3) i++; else px--; t.style.letterSpacing = ls[i] + 'em'; t.style.fontSize = px + 'px'; }
+    t.style.display = ''; t.style.fontWeight = ''; }); }
+  addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   /* the row of the work in the picture says View full work, and opens its page at once */
   function markRow() { each(list.children, function (a) { var on = a.getAttribute('data-f') === bgFile;
     a.querySelector('.sub').hidden = !on; a.style.fontWeight = on ? '700' : ''; a.setAttribute('href', (on ? '#work=' : '#look=') + a.getAttribute('data-f')); }); }
