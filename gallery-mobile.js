@@ -152,12 +152,20 @@ var MX_WORKS = [
   $('mxNext').addEventListener('click', function () { if (cur) location.hash = '#work=' + around(cur, 1).f; });
 
   /* Expand */
-  var zoom = $('mxZoom'), zImg = zoom.querySelector('img');
-  function openZoom() { if (!cur) return; zImg.src = FULL + cur.f; zImg.alt = cur.t; zoom.classList.remove('big'); zoom.hidden = false; }
+  var zoom = $('mxZoom'), zImg = zoom.querySelector('img'), zRange = zoom.querySelector('input'), zVal = zoom.querySelector('.zs span'), zs = 1;
+  /* (since 2026-12-27, Grace) the magnify slider: the work fitted to the screen is 1x, the slider takes it to 5x about the middle of what is in view */
+  function zSet(s) { s = Math.max(1, Math.min(5, s)); var W = zoom.clientWidth, H = zoom.clientHeight, r = cur ? cur.r : 1, w0 = Math.min(W, H * r);
+    var cx = (zoom.scrollLeft + W / 2) / Math.max(zoom.scrollWidth, 1), cy = (zoom.scrollTop + H / 2) / Math.max(zoom.scrollHeight, 1);
+    zs = s; zImg.style.width = Math.round(w0 * s) + 'px'; zImg.style.height = Math.round(w0 * s / r) + 'px'; zRange.value = s; zVal.textContent = (Math.round(s * 10) / 10) + 'x'; zoom.classList.toggle('big', s > 1);
+    zoom.scrollLeft = cx * zoom.scrollWidth - W / 2; zoom.scrollTop = cy * zoom.scrollHeight - H / 2; }
+  function openZoom() { if (!cur) return; zImg.src = FULL + cur.f; zImg.alt = cur.t; zoom.hidden = false; zoom.scrollLeft = zoom.scrollTop = 0; zSet(1); }
   function closeZoom() { zoom.hidden = true; }
+  zImg.addEventListener('click', function () { zSet(zs > 1 ? 1 : 2.5); });
+  zRange.addEventListener('input', function () { zSet(+zRange.value); });
+  each(zoom.querySelectorAll('.zs button'), function (b) { b.addEventListener('click', function () { zSet(zs + 0.5 * b.getAttribute('data-z')); }); });
+  addEventListener('resize', function () { if (!zoom.hidden) zSet(zs); });
+  zoom.querySelector('.x').addEventListener('click', closeZoom);
   $('mxExpand').addEventListener('click', openZoom); $('workImg').addEventListener('click', openZoom);
-  zImg.addEventListener('click', function () { var big = zoom.classList.toggle('big'); if (big) { zoom.scrollLeft = (zoom.scrollWidth - zoom.clientWidth) / 2; zoom.scrollTop = (zoom.scrollHeight - zoom.clientHeight) / 2; } });
-  zoom.querySelector('button').addEventListener('click', closeZoom);
 
   /* menu, Dark / Light (remembered, shared with the About pages) */
   var btn = $('mxMenuBtn');

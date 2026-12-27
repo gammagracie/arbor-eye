@@ -122,7 +122,8 @@
   /* the work's own page: the work on its paper with a soft glow, over the same work enlarged and drifting */
   #mx[data-mode="work"] .bg { height: 100%; }
   #mx[data-mode="work"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0.25), rgba(var(--mx-bg-rgb), 0.5) 26%, rgba(var(--mx-bg-rgb), 0.93) 44%, var(--mx-bg) 58%); }
-  #v-work .scroll { flex: 1; min-height: 0; padding: 6px var(--pad) calc(44px + env(safe-area-inset-bottom)); }
+  /* (since 2026-12-27, Grace) the scrolling area starts 56px higher, under the Gallery / Expand line, and fades in over its first 60px: the glow round the paper was cut off in a hard line where the area began */
+  #v-work .scroll { flex: 1; min-height: 0; margin-top: -56px; padding: 62px var(--pad) calc(44px + env(safe-area-inset-bottom)); -webkit-mask-image: linear-gradient(transparent 16px, #000 60px); mask-image: linear-gradient(transparent 16px, #000 60px); }
   #v-work .frame { display: grid; place-items: center; margin: 0 0 26px; }
   #v-work .frame img { display: block; max-width: 100%; max-height: 58vh; max-height: 58svh; cursor: zoom-in; box-shadow: 0 0 34px 6px var(--mx-glow), 0 0 90px 18px var(--mx-glow), 0 10px 30px rgba(0, 0, 0, 0.35); }
   #v-work .l1, #v-work .l2 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--mx-ink); }
@@ -140,13 +141,18 @@
   #v-work .mx-next .mx-t { font-family: "EB Garamond", "Times New Roman", serif; font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; }
   #mx.arrows #v-work .mx-next { display: none; }
 
-  /* Expand: the work alone, as large as the screen; a tap enlarges it to drag about, another tap fits it again */
-  #mxZoom { position: fixed; z-index: 200; inset: 0; background: #0A0B0D; display: grid; place-items: center; overflow: auto; }
+  /* Expand: the work alone on the dark ground, fitted to the screen. (since 2026-12-27, Grace) With the magnify slider the desktop zoom view has: -, the slider
+     (1x to 5x), + and the level, in a white pill at the foot. A tap on the work goes to 2.5x and back; enlarged, it is dragged about. */
+  #mxZoom { position: fixed; z-index: 200; inset: 0; background: #0A0B0D; display: flex; overflow: auto; -webkit-overflow-scrolling: touch; }
   #mxZoom[hidden] { display: none; }
-  #mxZoom img { display: block; max-width: 100%; max-height: 100vh; max-height: 100svh; cursor: zoom-in; }
-  #mxZoom.big { display: block; }
-  #mxZoom.big img { max-width: none; max-height: none; width: 260%; cursor: zoom-out; }
-  #mxZoom button { position: fixed; top: 16px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; color: #FFFFFF; background: rgba(0, 0, 0, 0.45); border-radius: 50%; }
-  #mxZoom button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  #mxZoom img { display: block; flex: none; margin: auto; max-width: none; cursor: zoom-in; }
+  #mxZoom.big img { cursor: zoom-out; }
+  #mxZoom .x { position: fixed; top: 16px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; color: #FFFFFF; background: rgba(0, 0, 0, 0.45); border-radius: 50%; }
+  #mxZoom .x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  #mxZoom .zs { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 7px 18px 7px 8px; border-radius: 9999px; background: #FFFFFF; color: #1C1C1C; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+  #mxZoom .zs button { width: 32px; height: 32px; display: grid; place-items: center; color: #1C1C1C; }
+  #mxZoom .zs svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1; }
+  #mxZoom .zs input { width: 132px; margin: 0; accent-color: #1C1C1C; }
+  #mxZoom .zs span { min-width: 2.6em; font-size: 13px; letter-spacing: 0.06em; text-align: right; }
 
 }
