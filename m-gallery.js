@@ -89,6 +89,8 @@
   each(zoom.querySelectorAll('.zs button'), function (b) { b.addEventListener('click', function () { zSet(zs + 0.5 * b.getAttribute('data-z')); }); });
   addEventListener('resize', function () { if (!zoom.hidden) zSet(zs); });
   zoom.querySelector('.x').addEventListener('click', closeZoom);
+  /* (since 2026-12-27, Grace) a tap on the moving painting behind the list opens that work's Detail screen, so one can tell what it is */
+  $('v-list').addEventListener('click', function (e) { if (e.target === this && bgFile) location.hash = '#look=' + bgFile; });
   $('mxExpand').addEventListener('click', openZoom); $('workImg').addEventListener('click', openZoom);
 
   /* menu, Dark / Light (remembered, shared with the About pages) */

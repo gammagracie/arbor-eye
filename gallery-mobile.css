@@ -86,7 +86,7 @@
   #mx .scroll::-webkit-scrollbar { display: none; }
 
   /* list: the works roll in the lower part of the screen, soft at the top and bottom edges */
-  #v-list { justify-content: flex-end; }
+  #v-list { justify-content: flex-end; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   /* (since 2026-12-26, Grace) all or nothing: every row is one fixed height, the list is a whole number of rows tall and it snaps to a row's top when
      the scrolling stops, so no work ever shows in part (no feathered edges now: they would half-hide the first and last rows) */
   #mx .mx-list { --row: 72px; height: calc(var(--row) * 4); height: round(down, 46vh, var(--row)); height: round(down, 46svh, var(--row)); flex: none; margin-bottom: calc(22px + env(safe-area-inset-bottom)); padding: 0 var(--pad); scroll-snap-type: y mandatory; }

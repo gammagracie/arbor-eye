@@ -344,7 +344,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <link rel="stylesheet" href="nav-index.css?v=32">
 <!-- (since 2026-12-27, Grace; chat: "mobile exploration part 2", made in a cloud coding session) under 1024px: the new phone and tablet Gallery (the block #mx before </body>) -->
 <script>try { var t = localStorage.getItem('mx-theme'); document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
-<link rel="stylesheet" href="gallery-mobile.css?v=3">
+<link rel="stylesheet" href="gallery-mobile.css?v=4">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 <style>/* (since 2026-12-09, Grace: "remove year dropdown everywhere") the YEAR menu hidden; it keeps its place so nothing else moves */ #fmYear { visibility: hidden !important; pointer-events: none !important; }</style>
@@ -1663,6 +1663,6 @@ if (restored && restored.sy) scrollTo(0, restored.sy);   /* (since 2026-11-15) a
   <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
 </nav>
 <div id="mxZoom" hidden><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button><img alt=""><div class="zs"><button type="button" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M0 7h14"/></svg></button><input type="range" min="1" max="5" step="0.05" value="1" aria-label="Zoom level"><button type="button" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0v14M0 7h14"/></svg></button><span>1x</span></div></div>
-<script src="gallery-mobile.js?v=3"></script>
+<script src="gallery-mobile.js?v=4"></script>
 </body>
 </html>

@@ -53,7 +53,7 @@
 #mx .scroll::-webkit-scrollbar { display: none; }
 
 /* list: the works roll in the lower part of the screen, soft at the top and bottom edges */
-#v-list { justify-content: flex-end; }
+#v-list { justify-content: flex-end; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* (since 2026-12-26, Grace) all or nothing: every row is one fixed height, the list is a whole number of rows tall and it snaps to a row's top when
    the scrolling stops, so no work ever shows in part (no feathered edges now: they would half-hide the first and last rows) */
 #mx .list { --row: 72px; height: calc(var(--row) * 4); height: round(down, 46vh, var(--row)); height: round(down, 46svh, var(--row)); flex: none; margin-bottom: calc(22px + env(safe-area-inset-bottom)); padding: 0 var(--pad); scroll-snap-type: y mandatory; }
@@ -185,6 +185,6 @@
 </nav>
 <div id="mxZoom" hidden><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button><img alt=""><div class="zs"><button type="button" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M0 7h14"/></svg></button><input type="range" min="1" max="5" step="0.05" value="1" aria-label="Zoom level"><button type="button" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0v14M0 7h14"/></svg></button><span>1x</span></div></div>
 <script src="m-works.js?v=1"></script>
-<script src="m-gallery.js?v=6"></script>
+<script src="m-gallery.js?v=7"></script>
 </body>
 </html>
