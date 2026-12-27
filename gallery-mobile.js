@@ -80,7 +80,7 @@ var MX_WORKS = [
   var root = document.documentElement, mx = document.getElementById('mx'), menu = document.getElementById('mxMenu');
   function $(id) { return document.getElementById(id); }
   function each(l, f) { Array.prototype.forEach.call(l, f); }
-  var THUMB = 'assets/gal-thumbs-m70/', FULL = 'assets/works-m70-2000/';
+  var THUMB = 'assets/gal-thumbs-m70/', FULL = 'assets/works-m70-2000/', BIG = 'assets/gal-works-m70/';
   var ARROW = '<svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg>';
   var byFile = {}; MX_WORKS.forEach(function (w) { byFile[w.f] = w; });
   if (/[?&]nav=arrows/.test(location.search)) mx.classList.add('arrows');
@@ -95,7 +95,9 @@ var MX_WORKS = [
   var bgs = mx.querySelectorAll('.bg img'), bgN = 0, bgFile = null;
   function setBg(w) { if (!w || w.f === bgFile) return; bgFile = w.f; var next = bgs[1 - bgN], old = bgs[bgN];
     next.className = w.r < 1 ? 'tall' : ''; next.onload = function () { next.classList.add('on'); old.classList.remove('on'); };
-    next.src = FULL + w.f; bgN = 1 - bgN; markRow(); }
+    next.src = FULL + w.f; bgN = 1 - bgN; markRow();
+    /* (since 2026-12-27, Grace) on tablets the 2000px picture was stretched too far and looked soft: once it is up, the 3200px one of the same work takes its place */
+    if (innerWidth >= 700) { var big = new Image(); big.src = BIG + w.f; big.decode().then(function () { if (bgFile === w.f && innerWidth >= 700) next.src = big.src; }).catch(function () {}); } }
   var pool = (typeof MX_BACKDROPS !== 'undefined' && MX_BACKDROPS.length ? MX_BACKDROPS.map(function (f) { return byFile[f]; }).filter(Boolean) : MX_WORKS);
   var first = pool[Math.floor(Math.random() * pool.length)];
 
