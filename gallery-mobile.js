@@ -165,6 +165,16 @@ var MX_WORKS = [
   each(zoom.querySelectorAll('.zs button'), function (b) { b.addEventListener('click', function () { zSet(zs + 0.5 * b.getAttribute('data-z')); }); });
   addEventListener('resize', function () { if (!zoom.hidden) zSet(zs); });
   zoom.querySelector('.x').addEventListener('click', closeZoom);
+  /* (since 2026-12-27, Grace) a swipe left goes to the next work in the line-up, a swipe right to the one before: on the list the moving painting changes
+     (and its row comes to the top), on Detail and on the work's page the screen changes to that work */
+  var sx = null, sy = 0;
+  mx.addEventListener('touchstart', function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+  mx.addEventListener('touchend', function (e) { if (sx === null) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy) || document.body.classList.contains('mx-menu-open') || mx.classList.contains('drop-open')) return;
+    var d = dx < 0 ? 1 : -1;
+    if (mode === 'look' && cur) location.hash = '#look=' + around(cur, d).f;
+    else if (mode === 'work' && cur) location.hash = '#work=' + around(cur, d).f;
+    else if (mode === 'list' && bgFile && byFile[bgFile]) { setBg(around(byFile[bgFile], d)); rowIntoView(); } }, { passive: true });
   /* (since 2026-12-27, Grace) a tap on the moving painting behind the list opens that work's Detail screen, so one can tell what it is */
   $('v-list').addEventListener('click', function (e) { if (e.target === this && bgFile) location.hash = '#look=' + bgFile; });
   $('mxExpand').addEventListener('click', openZoom); $('workImg').addEventListener('click', openZoom);
