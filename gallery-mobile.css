@@ -33,14 +33,12 @@
   body.mx-menu-open #mx .mx-burger i:nth-child(2) { opacity: 0; }
   body.mx-menu-open #mx .mx-burger i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
   body.mx-menu-open #mx .head { position: fixed; z-index: 110; background: #000; }
-  #mxMenu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.4s; }
+  #mxMenu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s; }
   body.mx-menu-open #mxMenu { clip-path: inset(0); visibility: visible; }
   #mxMenu { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }   /* (since 2026-12-26, Grace) menu-line.js sets this menu's side padding from the old header's logo, which is hidden here; a measurement taken at a wider window stayed and pushed the links to the middle. This menu always keeps the 24px margins. */
-  #mxMenu a, #mxMenu .mode { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+  #mxMenu a { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+  #mxMenu a:last-child { border-bottom: none; }
   #mxMenu a[aria-current] { font-weight: 700; }
-  #mxMenu .mode { border-bottom: none; padding: 14px 0; }
-  #mxMenu .mode button { height: 44px; letter-spacing: inherit; text-transform: inherit; opacity: 0.6; }
-  #mxMenu .mode button[aria-pressed="true"] { font-weight: 700; opacity: 1; }
 
   /* the moving picture behind a screen: a work much enlarged (its paper out of sight), drifting slowly; it fades into the page's ground below */
   #mx .bg { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 66vh; height: 66svh; overflow: hidden; background: var(--mx-bg); -webkit-mask-image: linear-gradient(#000 88%, transparent 96%); mask-image: linear-gradient(#000 88%, transparent 96%); }   /* (since 2026-12-26, Grace) the mask takes the picture itself away over its last few percent (the fade above it is solid ground there already), so no edge of the moving picture can show as a hairline at its foot */
@@ -79,7 +77,7 @@
   /* (since 2026-12-26, Grace) every arrow on the Gallery screens has a line 65% as long (15.6px, was 24px); the head is the same size and stays where it was */
   #mx .arr { width: 17.6px; }
   /* the series menu */
-  #mx .drop { position: absolute; z-index: 25; top: calc(var(--head) + 52px); left: calc(var(--pad) - 14px); min-width: 220px; padding: 8px 0; background: #0C0D0F; color: #FFFFFF; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); visibility: hidden; clip-path: inset(0 -60px 100% -60px); transition: clip-path 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.4s; }   /* (since 2026-12-27, Grace) it draws downwards */
+  #mx .drop { position: absolute; z-index: 25; top: calc(var(--head) + 52px); left: calc(var(--pad) - 14px); min-width: 220px; padding: 8px 0; background: #0C0D0F; color: #FFFFFF; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); visibility: hidden; clip-path: inset(0 -60px 100% -60px); transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s; }   /* (since 2026-12-27, Grace) it draws downwards */
   #mx.drop-open .drop { visibility: visible; clip-path: inset(0 -60px -70px -60px); }
   #mx .drop button { display: block; width: 100%; padding: 12px 22px 12px 14px; text-align: left; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
   #mx .drop button[aria-current] { opacity: 1; font-weight: 700; }
@@ -92,10 +90,10 @@
 
   /* list: the works roll in the lower part of the screen, soft at the top and bottom edges */
   #v-list { justify-content: flex-end; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  /* (since 2026-12-27, Grace) it scrolls freely, nothing pulls a row into place, and it fades over 25px (--fe) at its top and foot, no more. At rest on arrival the first
+  /* (since 2026-12-27, Grace) it scrolls freely, nothing pulls a row into place, and at its top it fades exactly as the two columns do (30px, the first row 34px down), at its foot over 25px (--fe). At rest on arrival the first
      row stands just under that fade, and the list is a whole number of rows tall */
-  #mx .mx-list { --row: 72px; --fe: 25px; height: calc(var(--row) * 4 + 2 * var(--fe) + 20px); height: calc(round(down, 46vh, var(--row)) + 2 * var(--fe) + 20px); height: calc(round(down, 46svh, var(--row)) + 2 * var(--fe) + 20px); flex: none; margin-bottom: env(safe-area-inset-bottom); padding: var(--fe) var(--pad) calc(var(--fe) + 20px);
-    -webkit-mask-image: linear-gradient(transparent, #000 var(--fe), #000 calc(100% - var(--fe)), transparent); mask-image: linear-gradient(transparent, #000 var(--fe), #000 calc(100% - var(--fe)), transparent); }
+  #mx .mx-list { --row: 72px; --fe: 25px; height: calc(var(--row) * 4 + 34px + var(--fe) + 20px); height: calc(round(down, 46vh, var(--row)) + 34px + var(--fe) + 20px); height: calc(round(down, 46svh, var(--row)) + 34px + var(--fe) + 20px); flex: none; margin-bottom: env(safe-area-inset-bottom); padding: 34px var(--pad) calc(var(--fe) + 20px);
+    -webkit-mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - var(--fe)), transparent); mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - var(--fe)), transparent); }
   #mx .mx-list a.end { margin-bottom: 20px; }   /* (since 2026-12-27, Grace) the list loops: 20px more after the last work, before the series begins again; the list keeps 20px more at its foot so the row there still shows whole when that space is in view */
   #mx .mx-list a { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 22px; height: var(--row); color: var(--mx-ink); }
   #mx .th { display: grid; place-items: center; width: 92px; height: 62px; }

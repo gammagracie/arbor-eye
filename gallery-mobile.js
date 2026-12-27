@@ -206,16 +206,13 @@ var MX_WORKS = [
   $('v-list').addEventListener('click', function (e) { if ((e.target === this || e.target === list) && bgFile) location.hash = '#work=' + bgFile; });
   $('mxExpand').addEventListener('click', openZoom); $('workImg').addEventListener('click', openZoom);
 
-  /* menu, Dark / Light (remembered, shared with the About pages) */
+  /* menu */
   var btn = $('mxMenuBtn');
   function closeMenu() { document.body.classList.remove('mx-menu-open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu'); }
   btn.addEventListener('click', function () { var o = document.body.classList.toggle('mx-menu-open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); });
   menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') === '#') { e.preventDefault(); return; } if (e.target === menu || a) closeMenu(); });
   mx.querySelector('[data-search-open]').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeDrop(); closeZoom(); } });
-  function setMode(m) { root.setAttribute('data-theme', m); each(menu.querySelectorAll('.mode button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m); }); try { localStorage.setItem('mx-theme', m); } catch (e) {} }
-  each(menu.querySelectorAll('.mode button'), function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
-  setMode(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
   build(); addEventListener('hashchange', route); route();
 })();

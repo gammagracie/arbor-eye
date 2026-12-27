@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=35">
+<link rel="stylesheet" href="nav-index.css?v=36">
 <style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
 @media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
@@ -67,8 +67,8 @@
 })();</script>
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
 <!-- (2026-12-24, Grace) under 1024px: the Mobile Exploration layouts (#mx, at the end of the page); dark unless Light was chosen in its menu -->
-<script>try { var mxT = localStorage.getItem('mx-theme'); document.documentElement.setAttribute('data-theme', mxT === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
-<link rel="stylesheet" href="about-mobile.css?v=21">
+<script>document.documentElement.setAttribute('data-theme', 'dark');   /* (since 2026-12-27, Grace) the mobile views are always dark; the Dark / Light choice is gone, and one saved earlier is not read */</script>
+<link rel="stylesheet" href="about-mobile.css?v=22">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -974,8 +974,7 @@ class Component extends DCLogic {
   <a href="Contact-tabs.dc.html">Contact</a>
   <a href="works-index.html">Index</a>
   <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
-  <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
 </nav>
-<script src="about-mobile.js?v=3"></script>
+<script src="about-mobile.js?v=4"></script>
 </body>
 </html>

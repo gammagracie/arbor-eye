@@ -1,6 +1,6 @@
 /* (2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) About under 1024px: the Mobile Exploration screens
    in About.dc.html (#mx). One screen at a time by the address's # (#biography, #tree, #process, #studio, as the desktop tabs), crossfading;
-   one tab bar at the foot; the menu; Dark / Light; Process's and Studio's photos (tap or swipe the photo, or its dots; a film plays while
+   one tab bar at the foot; the menu; Process's and Studio's photos (tap or swipe the photo, or its dots; a film plays while
    it is the one shown). */
 (function () {
   var root = document.documentElement, mx = document.getElementById('mx'), menu = document.getElementById('mxMenu');
@@ -56,10 +56,4 @@
   mx.querySelector('[data-search-open]').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
-  /* dark and light */
-  function setMode(m) { root.setAttribute('data-theme', m); over();
-    each(menu.querySelectorAll('.mode button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m); });
-    try { localStorage.setItem('mx-theme', m); } catch (e) {} }
-  each(menu.querySelectorAll('.mode button'), function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
-  setMode(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 })();

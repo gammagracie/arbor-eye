@@ -130,11 +130,11 @@ body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]
 /* (since 2026-12-27, Grace) every dropdown draws downwards as it opens, and back up as it closes (it appeared all at once): SERIES on the Gallery and the Index, and
    the hamburger menu, which slid in whole. The Gallery's own series menu on phones: gallery-mobile.css. (The room round the clip keeps the list's shadow.) */
 @keyframes drop-draw { from { clip-path: inset(0 -50px 100% -50px); } to { clip-path: inset(0 -50px -60px -50px); } }
-.filter-menu [role="listbox"] { animation: drop-draw 0.4s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.filter-menu [role="listbox"] { animation: drop-draw 0.65s cubic-bezier(0.45, 0, 0.25, 1); }
 .filter-menu > .fm-list { clip-path: inset(0 -50px 100% -50px); transition: clip-path 0.25s ease, display 0.25s allow-discrete; }
 .filter-menu.open > .fm-list { clip-path: inset(0 -50px -60px -50px); }
 @media (max-width: 1024px) {
-  nav.menu, nav[data-screen-label="Mobile menu"] { transform: none !important; clip-path: inset(0 0 100% 0); transition: clip-path 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.4s !important; }
+  nav.menu, nav[data-screen-label="Mobile menu"] { transform: none !important; clip-path: inset(0 0 100% 0); transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s !important; }
   body.menu-open nav.menu, nav[data-screen-label="Mobile menu"][style*="visibility: visible"] { clip-path: inset(0); }
 }
 @media (prefers-reduced-motion: reduce) { .filter-menu [role="listbox"] { animation: none; } .filter-menu > .fm-list, nav.menu, nav[data-screen-label="Mobile menu"] { transition: none !important; } }
