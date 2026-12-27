@@ -33,7 +33,7 @@
   body.mx-menu-open #mx .mx-burger i:nth-child(2) { opacity: 0; }
   body.mx-menu-open #mx .mx-burger i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
   body.mx-menu-open #mx .head { position: fixed; z-index: 110; background: #000; }
-  #mxMenu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.3s ease, visibility 0.3s; }
+  #mxMenu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.4s; }
   body.mx-menu-open #mxMenu { clip-path: inset(0); visibility: visible; }
   #mxMenu { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }   /* (since 2026-12-26, Grace) menu-line.js sets this menu's side padding from the old header's logo, which is hidden here; a measurement taken at a wider window stayed and pushed the links to the middle. This menu always keeps the 24px margins. */
   #mxMenu a, #mxMenu .mode { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
@@ -58,7 +58,7 @@
   #mx .tabs { position: relative; z-index: 6; flex: none; display: flex; gap: 40px; margin: 0 var(--pad); padding: 26px 0 calc(26px + env(safe-area-inset-bottom)); border-top: 1px solid var(--mx-line); }
   #mx .tabs a { padding: 0 0 6px; font-size: 12px; line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--mx-soft); border-bottom: 1px solid transparent; transition: color 0.3s ease, border-color 0.3s ease; }
   #mx .tabs a[aria-current] { color: var(--mx-ink); font-weight: 700; border-bottom-color: currentColor; }
-  /* the line under the header: the series menu and the two view icons; on a work's page, Gallery and Expand */
+  /* the line under the header: the series menu and the two view icons; on a work's page, the way back and the arrows */
   #mx .mx-bar { position: absolute; z-index: 20; top: calc(var(--head) + 6px); left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); color: #FFFFFF; }
   #mx .mx-bar > div { display: none; align-items: center; width: 100%; justify-content: space-between; }
   #mx[data-mode="list"] .mx-bar .b-browse, #mx[data-mode="grid"] .mx-bar .b-browse, #mx[data-mode="work"] .mx-bar .b-work { display: flex; }
@@ -71,16 +71,16 @@
   #mx .views button[aria-pressed="true"] { opacity: 1; }
   #mx .views svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; }   /* (since 2026-12-26, Grace) 130% of the 20px icons; drawn 1:1, so a unit is a pixel */
   #mx .views svg .fill { fill: currentColor; stroke: none; }
-  #mx .b-work .mx-right { display: flex; align-items: center; gap: 6px; }
-  #mx .b-work .nav { display: none; gap: 2px; margin-right: 8px; }
-  #mx.arrows .b-work .nav { display: flex; }
-  #mx .b-work .nav button { width: 40px; justify-content: center; }
-  #mx .b-work .nav .arr { width: 14.9px; height: 13px; }
+  /* (since 2026-12-27, Grace) a work's page has the set-up of the white work page (Gallery.dc.html): Go back to gallery, underlined, and the two arrows */
+  #mx .mx-bar .b-work .back { height: auto; padding-bottom: 3px; border-bottom: 1px solid currentColor; font-size: 12px; line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+  #mx .b-work .steps { display: flex; gap: 4px; margin-right: -10px; }
+  #mx .b-work .steps button { width: 44px; justify-content: center; }
+  #mx .b-work .steps svg { width: 24px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
   /* (since 2026-12-26, Grace) every arrow on the Gallery screens has a line 65% as long (15.6px, was 24px); the head is the same size and stays where it was */
   #mx .arr { width: 17.6px; }
   /* the series menu */
-  #mx .drop { position: absolute; z-index: 25; top: calc(var(--head) + 52px); left: calc(var(--pad) - 14px); min-width: 220px; padding: 8px 0; background: #0C0D0F; color: #FFFFFF; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 0.2s ease, translate 0.2s ease, visibility 0.2s; }
-  #mx.drop-open .drop { opacity: 1; visibility: visible; translate: 0 0; }
+  #mx .drop { position: absolute; z-index: 25; top: calc(var(--head) + 52px); left: calc(var(--pad) - 14px); min-width: 220px; padding: 8px 0; background: #0C0D0F; color: #FFFFFF; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); visibility: hidden; clip-path: inset(0 -60px 100% -60px); transition: clip-path 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.4s; }   /* (since 2026-12-27, Grace) it draws downwards */
+  #mx.drop-open .drop { visibility: visible; clip-path: inset(0 -60px -70px -60px); }
   #mx .drop button { display: block; width: 100%; padding: 12px 22px 12px 14px; text-align: left; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
   #mx .drop button[aria-current] { opacity: 1; font-weight: 700; }
 
@@ -92,19 +92,16 @@
 
   /* list: the works roll in the lower part of the screen, soft at the top and bottom edges */
   #v-list { justify-content: flex-end; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  /* (since 2026-12-26, Grace) all or nothing: every row is one fixed height, the list is a whole number of rows tall and it snaps to a row's top when
-     the scrolling stops, so no work ever shows in part (no feathered edges now: they would half-hide the first and last rows) */
-  /* (since 2026-12-27, Grace: no hard line, feathered) --fe of room above the first row and below the last, for the pictures' glow, faded at its outer edge; gallery-mobile.js (edges) fades a row out as it rolls into that room, so at rest still only whole rows show */
-  #mx .mx-list { --row: 72px; --fe: 22px; height: calc(var(--row) * 4 + 2 * var(--fe) + 20px); height: calc(round(down, 46vh, var(--row)) + 2 * var(--fe) + 20px); height: calc(round(down, 46svh, var(--row)) + 2 * var(--fe) + 20px); flex: none; margin-bottom: env(safe-area-inset-bottom); padding: var(--fe) var(--pad) calc(var(--fe) + 20px); scroll-padding: var(--fe) 0 calc(var(--fe) + 20px); scroll-snap-type: y mandatory;
+  /* (since 2026-12-27, Grace) it scrolls freely, nothing pulls a row into place, and it fades over 25px (--fe) at its top and foot, no more. At rest on arrival the first
+     row stands just under that fade, and the list is a whole number of rows tall */
+  #mx .mx-list { --row: 72px; --fe: 25px; height: calc(var(--row) * 4 + 2 * var(--fe) + 20px); height: calc(round(down, 46vh, var(--row)) + 2 * var(--fe) + 20px); height: calc(round(down, 46svh, var(--row)) + 2 * var(--fe) + 20px); flex: none; margin-bottom: env(safe-area-inset-bottom); padding: var(--fe) var(--pad) calc(var(--fe) + 20px);
     -webkit-mask-image: linear-gradient(transparent, #000 var(--fe), #000 calc(100% - var(--fe)), transparent); mask-image: linear-gradient(transparent, #000 var(--fe), #000 calc(100% - var(--fe)), transparent); }
   #mx .mx-list a.end { margin-bottom: 20px; }   /* (since 2026-12-27, Grace) the list loops: 20px more after the last work, before the series begins again; the list keeps 20px more at its foot so the row there still shows whole when that space is in view */
-  #mx .mx-list a { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 22px; height: var(--row); color: var(--mx-ink); scroll-snap-align: start; scroll-snap-stop: normal; }
+  #mx .mx-list a { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 22px; height: var(--row); color: var(--mx-ink); }
   #mx .th { display: grid; place-items: center; width: 92px; height: 62px; }
   #mx .th img { display: block; width: auto; height: auto; max-width: 92px; max-height: 62px; box-shadow: var(--mx-dark-glow); }
   /* (since 2026-12-27, Grace) a vertical's title starts as far from its picture as a horizontal's: back over the empty space beside the narrower picture */
   #mx .mx-list a.v > .th + span { margin-left: calc((62px * 2 / 3 - 92px) / 2); }
-  #mx .mx-list .sub { display: block; margin-top: 4px; font-weight: 400; }
-  #mx .mx-list .sub[hidden] { display: none; }
   #mx .mx-list .mx-t, #mx .mx-grid .mx-t { font-family: "EB Garamond", "Times New Roman", serif; font-size: 17px; line-height: 1.25; letter-spacing: 0.2em; text-transform: uppercase; }
 
   /* two columns */
@@ -118,36 +115,33 @@
   #mx .mx-grid .mx-t { font-size: 14px; letter-spacing: 0.18em; }
   @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list { --row: 90px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v > .th + span { margin-left: calc((80px * 2 / 3 - 120px) / 2); } }
 
-  #v-work .mx-next .th img { max-width: 108px; max-height: 72px; }
-
-  /* (since 2026-12-27, Grace) Dark, list and two columns: no solid black ground. The painting runs the whole height of the screen under a dark grey laid on as multiply, so it only just shows behind the works; --mx-mul is how much of it: a lighter grey shows more */
-  html[data-theme="dark"] #mx { --mx-mul: rgb(38, 39, 42); }
-  html[data-theme="dark"] #mx[data-mode="list"] .bg, html[data-theme="dark"] #mx[data-mode="grid"] .bg { height: 100%; -webkit-mask-image: none; mask-image: none; }
-  html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { mix-blend-mode: multiply; }
-  html[data-theme="dark"] #mx[data-mode="list"] .bg::after { background: linear-gradient(#FFFFFF 30%, rgb(92, 93, 96) 48%, var(--mx-mul) 61%); }
-  html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 83px, rgb(72, 73, 76) max(20%, 165px), var(--mx-mul) max(32%, 250px)); }
 
   /* the work's own page: the work on its paper with a soft glow, over the same work enlarged and drifting */
   #mx[data-mode="work"] .bg { height: 100%; }
   #mx[data-mode="work"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 83px, rgba(var(--mx-bg-rgb), 0.5) max(26%, 165px), rgba(var(--mx-bg-rgb), 0.93) 44%, var(--mx-bg) 58%); }
-  /* (since 2026-12-27, Grace) the scrolling area starts 56px higher, under the Gallery / Expand line, and fades in over its first 60px: the glow round the paper was cut off in a hard line where the area began */
+  /* (since 2026-12-27, Grace) the scrolling area starts 56px higher, under the line with the arrows, and fades in over its first 60px: the glow round the paper was cut off in a hard line where the area began */
   #v-work .scroll { flex: 1; min-height: 0; margin-top: -56px; padding: 62px var(--pad) calc(44px + env(safe-area-inset-bottom)); -webkit-mask-image: linear-gradient(transparent 16px, #000 60px); mask-image: linear-gradient(transparent 16px, #000 60px); }
-  #v-work .frame { display: grid; place-items: center; margin: 0 0 26px; }
+  #v-work .frame { display: grid; place-items: center; margin: 0 0 61px; }
+  #v-work .fit { position: relative; display: block; }
+  /* the + under the work, at its right edge */
+  #v-work .plus { position: absolute; top: calc(100% + 16px); right: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #1C1C1C; background: linear-gradient(170deg, #FFFFFF, #E3EAF5); box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2); }
+  #v-work .plus::before { content: ""; position: absolute; inset: -8px; }
+  #v-work .plus svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   #v-work .frame img { display: block; max-width: 100%; max-height: 58vh; max-height: 58svh; cursor: zoom-in; box-shadow: var(--mx-dark-glow-2); }
-  #v-work .l1, #v-work .l2 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--mx-ink); }
-  #v-work .l1 .bar-sep { margin: 0 0.6em; }
-  #v-work h1 { margin: 8px 0 8px -1px; }
-  #v-work .q { margin: 0 0 22px; font-size: 17px; color: var(--mx-ink); text-wrap: balance; }
-  #v-work .l2 { padding-top: 20px; border-top: 1px solid var(--mx-line); font-weight: 700; }
-  #v-work .facts { margin: 8px 0 22px; font-size: 15px; line-height: 1.5; }
+  #v-work .l1, #v-work .l2 { margin: 0; font-size: 13px; line-height: 1.3; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mx-text); }
+  #v-work .l1 .bar-sep { margin: 0 0.3em; }
+  #v-work h1 { margin: 14px 0 16px -1px; }
+  #v-work .q { margin: 0 0 26px; font-size: 15px; line-height: 1.4; font-weight: 700; color: var(--mx-ink); text-wrap: balance; padding-left: 0.444em; text-indent: -0.444em; }
+  #v-work .l2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 36px; }
+  #v-work .l2 a { padding-bottom: 3px; border-bottom: 1px solid var(--mx-line); color: inherit; }
+  #v-work .facts { margin: 18px 0 40px; font-size: 14.5px; line-height: 1.5; color: var(--mx-text); }
   #v-work .facts p { margin: 0; }
-  #v-work .links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid var(--mx-line); color: var(--mx-ink); font-weight: 700; }
-  #v-work .links a:last-child { border-bottom: 1px solid var(--mx-line); }
-  #v-work .mx-next { display: grid; grid-template-columns: 108px 1fr auto; align-items: center; gap: 22px; margin-top: 28px; color: var(--mx-ink); }
-  #v-work .mx-next .th { width: 108px; height: 72px; }
-  #v-work .mx-next .cap { display: block; margin-bottom: 4px; }
-  #v-work .mx-next .mx-t { font-family: "EB Garamond", "Times New Roman", serif; font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; }
-  #mx.arrows #v-work .mx-next { display: none; }
+  #v-work .facts .ms { display: flex; flex-wrap: wrap; column-gap: 28px; }
+  #v-work .facts .cert { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  #v-work .facts .cert svg { flex: none; }
+  #v-work .links { display: grid; justify-items: start; gap: 22px; }
+  #v-work .links a { position: relative; padding-bottom: 4px; border-bottom: 1px solid currentColor; font-size: 11.5px; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--mx-ink); }
+  #v-work .links a::before { content: ""; position: absolute; inset: -10px 0; }
 
   /* Expand: the work alone on the dark ground, fitted to the screen. (since 2026-12-27, Grace) With the magnify slider the desktop zoom view has: -, the slider
      (1x to 5x), + and the level, in a white pill at the foot. A tap on the work goes to 2.5x and back; enlarged, it is dragged about. */

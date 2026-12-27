@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=34">
+<link rel="stylesheet" href="nav-index.css?v=35">
 <style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
 @media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
@@ -68,7 +68,7 @@
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
 <!-- (2026-12-24, Grace) under 1024px: the Mobile Exploration layouts (#mx, at the end of the page); dark unless Light was chosen in its menu -->
 <script>try { var mxT = localStorage.getItem('mx-theme'); document.documentElement.setAttribute('data-theme', mxT === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
-<link rel="stylesheet" href="about-mobile.css?v=20">
+<link rel="stylesheet" href="about-mobile.css?v=21">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -207,6 +207,7 @@
 @media (min-width: 2001px) { :root { --fs: 1.25; } }
 
 html { scroll-behavior: smooth; }
+.ab-proc-slide[aria-hidden="true"] { pointer-events: none; }   /* (since 2026-12-27) a click opens the slide on show: the last one, unseen on top, took every click */
 .ab-films-btn { position: absolute; top: 100%; right: 0; margin-top: 14px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: none; background: transparent; color: #6E6A63; cursor: pointer; }
 .ab-films-btn:hover { color: #141414; }
 .ab-films-btn-st { top: 50%; margin-top: -12px; }   /* (since 2026-11-28) under 1000px: at the right of the dots row */
@@ -549,16 +550,16 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
             <div class="proc-slider" onClick="{{ openLb }}" onTouchStart="{{ procDeskTouchStart }}" onTouchEnd="{{ procDeskTouchEnd }}" style="overflow: hidden; touch-action: pan-y">
               <div style="display: grid">   <!-- (since 2026-11-28, Grace) the slides fade one into the next, 7 seconds each, instead of sliding -->
                 <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD0 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide0 }}">
-                  <img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                  <img src="uploads/about/painting-process.webp" alt="Ned Church from behind, painting with a brush held in his mouth, the paper taped to a clear easel" style="display: block; width: 100%; height: 100%; object-fit: cover">
                 </div>
                 <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD1 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide1 }}">
-                  <img src="uploads/about/process-table.webp" alt="The camera and tripod at the end of the work table, the painting laid out with paints and brushes" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
-                </div>
-                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD2 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide2 }}">
                   <video class="ab-film" data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
                 </div>
-                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD3 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide3 }}">
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD2 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide2 }}">
                   <img src="uploads/about/process-ned-window.webp" alt="Ned Church painting with a brush held in his mouth at his window, the painting on a clear easel arm" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+                </div>
+                <div class="ab-proc-slide" style="grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 3; opacity: {{ procDeskD3 }}; transition: opacity 1.2s ease" aria-hidden="{{ procDeskHide3 }}">
+                  <img src="uploads/about/process-table.webp" alt="The camera and tripod at the end of the work table, the painting laid out with paints and brushes" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
                 </div>
               </div>
             </div>
@@ -938,9 +939,7 @@ class Component extends DCLogic {
     </section>
     <section class="screen" id="mx-process" data-over aria-labelledby="mx-h-process">
       <div class="photo full car">
-        <img loading="lazy" src="uploads/about/studio-table.webp" alt="Pans of watercolor and a roll of blue tape on the studio table" style="width: 215%; height: 215%; inset: auto auto -6% -22%">
-        <img src="uploads/about/painting-process.webp" alt="Leather roll of watercolor brushes on the work table" loading="lazy">
-        <img src="uploads/about/watercolors.webp" alt="Watercolor palettes and finished postcards laid out on the table" loading="lazy">
+        <img src="uploads/about/painting-process.webp" alt="Ned Church from behind, painting with a brush held in his mouth, the paper taped to a clear easel" loading="lazy">
         <video data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table"></video>
         <img src="uploads/about/process-ned-window.webp" alt="Ned Church painting with a brush held in his mouth at his window, the painting on a clear easel arm" loading="lazy" style="object-position: 50% 30%">
       </div>

@@ -127,3 +127,14 @@ body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]
    nav sits on the 80% margins above: on the homepage the nav moves in to the painting's own margins instead (the painting keeps its size,
    so the thumbnails still fit on short laptop screens) */
 @media (min-width: 1025px) and (max-width: 1439px) { html:has(main[data-screen-label="Home — Gallery"]) header > div { padding-left: var(--h77-pad) !important; padding-right: var(--h77-pad) !important; } }
+/* (since 2026-12-27, Grace) every dropdown draws downwards as it opens, and back up as it closes (it appeared all at once): SERIES on the Gallery and the Index, and
+   the hamburger menu, which slid in whole. The Gallery's own series menu on phones: gallery-mobile.css. (The room round the clip keeps the list's shadow.) */
+@keyframes drop-draw { from { clip-path: inset(0 -50px 100% -50px); } to { clip-path: inset(0 -50px -60px -50px); } }
+.filter-menu [role="listbox"] { animation: drop-draw 0.4s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.filter-menu > .fm-list { clip-path: inset(0 -50px 100% -50px); transition: clip-path 0.25s ease, display 0.25s allow-discrete; }
+.filter-menu.open > .fm-list { clip-path: inset(0 -50px -60px -50px); }
+@media (max-width: 1024px) {
+  nav.menu, nav[data-screen-label="Mobile menu"] { transform: none !important; clip-path: inset(0 0 100% 0); transition: clip-path 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.4s !important; }
+  body.menu-open nav.menu, nav[data-screen-label="Mobile menu"][style*="visibility: visible"] { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) { .filter-menu [role="listbox"] { animation: none; } .filter-menu > .fm-list, nav.menu, nav[data-screen-label="Mobile menu"] { transition: none !important; } }

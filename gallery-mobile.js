@@ -80,7 +80,6 @@ var MX_WORKS = [
   var THUMB = 'assets/gal-thumbs-m70/', FULL = 'assets/works-m70-2000/', BIG = 'assets/gal-works-m70/';
   var ARROW = '<svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg>';
   var byFile = {}; MX_WORKS.forEach(function (w) { byFile[w.f] = w; });
-  if (/[?&]nav=arrows/.test(location.search)) mx.classList.add('arrows');
 
   /* the series shown (remembered while the tab is open) and the works in it, in the Gallery's order */
   var series = 'All'; try { series = sessionStorage.getItem('mx-series') || 'All'; } catch (e) {}
@@ -106,23 +105,22 @@ var MX_WORKS = [
      which looks the same. Only the middle one is read out and reached with Tab. */
   var count = 0, side = 1;
   function build() { var ws = shown(); count = ws.length; side = Math.max(2, Math.ceil(60 / count));
-    var once = ws.map(function (w, i) { return '<a' + ' class="' + (w.r < 1 ? 'v' : '') + (i === count - 1 ? ' end' : '') + '"' + ' href="#work=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(keep(w.t)) + '</span><span class="cap sub" hidden>View full work</span></span>' + ARROW + '</a>'; }).join('');
+    var once = ws.map(function (w, i) { return '<a' + ' class="' + (w.r < 1 ? 'v' : '') + (i === count - 1 ? ' end' : '') + '"' + ' href="#work=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(keep(w.t)) + '</span></span>' + ARROW + '</a>'; }).join('');
     list.innerHTML = new Array(2 * side + 2).join(once);
     each(list.children, function (a, i) { if (i < side * count || i >= (side + 1) * count) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; } });
     grid.innerHTML = ws.map(function (w) { return '<a href="#work=' + w.f + '"><span class="box"><img src="' + THUMB + w.f + '" alt="' + esc(w.t) + '" loading="lazy"></span><span class="mx-t">' + esc(keep(w.t)) + '</span></a>'; }).join('');
     $('mxSeries').firstElementChild.textContent = series === 'All' ? 'All Works' : series;
     each($('mxDrop').children, function (b) { if (b.getAttribute('data-s') === series) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    markRow(); fit(); edges(); }
-  /* (since 2026-12-27, Grace) a row holds two lines of title and View full work: a title that would take three (measured bold, as it is in the picture's row)
+    markRow(); fit(); }
+  /* (since 2026-12-27, Grace) a row holds two lines of title: a title that would take three (measured bold, as it is in the picture's row)
      gets closer letters, then a slightly smaller size, until it takes two, so rows never run into each other */
   function fit() { if (!list.offsetWidth) return; var all = list.querySelectorAll('.mx-t'); each(Array.prototype.slice.call(all, 0, count), function (t, at) { var box = t.parentNode, W = box.clientWidth; t.style.cssText = 'display:block;font-weight:700';
     var ls = [0.2, 0.16, 0.12, 0.08], i = 0, px = 17;
     while ((t.offsetHeight > px * 1.25 * 2.5 || t.scrollWidth > W + 12) && px > 12) { if (i < 3) i++; else px--; t.style.letterSpacing = ls[i] + 'em'; t.style.fontSize = px + 'px'; }
     t.style.display = ''; t.style.fontWeight = ''; for (var m = at + count; m < all.length; m += count) all[m].style.cssText = t.style.cssText; }); }
   addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  /* the row of the work in the picture says View full work */
-  function markRow() { each(list.children, function (a) { var on = a.getAttribute('data-f') === bgFile;
-    a.querySelector('.sub').hidden = !on; a.style.fontWeight = on ? '700' : ''; }); }
+  /* the row of the work in the picture is bold (it also said View full work until 2026-12-27, Grace) */
+  function markRow() { each(list.children, function (a) { var on = a.getAttribute('data-f') === bgFile; a.style.fontWeight = on ? '700' : ''; }); }
   function yOf(a) { return a.offsetTop - list.offsetTop - (parseFloat(getComputedStyle(list).paddingTop) || 0); }
   function toTop() { var a = list.children[side * count]; if (a) list.scrollTop = yOf(a); }
   function rowIntoView() { for (var i = side * count; i < (side + 1) * count; i++) { var a = list.children[i]; if (a && a.getAttribute('data-f') === bgFile) { list.scrollTop = yOf(a); return; } } }
@@ -131,14 +129,10 @@ var MX_WORKS = [
     if (!k) return;
     /* the pictures about to stand in for those on screen are made ready first, so nothing blinks */
     var h = list.clientHeight, wait = []; each(c, function (a, i) { var o = yOf(a); if (o + a.offsetHeight > y && o < y + h) { var b = c[i - k * count], im = b && b.querySelector('img'); if (im) { im.loading = 'eager'; wait.push(im.decode().catch(function () {})); } } });
-    Promise.all(wait).then(function () { if (!held && Math.abs(list.scrollTop - y) < 1) { list.scrollTop = y - k * P; edges(); } }); }
+    Promise.all(wait).then(function () { if (!held && Math.abs(list.scrollTop - y) < 1) { list.scrollTop = y - k * P; } }); }
   list.addEventListener('scroll', function () { clearTimeout(rest); rest = setTimeout(settle, 140); }, { passive: true });
   list.addEventListener('touchstart', function () { held = true; }, { passive: true });
   ['touchend', 'touchcancel'].forEach(function (n) { list.addEventListener(n, function (e) { held = e.touches.length > 0; clearTimeout(rest); rest = setTimeout(settle, 140); }, { passive: true }); });
-  /* (since 2026-12-27, Grace) no hard line at the list's ends: a row fades out as it rolls past the first or the last place, gone after 60% of its height */
-  function edges() { var B = list.getBoundingClientRect(), fe = parseFloat(getComputedStyle(list).paddingTop) || 0, t = B.top + fe, b = B.bottom - fe - 20;
-    each(list.children, function (a) { var r = a.getBoundingClientRect(), out = Math.max(t - r.top, r.bottom - b - 20, 0) / (r.height * 0.6 || 1); a.style.opacity = out < 0.02 ? '' : Math.max(0, 1 - out).toFixed(3); }); }
-  list.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges);
 
   /* the series menu */
   var drop = $('mxDrop'), sBtn = $('mxSeries');
@@ -162,9 +156,9 @@ var MX_WORKS = [
     if (w) { mode = 'work'; cur = w; setBg(w);
       var img = $('workImg'); img.src = FULL + w.f; img.alt = w.t + ', ' + w.m.toLowerCase() + ' by Ned Church';
       $('workLtd').hidden = !w.l; $('workYear').textContent = w.y; $('workTitle').textContent = keep(w.t); $('workQuote').textContent = keep(w.q); $('workQuote').hidden = !w.q;
-      $('workSeries').textContent = w.sl; $('workSize').textContent = w.z; $('workMedium').textContent = w.m;
+      $('workSeries').textContent = w.sl.replace(' / ', ', '); $('workSize').textContent = w.z; $('workMedium').textContent = w.m;
       $('workMail').setAttribute('href', 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + w.t));
-      var n = around(w, 1); $('workNext').setAttribute('href', '#work=' + n.f); $('nextThumb').src = THUMB + n.f; $('nextTitle').textContent = keep(n.t);
+      $('workBuy').setAttribute('href', 'Gallery.dc.html?print#' + encodeURIComponent(w.f));
       $('workScroll').scrollTop = 0; $('mxBack').setAttribute('href', '#' + view);
     } else { mode = h === 'grid' ? 'grid' : h === 'list' ? 'list' : view; view = mode; try { sessionStorage.setItem('mx-view', view); } catch (e) {}
       each(mx.querySelectorAll('.views button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view); });
@@ -174,7 +168,9 @@ var MX_WORKS = [
   $('mxPrev').addEventListener('click', function () { if (cur) location.hash = '#work=' + around(cur, -1).f; });
   $('mxNext').addEventListener('click', function () { if (cur) location.hash = '#work=' + around(cur, 1).f; });
 
-  /* Expand */
+  $('workSeries').addEventListener('click', function (e) { e.preventDefault(); if (!cur) return; view = 'list'; setSeries(cur.s); location.hash = '#list'; });   /* the series' name opens the list on that series */
+
+  /* the + (and a tap on the work): the work alone, to magnify */
   var zoom = $('mxZoom'), zImg = zoom.querySelector('img'), zRange = zoom.querySelector('input'), zVal = zoom.querySelector('.zs span'), zs = 1;
   /* (since 2026-12-27, Grace) the magnify slider: the work fitted to the screen is 1x, the slider takes it to 5x about the middle of what is in view */
   function zSet(s) { s = Math.max(1, Math.min(5, s)); var W = zoom.clientWidth, H = zoom.clientHeight, r = cur ? cur.r : 1, w0 = Math.min(W, H * r);
