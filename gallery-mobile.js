@@ -1,8 +1,5 @@
 /* (2026-12-27, Grace; chat: "mobile exploration part 2", made in a cloud coding session) Gallery under 1024px: the works (in the desktop Gallery's order) and the script
-   for the block #mx in gallery.html. MX_BACKDROPS: leave empty for a backdrop picked from every work, or list files to pick from. */
-/* The moving picture behind the Gallery is picked at random from this list each visit. Leave it empty to pick from every work, or list the files
-   to pick from, e.g. ['select_brilliance.jpg', 'core_upwelling.jpg']. */
-var MX_BACKDROPS = [];
+   for the block #mx in gallery.html. */
 var MX_SERIES = ['Ascent', 'Convergence', 'Core', 'Select', 'Spectrum', 'Structure', 'The Turning', 'Tonal', 'Limited Edition'];
 var MX_WORKS = [
   {"f": "select_brilliance.jpg", "s": "Select", "t": "Brilliance", "r": 1.565, "y": "2024", "q": "“Light reveals what was always there.”", "sl": "Series 4 / Select", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 1},
@@ -98,40 +95,58 @@ var MX_WORKS = [
     next.src = FULL + w.f; bgN = 1 - bgN; markRow();
     /* (since 2026-12-27, Grace) on tablets the 2000px picture was stretched too far and looked soft: once it is up, the 3200px one of the same work takes its place */
     if (innerWidth >= 700) { var big = new Image(); big.src = BIG + w.f; big.decode().then(function () { if (bgFile === w.f && innerWidth >= 700) next.src = big.src; }).catch(function () {}); } }
-  var pool = (typeof MX_BACKDROPS !== 'undefined' && MX_BACKDROPS.length ? MX_BACKDROPS.map(function (f) { return byFile[f]; }).filter(Boolean) : MX_WORKS);
-  var first = pool[Math.floor(Math.random() * pool.length)];
 
   /* list and two columns */
   var list = $('mxList'), grid = $('mxGrid');
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   /* (since 2026-12-27, Grace: no widows, no orphans) the last two words of a title or a paragraph of three words or more stay together, so no word is ever alone on the last line */
   function keep(s) { return String(s).split('\n').map(function (p) { return p.trim().split(/\s+/).length > 2 ? p.replace(/\s+(\S+)\s*$/, '\u00a0$1') : p; }).join('\n'); }
-  function build() { var ws = shown();
-    list.innerHTML = ws.map(function (w) { return '<a' + (w.r < 1 ? ' class="v"' : '') + ' href="#look=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(keep(w.t)) + '</span><span class="cap sub" hidden>View full work</span></span>' + ARROW + '</a>'; }).join('');
+  /* (since 2026-12-27, Grace) the list is a loop: the series repeats without end, up and down, with 20px more after its last work. It is written out several times
+     over (side = the repeats either way, enough for a long flick); once the scrolling rests outside the middle one, the list moves by whole repeats back into it,
+     which looks the same. Only the middle one is read out and reached with Tab. */
+  var count = 0, side = 1;
+  function build() { var ws = shown(); count = ws.length; side = Math.max(2, Math.ceil(60 / count));
+    var once = ws.map(function (w, i) { return '<a' + ' class="' + (w.r < 1 ? 'v' : '') + (i === count - 1 ? ' end' : '') + '"' + ' href="#work=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(keep(w.t)) + '</span><span class="cap sub" hidden>View full work</span></span>' + ARROW + '</a>'; }).join('');
+    list.innerHTML = new Array(2 * side + 2).join(once);
+    each(list.children, function (a, i) { if (i < side * count || i >= (side + 1) * count) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; } });
     grid.innerHTML = ws.map(function (w) { return '<a href="#work=' + w.f + '"><span class="box"><img src="' + THUMB + w.f + '" alt="' + esc(w.t) + '" loading="lazy"></span><span class="mx-t">' + esc(keep(w.t)) + '</span></a>'; }).join('');
     $('mxSeries').firstElementChild.textContent = series === 'All' ? 'All Works' : series;
     each($('mxDrop').children, function (b) { if (b.getAttribute('data-s') === series) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    markRow(); fit(); }
+    markRow(); fit(); edges(); }
   /* (since 2026-12-27, Grace) a row holds two lines of title and View full work: a title that would take three (measured bold, as it is in the picture's row)
      gets closer letters, then a slightly smaller size, until it takes two, so rows never run into each other */
-  function fit() { if (!list.offsetWidth) return; each(list.querySelectorAll('.mx-t'), function (t) { var box = t.parentNode, W = box.clientWidth; t.style.cssText = 'display:block;font-weight:700';
+  function fit() { if (!list.offsetWidth) return; var all = list.querySelectorAll('.mx-t'); each(Array.prototype.slice.call(all, 0, count), function (t, at) { var box = t.parentNode, W = box.clientWidth; t.style.cssText = 'display:block;font-weight:700';
     var ls = [0.2, 0.16, 0.12, 0.08], i = 0, px = 17;
     while ((t.offsetHeight > px * 1.25 * 2.5 || t.scrollWidth > W + 12) && px > 12) { if (i < 3) i++; else px--; t.style.letterSpacing = ls[i] + 'em'; t.style.fontSize = px + 'px'; }
-    t.style.display = ''; t.style.fontWeight = ''; }); }
+    t.style.display = ''; t.style.fontWeight = ''; for (var m = at + count; m < all.length; m += count) all[m].style.cssText = t.style.cssText; }); }
   addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  /* the row of the work in the picture says View full work, and opens its page at once */
+  /* the row of the work in the picture says View full work */
   function markRow() { each(list.children, function (a) { var on = a.getAttribute('data-f') === bgFile;
-    a.querySelector('.sub').hidden = !on; a.style.fontWeight = on ? '700' : ''; a.setAttribute('href', (on ? '#work=' : '#look=') + a.getAttribute('data-f')); }); }
-  function rowIntoView() { var a = list.querySelector('a[data-f="' + bgFile + '"]'); if (a) list.scrollTop = Math.max(0, a.offsetTop - list.offsetTop); }
+    a.querySelector('.sub').hidden = !on; a.style.fontWeight = on ? '700' : ''; }); }
+  function yOf(a) { return a.offsetTop - list.offsetTop - (parseFloat(getComputedStyle(list).paddingTop) || 0); }
+  function toTop() { var a = list.children[side * count]; if (a) list.scrollTop = yOf(a); }
+  function rowIntoView() { for (var i = side * count; i < (side + 1) * count; i++) { var a = list.children[i]; if (a && a.getAttribute('data-f') === bgFile) { list.scrollTop = yOf(a); return; } } }
+  var held = false, rest = 0;
+  function settle() { if (held || !list.offsetHeight || !count) return; var c = list.children, y = list.scrollTop, y0 = yOf(c[side * count]), P = yOf(c[(side + 1) * count]) - y0, k = Math.floor((y - y0 + 2) / P);
+    if (!k) return;
+    /* the pictures about to stand in for those on screen are made ready first, so nothing blinks */
+    var h = list.clientHeight, wait = []; each(c, function (a, i) { var o = yOf(a); if (o + a.offsetHeight > y && o < y + h) { var b = c[i - k * count], im = b && b.querySelector('img'); if (im) { im.loading = 'eager'; wait.push(im.decode().catch(function () {})); } } });
+    Promise.all(wait).then(function () { if (!held && Math.abs(list.scrollTop - y) < 1) { list.scrollTop = y - k * P; edges(); } }); }
+  list.addEventListener('scroll', function () { clearTimeout(rest); rest = setTimeout(settle, 140); }, { passive: true });
+  list.addEventListener('touchstart', function () { held = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (n) { list.addEventListener(n, function (e) { held = e.touches.length > 0; clearTimeout(rest); rest = setTimeout(settle, 140); }, { passive: true }); });
+  /* (since 2026-12-27, Grace) no hard line at the list's ends: a row fades out as it rolls past the first or the last place, gone after 60% of its height */
+  function edges() { var B = list.getBoundingClientRect(), fe = parseFloat(getComputedStyle(list).paddingTop) || 0, t = B.top + fe, b = B.bottom - fe - 20;
+    each(list.children, function (a) { var r = a.getBoundingClientRect(), out = Math.max(t - r.top, r.bottom - b - 20, 0) / (r.height * 0.6 || 1); a.style.opacity = out < 0.02 ? '' : Math.max(0, 1 - out).toFixed(3); }); }
+  list.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges);
 
   /* the series menu */
   var drop = $('mxDrop'), sBtn = $('mxSeries');
   drop.innerHTML = ['All'].concat(MX_SERIES).map(function (s) { return '<button type="button" role="menuitem" data-s="' + s + '">' + (s === 'All' ? 'All Works' : s) + '</button>'; }).join('');
   function closeDrop() { mx.classList.remove('drop-open'); sBtn.setAttribute('aria-expanded', 'false'); }
   sBtn.addEventListener('click', function (e) { e.stopPropagation(); sBtn.setAttribute('aria-expanded', mx.classList.toggle('drop-open')); });
-  function setSeries(s) { series = s; try { sessionStorage.setItem('mx-series', s); } catch (e) {} build(); list.scrollTop = 0; grid.scrollTop = 0; }
-  drop.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setSeries(b.getAttribute('data-s')); closeDrop();
-    if (mode === 'look') location.hash = '#list'; });
+  function setSeries(s) { series = s; try { sessionStorage.setItem('mx-series', s); } catch (e) {} build(); setBg(shown()[0]); toTop(); grid.scrollTop = 0; }   /* (since 2026-12-27, Grace) a series opens with its first work as the moving picture, until a work is opened */
+  drop.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setSeries(b.getAttribute('data-s')); closeDrop(); });
   document.addEventListener('click', function (e) { if (!e.target.closest('#mxDrop')) closeDrop(); });
 
   /* list / two columns */
@@ -142,11 +157,9 @@ var MX_WORKS = [
   function around(w, d) { var ws = shown(), i = ws.indexOf(w); if (i < 0) { ws = MX_WORKS; i = ws.indexOf(w); } return ws[(i + d + ws.length) % ws.length]; }
 
   var mode = 'list', cur = null;
-  function route() { var h = decodeURIComponent(location.hash.replace('#', '')), m = /^(look|work)=(.+)$/.exec(h), w = m && byFile[m[2]];
+  function route() { var h = decodeURIComponent(location.hash.replace('#', '')), m = /^(?:look|work)=(.+)$/.exec(h), w = m && byFile[m[1]];
     closeDrop();
-    if (w && m[1] === 'look') { mode = 'look'; cur = w; setBg(w);
-      $('lookTitle').textContent = keep(w.t); $('lookThumb').src = THUMB + w.f; $('lookGo').setAttribute('href', '#work=' + w.f);
-    } else if (w) { mode = 'work'; cur = w; setBg(w);
+    if (w) { mode = 'work'; cur = w; setBg(w);
       var img = $('workImg'); img.src = FULL + w.f; img.alt = w.t + ', ' + w.m.toLowerCase() + ' by Ned Church';
       $('workLtd').hidden = !w.l; $('workYear').textContent = w.y; $('workTitle').textContent = keep(w.t); $('workQuote').textContent = keep(w.q); $('workQuote').hidden = !w.q;
       $('workSeries').textContent = w.sl; $('workSize').textContent = w.z; $('workMedium').textContent = w.m;
@@ -156,9 +169,8 @@ var MX_WORKS = [
     } else { mode = h === 'grid' ? 'grid' : h === 'list' ? 'list' : view; view = mode; try { sessionStorage.setItem('mx-view', view); } catch (e) {}
       each(mx.querySelectorAll('.views button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view); });
       /* (since 2026-12-27, Grace) arriving at the Gallery (from the menu, or any fresh load) the list starts at its top, the first works in the Gallery's order; only coming back from a work does it return to that work's row */
-      var fresh = !bgFile; if (fresh) setBg(first); if (mode === 'list') setTimeout(fresh ? function () { list.scrollTop = 0; } : rowIntoView, 0); }
+      var fresh = !bgFile; if (fresh) setBg(shown()[0]); if (mode === 'list') setTimeout(fresh ? function () { toTop(); } : rowIntoView, 0); }
     mx.setAttribute('data-mode', mode); }
-  $('lookUp').addEventListener('click', function () { if (cur && series !== 'All' && series !== cur.s && !(series === 'Limited Edition' && cur.l)) setSeries('All'); if (cur && series === 'All') setSeries(cur.s); view = 'list'; location.hash = '#list'; });
   $('mxPrev').addEventListener('click', function () { if (cur) location.hash = '#work=' + around(cur, -1).f; });
   $('mxNext').addEventListener('click', function () { if (cur) location.hash = '#work=' + around(cur, 1).f; });
 
@@ -178,13 +190,13 @@ var MX_WORKS = [
   zoom.querySelector('.x').addEventListener('click', closeZoom);
   /* (since 2026-12-27, Grace) Gallery always opens the same way: All Works, the list from its first row (Brilliance). That holds for Gallery in the menu
      tapped while already here, for the page brought back by the browser's Back, and against the browser putting an old scroll position back. */
-  function home() { closeMenu(); touched = false; if (series !== 'All') setSeries('All'); view = 'list'; if (location.hash !== '#list') location.hash = '#list'; else route();
-    [0, 60, 300, 900].forEach(function (t) { setTimeout(function () { if (mode === 'list' && !touched) list.scrollTop = 0; }, t); }); }
+  function home() { closeMenu(); touched = false; setSeries('All'); view = 'list'; if (location.hash !== '#list') location.hash = '#list'; else route();
+    [0, 60, 300, 900].forEach(function (t) { setTimeout(function () { if (mode === 'list' && !touched) toTop(); }, t); }); }
   var touched = false; ['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(function (n) { mx.addEventListener(n, function () { touched = true; }, { passive: true }); });   /* once the visitor has touched the page it is theirs to scroll */
   try { history.scrollRestoration = 'manual'; } catch (e) {}
   each(document.querySelectorAll('#mxMenu a[href="gallery.html"]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); home(); }); });
   addEventListener('pageshow', function (e) { if (e.persisted) home(); });
-  if (!/^#(look|work)=/.test(location.hash)) [60, 300, 900].forEach(function (t) { setTimeout(function () { if (mode === 'list' && !touched) list.scrollTop = 0; }, t); });
+  if (!/^#(look|work)=/.test(location.hash)) [60, 300, 900].forEach(function (t) { setTimeout(function () { if (mode === 'list' && !touched) toTop(); }, t); });
   /* (since 2026-12-27, Grace) a swipe left goes to the next work in the line-up, a swipe right to the one before: on the list the moving painting changes
      (and its row comes to the top), on Detail and on the work's page the screen changes to that work */
   var sx = null, sy = 0;
@@ -192,11 +204,10 @@ var MX_WORKS = [
   mx.addEventListener('touchend', function (e) { if (sx === null) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
     if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy) || document.body.classList.contains('mx-menu-open') || mx.classList.contains('drop-open')) return;
     var d = dx < 0 ? 1 : -1;
-    if (mode === 'look' && cur) location.hash = '#look=' + around(cur, d).f;
-    else if (mode === 'work' && cur) location.hash = '#work=' + around(cur, d).f;
+    if (mode === 'work' && cur) location.hash = '#work=' + around(cur, d).f;
     else if (mode === 'list' && bgFile && byFile[bgFile]) { setBg(around(byFile[bgFile], d)); rowIntoView(); } }, { passive: true });
-  /* (since 2026-12-27, Grace) a tap on the moving painting behind the list opens that work's Detail screen, so one can tell what it is */
-  $('v-list').addEventListener('click', function (e) { if (e.target === this && bgFile) location.hash = '#look=' + bgFile; });
+  /* (since 2026-12-27, Grace) a tap on the moving painting behind the list opens that work's page, so one can tell what it is */
+  $('v-list').addEventListener('click', function (e) { if ((e.target === this || e.target === list) && bgFile) location.hash = '#work=' + bgFile; });
   $('mxExpand').addEventListener('click', openZoom); $('workImg').addEventListener('click', openZoom);
 
   /* menu, Dark / Light (remembered, shared with the About pages) */
