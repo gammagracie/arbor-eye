@@ -98,8 +98,10 @@
   #mx .mx-list a { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 22px; height: var(--row); color: var(--mx-ink); }
   #mx .th { display: grid; place-items: center; width: 92px; height: 62px; }
   #mx .th img { display: block; width: auto; height: auto; max-width: 92px; max-height: 62px; box-shadow: var(--mx-dark-glow); }
-  /* (since 2026-12-27, Grace) a vertical's title starts as far from its picture as a horizontal's: back over the empty space beside the narrower picture */
-  #mx .mx-list a.v > .th + span { margin-left: calc((62px * 2 / 3 - 92px) / 2); }
+  /* (since 2026-12-27, Grace) vertical works at 150% (93px high, 120px on tablets), their left edge on the horizontal works' left edge; their rows are taller by as much, so the space between works stays the same */
+  #mx .mx-list a.v { height: calc(var(--row) + 35px); }
+  #mx .mx-list a.v .th { height: 93px; justify-items: start; }
+  #mx .mx-list a.v .th img { max-height: 93px; }
   #mx .mx-list .mx-t, #mx .mx-grid .mx-t { font-family: "EB Garamond", "Times New Roman", serif; font-size: 17px; line-height: 1.25; letter-spacing: 0.2em; text-transform: uppercase; }
 
   /* two columns */
@@ -111,7 +113,7 @@
   #mx .mx-grid .box { display: grid; place-items: center; aspect-ratio: 3 / 2; margin-bottom: 12px; }
   #mx .mx-grid .box img { display: block; max-width: 100%; max-height: 100%; box-shadow: var(--mx-dark-glow); }
   #mx .mx-grid .mx-t { font-size: 14px; letter-spacing: 0.18em; }
-  @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list { --row: 90px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v > .th + span { margin-left: calc((80px * 2 / 3 - 120px) / 2); } }
+  @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list { --row: 90px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v { height: calc(var(--row) + 44px); } #mx .mx-list a.v .th { height: 120px; } #mx .mx-list a.v .th img { max-height: 120px; } }
 
 
   /* the work's own page: the work on its paper with a soft glow, over the same work enlarged and drifting */
