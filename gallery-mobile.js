@@ -102,9 +102,11 @@ var MX_WORKS = [
   /* list and two columns */
   var list = $('mxList'), grid = $('mxGrid');
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  /* (since 2026-12-27, Grace: no widows, no orphans) the last two words of a title or a paragraph of three words or more stay together, so no word is ever alone on the last line */
+  function keep(s) { return String(s).split('\n').map(function (p) { return p.trim().split(/\s+/).length > 2 ? p.replace(/\s+(\S+)\s*$/, '\u00a0$1') : p; }).join('\n'); }
   function build() { var ws = shown();
-    list.innerHTML = ws.map(function (w) { return '<a href="#look=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(w.t) + '</span><span class="cap sub" hidden>View full work</span></span>' + ARROW + '</a>'; }).join('');
-    grid.innerHTML = ws.map(function (w) { return '<a href="#work=' + w.f + '"><span class="box"><img src="' + THUMB + w.f + '" alt="' + esc(w.t) + '" loading="lazy"></span><span class="mx-t">' + esc(w.t) + '</span></a>'; }).join('');
+    list.innerHTML = ws.map(function (w) { return '<a href="#look=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(keep(w.t)) + '</span><span class="cap sub" hidden>View full work</span></span>' + ARROW + '</a>'; }).join('');
+    grid.innerHTML = ws.map(function (w) { return '<a href="#work=' + w.f + '"><span class="box"><img src="' + THUMB + w.f + '" alt="' + esc(w.t) + '" loading="lazy"></span><span class="mx-t">' + esc(keep(w.t)) + '</span></a>'; }).join('');
     $('mxSeries').firstElementChild.textContent = series === 'All' ? 'All Works' : series;
     each($('mxDrop').children, function (b) { if (b.getAttribute('data-s') === series) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     markRow(); }
@@ -134,13 +136,13 @@ var MX_WORKS = [
   function route() { var h = decodeURIComponent(location.hash.replace('#', '')), m = /^(look|work)=(.+)$/.exec(h), w = m && byFile[m[2]];
     closeDrop();
     if (w && m[1] === 'look') { mode = 'look'; cur = w; setBg(w);
-      $('lookTitle').textContent = w.t; $('lookThumb').src = THUMB + w.f; $('lookGo').setAttribute('href', '#work=' + w.f);
+      $('lookTitle').textContent = keep(w.t); $('lookThumb').src = THUMB + w.f; $('lookGo').setAttribute('href', '#work=' + w.f);
     } else if (w) { mode = 'work'; cur = w; setBg(w);
       var img = $('workImg'); img.src = FULL + w.f; img.alt = w.t + ', ' + w.m.toLowerCase() + ' by Ned Church';
-      $('workLtd').hidden = !w.l; $('workYear').textContent = w.y; $('workTitle').textContent = w.t; $('workQuote').textContent = w.q; $('workQuote').hidden = !w.q;
+      $('workLtd').hidden = !w.l; $('workYear').textContent = w.y; $('workTitle').textContent = keep(w.t); $('workQuote').textContent = keep(w.q); $('workQuote').hidden = !w.q;
       $('workSeries').textContent = w.sl; $('workSize').textContent = w.z; $('workMedium').textContent = w.m;
       $('workMail').setAttribute('href', 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + w.t));
-      var n = around(w, 1); $('workNext').setAttribute('href', '#work=' + n.f); $('nextThumb').src = THUMB + n.f; $('nextTitle').textContent = n.t;
+      var n = around(w, 1); $('workNext').setAttribute('href', '#work=' + n.f); $('nextThumb').src = THUMB + n.f; $('nextTitle').textContent = keep(n.t);
       $('workScroll').scrollTop = 0; $('mxBack').setAttribute('href', '#' + view);
     } else { mode = h === 'grid' ? 'grid' : h === 'list' ? 'list' : view; view = mode; try { sessionStorage.setItem('mx-view', view); } catch (e) {}
       each(mx.querySelectorAll('.views button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view); });

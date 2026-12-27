@@ -156,3 +156,8 @@
   #mxZoom .zs span { min-width: 2.6em; font-size: 13px; letter-spacing: 0.06em; text-align: right; }
 
 }
+/* (since 2026-12-27, Grace: no widows, no orphans) titles break into even lines, paragraphs never end on a stray word; gallery-mobile.js keeps the last two words together */
+@media (max-width: 1023.98px) {
+  #mx h1, #mx a { text-wrap: balance; }
+  #mx p { text-wrap: pretty; }
+}
