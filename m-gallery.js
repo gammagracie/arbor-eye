@@ -12,6 +12,7 @@
   /* the series shown (remembered while the tab is open) and the works in it, in the Gallery's order */
   var series = 'All'; try { series = sessionStorage.getItem('mx-series') || 'All'; } catch (e) {}
   if (series !== 'All' && MX_SERIES.indexOf(series) < 0) series = 'All';
+  if (!location.hash) series = 'All';   /* (since 2026-12-27, Grace) arriving from the menu: All Works, whatever series was looked at before */
   function shown() { return MX_WORKS.filter(function (w) { return series === 'All' || (series === 'Limited Edition' ? w.l : w.s === series); }); }
 
   /* the moving picture: two images, one fading over the other when the work changes */
@@ -67,7 +68,8 @@
       $('workScroll').scrollTop = 0; $('mxBack').setAttribute('href', '#' + view);
     } else { mode = h === 'grid' ? 'grid' : h === 'list' ? 'list' : view; view = mode; try { sessionStorage.setItem('mx-view', view); } catch (e) {}
       each(mx.querySelectorAll('.views button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view); });
-      if (!bgFile) setBg(first); if (mode === 'list') setTimeout(rowIntoView, 0); }
+      /* (since 2026-12-27, Grace) arriving at the Gallery (from the menu, or any fresh load) the list starts at its top, the first works in the Gallery's order; only coming back from a work does it return to that work's row */
+      var fresh = !bgFile; if (fresh) setBg(first); if (mode === 'list') setTimeout(fresh ? function () { list.scrollTop = 0; } : rowIntoView, 0); }
     mx.setAttribute('data-mode', mode); }
   $('lookUp').addEventListener('click', function () { if (cur && series !== 'All' && series !== cur.s && !(series === 'Limited Edition' && cur.l)) setSeries('All'); if (cur && series === 'All') setSeries(cur.s); view = 'list'; location.hash = '#list'; });
   $('mxPrev').addEventListener('click', function () { if (cur) location.hash = '#work=' + around(cur, -1).f; });

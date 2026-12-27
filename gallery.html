@@ -342,6 +342,9 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
 <link rel="stylesheet" href="nav-index.css?v=32">
+<!-- (since 2026-12-27, Grace; chat: "mobile exploration part 2", made in a cloud coding session) under 1024px: the new phone and tablet Gallery (the block #mx before </body>) -->
+<script>try { var t = localStorage.getItem('mx-theme'); document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
+<link rel="stylesheet" href="gallery-mobile.css?v=1">
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 <style>/* (since 2026-12-09, Grace: "remove year dropdown everywhere") the YEAR menu hidden; it keeps its place so nothing else moves */ #fmYear { visibility: hidden !important; pointer-events: none !important; }</style>
@@ -548,6 +551,7 @@ const tabRows = () => {
   const pad = sideLine(), inner = document.documentElement.clientWidth - 2 * pad - 2 * (($('prev').querySelector('svg').getBoundingClientRect().width || 15) + 24);
   const byW = (inner - 60) / 3, V = stage.clientHeight - 100, size = r => Math.min(byW, (V - 60 * (r - 1)) / r);
   return [4, 3, 2].find(r => size(r) >= 0.92 * size(2)) || 2; };
+const MXQ = window.matchMedia('(max-width: 1023px)');   // (since 2026-12-27, Grace) the new phone and tablet Gallery is showing
 const modeView = () => phone.matches ? 1 : tab.matches ? tabView : deskView;
 const countOf = v => v === 2 ? 2 * tabRows() : v;
 let view = modeView(), count = countOf(view), first = 0, current = 0;
@@ -1073,7 +1077,7 @@ function setWindow(f, scrollIntoView, dir, axis) {
   const q = new URLSearchParams(); if (!phone.matches) q.set('view', tab.matches ? tabView : deskView);
   if (fSeries !== 'All') q.set('series', fSeries); else if (fYear !== 'All') q.set('year', fYear);
   if (ROUND) q.set('arrows', 'round');   // (trial) the round-arrow link keeps its flag through every change
-  history.replaceState(null, '', location.pathname + '?' + q.toString() + '#' + encodeURIComponent(WORKS[f].f));
+  if (!MXQ.matches) history.replaceState(null, '', location.pathname + '?' + q.toString() + '#' + encodeURIComponent(WORKS[f].f));   // (since 2026-12-27, Grace) under 1024px the address belongs to the new phone Gallery (#list, #grid, #look=, #work=)
   // (since 2026-12-01, Grace) nothing more to see: no arrow; (since 2026-12-04, Grace) each end hides its own arrow
   $('prev').style.visibility = canStep(-1) ? '' : 'hidden'; $('next').style.visibility = canStep(1) ? '' : 'hidden';
   stage.classList.toggle('round-arrows', ROUND && fSeries === 'Ascent' && !phone.matches);   // (TRIAL since 2026-12-01) the round hover arrows, Ascent only, from the trial link
@@ -1515,7 +1519,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 const askedSeries = new URLSearchParams(location.search).get('series');
 const reloaded = (() => { try { const n = performance.getEntriesByType('navigation')[0]; return !!n && n.type === 'reload'; } catch (e) { return false; } })();
 if (askedSeries && SERIES_OPTS.some(o => o[0] === askedSeries && o[0] !== 'All') && !reloaded) {
-  const h = location.hash; fSeries = askedSeries; menuRenders.forEach(r => r()); applyFilter(); history.replaceState(null, '', location.pathname + location.search + h);   // (the work named after # is still the one opened)
+  const h = location.hash; fSeries = askedSeries; menuRenders.forEach(r => r()); applyFilter(); if (!MXQ.matches) history.replaceState(null, '', location.pathname + location.search + h);   // (the work named after # is still the one opened)
   // (since 2026-10-23) arriving this way (the Index, a detail page's series link), the Series menu opens, the series chosen in it;
   // a click anywhere else closes it as usual
   // (since 2026-12-01, Grace, global) the Series menu no longer opens by itself on arrival: menus open only when clicked and close on a choice
@@ -1599,5 +1603,66 @@ if (restored && restored.sy) scrollTo(0, restored.sy);   /* (since 2026-11-15) a
   st.addEventListener('mouseout', e => { const a = e.target.closest && e.target.closest('.art'); if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) { clearTimeout(t); t = setTimeout(() => st.classList.remove('lift'), 950); } });
 })();
 </script>
+<div id="mx" data-mode="list">
+  <div class="bg" aria-hidden="true"><img alt=""><img alt=""></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="head" role="banner">
+    <a class="mx-logo" href="index.html" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+    <div class="mx-icons">
+      <button type="button" data-search-open aria-label="Search"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
+      <button type="button" class="mx-burger" id="mxMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mxMenu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mx-bar">
+    <div class="b-browse">
+      <button type="button" class="series cap" id="mxSeries" aria-haspopup="true" aria-expanded="false"><span>All Works</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="list" aria-label="List view" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="fill" d="M2 4h2.5v2.5H2zM7.5 4h16.5v2.5H7.5zM2 11.75h2.5v2.5H2zM7.5 11.75h16.5v2.5H7.5zM2 19.5h2.5v2.5H2zM7.5 19.5h16.5v2.5H7.5z"/></svg></button>
+        <button type="button" data-view="grid" aria-label="Two columns" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="5" width="7" height="16" stroke-width="2"/><rect x="15" y="5" width="7" height="16" stroke-width="2"/></svg></button>
+      </div>
+    </div>
+    <div class="b-work">
+      <a class="cap" id="mxBack" href="#list"><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M16.6 7.5H1M7.5 1 1 7.5 7.5 14"/></svg><span>Gallery</span></a>
+      <div class="mx-right">
+        <div class="nav"><button type="button" id="mxPrev" aria-label="The work before"><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M16.6 7.5H1M7.5 1 1 7.5 7.5 14"/></svg></button><button type="button" id="mxNext" aria-label="The next work"><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg></button></div>
+        <button type="button" class="cap" id="mxExpand">Expand</button>
+      </div>
+    </div>
+  </div>
+  <div class="drop" id="mxDrop" role="menu"></div>
+
+  <section class="view" id="v-list" aria-label="Works, list"><div class="mx-list scroll" id="mxList"></div></section>
+  <section class="view" id="v-grid" aria-label="Works, two columns"><div class="mx-grid scroll" id="mxGrid"></div></section>
+  <section class="view" id="v-look" aria-label="Detail">
+    <p class="cap">Detail</p>
+    <h1 id="lookTitle"></h1>
+    <a class="go" id="lookGo" href="#"><span class="th"><img id="lookThumb" alt=""></span><span class="cap">View full work</span><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg></a>
+    <button type="button" class="up cap" id="lookUp"><span id="lookUpText">Browse series</span><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M6.5 14V1M1 6.5 6.5 1 12 6.5"/></svg></button>
+  </section>
+  <section class="view" id="v-work" aria-label="Work">
+    <div class="scroll" id="workScroll">
+      <div class="frame"><img id="workImg" alt=""></div>
+      <p class="l1 cap"><span><span>Original</span><span id="workLtd"><span class="bar-sep">|</span>Ltd. Ed.</span></span><span id="workYear"></span></p>
+      <h1 id="workTitle"></h1>
+      <p class="q" id="workQuote"></p>
+      <p class="l2 cap"><span id="workSeries"></span><span id="workSize"></span></p>
+      <div class="facts"><p id="workMedium"></p><p>Includes a certificate of authenticity</p></div>
+      <div class="links">
+        <a class="cap" id="workMail" href="#"><span>Inquire about the original</span><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg></a>
+      </div>
+      <a class="mx-next" id="workNext" href="#"><span class="th"><img id="nextThumb" alt=""></span><span><span class="cap">Next work</span><span class="mx-t" id="nextTitle"></span></span><svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg></a>
+    </div>
+  </section>
+</div>
+<nav id="mxMenu" aria-label="Mobile menu">
+  <a href="gallery.html" aria-current="page">Gallery</a>
+  <a href="About.dc.html">About</a>
+  <a href="Contact-tabs.dc.html">Contact</a>
+  <a href="works-index.html">Index</a>
+  <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
+  <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
+</nav>
+<div id="mxZoom" hidden><img alt=""><button type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
+<script src="gallery-mobile.js?v=1"></script>
 </body>
 </html>

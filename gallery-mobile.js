@@ -1,0 +1,175 @@
+/* (2026-12-27, Grace; chat: "mobile exploration part 2", made in a cloud coding session) Gallery under 1024px: the works (in the desktop Gallery's order) and the script
+   for the block #mx in gallery.html. MX_BACKDROPS: leave empty for a backdrop picked from every work, or list files to pick from. */
+/* The moving picture behind the Gallery is picked at random from this list each visit. Leave it empty to pick from every work, or list the files
+   to pick from, e.g. ['select_brilliance.jpg', 'core_upwelling.jpg']. */
+var MX_BACKDROPS = [];
+var MX_SERIES = ['Ascent', 'Convergence', 'Core', 'Select', 'Spectrum', 'Structure', 'The Turning', 'Tonal', 'Limited Edition'];
+var MX_WORKS = [
+  {"f": "select_brilliance.jpg", "s": "Select", "t": "Brilliance", "r": 1.565, "y": "2024", "q": "“Light reveals what was always there.”", "sl": "Series 4 / Select", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 1},
+  {"f": "core_script.jpg", "s": "Core", "t": "Script", "r": 1.553, "y": "2003", "q": "“Repeated strokes form a visual language.”", "sl": "Series 3 / Core", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 1},
+  {"f": "core_symbiosis.jpg", "s": "Core", "t": "Symbiosis", "r": 1.588, "y": "2003", "q": "“Distinct forms exist through mutual relationships.”", "sl": "Series 3 / Core", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 0},
+  {"f": "core_conduit.jpg", "s": "Core", "t": "Conduit", "r": 1.566, "y": "2003", "q": "“Pathways connect a shared structure.”", "sl": "Series 3 / Core", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 0},
+  {"f": "core_articulation.jpg", "s": "Core", "t": "Articulation", "r": 2.25, "y": "2023", "q": "“Individual forms define a shared rhythm.”", "sl": "Series 3 / Core", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "core_chamber.jpg", "s": "Core", "t": "Chamber", "r": 1.573, "y": "2003", "q": "“Defined spaces establish internal relationships.”", "sl": "Series 3 / Core", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 1},
+  {"f": "core_untitled.jpg", "s": "Core", "t": "Recurrence", "r": 1.513, "y": "2003", "q": "“The interplay between rhythm and impulse, revealing continuity without uniformity.”", "sl": "Series 3 / Core", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "core_habitat.jpg", "s": "Core", "t": "Habitat", "r": 1.558, "y": "2003", "q": "“Living forms establish a shared environment.”", "sl": "Series 3 / Core", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 0},
+  {"f": "core_affinity.jpg", "s": "Core", "t": "Affinity", "r": 1.545, "y": "2003", "q": "“Related forms create a unified field.”", "sl": "Series 3 / Core", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "core_upwelling.jpg", "s": "Core", "t": "Upwelling", "r": 1.431, "y": "1994", "q": "“Parallel forms organize a living field.”", "sl": "Series 3 / Core", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 0},
+  {"f": "core_emergence.jpg", "s": "Core", "t": "Emergence", "r": 1.544, "y": "2003", "q": "“Variation gives rise to complexity.”", "sl": "Series 3 / Core", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "the-turning_passage.jpg", "s": "The Turning", "t": "Passage", "r": 1.522, "y": "2024", "q": "“The journey continues.”", "sl": "Series 7 / The Turning", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 1},
+  {"f": "select_aurora.jpg", "s": "Select", "t": "Aurora", "r": 1.456, "y": "2024", "q": "“Creation unfolds through harmony.”", "sl": "Series 4 / Select", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 0},
+  {"f": "select_confluence.jpg", "s": "Select", "t": "Confluence", "r": 1.493, "y": "2024", "q": "“Movement gives rise to a shared course.”", "sl": "Series 4 / Select", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "select_emanation.jpg", "s": "Select", "t": "Emanation", "r": 1.576, "y": "2024", "q": "“Unity creates renewal.”", "sl": "Series 4 / Select", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "select_singularity.jpg", "s": "Select", "t": "Singularity", "r": 1.541, "y": "2024", "q": "“Creation begins from within.”", "sl": "Series 4 / Select", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "select_grove.jpg", "s": "Select", "t": "Grove", "r": 1.548, "y": "2024", "q": "“Rooted in nature, shared by connection.”", "sl": "Series 4 / Select", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "select_meridian.jpg", "s": "Select", "t": "Meridian", "r": 1.574, "y": "2024", "q": "“Growth follows an unseen order.”", "sl": "Series 4 / Select", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 1},
+  {"f": "select_resonance.jpg", "s": "Select", "t": "Resonance", "r": 1.58, "y": "2024", "q": "“Connection amplifies possibility.”", "sl": "Series 4 / Select", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 0},
+  {"f": "spectrum_biome.jpg", "s": "Spectrum", "t": "Biome", "r": 1.544, "y": "", "q": "“Diversity shapes the whole.”", "sl": "Series 5 / Spectrum", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "spectrum_archipelago.jpg", "s": "Spectrum", "t": "Archipelago", "r": 1.544, "y": "", "q": "“Separation reveals connection.”", "sl": "Series 5 / Spectrum", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "spectrum_opalescence.jpg", "s": "Spectrum", "t": "Opalescence", "r": 1.588, "y": "", "q": "“Light reveals the unseen.”", "sl": "Series 5 / Spectrum", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "spectrum_chroma.jpg", "s": "Spectrum", "t": "Chroma", "r": 1.566, "y": "", "q": "“Color gives form to diversity.”", "sl": "Series 5 / Spectrum", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "the-turning_discovery.jpg", "s": "Spectrum", "t": "Discovery", "r": 1.587, "y": "2024", "q": "“Possibility unfolds.”", "sl": "Series 5 / Spectrum", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "structure_cubicle.jpg", "s": "Structure", "t": "Cubicle", "r": 0.667, "y": "2025", "q": "“Planes construct an implied volume.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_within.jpg", "s": "Structure", "t": "Within", "r": 0.667, "y": "2025", "q": "“Line defines a space for color.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_cadence.jpg", "s": "Structure", "t": "Cadence", "r": 0.667, "y": "2025", "q": "“Color follows an arc of repeating forms.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 1},
+  {"f": "structure_crossings.jpg", "s": "Structure", "t": "Crossings", "r": 0.667, "y": "2025", "q": "“Color settles where forms overlap and diverge.”", "sl": "Series 6 / Structure", "m": "Acrylic and pastel on canvas", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_framework.jpg", "s": "Structure", "t": "Framework", "r": 0.667, "y": "2025", "q": "“Color settles within a framework of line and form.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_no-1.jpg", "s": "Structure", "t": "Equilibrium", "r": 0.667, "y": "2025", "q": "“Geometry and color coexist with suspended harmony.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_no-2.jpg", "s": "Structure", "t": "Periodicity", "r": 0.667, "y": "2025", "q": "“The recurrence of form establishes a measure of time and space.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_no-3.jpg", "s": "Structure", "t": "Divergence", "r": 0.667, "y": "2025", "q": "“Distinct forms follow separate paths from a shared origin.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_no-4.jpg", "s": "Structure", "t": "Reciprocity", "r": 0.667, "y": "2025", "q": "“The original relationship between form and framework is reversed, challenging the distinction between the two.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_still-point.jpg", "s": "Structure", "t": "Still Point", "r": 0.667, "y": "2025", "q": "“A vivid concentration of color, anchored within a composition defined by movement.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "structure_the-geometry-of-time.jpg", "s": "Structure", "t": "The Geometry of Time", "r": 0.667, "y": "2025", "q": "“Through repetition, overlap and diminishing scale, the composition gives physical dimension to the passage of time.”", "sl": "Series 6 / Structure", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "the-turning_character.jpg", "s": "The Turning", "t": "Character", "r": 1.545, "y": "2024", "q": "“Every mark leaves its mark.”", "sl": "Series 7 / The Turning", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "the-turning_momentum.jpg", "s": "The Turning", "t": "Momentum", "r": 1.504, "y": "2024", "q": "“Movement creates possibility.”", "sl": "Series 7 / The Turning", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "the-turning_the-calling.jpg", "s": "The Turning", "t": "The Calling", "r": 1.553, "y": "2024", "q": "“Purpose awaits.”", "sl": "Series 7 / The Turning", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 1},
+  {"f": "the-turning_horizon.jpg", "s": "The Turning", "t": "Horizon", "r": 1.568, "y": "2024", "q": "“Beyond awaits.”", "sl": "Series 7 / The Turning", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "the-turning_revelation.jpg", "s": "The Turning", "t": "Revelation", "r": 1.547, "y": "2024", "q": "“The ordinary made extraordinary.”", "sl": "Series 7 / The Turning", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 1},
+  {"f": "tonal_current.jpg", "s": "Tonal", "t": "Current", "r": 1.576, "y": "2024", "q": "“Everything flows.”", "sl": "Series 8 / Tonal", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "tonal_firelight.jpg", "s": "Tonal", "t": "Firelight", "r": 1.587, "y": "2024", "q": "“Warmth endures.”", "sl": "Series 8 / Tonal", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 1},
+  {"f": "tonal_vesper-2.jpg", "s": "Tonal", "t": "Vesper", "r": 1.553, "y": "2024", "q": "“The quiet deepens.”", "sl": "Series 8 / Tonal", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "tonal_vesper-1.jpg", "s": "Tonal", "t": "Vesper", "r": 1.583, "y": "2024", "q": "“Stillness remains.”", "sl": "Series 8 / Tonal", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "convergence_counterform.jpg", "s": "Convergence", "t": "Counterform", "r": 1.548, "y": "2024", "q": "“Complementary forms establish a shared structure.”", "sl": "Series 2 / Convergence", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "convergence_synthesis.jpg", "s": "Convergence", "t": "Synthesis", "r": 1.533, "y": "2024", "q": "“Independent elements become something greater.”", "sl": "Series 2 / Convergence", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "convergence_counterline.jpg", "s": "Convergence", "t": "Counterline", "r": 1.553, "y": "2024", "q": "“A shared boundary preserves distinction.”", "sl": "Series 2 / Convergence", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "convergence_counterpart.jpg", "s": "Convergence", "t": "Counterpart", "r": 1.549, "y": "2024", "q": "“Corresponding forms mirror across a shared divide.”", "sl": "Series 2 / Convergence", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "convergence_counterpoint.jpg", "s": "Convergence", "t": "Counterpoint", "r": 1.549, "y": "2024", "q": "“Independent gestures create a shared rhythm.”", "sl": "Series 2 / Convergence", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "convergence_convergence-7.jpg", "s": "Convergence", "t": "Convergence 7", "r": 1.613, "y": "2024", "q": "“Description text goes here”", "sl": "Series 2 / Convergence", "m": "Watercolor on paper", "z": "4″ × 6″", "l": 0},
+  {"f": "ascent_canyons.jpg", "s": "Ascent", "t": "Canyons", "r": 0.667, "y": "2025", "q": "“Ancient channels carve the landscape, exposing a terrain shaped from within.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_verdance.jpg", "s": "Ascent", "t": "Verdance", "r": 0.667, "y": "2025", "q": "“Layers of green and violet gather into a landscape alive with quiet renewal.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_living-current.jpg", "s": "Ascent", "t": "Living Current", "r": 0.667, "y": "2025", "q": "“Movement gathers, divides, and begins again, revealing a form that is never fixed.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 1},
+  {"f": "ascent_coastal-silence.jpg", "s": "Ascent", "t": "Coastal Silence", "r": 0.667, "y": "2025", "q": "“Stillness settles as movement comes to rest.”", "sl": "Series 1 / Ascent", "m": "Acrylic and pastel on canvas", "z": "6″ × 4″", "l": 1},
+  {"f": "ascent_shared-orbit.jpg", "s": "Ascent", "t": "Shared Orbit", "r": 0.667, "y": "2025", "q": "“Separate forms move within the same field, each shaped by the gravity of the whole.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_inner-eclipse.jpg", "s": "Ascent", "t": "Inner Eclipse", "r": 0.667, "y": "2025", "q": "“Light returns to its center, where every passage alters what remains.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_origin.jpg", "s": "Ascent", "t": "Origin", "r": 0.667, "y": "2025", "q": "“The first instructions unfold within a single helix.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_koi.jpg", "s": "Ascent", "t": "Koi", "r": 0.667, "y": "2025", "q": "“Beneath still waters, crimson forms weave through a landscape of quiet motion.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_overlook.jpg", "s": "Ascent", "t": "Overlook", "r": 0.667, "y": "2025", "q": "“From above, land and water trace a landscape shaped by quiet movement.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_no-1.jpg", "s": "Ascent", "t": "The Weight of Light", "r": 0.667, "y": "2025", "q": "“A moment of alignment, suspended between its border and the light that surrounds it.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_no-2.jpg", "s": "Ascent", "t": "Within and Without", "r": 0.667, "y": "2025", "q": "“Defined by layers of enclosure, the composition explores the relationship between interior space and its surroundings.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_no-3.jpg", "s": "Ascent", "t": "A Light Across the Water", "r": 0.667, "y": "2025", "q": "“Drawn from “the green light” in The Great Gatsby, this is a reflection on our experience as humans—our inclination to look toward the future while remaining inextricably tethered to the past.”\n\n“So we beat on, boats against the current, borne back ceaselessly into the past.”\n\n— F. Scott Fitzgerald, The Great Gatsby, 1925", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_no-4.jpg", "s": "Ascent", "t": "The Architecture of Chance", "r": 0.667, "y": "2025", "q": "“Finding order within the unexpected, not by eliminating uncertainty, but by discovering the possibilities within it.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 1},
+  {"f": "ascent_no-5.jpg", "s": "Ascent", "t": "Beautiful Discord", "r": 0.667, "y": "2025", "q": "“Contrasting colors and expressive gestures find cohesion and balance in a framework of geometry.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 1},
+  {"f": "ascent_no-6.jpg", "s": "Ascent", "t": "Latitude", "r": 0.667, "y": "2025", "q": "“The intersection of natural formations and imagined boundaries—a reminder that the world does not always conform to the lines we draw upon it.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 1},
+  {"f": "ascent_no-7.jpg", "s": "Ascent", "t": "Tributaries", "r": 0.667, "y": "2025", "q": "“Distinct paths converge, blurring the lines between the individual and the collective.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_no-8.jpg", "s": "Ascent", "t": "Nascent", "r": 0.667, "y": "2025", "q": "“The beginning of something soon to be defined, suspended between possibility and form.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "ascent_no-9.jpg", "s": "Ascent", "t": "Ephemeral", "r": 0.667, "y": "2025", "q": "“The space between experiencing something and remembering it.”", "sl": "Series 1 / Ascent", "m": "Watercolor on paper", "z": "6″ × 4″", "l": 0},
+  {"f": "tonal_canopy.jpg", "s": "Tonal", "t": "Canopy", "r": 1.58, "y": "2024", "q": "“Life surrounds us.”", "sl": "Series 8 / Tonal", "m": "Acrylic and pastel on canvas", "z": "4″ × 6″", "l": 0}
+];
+
+(function () {
+  var root = document.documentElement, mx = document.getElementById('mx'), menu = document.getElementById('mxMenu');
+  function $(id) { return document.getElementById(id); }
+  function each(l, f) { Array.prototype.forEach.call(l, f); }
+  var THUMB = 'assets/gal-thumbs-m70/', FULL = 'assets/works-m70-2000/';
+  var ARROW = '<svg class="arr" viewBox="0 0 17.6 15" aria-hidden="true"><path d="M1 7.5h15.6M10.1 1 16.6 7.5 10.1 14"/></svg>';
+  var byFile = {}; MX_WORKS.forEach(function (w) { byFile[w.f] = w; });
+  if (/[?&]nav=arrows/.test(location.search)) mx.classList.add('arrows');
+
+  /* the series shown (remembered while the tab is open) and the works in it, in the Gallery's order */
+  var series = 'All'; try { series = sessionStorage.getItem('mx-series') || 'All'; } catch (e) {}
+  if (series !== 'All' && MX_SERIES.indexOf(series) < 0) series = 'All';
+  if (!location.hash) series = 'All';   /* (since 2026-12-27, Grace) arriving from the menu: All Works, whatever series was looked at before */
+  function shown() { return MX_WORKS.filter(function (w) { return series === 'All' || (series === 'Limited Edition' ? w.l : w.s === series); }); }
+
+  /* the moving picture: two images, one fading over the other when the work changes */
+  var bgs = mx.querySelectorAll('.bg img'), bgN = 0, bgFile = null;
+  function setBg(w) { if (!w || w.f === bgFile) return; bgFile = w.f; var next = bgs[1 - bgN], old = bgs[bgN];
+    next.className = w.r < 1 ? 'tall' : ''; next.onload = function () { next.classList.add('on'); old.classList.remove('on'); };
+    next.src = FULL + w.f; bgN = 1 - bgN; markRow(); }
+  var pool = (typeof MX_BACKDROPS !== 'undefined' && MX_BACKDROPS.length ? MX_BACKDROPS.map(function (f) { return byFile[f]; }).filter(Boolean) : MX_WORKS);
+  var first = pool[Math.floor(Math.random() * pool.length)];
+
+  /* list and two columns */
+  var list = $('mxList'), grid = $('mxGrid');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function build() { var ws = shown();
+    list.innerHTML = ws.map(function (w) { return '<a href="#look=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(w.t) + '</span><span class="cap sub" hidden>View full work</span></span>' + ARROW + '</a>'; }).join('');
+    grid.innerHTML = ws.map(function (w) { return '<a href="#work=' + w.f + '"><span class="box"><img src="' + THUMB + w.f + '" alt="' + esc(w.t) + '" loading="lazy"></span><span class="mx-t">' + esc(w.t) + '</span></a>'; }).join('');
+    $('mxSeries').firstElementChild.textContent = series === 'All' ? 'All Works' : series;
+    each($('mxDrop').children, function (b) { if (b.getAttribute('data-s') === series) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    markRow(); }
+  /* the row of the work in the picture says View full work, and opens its page at once */
+  function markRow() { each(list.children, function (a) { var on = a.getAttribute('data-f') === bgFile;
+    a.querySelector('.sub').hidden = !on; a.style.fontWeight = on ? '700' : ''; a.setAttribute('href', (on ? '#work=' : '#look=') + a.getAttribute('data-f')); }); }
+  function rowIntoView() { var a = list.querySelector('a[data-f="' + bgFile + '"]'); if (a) list.scrollTop = Math.max(0, a.offsetTop - list.offsetTop); }
+
+  /* the series menu */
+  var drop = $('mxDrop'), sBtn = $('mxSeries');
+  drop.innerHTML = ['All'].concat(MX_SERIES).map(function (s) { return '<button type="button" role="menuitem" data-s="' + s + '">' + (s === 'All' ? 'All Works' : s) + '</button>'; }).join('');
+  function closeDrop() { mx.classList.remove('drop-open'); sBtn.setAttribute('aria-expanded', 'false'); }
+  sBtn.addEventListener('click', function (e) { e.stopPropagation(); sBtn.setAttribute('aria-expanded', mx.classList.toggle('drop-open')); });
+  function setSeries(s) { series = s; try { sessionStorage.setItem('mx-series', s); } catch (e) {} build(); list.scrollTop = 0; grid.scrollTop = 0; }
+  drop.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setSeries(b.getAttribute('data-s')); closeDrop();
+    if (mode === 'look') location.hash = '#list'; });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#mxDrop')) closeDrop(); });
+
+  /* list / two columns */
+  var view = 'list'; try { view = sessionStorage.getItem('mx-view') === 'grid' ? 'grid' : 'list'; } catch (e) {}
+  each(mx.querySelectorAll('.views button'), function (b) { b.addEventListener('click', function () { location.hash = '#' + b.getAttribute('data-view'); }); });
+
+  /* a work's neighbours: within the series shown, or the whole Gallery when the work is not in it */
+  function around(w, d) { var ws = shown(), i = ws.indexOf(w); if (i < 0) { ws = MX_WORKS; i = ws.indexOf(w); } return ws[(i + d + ws.length) % ws.length]; }
+
+  var mode = 'list', cur = null;
+  function route() { var h = decodeURIComponent(location.hash.replace('#', '')), m = /^(look|work)=(.+)$/.exec(h), w = m && byFile[m[2]];
+    closeDrop();
+    if (w && m[1] === 'look') { mode = 'look'; cur = w; setBg(w);
+      $('lookTitle').textContent = w.t; $('lookThumb').src = THUMB + w.f; $('lookGo').setAttribute('href', '#work=' + w.f);
+    } else if (w) { mode = 'work'; cur = w; setBg(w);
+      var img = $('workImg'); img.src = FULL + w.f; img.alt = w.t + ', ' + w.m.toLowerCase() + ' by Ned Church';
+      $('workLtd').hidden = !w.l; $('workYear').textContent = w.y; $('workTitle').textContent = w.t; $('workQuote').textContent = w.q; $('workQuote').hidden = !w.q;
+      $('workSeries').textContent = w.sl; $('workSize').textContent = w.z; $('workMedium').textContent = w.m;
+      $('workMail').setAttribute('href', 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + w.t));
+      var n = around(w, 1); $('workNext').setAttribute('href', '#work=' + n.f); $('nextThumb').src = THUMB + n.f; $('nextTitle').textContent = n.t;
+      $('workScroll').scrollTop = 0; $('mxBack').setAttribute('href', '#' + view);
+    } else { mode = h === 'grid' ? 'grid' : h === 'list' ? 'list' : view; view = mode; try { sessionStorage.setItem('mx-view', view); } catch (e) {}
+      each(mx.querySelectorAll('.views button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view); });
+      /* (since 2026-12-27, Grace) arriving at the Gallery (from the menu, or any fresh load) the list starts at its top, the first works in the Gallery's order; only coming back from a work does it return to that work's row */
+      var fresh = !bgFile; if (fresh) setBg(first); if (mode === 'list') setTimeout(fresh ? function () { list.scrollTop = 0; } : rowIntoView, 0); }
+    mx.setAttribute('data-mode', mode); }
+  $('lookUp').addEventListener('click', function () { if (cur && series !== 'All' && series !== cur.s && !(series === 'Limited Edition' && cur.l)) setSeries('All'); if (cur && series === 'All') setSeries(cur.s); view = 'list'; location.hash = '#list'; });
+  $('mxPrev').addEventListener('click', function () { if (cur) location.hash = '#work=' + around(cur, -1).f; });
+  $('mxNext').addEventListener('click', function () { if (cur) location.hash = '#work=' + around(cur, 1).f; });
+
+  /* Expand */
+  var zoom = $('mxZoom'), zImg = zoom.querySelector('img');
+  function openZoom() { if (!cur) return; zImg.src = FULL + cur.f; zImg.alt = cur.t; zoom.classList.remove('big'); zoom.hidden = false; }
+  function closeZoom() { zoom.hidden = true; }
+  $('mxExpand').addEventListener('click', openZoom); $('workImg').addEventListener('click', openZoom);
+  zImg.addEventListener('click', function () { var big = zoom.classList.toggle('big'); if (big) { zoom.scrollLeft = (zoom.scrollWidth - zoom.clientWidth) / 2; zoom.scrollTop = (zoom.scrollHeight - zoom.clientHeight) / 2; } });
+  zoom.querySelector('button').addEventListener('click', closeZoom);
+
+  /* menu, Dark / Light (remembered, shared with the About pages) */
+  var btn = $('mxMenuBtn');
+  function closeMenu() { document.body.classList.remove('mx-menu-open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu'); }
+  btn.addEventListener('click', function () { var o = document.body.classList.toggle('mx-menu-open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); });
+  menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') === '#') { e.preventDefault(); return; } if (e.target === menu || a) closeMenu(); });
+  mx.querySelector('[data-search-open]').addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeDrop(); closeZoom(); } });
+  function setMode(m) { root.setAttribute('data-theme', m); each(menu.querySelectorAll('.mode button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m); }); try { localStorage.setItem('mx-theme', m); } catch (e) {} }
+  each(menu.querySelectorAll('.mode button'), function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  setMode(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+  build(); addEventListener('hashchange', route); route();
+})();
+
