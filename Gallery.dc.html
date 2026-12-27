@@ -857,11 +857,13 @@ class Component extends DCLogic {
       const p0 = text.querySelector('p'), cs0 = getComputedStyle(p0), cx = this.capCtx || (this.capCtx = document.createElement('canvas').getContext('2d'));
       cx.font = cs0.fontWeight + ' ' + cs0.fontSize + ' ' + cs0.fontFamily; const mt = cx.measureText('ORIGINAL');
       const capOff = (p0.getBoundingClientRect().top - text.getBoundingClientRect().top) + (p0.getBoundingClientRect().height - mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2 + mt.fontBoundingBoxAscent - mt.actualBoundingBoxAscent;
-      const iw0 = img.parentElement, colGap = (iw0.getBoundingClientRect().top - parseFloat(getComputedStyle(iw0).marginTop)) - (text.getBoundingClientRect().top - parseFloat(cs0.marginTop && getComputedStyle(text).marginTop));   // (the work's column starts lower than the text's)
-      // (since 2026-12-11, Grace) the text centred on the work again, from both blocks' real heights (the 12-10 top alignment undone)
-      // (since 2026-12-21, Grace) every text at the same place: C from the shared sheet's height (Articulation's is shorter) and one text height
-      const ih = img.offsetHeight || h, sh = (iw + g) * 2049 / 3200, th = H_TEXT_H * fs, C = Math.max(colGap + sh / 2, th / 2), iT = Math.max(0, C - colGap - ih / 2), tT = Math.max(0, C - th / 2), H2 = Math.max(C - colGap + sh / 2, tT + th); void capOff; void H; void T;
-      vt = [iT, tT, H2].map(v => v.toFixed(1)).join(' ');
+      void capOff; void h; void H;
+      // (since 2026-12-27, Grace) the work's middle on the middle of the screen under the header, as the verticals, and never up over the Back link. It goes by the
+      // screen and the work alone: it used to measure from the text, which another script (dataset.mid, near the end of this file) moves to the work's middle, so the two
+      // pushed each other down, by a different amount on each load. That script still puts the text on the work's middle.
+      const block = img.parentElement.parentElement, hdr = document.querySelector('header'), hb = hdr ? hdr.offsetHeight : 0, ih = img.offsetHeight || h, th = H_TEXT_H * fs;
+      const top0 = block.getBoundingClientRect().top + window.scrollY, iT = Math.max(0, hb + (window.innerHeight - hb) / 2 - top0 - ih / 2), tT = Math.max(0, iT + ih / 2 - th / 2);
+      vt = [iT, tT, iT + ih].map(v => v.toFixed(1)).join(' ');
     }
     // (since 2026-12-21, Grace) desktop, a vertical work: the work and its text centred on the screen as one block, every one in exactly the
     // same place: centred as if each text were V_TEXT_W wide (for a few hours it went by each text's own longest line, and the works jumped)
@@ -1319,7 +1321,7 @@ const nearArt = (e, pad = 20) => {
       viewTouchStart: (e) => this.viewTouchStart(e),
       enquireHref: 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + (d ? d.title : '')),
       detailGap: !m && this.state.detailRatio < 1 ? (oneCol ? 'var(--vert-gap)' : '0px') : '32px',   // (since 2026-11-17) side by side, verticals start right on the underline
-      detailAlign: oneCol || this.state.detailRatio < 1 ? 'start' : 'center',   // (since 2026-12-06, Grace) stacked: always from the top; centred in a tall window, a work with a longer text started higher
+      detailAlign: 'start',   // stacked: always from the top (2026-12-06, Grace); side by side: measureDetail() places the work (2026-12-27)
       detailRight: pinV ? (this.state.detailC || 0).toFixed(1) + 'px' : '0px',   // (since 2026-12-21, Grace) side by side, a vertical work and its text centred on the screen as one block, by measureDetail() (a visual offset: the other measuring is unaffected; it was 35px)
       detailLift: this.state.tablet ? '0px' : '-1.0905vh',   // (since 2026-11-23, Grace) desktop: the artwork and its text 20px higher on Ned's 3840 x 1834, the same share of the height on other desktops (about 8px at 1280 x 720)   // (2026-11-15 to 11-17 verticals sat 15px higher to keep the magnify icon on screen; undone once the icon moved beside the work)   // (since 2026-11-09) verticals over 2500px sit 32px higher, see --vert-gap
       detailInfoPad: m ? '0' : '48px',
