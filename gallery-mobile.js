@@ -165,6 +165,15 @@ var MX_WORKS = [
   each(zoom.querySelectorAll('.zs button'), function (b) { b.addEventListener('click', function () { zSet(zs + 0.5 * b.getAttribute('data-z')); }); });
   addEventListener('resize', function () { if (!zoom.hidden) zSet(zs); });
   zoom.querySelector('.x').addEventListener('click', closeZoom);
+  /* (since 2026-12-27, Grace) Gallery always opens the same way: All Works, the list from its first row (Brilliance). That holds for Gallery in the menu
+     tapped while already here, for the page brought back by the browser's Back, and against the browser putting an old scroll position back. */
+  function home() { closeMenu(); touched = false; if (series !== 'All') setSeries('All'); view = 'list'; if (location.hash !== '#list') location.hash = '#list'; else route();
+    [0, 60, 300, 900].forEach(function (t) { setTimeout(function () { if (mode === 'list' && !touched) list.scrollTop = 0; }, t); }); }
+  var touched = false; ['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(function (n) { mx.addEventListener(n, function () { touched = true; }, { passive: true }); });   /* once the visitor has touched the page it is theirs to scroll */
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  each(document.querySelectorAll('#mxMenu a[href="gallery.html"]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); home(); }); });
+  addEventListener('pageshow', function (e) { if (e.persisted) home(); });
+  if (!/^#(look|work)=/.test(location.hash)) [60, 300, 900].forEach(function (t) { setTimeout(function () { if (mode === 'list' && !touched) list.scrollTop = 0; }, t); });
   /* (since 2026-12-27, Grace) a swipe left goes to the next work in the line-up, a swipe right to the one before: on the list the moving painting changes
      (and its row comes to the top), on Detail and on the work's page the screen changes to that work */
   var sx = null, sy = 0;
