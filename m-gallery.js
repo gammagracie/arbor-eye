@@ -12,7 +12,7 @@
   /* the series shown (remembered while the tab is open) and the works in it, in the Gallery's order */
   var series = 'All'; try { series = sessionStorage.getItem('mx-series') || 'All'; } catch (e) {}
   if (series !== 'All' && MX_SERIES.indexOf(series) < 0) series = 'All';
-  if (!location.hash) series = 'All';   /* (since 2026-12-27, Grace) arriving from the menu: All Works, whatever series was looked at before */
+  if (!/^#(look|work)=/.test(location.hash)) series = 'All';   /* (since 2026-12-27, Grace) arriving from the menu: All Works, whatever series was looked at before */
   function shown() { return MX_WORKS.filter(function (w) { return series === 'All' || (series === 'Limited Edition' ? w.l : w.s === series); }); }
 
   /* the moving picture: two images, one fading over the other when the work changes */
