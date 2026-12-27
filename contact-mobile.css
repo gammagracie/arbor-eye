@@ -42,8 +42,10 @@
 
   /* the tabs locked at the foot (Contact / Shipping), as on About */
   #mx .tabs { position: relative; z-index: 6; flex: none; display: flex; gap: 40px; margin: 0 var(--pad); padding: 26px 0 calc(26px + env(safe-area-inset-bottom)); border-top: 1px solid var(--mx-line); }
-  #mx .tabs a { padding: 0 0 6px; font-size: 12px; line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--mx-soft); border-bottom: 1px solid transparent; transition: color 0.3s ease, border-color 0.3s ease; }
-  #mx .tabs a[aria-current] { color: var(--mx-ink); font-weight: 700; border-bottom-color: currentColor; }
+  #mx .tabs a { position: relative; padding: 0 0 7px; font-size: 12px; line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--mx-soft); transition: color 0.3s ease; }
+  #mx .tabs a::after { content: ""; position: absolute; left: 0; right: 0.18em; bottom: 0; height: 1px; background: currentColor; transform: scaleY(0.5); transform-origin: bottom; opacity: 0; transition: opacity 0.3s ease; }   /* (since 2026-12-27, Grace) half a pixel (a 0.5px border gets rounded to 1px), ending with the last letter */
+  #mx .tabs a[aria-current]::after { opacity: 1; }
+  #mx .tabs a[aria-current] { color: var(--mx-ink); font-weight: 700; }
 
   #mx .mx-main { position: relative; flex: 1; min-height: 0; }
   #mx .screen { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s 0.18s; }

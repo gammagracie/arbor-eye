@@ -150,7 +150,7 @@ var MX_WORKS = [
   /* a work's neighbours: within the series shown, or the whole Gallery when the work is not in it */
   function around(w, d) { var ws = shown(), i = ws.indexOf(w); if (i < 0) { ws = MX_WORKS; i = ws.indexOf(w); } return ws[(i + d + ws.length) % ws.length]; }
 
-  var mode = 'list', cur = null;
+  var mode = 'list', cur = null, fromIndex = /[?&]from=index\b/.test(location.search);   /* (since 2026-12-27, Grace) a work opened from the Index goes back to the Index, until the Gallery itself is opened */
   function route() { var h = decodeURIComponent(location.hash.replace('#', '')), m = /^(?:look|work)=(.+)$/.exec(h), w = m && byFile[m[1]];
     closeDrop();
     if (w) { mode = 'work'; cur = w; setBg(w);
@@ -159,8 +159,8 @@ var MX_WORKS = [
       $('workSeries').textContent = w.sl.replace(' / ', ', '); $('workSize').textContent = w.z; $('workMedium').textContent = w.m;
       $('workMail').setAttribute('href', 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + w.t));
       $('workBuy').setAttribute('href', 'Gallery.dc.html?print#' + encodeURIComponent(w.f));
-      $('workScroll').scrollTop = 0; $('mxBack').setAttribute('href', '#' + view);
-    } else { mode = h === 'grid' ? 'grid' : h === 'list' ? 'list' : view; view = mode; try { sessionStorage.setItem('mx-view', view); } catch (e) {}
+      $('workScroll').scrollTop = 0; $('mxBack').setAttribute('href', fromIndex ? 'works-index.html' : '#' + view); $('mxBack').textContent = '< Go back to ' + (fromIndex ? 'index' : 'gallery');
+    } else { if (fromIndex) { fromIndex = false; history.replaceState(null, '', location.pathname + location.hash); } mode = h === 'grid' ? 'grid' : h === 'list' ? 'list' : view; view = mode; try { sessionStorage.setItem('mx-view', view); } catch (e) {}
       each(mx.querySelectorAll('.views button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view); });
       /* (since 2026-12-27, Grace) arriving at the Gallery (from the menu, or any fresh load) the list starts at its top, the first works in the Gallery's order; only coming back from a work does it return to that work's row */
       var fresh = !bgFile; if (fresh) setBg(shown()[0]); if (mode === 'list') setTimeout(fresh ? function () { toTop(); } : rowIntoView, 0); }

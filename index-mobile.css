@@ -1,0 +1,65 @@
+/* (2026-12-27, Grace) Index under 1024px: the Index of the Mobile Exploration page (mobile-exploration.html#index) in place of the page's own. The markup
+   is the block #mx at the end of works-index.html, the script index-mobile.js. Nothing here applies at 1024px and wider. Always dark. The header and
+   the menu are the Gallery's (gallery-mobile.css): change them in both. */
+@media (min-width: 1024px) { #mx, #mxMenu, #mxZoom { display: none !important; } }
+@media (max-width: 1023px) {
+  html[data-theme="dark"]  { --mx-bg: #151618; --mx-bg-rgb: 21, 22, 24; --mx-ink: #FFFFFF; --mx-text: #E4E3E0; --mx-soft: #A9A7A2; --mx-line: rgba(255, 255, 255, 0.34); }
+  /* (since 2026-12-27, Grace) one glow for every picture on the Gallery screens, always dark, Dark and Light alike: the phone homepage's thumbnails' (home-panel.css); twice the size round the large work on its own page */
+  :root { --mx-dark-glow: 0 0 6px 6px rgba(0, 0, 0, 0.33), 0 3px 12px rgba(0, 0, 0, 0.385); --mx-dark-glow-2: 0 0 12px 12px rgba(0, 0, 0, 0.33), 0 6px 24px rgba(0, 0, 0, 0.385); }
+  html, body { background: var(--mx-bg) !important; }
+  body { min-width: 0 !important; overflow: hidden !important; }
+  .page, body > footer { display: none !important; }   /* the page's own header, rows of works and footer */
+  #mx, #mxMenu, #mxZoom { --pad: 24px; --head: 83px; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  #mx *, #mxMenu *, #mxZoom * { box-sizing: border-box; }
+  #mx a, #mxMenu a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  #mx button, #mxMenu button, #mxZoom button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #mx { position: fixed; z-index: 50; inset: 0; display: flex; flex-direction: column; height: 100vh; height: 100svh; background: var(--mx-bg); color: var(--mx-text); font-size: 15px; line-height: 1.6; overflow: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
+  #mx h1 { margin: 0; font-family: "EB Garamond", "Times New Roman", serif; font-weight: 400; font-size: 26px; line-height: 1.25; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mx-ink); }
+  #mx .cap { font-size: 12px; line-height: 1.3; letter-spacing: 0.22em; text-transform: uppercase; }
+  #mx .arr { flex: none; display: block; width: 26px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* header: logo, search, menu, always white here */
+  #mx .head { position: absolute; z-index: 30; top: 0; left: 0; right: 0; height: var(--head); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); color: #FFFFFF; }
+  #mx .head .mx-logo { display: block; width: 184px; translate: 0 1.5px; }
+  #mx .head .mx-logo img { display: block; width: 100%; height: auto; filter: invert(1); }
+  #mx .head .mx-icons { display: flex; align-items: center; gap: 4.5px; margin-right: -9.5px; translate: 0 9px; }
+  #mx .head .mx-icons button { width: 44px; height: 44px; display: grid; place-items: center; }
+  #mx .head svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  #mx .scrim { position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css; the tints in two columns and on the work page start under the header (83px) so they add nothing to it */
+  #mx .mx-burger { gap: 5px; align-content: center; scale: 1.25; }
+  #mx .mx-burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+  body.mx-menu-open #mx .mx-burger i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  body.mx-menu-open #mx .mx-burger i:nth-child(2) { opacity: 0; }
+  body.mx-menu-open #mx .mx-burger i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  body.mx-menu-open #mx .head { position: fixed; z-index: 110; background: #000; }
+  #mxMenu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s; }
+  body.mx-menu-open #mxMenu { clip-path: inset(0); visibility: visible; }
+  #mxMenu { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }   /* (since 2026-12-26, Grace) menu-line.js sets this menu's side padding from the old header's logo, which is hidden here; a measurement taken at a wider window stayed and pushed the links to the middle. This menu always keeps the 24px margins. */
+  #mxMenu a { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+  #mxMenu a:last-child { border-bottom: none; }
+  #mxMenu a[aria-current] { font-weight: 700; }
+
+  /* the title and the series menu stay under the header; the works scroll below them and fade at the top as the Gallery's two columns do */
+  #mx .idx-top { position: absolute; z-index: 20; top: calc(var(--head) + 14px); left: var(--pad); right: var(--pad); display: flex; align-items: center; justify-content: space-between; height: 72px; padding-bottom: 14px; border-bottom: 1px solid var(--mx-line); color: var(--mx-ink); }
+  #mx .idx-top .pick { display: flex; align-items: center; gap: 10px; height: 44px; font-size: 13px; letter-spacing: 0.2em; line-height: 1.3; text-transform: uppercase; }
+  #mx .idx-top .pick svg { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform 0.2s ease; }
+  #mx.drop-open .idx-top .pick svg { transform: rotate(180deg); }
+  #mx .drop { position: absolute; z-index: 25; top: calc(var(--head) + 66px); right: calc(var(--pad) - 14px); min-width: 220px; padding: 8px 0; background: #0C0D0F; color: #FFFFFF; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); visibility: hidden; clip-path: inset(0 -60px 100% -60px); transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s; }   /* (since 2026-12-27, Grace) it draws downwards */
+  #mx.drop-open .drop { visibility: visible; clip-path: inset(0 -60px -70px -60px); }
+  #mx .drop button { display: block; width: 100%; padding: 12px 22px 12px 14px; text-align: left; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+  #mx .drop button[aria-current] { opacity: 1; font-weight: 700; }
+  #mx .works { position: absolute; inset: calc(var(--head) + 86px) 0 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 34px var(--pad) calc(48px + env(safe-area-inset-bottom)); -webkit-mask-image: linear-gradient(transparent, #000 30px); mask-image: linear-gradient(transparent, #000 30px); }
+  #mx .works section:not([hidden]) ~ section { margin-top: 40px; }
+  #mx .works h2 { margin: 0 0 18px; font: inherit; font-size: 13px; line-height: 1.3; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mx-ink); }
+  /* upright works five to a row, wide ones three; every sheet in a row the same size (a sliver of its paper may be trimmed), a much wider work keeps its own shape */
+  #mx .ig { display: grid; gap: 10px; align-items: center; }
+  #mx .ig.v { grid-template-columns: repeat(5, 1fr); }
+  #mx .ig.h { grid-template-columns: repeat(3, 1fr); }
+  #mx .ig + .ig { margin-top: 10px; }
+  #mx .ig a, #mx .ig img { display: block; width: 100%; }
+  #mx .ig img { height: auto; object-fit: cover; }
+  #mx .ig.v img { aspect-ratio: 2 / 3; }
+  #mx .ig.h img:not(.own) { aspect-ratio: 600 / 388; }
+  #mx .end { display: flex; align-items: center; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--mx-line); font-size: 13px; line-height: 1.3; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mx-ink); }
+  @media (min-width: 700px) { #mx .ig { gap: 14px; } #mx .ig + .ig { margin-top: 14px; } #mx .ig.v { grid-template-columns: repeat(7, 1fr); } #mx .ig.h { grid-template-columns: repeat(4, 1fr); } }
+}

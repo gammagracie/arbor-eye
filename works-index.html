@@ -304,6 +304,10 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
 <link rel="stylesheet" href="nav-index.css?v=36">
+<!-- (since 2026-12-27, Grace) under 1024px: the phone and tablet Index (the block #mx before the end of the page) -->
+<script>document.documentElement.setAttribute('data-theme', 'dark');   /* (since 2026-12-27, Grace) the mobile views are always dark; the Dark / Light choice is gone, and one saved earlier is not read */</script>
+<link rel="stylesheet" href="index-mobile.css?v=1">
+<script src="index-mobile.js?v=1" defer></script>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
 <script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 <style>/* (since 2026-12-09, Grace: "remove year dropdown everywhere") the YEAR menu hidden; it keeps its place so nothing else moves */ #fmYear { visibility: hidden !important; pointer-events: none !important; }</style>
@@ -1176,5 +1180,31 @@ addEventListener('wheel', () => { clearTimeout(revealT); revealT = setTimeout(re
 <script src="touch-zoom.js?v=1"></script>
 <script src="zoom-view.js?v=9"></script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
+<!-- (since 2026-12-27, Grace) under 1024px: the phone and tablet Index, from the Mobile Exploration page -->
+<div id="mx">
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="head" role="banner">
+    <a class="mx-logo" href="index.html" aria-label="Arbor &amp; Eye"><img src="uploads/logo-tol.svg" alt=""></a>
+    <div class="mx-icons">
+      <button type="button" data-search-open aria-label="Search"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></svg></button>
+      <button type="button" class="mx-burger" id="mxMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mxMenu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="idx-top">
+    <h1>Index</h1>
+    <button type="button" class="pick" id="mxSeries" aria-haspopup="true" aria-expanded="false"><span>All Series</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+  </div>
+  <div class="drop" id="mxDrop" role="menu" aria-label="Series"></div>
+  <div class="works" id="mxWorks" tabindex="0" role="region" aria-label="Works by series">
+    <a class="end" href="Contact-tabs.dc.html"><span>Get in touch</span><svg class="arr" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 7.5h24M18.5 1 25 7.5 18.5 14"/></svg></a>
+  </div>
+</div>
+<nav id="mxMenu" aria-label="Mobile menu">
+  <a href="gallery.html">Gallery</a>
+  <a href="About.dc.html">About</a>
+  <a href="Contact-tabs.dc.html">Contact</a>
+  <a href="works-index.html" aria-current="page">Index</a>
+  <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
+</nav>
 </body>
 </html>

@@ -89,9 +89,12 @@
 
   /* (since 2026-12-24, Grace) the About tabs: one bar for all four screens, always at the foot of the screen, under the line */
   #mx .tabs { flex: none; display: flex; justify-content: space-between; margin: 0 var(--pad); padding: 30px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--mx-line); }
-  #mx .tabs a { padding: 0 0 6px; font-size: 12px; line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--mx-soft); border-bottom: 1px solid transparent; transition: color 0.3s ease, border-color 0.3s ease; }
+  #mx .tabs a { position: relative; padding: 0 0 7px; font-size: 12px; line-height: 1.2; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--mx-soft); transition: color 0.3s ease; }
+  #mx .tabs a::after { content: ""; position: absolute; left: 0; right: 0.18em; bottom: 0; height: 1px; background: currentColor; transform: scaleY(0.5); transform-origin: bottom; opacity: 0; transition: opacity 0.3s ease; }   /* (since 2026-12-27, Grace) half a pixel (a 0.5px border gets rounded to 1px), ending with the last letter */
+  #mx .tabs a[aria-current]::after { opacity: 1; }
   #mx .tabs a:last-child { margin-right: -0.18em; }
-  #mx .tabs a[aria-current] { color: var(--mx-ink); font-weight: 700; border-bottom-color: currentColor; }
+  #mx .tabs a[data-tab="tree"] { word-spacing: -0.2em; }   /* (since 2026-12-27, Grace) the words of Tree of Life closer; the line under the open tab 0.5px (was 1px), on Contact's tabs too */
+  #mx .tabs a[aria-current] { color: var(--mx-ink); font-weight: 700; }
   @media (min-width: 648px) { #mx .tabs { justify-content: flex-start; gap: 40px; } }
   /* under 350px (the page used to stop shrinking there) the four tabs get smaller, tighter letters so they still fit with space between */
   @media (max-width: 349px) { #mx .tabs a { font-size: 10.5px; letter-spacing: 0.1em; } #mx .tabs a:last-child { margin-right: -0.1em; } }
