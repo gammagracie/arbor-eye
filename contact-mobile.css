@@ -24,7 +24,7 @@
   #mx .head .icons { display: flex; align-items: center; gap: 4.5px; margin-right: -9.5px; translate: 0 9px; }
   #mx .head .icons button { width: 44px; height: 44px; display: grid; place-items: center; }
   #mx .head svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-  #mx .scrim { position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 190px; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.86), rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.22) 78%, rgba(0,0,0,0)); }
+  #mx .scrim { position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css */
   #mx .burger { gap: 5px; align-content: center; scale: 1.25; }
   #mx .burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
   body.mx-menu-open #mx .burger i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
@@ -53,7 +53,6 @@
   /* the photo: Ned at his window, from the top of the screen, fading into the ground */
   #mx .photo { position: relative; flex: none; height: min(43vh, 520px); height: min(43svh, 520px); min-height: 250px; overflow: hidden; background: #222; }
   #mx .photo img { position: absolute; left: 0; top: -30px; width: 100%; height: calc(100% + 30px); object-fit: cover; object-position: 46% 42%; filter: brightness(1.14); }   /* Triptych Profile, Enhanced (Grace, 2026-12-26), 4:3. (since 2026-12-26, Grace) 30px taller and raised by as much: the ceiling band above the windows is out of sight, so sky runs to the top and Ned sits 20px higher. A little brighter. */
-  #mx .scrim { height: 132px; background: linear-gradient(rgba(0,0,0,0.84), rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.24) 78%, rgba(0,0,0,0)); }   /* (since 2026-12-26, Grace) the dark gradient behind the logo and icons again, as strong as the Gallery's but ending just under the header, so the sky below stays bright */
   /* (since 2026-12-27, Grace) Contact: once the photo has loaded it grows slowly to 120% over 5s and stops. It grows from the top of Ned's head, so his head stays where it was, clear of the logo. Shipping: the sculpture 20px higher. */
   #mx .photo:not(.tol) img { transform-origin: 39% 31%; transition: transform 5s ease-out; }
   #mx .photo:not(.tol) img.zoom { transform: scale(1.2); }

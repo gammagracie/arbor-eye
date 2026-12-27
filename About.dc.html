@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=33">
+<link rel="stylesheet" href="nav-index.css?v=34">
 <style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
 @media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
@@ -68,7 +68,7 @@
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
 <!-- (2026-12-24, Grace) under 1024px: the Mobile Exploration layouts (#mx, at the end of the page); dark unless Light was chosen in its menu -->
 <script>try { var mxT = localStorage.getItem('mx-theme'); document.documentElement.setAttribute('data-theme', mxT === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
-<link rel="stylesheet" href="about-mobile.css?v=19">
+<link rel="stylesheet" href="about-mobile.css?v=20">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -913,7 +913,7 @@ class Component extends DCLogic {
   </div>
   <div class="mx-main">
     <section class="screen on" id="mx-bio" data-over aria-labelledby="mx-h-bio">
-      <div class="photo full"><img loading="lazy" src="./uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on" style="object-position: 50% 12%"></div>
+      <div class="photo full"><picture><source media="(max-width: 599px)" srcset="uploads/about/ned-portrait-phone.webp"><img class="mx-ned" loading="lazy" src="./uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on"></picture></div>
       <div class="body">
         <h1 id="mx-h-bio">Ned Church</h1>
         <div class="mx-copy" tabindex="0" role="region" aria-labelledby="mx-h-bio">
@@ -926,7 +926,7 @@ class Component extends DCLogic {
     <section class="screen" id="mx-tree" data-over aria-labelledby="mx-h-tree">
       <div class="photo tree">
         <div class="fig"><img src="uploads/about/resurrection-fresco.webp" alt="Piero della Francesca’s fresco The Resurrection of Christ" loading="lazy"><img class="sculpt" src="uploads/about/tree-of-life-sculpture.webp" alt="The steel Tree of Life sculpture, its ampersand round the stem" loading="lazy">
-        <button type="button" class="more" id="mxLbOpen" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4.5" width="10" height="10"/><path d="M4.5 4.5v-3h10v10h-3"/></svg><span>5 photos</span></button></div>
+</div>
       </div>
       <div class="body">
         <h1 id="mx-h-tree">Tree of Life</h1>
@@ -954,11 +954,9 @@ class Component extends DCLogic {
     </section>
     <section class="screen" id="mx-studio" data-over aria-labelledby="mx-h-studio">
       <div class="photo full car">
-        <img loading="lazy" src="uploads/about/studio-table.webp" alt="Small paintings, pans of watercolor and tape laid out on the studio table" style="object-position: 40% 50%">
+        <img src="uploads/about/studio-room.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="object-position: 40% 50%">
         <img src="uploads/about/watercolors.webp" alt="Watercolor palettes and postcards on the work table" loading="lazy">
         <img src="uploads/about/tools.webp" alt="Brush roll and watercolor pans on the desk" loading="lazy">
-        <img src="uploads/about/studio-room.webp" alt="Ned Church in his wheelchair at the studio window, painting, with Lake Champlain and the mountains beyond" loading="lazy" style="object-position: 40% 50%">
-        <img src="uploads/about/video_still.webp" alt="Film still — a painter at an easel in the studio" loading="lazy">
       </div>
       <div class="body">
         <div class="hrow"><h1 id="mx-h-studio">Studio</h1><div class="dots"></div></div>
@@ -979,17 +977,6 @@ class Component extends DCLogic {
   <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
   <div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="dark">Dark</button><span aria-hidden="true">/</span><button type="button" data-mode="light">Light</button></div>
 </nav>
-<div id="mxLb" role="dialog" aria-modal="true" aria-label="Tree of Life photos" hidden>
-  <div class="lb-slides">
-    <img src="assets/works-m70-2000/tree-of-life_1.jpg" alt="The steel Tree of Life sculpture, its leaves and the ampersand round its stem" loading="lazy">
-    <img src="assets/works-m70-2000/tree-of-life_2.jpg" alt="The sculpture close up: its leaves and the top of the ampersand" loading="lazy">
-    <img src="assets/works-m70-2000/tree-of-life_3.jpg" alt="The original Tree of Life pin" loading="lazy">
-    <img src="assets/works-m70-2000/tree-of-life_4.jpg" alt="The Tree of Life sculpture, whole" loading="lazy">
-    <img src="assets/works-m70-2000/tree-of-life_5.jpg" alt="The sculpture and the pin side by side" loading="lazy">
-  </div>
-  <button type="button" class="lb-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
-  <div class="lb-bar"><button type="button" class="lb-prev" aria-label="Show the photo before"><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M29 8H1M8 1L1 8l7 7"/></svg></button><span class="lb-n" aria-live="polite"></span><button type="button" class="lb-next" aria-label="Show the next photo"><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h28M22 1l7 7-7 7"/></svg></button></div>
-</div>
-<script src="about-mobile.js?v=2"></script>
+<script src="about-mobile.js?v=3"></script>
 </body>
 </html>

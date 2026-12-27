@@ -1,9 +1,9 @@
 /* (2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) About under 1024px: the Mobile Exploration screens
    in About.dc.html (#mx). One screen at a time by the address's # (#biography, #tree, #process, #studio, as the desktop tabs), crossfading;
    one tab bar at the foot; the menu; Dark / Light; Process's and Studio's photos (tap or swipe the photo, or its dots; a film plays while
-   it is the one shown); and Tree of Life's five pictures in a lightbox (#mxLb), opened from the fresco. */
+   it is the one shown). */
 (function () {
-  var root = document.documentElement, mx = document.getElementById('mx'), menu = document.getElementById('mxMenu'), lb = document.getElementById('mxLb');
+  var root = document.documentElement, mx = document.getElementById('mx'), menu = document.getElementById('mxMenu');
   if (!mx || !menu) return;
   var mq = matchMedia('(max-width: 1023px)'), each = function (l, f) { [].forEach.call(l, f); };
   var ids = { '': 'bio', bio: 'bio', biography: 'bio', tree: 'tree', process: 'process', studio: 'studio' }, cur = null;
@@ -23,7 +23,7 @@
     cur = id; over(); films(sec);
   }
   addEventListener('hashchange', show); show();
-  mq.addEventListener('change', function () { closeMenu(); closeLb(); films(document.getElementById('mx-' + cur)); });
+  mq.addEventListener('change', function () { closeMenu(); films(document.getElementById('mx-' + cur)); });
 
   /* the text fades in under its heading once it has been scrolled */
   each(mx.querySelectorAll('.mx-copy'), function (c) { c.addEventListener('scroll', function () { c.classList.toggle('up', c.scrollTop > 2); }, { passive: true }); });
@@ -48,30 +48,13 @@
     go(0);
   });
 
-  /* Tree of Life's pictures, over the whole screen */
-  var lbImgs = lb.querySelectorAll('.lb-slides img'), lbN = 0, lbFrom = null;
-  function lbGo(k) { lbN = (k + lbImgs.length) % lbImgs.length;
-    each(lbImgs, function (im, i) { im.classList.toggle('on', i === lbN); if (Math.abs(i - lbN) <= 1) im.loading = 'eager'; });
-    lb.querySelector('.lb-n').textContent = (lbN + 1) + ' / ' + lbImgs.length; }
-  function openLb() { lbFrom = document.activeElement; lb.hidden = false; lbGo(0); lb.querySelector('.lb-x').focus(); }
-  function closeLb() { if (lb.hidden) return; lb.hidden = true; if (lbFrom && lbFrom.focus) lbFrom.focus(); }
-  mx.querySelector('.photo.tree .fig').addEventListener('click', openLb);
-  lb.querySelector('.lb-x').addEventListener('click', closeLb);
-  lb.querySelector('.lb-prev').addEventListener('click', function () { lbGo(lbN - 1); });
-  lb.querySelector('.lb-next').addEventListener('click', function () { lbGo(lbN + 1); });
-  var lbSwiped = swipe(lb.querySelector('.lb-slides'), function (d) { lbGo(lbN + d); });
-  lb.querySelector('.lb-slides').addEventListener('click', function () { if (!lbSwiped()) lbGo(lbN + 1); });
-
   /* menu */
   var btn = document.getElementById('mxMenuBtn');
   function closeMenu() { document.body.classList.remove('mx-menu-open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu'); }
   btn.addEventListener('click', function () { var o = document.body.classList.toggle('mx-menu-open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); });
   menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') === '#') { e.preventDefault(); return; } if (e.target === menu || a) closeMenu(); });
   mx.querySelector('[data-search-open]').addEventListener('click', closeMenu);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeMenu(); closeLb(); }
-    if (!lb.hidden) { if (e.key === 'ArrowRight') lbGo(lbN + 1); if (e.key === 'ArrowLeft') lbGo(lbN - 1); }
-  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
   /* dark and light */
   function setMode(m) { root.setAttribute('data-theme', m); over();

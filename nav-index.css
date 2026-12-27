@@ -59,6 +59,9 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
   footer a[aria-label="Instagram"] { display: inline-flex !important; align-items: center; gap: 7px; }
   footer a[aria-label="Instagram"]::after { content: "arbor.eye"; font-size: 12px; letter-spacing: 0.06em; color: inherit; white-space: nowrap; }
 }
+/* (since 2026-12-27, Grace) Under 1024px, one darkness behind the logo and icons on every page over a picture or a dark ground: the homepage (home-panel.css), Gallery,
+   About and Contact (gallery-, about- and contact-mobile.css) all draw this. Change it here only. */
+:root { --nav-shade-h: 150px; --nav-shade: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0)); }
 /* (since 2026-11-28, Grace) PHONES, the open menu goes dark: the header black with the white logo and a white X, the menu over the
    page on 85% black with white words, icons and fine white rules (earlier that day 80%, then 90%, white). The open menu is
    body.menu-open on the static pages and the visible "Mobile menu" nav on the templated ones (Home, About, Contact, the artwork page) */
@@ -68,6 +71,8 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
   body.menu-open header button.burger span, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header button[aria-label="Menu"] span { background: #fff !important; }
   body.menu-open [data-search-open], body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) [data-search-open] { color: #fff !important; }
   body.menu-open .menu, nav[data-screen-label="Mobile menu"] { background: rgba(0, 0, 0, 0.85) !important; color: #fff !important; }
+  body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) footer { background: #000 !important; border-top-color: #000 !important; color: #fff !important; }   /* (since 2026-12-27, Grace: the dark grounds alike on every page) the footer under the open menu was a white strip */
+  body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) footer * { color: #fff !important; }
   body.menu-open .menu *, nav[data-screen-label="Mobile menu"] * { color: #fff !important; border-color: rgba(255, 255, 255, 0.22) !important; }
   body.menu-open .menu svg, nav[data-screen-label="Mobile menu"] svg { stroke: #fff !important; }
   body.menu-open .menu img, nav[data-screen-label="Mobile menu"] img { filter: brightness(0) invert(1); }

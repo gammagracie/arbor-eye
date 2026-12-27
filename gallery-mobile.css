@@ -26,7 +26,7 @@
   #mx .head .mx-icons { display: flex; align-items: center; gap: 4.5px; margin-right: -9.5px; translate: 0 9px; }
   #mx .head .mx-icons button { width: 44px; height: 44px; display: grid; place-items: center; }
   #mx .head svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-  #mx .scrim { position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 190px; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.86), rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.22) 78%, rgba(0,0,0,0)); }
+  #mx .scrim { position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css; the tints in two columns and on the work page start under the header (83px) so they add nothing to it */
   #mx .mx-burger { gap: 5px; align-content: center; scale: 1.25; }
   #mx .mx-burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
   body.mx-menu-open #mx .mx-burger i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
@@ -109,7 +109,7 @@
 
   /* two columns */
   #mx[data-mode="grid"] .bg { height: 34vh; height: 34svh; }
-  #mx[data-mode="grid"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0.45), rgba(var(--mx-bg-rgb), 0.8) 60%, var(--mx-bg) 90%); }
+  #mx[data-mode="grid"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 83px, rgba(var(--mx-bg-rgb), 0.8) max(60%, 160px), var(--mx-bg) 90%); }
   #mx .mx-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 20px; align-content: start; padding: 34px var(--pad) calc(60px + env(safe-area-inset-bottom));
     -webkit-mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 46px), transparent); }
   #mx .mx-grid a { display: block; text-align: center; color: var(--mx-ink); }
@@ -120,9 +120,16 @@
 
   #v-work .mx-next .th img { max-width: 108px; max-height: 72px; }
 
+  /* (since 2026-12-27, Grace) Dark, list and two columns: no solid black ground. The painting runs the whole height of the screen under a dark grey laid on as multiply, so it only just shows behind the works; --mx-mul is how much of it: a lighter grey shows more */
+  html[data-theme="dark"] #mx { --mx-mul: rgb(38, 39, 42); }
+  html[data-theme="dark"] #mx[data-mode="list"] .bg, html[data-theme="dark"] #mx[data-mode="grid"] .bg { height: 100%; -webkit-mask-image: none; mask-image: none; }
+  html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { mix-blend-mode: multiply; }
+  html[data-theme="dark"] #mx[data-mode="list"] .bg::after { background: linear-gradient(#FFFFFF 30%, rgb(92, 93, 96) 48%, var(--mx-mul) 61%); }
+  html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 83px, rgb(72, 73, 76) max(20%, 165px), var(--mx-mul) max(32%, 250px)); }
+
   /* the work's own page: the work on its paper with a soft glow, over the same work enlarged and drifting */
   #mx[data-mode="work"] .bg { height: 100%; }
-  #mx[data-mode="work"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0.25), rgba(var(--mx-bg-rgb), 0.5) 26%, rgba(var(--mx-bg-rgb), 0.93) 44%, var(--mx-bg) 58%); }
+  #mx[data-mode="work"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 83px, rgba(var(--mx-bg-rgb), 0.5) max(26%, 165px), rgba(var(--mx-bg-rgb), 0.93) 44%, var(--mx-bg) 58%); }
   /* (since 2026-12-27, Grace) the scrolling area starts 56px higher, under the Gallery / Expand line, and fades in over its first 60px: the glow round the paper was cut off in a hard line where the area began */
   #v-work .scroll { flex: 1; min-height: 0; margin-top: -56px; padding: 62px var(--pad) calc(44px + env(safe-area-inset-bottom)); -webkit-mask-image: linear-gradient(transparent 16px, #000 60px); mask-image: linear-gradient(transparent 16px, #000 60px); }
   #v-work .frame { display: grid; place-items: center; margin: 0 0 26px; }

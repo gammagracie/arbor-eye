@@ -13,7 +13,7 @@
   @supports (height: 1svh) { .hp-bg { transform: translate(calc(max(0px, min(50vw, 86svh - 50vw)) + 0.385%), -0.154%) scale(1.5385); } }
   /* faint shading: 30% black at the top fading out behind the logo and menu, the same flipped behind the thumbnails, and a light
      overall tint so the white type reads */
-  .hp::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(10,10,10,0.16); }   /* (since 2026-11-28) the light overall tint only: the top and bottom shading moved onto the header and the thumbnails (below), so it stays behind them when the page slides up for the footer */
+  .hp::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(10,10,10,0) 83px, rgba(10,10,10,0.16) 170px); }   /* (since 2026-11-28) the light overall tint only: the top and bottom shading moved onto the header and the thumbnails (below), so it stays behind them when the page slides up for the footer */
   .hp-tx { position: relative; z-index: 2; padding: 0 10%; text-shadow: 0 1px 14px rgba(0,0,0,0.45); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
   /* the type shows on a tap of the painting and fades after 2s (home-panel.js); it comes back while its link has keyboard focus */
   .hp.tx-on .hp-tx, .hp-tx:focus-within { opacity: 1; }
@@ -71,7 +71,7 @@
   /* (since 2026-11-28, Grace) 25% black shading behind the logo and menu icon, fading out below the header; on the header itself, so it stays behind them */
   /* (since 2026-11-29, Grace) the top shading 25% black fading to clear at 10% of the screen's height; the bottom one, behind the
      thumbnails, 25% black at the screen's foot fading to clear 8% of the screen's height up (they were the header + 60px, and 150px) */
-  html:not(.hp-menu) header::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 24vh; height: 24svh; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.74), rgba(0,0,0,0.48) 35%, rgba(0,0,0,0.15) 72%, rgba(0,0,0,0)); }   /* (since 2026-12-06, Grace) 74% black over 24% of the height (it was 40% over 10%) */
+  html:not(.hp-menu) header::before { content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: -1; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css; the overall tint above starts under the header so it adds nothing to it */
   html:not(.hp-menu) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
   html:not(.hp-menu) header button[aria-label="Menu"] { filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
   html:not(.hp-menu) header [data-search-open] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }   /* (since 2026-12-06, Grace) the search icon white too */

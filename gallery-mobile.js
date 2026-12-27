@@ -93,8 +93,8 @@ var MX_WORKS = [
   function setBg(w) { if (!w || w.f === bgFile) return; bgFile = w.f; var next = bgs[1 - bgN], old = bgs[bgN];
     next.className = w.r < 1 ? 'tall' : ''; next.onload = function () { next.classList.add('on'); old.classList.remove('on'); };
     next.src = FULL + w.f; bgN = 1 - bgN; markRow();
-    /* (since 2026-12-27, Grace) on tablets the 2000px picture was stretched too far and looked soft: once it is up, the 3200px one of the same work takes its place */
-    if (innerWidth >= 700) { var big = new Image(); big.src = BIG + w.f; big.decode().then(function () { if (bgFile === w.f && innerWidth >= 700) next.src = big.src; }).catch(function () {}); } }
+    /* (since 2026-12-27, Grace) the 2000px picture was stretched too far and looked soft (phones too, now that it fills the screen): once it is up, the 3200px one of the same work takes its place */
+    if (!(navigator.connection && navigator.connection.saveData)) { var big = new Image(); big.src = BIG + w.f; big.decode().then(function () { if (bgFile === w.f) next.src = big.src; }).catch(function () {}); } }
 
   /* list and two columns */
   var list = $('mxList'), grid = $('mxGrid');

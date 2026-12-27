@@ -1,7 +1,7 @@
 /* (2026-12-24, Grace; chat: "mobile exploration part 2", made in a cloud coding session) About under 1024px: the Mobile Exploration layouts
    in place of the page's own phone and tablet views. The markup is the block #mx at the end of About.dc.html, the script about-mobile.js.
    Nothing here applies at 1024px and wider. Dark to begin with, Light in the menu (remembered, shared with Mobile Exploration). */
-@media (min-width: 1024px) { #mx, #mxMenu, #mxLb { display: none !important; } }
+@media (min-width: 1024px) { #mx, #mxMenu { display: none !important; } }
 @media (max-width: 1023px) {
   /* (since 2026-12-24, Grace) the site keeps every page at least 350px wide (nav-index.css), which cut the right margin off this layout on narrower
      screens. Here the page is as wide as the screen at every size, so the 24px side margins always show, on every tab. */
@@ -10,10 +10,10 @@
   html[data-theme="dark"]  { --mx-bg: #151618; --mx-bg-rgb: 21, 22, 24; --mx-ink: #FFFFFF; --mx-text: #E4E3E0; --mx-soft: #A9A7A2; --mx-line: rgba(255, 255, 255, 0.24); }
   html[data-theme="light"] { --mx-bg: #FDFDFB; --mx-bg-rgb: 253, 253, 251; --mx-ink: #141414; --mx-text: #2B2A28; --mx-soft: #6E6A63; --mx-line: #D9D5CD; }
   html, body { background: var(--mx-bg) !important; }
-  #mx, #mxMenu, #mxLb { --pad: 24px; --head: 83px; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  #mx *, #mxMenu *, #mxLb * { box-sizing: border-box; }
+  #mx, #mxMenu { --pad: 24px; --head: 83px; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  #mx *, #mxMenu * { box-sizing: border-box; }
   #mx a, #mxMenu a { color: inherit; text-decoration: none; }
-  #mx button, #mxMenu button, #mxLb button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #mx button, #mxMenu button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #mx a { -webkit-tap-highlight-color: transparent; }
 
   #mx { position: relative; display: flex; flex-direction: column; height: 100vh; height: 100svh; background: var(--mx-bg); color: var(--mx-text); font-size: 15px; line-height: 1.75; overflow: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
@@ -27,13 +27,8 @@
   #mx .head svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
   html[data-theme="dark"] #mx .head .logo img, #mx.over .head .logo img { filter: invert(1); }
   #mx.over .head { color: #FFFFFF; }
-  #mx .scrim { display: none; position: absolute; z-index: 29; top: 0; left: 0; right: 0; height: 27vh; height: 27svh; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.3) 72%, rgba(0,0,0,0)); }   /* (since 2026-12-24, Grace) stronger and a little taller than Mobile Exploration's (74% over 24%), for the logo and icons */
+  #mx .scrim { display: none; position: absolute; z-index: 29; top: 0; left: 0; right: 0; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css */
   #mx.over .scrim { display: block; }
-  /* (since 2026-12-24, Grace) on Tree of Life the gradient is shallow, ending above Christ's face in the fresco */
-  #mx:has(#mx-tree.on) .scrim { height: 92px; background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.72) 55%, rgba(0,0,0,0)); }
-  /* (since 2026-12-26, Grace) while the sculpture stands alone at the opening of Tree of Life there is no gradient: it comes in with the fresco (same 1.5s fade, 5s in). Dark only: on the light ground the white logo needs it from the start. */
-  html[data-theme="dark"] #mx:has(#mx-tree.on) .scrim { animation: mx-in 1.5s ease 5s both; }
-  @media (prefers-reduced-motion: reduce) { html[data-theme="dark"] #mx:has(#mx-tree.on) .scrim { animation: none; } }
   body.mx-menu-open #mx .scrim { display: none; }
 
   /* (since 2026-12-24, Grace) the four screens, one over another in the space above the tabs; the one leaving fades out fast (0.18s), then the
@@ -46,6 +41,9 @@
   #mx .photo { position: relative; flex: none; overflow: hidden; background: #222; touch-action: pan-y; }
   #mx .photo img, #mx .photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #mx .photo picture { position: absolute; inset: 0; }
+  /* (since 2026-12-27, Grace) Ned on the Biography: on phones 93% of his size and lower, his hair clear of the logo (ned-portrait-phone.webp: the same photo with more of its plain backdrop above and at the right) */
+  #mx .photo img.mx-ned { object-position: 50% 12%; }
+  @media (max-width: 599px) { #mx .photo img.mx-ned { object-position: 50% 0; } }
   #mx .photo.car > * { opacity: 0; transition: opacity 0.7s ease; }
   #mx .photo.car > .on { opacity: 1; }
   #mx .photo.car { cursor: pointer; }
@@ -56,8 +54,8 @@
   /* (since 2026-12-24, Grace) Tree of Life: the Resurrection fresco alone (the picture Grace sent that day), at the left with 25px clear at
      its right, from the top of the screen behind the logo and icons down to just above the heading, filling that space (its sides trimmed a
      little where the space is narrower than the painting). Its box is as tall as the other screens' photos, so every heading is on the same
-     line. The button on it opens the five sculpture pictures (#mxLb). */
-  #mx .photo.tree { height: min(62svh, 560px); min-height: 380px; background: transparent; cursor: pointer; }
+     line. (since 2026-12-27, Grace) No button and no photo carousel on it any more. */
+  #mx .photo.tree { height: min(62svh, 560px); min-height: 380px; background: transparent; }
   #mx .photo.tree .fig { position: absolute; top: 0; left: 0; bottom: 84px; width: min(calc(100% - 25px), calc((max(min(62svh, 560px), 380px) - 84px) * 0.95)); }
   /* (since 2026-12-24, Grace) on phones the fresco touches both sides of the screen (no 25px strip); wider screens keep the rule above, or the fresco's lower half would be cut */
   @media (max-width: 599px) { #mx .photo.tree .fig { width: 100%; } }
@@ -65,16 +63,14 @@
   /* (since 2026-12-24, Grace) Tree of Life opens on the sculpture alone (cut out, the picture Grace sent), centred where the fresco will be:
      it fades in (0.8s), holds 4s, then fades out (1.5s) as the fresco fades in behind it. Runs each time the tab is opened (the
      animations hang on .screen.on). With reduced motion: the fresco at once, no sculpture. */
-  /* (Grace) 80% of the height that fills the space, 15px up, and its STEM on the screen's centre line: the stem is 37.2% across the picture, so the picture's own
+  /* (since 2026-12-27, Grace) 125% of its size before (it was 80% of the height that fills the space), about the same middle. (Grace) 15px up, and its STEM on the screen's centre line: the stem is 37.2% across the picture, so the picture's own
      middle (which the ampersand's tail pulls right) made it look off to the left */
-  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: calc(81px + (100% - 112px) * 0.1) auto auto 50%; width: auto; height: calc((100% - 112px) * 0.8); opacity: 0; pointer-events: none; transform: translateX(calc(-37.2% - 4px)); }   /* 4px left of the stem-centred place (Grace: 6px and 10px right, then 20px left on 2026-12-26, so it looks centred) */
-  #mx .photo.tree .fig img:not(.sculpt), #mx .photo.tree .more { opacity: 0; }
+  #mx .photo.tree .fig img.sculpt { z-index: 2; inset: 81px auto auto 50%; width: auto; height: calc(100% - 112px); opacity: 0; pointer-events: none; transform: translateX(calc(-37.2% - 4px)); }   /* 4px left of the stem-centred place (Grace: 6px and 10px right, then 20px left on 2026-12-26, so it looks centred) */
+  #mx .photo.tree .fig img:not(.sculpt) { opacity: 0; }
   #mx-tree.on .photo.tree .fig img.sculpt { animation: mx-sculpt 6.3s ease 0.2s both; }
-  #mx-tree.on .photo.tree .fig img:not(.sculpt), #mx-tree.on .photo.tree .more { animation: mx-in 1.5s ease 5s both; }
+  #mx-tree.on .photo.tree .fig img:not(.sculpt) { animation: mx-in 1.5s ease 5s both; }
   @keyframes mx-sculpt { 0% { opacity: 0; } 12.7% { opacity: 1; } 76.2% { opacity: 1; } 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { #mx .photo.tree .fig img:not(.sculpt), #mx .photo.tree .more { opacity: 1; animation: none !important; } #mx .photo.tree .fig img.sculpt { display: none; } }
-  #mx .more { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 10px; border-radius: 17px; background: rgba(0, 0, 0, 0.6); color: #FFFFFF; font-size: 11px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  #mx .more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+  @media (prefers-reduced-motion: reduce) { #mx .photo.tree .fig img:not(.sculpt) { opacity: 1; animation: none !important; } #mx .photo.tree .fig img.sculpt { display: none; } }
 
   /* text over the foot of the photo */
   #mx .body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad); }
@@ -107,18 +103,7 @@
   #mx .mx-copy.up { --f0: 28px; }
   #mx .mx-copy p:last-child { margin-bottom: 0; }
 
-  /* the Tree of Life pictures, over the whole screen */
-  #mxLb { position: fixed; z-index: 200; inset: 0; display: flex; flex-direction: column; background: #0A0B0D; color: #FFFFFF; animation: mx-in 0.3s ease; }
-  #mxLb[hidden] { display: none; }
   @keyframes mx-in { from { opacity: 0; } to { opacity: 1; } }
-  #mxLb .lb-slides { position: relative; flex: 1; min-height: 0; margin: 72px 16px 0; touch-action: pan-y; }
-  #mxLb .lb-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.4s ease; }
-  #mxLb .lb-slides img.on { opacity: 1; }
-  #mxLb .lb-x { position: absolute; top: 20px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; }
-  #mxLb .lb-bar { flex: none; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 18px 0 calc(22px + env(safe-area-inset-bottom)); font-size: 12px; letter-spacing: 0.16em; }
-  #mxLb .lb-bar button { width: 56px; height: 44px; display: grid; place-items: center; }
-  #mxLb svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  #mxLb .lb-x svg { width: 18px; height: 18px; } #mxLb .lb-bar svg { width: 30px; height: 16px; }
 
   /* the menu, as the site's own mobile menu, with a Dark / Light row */
   #mx .burger { gap: 5px; align-content: center; scale: 1.25; }
@@ -137,5 +122,5 @@
   #mxMenu .mode { border-bottom: none; padding: 14px 0; }
   #mxMenu .mode button { height: 44px; letter-spacing: inherit; text-transform: inherit; opacity: 0.6; }
   #mxMenu .mode button[aria-pressed="true"] { font-weight: 700; opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { #mxLb { animation: none; } #mx *, #mxMenu, #mxLb * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { #mx *, #mxMenu { transition: none !important; } }
 }
