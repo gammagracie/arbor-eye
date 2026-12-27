@@ -28,3 +28,5 @@
   each(menu.querySelectorAll('.mode button'), function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
   setMode(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 })();
+/* (since 2026-12-27, Grace) the Contact photo starts its slow zoom once it has loaded */
+(function () { var i = document.querySelector("#mx .photo:not(.tol) img"); if (!i) return; function go() { requestAnimationFrame(function () { requestAnimationFrame(function () { i.classList.add("zoom"); }); }); } if (i.complete && i.naturalWidth) go(); else i.addEventListener("load", go); })();
