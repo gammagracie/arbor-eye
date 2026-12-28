@@ -214,6 +214,12 @@ var MX_WORKS = [
   mx.querySelector('[data-search-open]').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeDrop(); closeZoom(); } });
 
+  /* (since 2026-12-27, Grace) phones turned sideways (phone-sideways.css, the same sizes): Email to enquire and Buy the print stand under the scrolling words, level with Go back to gallery; upright they are the last of the words */
+  var sideways = matchMedia('(min-width: 600px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 500px)'), links = document.querySelector('#v-work .links');
+  function placeLinks() { (sideways.matches ? $('v-work') : $('workScroll')).appendChild(links); }
+  if (sideways.addEventListener) sideways.addEventListener('change', placeLinks); else sideways.addListener(placeLinks);
+  placeLinks();
+
   build(); addEventListener('hashchange', route); route();
 })();
 
