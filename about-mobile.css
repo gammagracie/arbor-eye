@@ -81,18 +81,19 @@
   #mx.tol2 .photo.tree .fig { container-type: size; }
   #mx.tol2 .photo.tree .fig img { --h2: calc((100cqh - 112px) * 0.8); --stem: calc(100cqw - 14px - 0.266 * var(--h2)); --edge: calc(var(--stem) - 0.12 * var(--h2) + 30px); }
   @media (min-width: 600px) { #mx.tol2 .photo.tree .fig img { --stem: calc(100cqw + 0.12 * var(--h2) - 30px); } }
-  #mx.tol2:has(#mx-tree.on) .scrim { opacity: 0.5; }   /* half the darkness behind the header, here only, so the fresco shows behind it */
+  #mx.tol2:has(#mx-tree.on) .scrim { animation: mx-tol2-shade 1.2s ease 2.7s both; }   /* half the darkness behind the header while the fresco comes in, then, as the sculpture settles, the full darkness every page has */
+  @keyframes mx-tol2-shade { from { opacity: 0.5; } to { opacity: 1; } }
   #mx.tol2 .photo.tree .fig img:not(.sculpt):not(.pin) { --clear: rgba(0, 0, 0, calc(1 - var(--mx-soft-edge))); transform-origin: 100% 100%;
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 11% * var(--mx-soft-edge)), var(--clear) calc(100% - 1.5% * var(--mx-soft-edge))), linear-gradient(#000 calc(100% - 26% * var(--mx-soft-edge)), var(--clear)); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, #000 calc(100% - 11% * var(--mx-soft-edge)), var(--clear) calc(100% - 1.5% * var(--mx-soft-edge))), linear-gradient(#000 calc(100% - 26% * var(--mx-soft-edge)), var(--clear)); mask-composite: intersect; }
   #mx.tol2 .photo.tree .fig img.sculpt { transform-origin: 37.2% 0; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55)); }
-  #mx.tol2 .photo.tree .fig img.pin { z-index: 2; inset: calc(68px + 0.388 * var(--h2)) auto auto calc(var(--stem) + 0.1 * var(--h2)); width: auto; height: calc(0.455 * var(--h2)); object-fit: contain; pointer-events: none; filter: brightness(1.7); }
-  #mx.tol2 #mx-tree.on .photo.tree .fig img.sculpt { animation: mx-in 0.8s ease 0.2s both, mx-tol2-sculpt 2s cubic-bezier(0.45, 0, 0.2, 1) 5.8s both; }
-  #mx.tol2 #mx-tree.on .photo.tree .fig img:not(.sculpt):not(.pin) { animation: mx-in 1.5s ease 5s both, mx-tol2-fresco 2s cubic-bezier(0.45, 0, 0.2, 1) 5.8s both; }
-  #mx.tol2 #mx-tree.on .photo.tree .fig img.pin { animation: mx-in 1s ease 7.3s both; }
-  @keyframes mx-tol2-sculpt { from { transform: translateX(calc(-37.2% - 4px)); } to { transform: translate(calc(-37.2% + var(--stem) - 50cqw), -13px) scale(0.8); } }
-  @keyframes mx-tol2-fresco { from { transform: none; --mx-soft-edge: 0; } 40% { --mx-soft-edge: 1; } to { transform: translateX(calc(var(--edge) - 100cqw)); --mx-soft-edge: 1; } }
-  @media (prefers-reduced-motion: reduce) { #mx.tol2 #mx-tree.on .photo.tree .fig img { display: block; animation-duration: 0.01s !important; animation-delay: 0s !important; } }
+  #mx.tol2 .photo.tree .fig img.pin { z-index: 2; inset: calc(98px + 0.388 * var(--h2)) auto auto calc(var(--stem) + 0.1 * var(--h2)); width: auto; height: calc(0.455 * var(--h2)); object-fit: contain; pointer-events: none; filter: brightness(1.7); }
+  #mx.tol2 #mx-tree.on .photo.tree .fig img.sculpt { animation: mx-in 0.8s ease 0.2s both, mx-tol2-sculpt 1.3s cubic-bezier(0.3, 0, 0.2, 1) 1.8s both; }
+  #mx.tol2 #mx-tree.on .photo.tree .fig img:not(.sculpt):not(.pin) { animation: mx-in 1.4s ease-in-out 2s both, mx-tol2-fresco 1.3s cubic-bezier(0.3, 0, 0.2, 1) 1.8s both; }
+  #mx.tol2 #mx-tree.on .photo.tree .fig img.pin { animation: mx-in 1s ease 2.9s both; }   /* (later on 2026-12-27, Grace) the move starts at 1.8s, just before the fresco begins to show (2s), and takes 1.3s, so it is under way before the fresco is fully there */
+  @keyframes mx-tol2-sculpt { from { transform: translateX(calc(-37.2% - 4px)); } to { transform: translate(calc(-37.2% + var(--stem) - 50cqw), 17px) scale(0.8); } }
+  @keyframes mx-tol2-fresco { from { transform: none; --mx-soft-edge: 1; } to { transform: translateX(calc(var(--edge) - 100cqw)); --mx-soft-edge: 1; } }
+  @media (prefers-reduced-motion: reduce) { #mx.tol2:has(#mx-tree.on) .scrim { animation: none; } #mx.tol2 #mx-tree.on .photo.tree .fig img { display: block; animation-duration: 0.01s !important; animation-delay: 0s !important; } }
 
   /* text over the foot of the photo */
   #mx .body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad); }

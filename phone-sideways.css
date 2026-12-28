@@ -1,0 +1,56 @@
+/* Phones turned sideways (since 2026-12-27, Grace): the picture on the left, the words on the right, on About, Contact, a work's page and Buy the Print; the Gallery's line of
+   buttons (and Go back to gallery / View original) moves up beside the logo, so the works get the height. Loaded last on About.dc.html, Contact-tabs.dc.html, gallery.html and
+   Gallery.dc.html. Upright phones, tablets and desktop: nothing here applies (min-width 600px: nor does it when an upright phone's keyboard makes the window wider than tall). */
+@media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  /* About and Contact */
+  #mx { --pic: 42vw; --pic: round(42vw, 1px); --nav-shade-h: 88px; }   /* whole pixels, or a hairline shows beside the photo; the header's darkness ends above the headings */
+  #mx .mx-main { position: absolute; inset: 0; }
+  #mx .screen { flex-direction: row; }
+  #mx .mx-main .screen .photo { flex: none; width: var(--pic); height: 100%; min-height: 0; background: var(--mx-bg); }
+  /* the photo itself fades away to the right (a fade laid over it left a hairline at its edge); on the alternate Tree of Life the fresco has its own soft edge */
+  #mx .mx-main .screen .photo:not(.tol)::after { content: none; }
+  #mx .photo:not(.tol):not(.tree), #mx:not(.tol2) .photo.tree .fig img:not(.sculpt) { -webkit-mask-image: linear-gradient(to right, #000 62%, rgba(0, 0, 0, 0.4) 84%, transparent calc(100% - 4px)); mask-image: linear-gradient(to right, #000 62%, rgba(0, 0, 0, 0.4) 84%, transparent calc(100% - 4px)); }
+  #mx .mx-main .screen .body { flex: 1; min-width: 0; margin: 0; padding: 88px var(--pad) 50px 28px; }
+  #mx .mx-main .screen .body h1 { margin-bottom: 10px; }
+  #mx .tabs { position: absolute; left: calc(var(--pic) + 28px); right: var(--pad); bottom: 0; margin: 0; padding: 14px 0 12px; gap: 14px; justify-content: space-between; }
+  #mx .tabs:not(:has(a:nth-child(3))) { justify-content: flex-start; gap: 40px; }
+  #mx .photo.tree .fig { width: 100%; bottom: 0; }
+  #mx.tol2 .photo.tree .fig img { --stem: calc(100cqw - 14px - 0.266 * var(--h2)); }
+  #mx .mx-main .photo.tol img { top: 92px; height: calc(100vh - 124px); height: calc(100svh - 124px); }
+
+  #mxMenu a { padding: 19px 0; }
+
+  /* the Gallery */
+  #mx .head { pointer-events: none; } #mx .head > * { pointer-events: auto; }
+  #mx .mx-bar { z-index: 31; top: 28.5px; left: 236px; right: 128px; padding: 0; width: auto; pointer-events: none; } #mx .mx-bar a, #mx .mx-bar button { pointer-events: auto; }
+  body.mx-menu-open #mx .mx-bar { visibility: hidden; }
+  #mx .drop { z-index: 32; top: 76px; left: 222px; max-height: calc(100vh - 86px); max-height: calc(100svh - 86px); overflow-y: auto; }
+  #mx .drop button { padding-top: 8px; padding-bottom: 8px; }
+  #mx .view { top: var(--head); }
+  #mx .mx-list { --row: 66px; height: calc(100vh - var(--head)); height: calc(100svh - var(--head)); padding-top: 24px; }
+  #mx .mx-list a { grid-template-columns: 92px 1fr auto; }
+  #mx .th { width: 92px; height: 58px; } #mx .th img { max-width: 92px; max-height: 58px; }
+  #mx .mx-list a.v { height: calc(var(--row) + 24px); } #mx .mx-list a.v .th { height: 82px; } #mx .mx-list a.v .th img { max-height: 82px; }
+  html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 20px, rgb(110, 110, 112) 110px, var(--mx-mul) 240px); }
+
+  /* a work's page: the work stays on the left, the words scroll on the right */
+  html[data-theme="dark"] #mx[data-mode="work"] .bg::after { background: linear-gradient(to right, rgb(150, 150, 152), rgb(125, 125, 127) 25%, var(--mx-mul) 58%); }
+  #v-work .scroll { margin-top: 0; padding: 16px var(--pad) 32px calc(42% + 88px); -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); }
+  #v-work .frame { position: absolute; left: var(--pad); top: 16px; bottom: 28px; width: 42%; margin: 0; }
+  #v-work .frame img { max-height: calc(100vh - var(--head) - 44px); max-height: calc(100svh - var(--head) - 44px); }
+  #v-work .plus { top: auto; bottom: 0; right: auto; left: calc(100% + 14px); }
+  #v-work .facts { margin-bottom: 28px; }
+
+  /* Buy the Print: the same */
+  html:has(.print-car) { --print-h: calc(100vh - 146px); --print-h: calc(100svh - 146px); }
+  section[data-screen-label*="Print detail"] { padding-top: 14px !important; padding-bottom: 0 !important; gap: 0 !important; }
+  section[data-screen-label*="Print detail"] > div:has(> .back-link) { position: fixed; z-index: 31; top: 41px; left: 236px; }
+  body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) section[data-screen-label*="Print detail"] > div:has(> .back-link) { visibility: hidden; }
+  div:has(> .print-car) { grid-template-columns: 42% minmax(0, 1fr) !important; column-gap: 40px !important; align-items: start !important; }
+  .print-car { position: sticky !important; top: 97px; margin: 0 0 40px; }
+  .print-stage { padding: 0 !important; }
+  .print-stage img, .print-stage video { max-height: var(--print-h) !important; }
+  .print-mag { right: 0; }
+  .print-info { padding-top: 4px !important; }
+  .pd-in::before { background: linear-gradient(to right, rgb(calc(40 + 110 * var(--k)), calc(40 + 110 * var(--k)), calc(41 + 111 * var(--k))), rgb(calc(40 + 85 * var(--k)), calc(40 + 85 * var(--k)), calc(41 + 86 * var(--k))) 25%, rgb(40, 40, 41) 58%); }
+}

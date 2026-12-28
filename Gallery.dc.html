@@ -1153,7 +1153,7 @@ const nearArt = (e, pad = 20) => {
     // (since 2026-12-27) the framed print's width on the buy page: the largest that fits its wall (phones and tablets: the page's width, 78% of the screen's height)
     const detailFullW = this.state.detailGrow ? 'calc(' + detailW + ' + ' + this.state.detailGrow.toFixed(1) + 'px)' : detailW;
     const lbW = 'min(calc(100vw - 48px), calc((100vh - 152px) * ' + ((views[this.state.lbIndex] || views[0])[0] === 'none' ? this.state.lbRatio : matR) + '))', zoomW = 'calc(min(90vw, (100vh - 256px) * ' + (detailMat ? matR : this.state.lbRatio) + ') * ' + this.state.zoomLevel + ')';
-    const wallH = 'min(calc(61cqw * 820 / 773), calc(100vh - var(--header-h) - 150px))', printW = m ? 'min(100%, calc(78svh * ' + matR.toFixed(5) + '))' : matR < 1 ? 'calc(min(45.75cqw, calc(' + wallH + ' - 48px)) * ' + matR.toFixed(5) + ')' : 'min(100%, calc((' + wallH + ' - 15.25cqw) * ' + matR.toFixed(5) + '))';
+    const wallH = 'min(calc(61cqw * 820 / 773), calc(100vh - var(--header-h) - 150px))', printW = m ? 'min(100%, calc(var(--print-h, 78svh) * ' + matR.toFixed(5) + '))' : matR < 1 ? 'calc(min(45.75cqw, calc(' + wallH + ' - 48px)) * ' + matR.toFixed(5) + ')' : 'min(100%, calc((' + wallH + ' - 15.25cqw) * ' + matR.toFixed(5) + '))';
     const vid = !!(d && d.video), nPc = views.length + (vid ? 1 : 0);
     const pcI = vid && this.state.printVid ? views.length : Math.max(0, views.findIndex(v => v[0] === frame));
     const zI = vid && this.state.zoomVid ? views.length : this.state.detailView;   // the zoom view's slide (its film last, since 2026-11-02)
@@ -1382,7 +1382,8 @@ const nearArt = (e, pad = 20) => {
 }
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=6">
-<link rel="stylesheet" href="print-mobile.css?v=1">   <!-- (since 2026-12-27, Grace) Buy the Print dark on phones and tablets -->
+<link rel="stylesheet" href="print-mobile.css?v=2">   <!-- (since 2026-12-27, Grace) Buy the Print dark on phones and tablets -->
+<link rel="stylesheet" href="phone-sideways.css?v=1">
 <script>/* the dark buy page: how far it has scrolled, 0 to 1 (print-mobile.css) */
 (function () { function f() { document.documentElement.style.setProperty('--pd', Math.max(0, Math.min(1, scrollY / 220)).toFixed(3)); } addEventListener('scroll', f, { passive: true }); f(); })();</script>
 <script src="zoom-view.js?v=10"></script>
