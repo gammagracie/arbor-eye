@@ -167,7 +167,8 @@
     #v-work .frame { grid-column: 1 / -1; }
     #v-work :is(.l1, h1, .q) { grid-column: 1; } #v-work .q { margin-bottom: 0; }
     #v-work .l2 { grid-area: 2 / 2; }
-    #v-work .q, #v-work .facts { align-self: baseline; } #v-work .facts { grid-area: 4 / 2; margin: 0; }   /* (later on 2026-12-28, Grace) medium and size on the line of the description's first line, the certificate under them */
+    #v-work .facts { display: contents; } #v-work .q, #v-work .facts .cert, #v-work .facts .cert span { align-self: baseline; }
+    #v-work .facts .cert { grid-area: 4 / 2; margin: 0; } #v-work .facts .ms { grid-area: 3 / 2; align-self: end; margin: 0 0 12px; }   /* (later on 2026-12-28, Grace) the certificate on the line of the description's first line, medium and size over it, beside the title */
     #v-work .links { grid-area: 5 / 1 / 6 / 3; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; margin-top: 34px; }
   }
 

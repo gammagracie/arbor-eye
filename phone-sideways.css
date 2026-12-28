@@ -68,11 +68,11 @@
      .tall, --r (the work's width to its height) and .swap (while a work of another shape is on its way) come from gallery-mobile.js */
   @media (min-height: 540px) {
     #v-work .scroll, #v-work .links { transition: opacity 0.3s ease; } #v-work.swap .scroll, #v-work.swap .links { opacity: 0; transition: none; }
-    #v-work:not(.tall) { --ih: calc(100vh - 305px); --ih: calc(100svh - 305px); --iw: min(var(--ih) * var(--r, 1.55), 100vw - 180px); --x1: calc((100vw - var(--iw)) / 2); --x2: max(50vw + 20px, var(--x1) + 302px); }
+    #v-work:not(.tall) { --ih: calc(100vh - 283px); --ih: calc(100svh - 283px); --iw: min(var(--ih) * var(--r, 1.55), 100vw - 180px); --x1: calc((100vw - var(--iw)) / 2); --x2: max(50vw + 20px, var(--x1) + 302px); }
     #v-work:not(.tall) .scroll { display: grid; grid-template-columns: calc(var(--x2) - var(--x1) - 32px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 32px; margin-top: calc(-1 * var(--head)); padding: calc(var(--head) + 12px) var(--pad) 0 var(--x1); -webkit-mask-image: none; mask-image: none; }
     #v-work:not(.tall) .frame { position: static; grid-column: 1 / -1; width: auto; height: var(--ih); margin: 0 calc(-1 * var(--pad)) 24px calc(-1 * var(--x1)); }
     #v-work:not(.tall) .frame img { max-width: var(--iw); max-height: var(--ih); }
-    #v-work:not(.tall) :is(.l1, h1, .q) { grid-column: 1; } #v-work:not(.tall) .l2 { grid-area: 2 / 2; } #v-work:not(.tall) :is(.q, .facts) { align-self: baseline; } #v-work:not(.tall) .facts { grid-area: 4 / 2; margin: 0; }
+    #v-work:not(.tall) :is(.l1, h1, .q) { grid-column: 1; } #v-work:not(.tall) .l2 { grid-area: 2 / 2; } #v-work:not(.tall) .facts { display: contents; } #v-work:not(.tall) :is(.q, .cert, .cert span) { align-self: baseline; } #v-work:not(.tall) .facts .cert { grid-area: 4 / 2; margin: 0; } #v-work:not(.tall) .facts .ms { grid-area: 3 / 2; align-self: end; margin: 0 0 12px; }
     #v-work:not(.tall) h1 { margin: 8px 0 8px -1px; } #v-work:not(.tall) .q { margin-bottom: 0; }
     #v-work:not(.tall) .links { margin-left: var(--x2); }
     html[data-theme="dark"] #mx[data-mode="work"]:has(#v-work:not(.tall)) .bg::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 50px, rgba(0, 0, 0, 0) 110px), linear-gradient(rgb(158, 158, 160) 45%, var(--mx-mul) 72%); }
