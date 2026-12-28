@@ -87,6 +87,10 @@ var MX_WORKS = [
   if (!/^#(look|work)=/.test(location.hash)) series = 'All';   /* (since 2026-12-27, Grace) arriving from the menu: All Works, whatever series was looked at before */
   function shown() { return MX_WORKS.filter(function (w) { return series === 'All' || (series === 'Limited Edition' ? w.l : w.s === series); }); }
 
+  /* (since 2026-12-28, Grace) the column view: each series' works together, in the order Grace gave on 2026-12-07 (Brilliance, Passage and Canopy stand apart from theirs in the list). Limited Edition stays one run */
+  var RUN = ['Select', 'Core', 'Spectrum', 'Structure', 'The Turning', 'Tonal', 'Convergence', 'Ascent'];
+  function inColumns() { var ws = shown(); return series !== 'All' ? ws : RUN.reduce(function (all, s) { return all.concat(ws.filter(function (w) { return w.s === s; })); }, []); }
+
   /* the moving picture: two images, one fading over the other when the work changes */
   var bgs = mx.querySelectorAll('.bg img'), bgN = 0, bgFile = null;
   function setBg(w) { if (!w || w.f === bgFile) return; var first = !bgFile; bgFile = w.f; var next = bgs[1 - bgN], old = bgs[bgN];
@@ -115,7 +119,7 @@ var MX_WORKS = [
     var once = ws.map(function (w, i) { return '<a' + ' class="' + (w.r < 1 ? 'v' : '') + (i === count - 1 ? ' end' : '') + '"' + ' href="#work=' + w.f + '" data-f="' + w.f + '"><span class="th"><img src="' + THUMB + w.f + '" alt="" loading="lazy"></span><span><span class="mx-t">' + esc(keep(w.t)) + '</span></span>' + ARROW + '</a>'; }).join('');
     list.innerHTML = new Array(2 * side + 2).join(once);
     each(list.children, function (a, i) { if (i < side * count || i >= (side + 1) * count) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; } });
-    grid.innerHTML = ws.map(function (w) { return '<a href="#work=' + w.f + '"><span class="box"><img src="' + THUMB + w.f + '" alt="' + esc(w.t) + '" loading="lazy"></span><span class="mx-t">' + esc(keep(w.t)) + '</span></a>'; }).join('');
+    grid.innerHTML = inColumns().map(function (w, i, all) { return '<a class="' + (w.r < 1 ? 'v' : '') + (series === 'All' && i && all[i - 1].s !== w.s ? ' new' : '') + '" href="#work=' + w.f + '"><span class="box"><img src="' + THUMB + w.f + '" alt="' + esc(w.t) + '" loading="lazy"></span><span class="mx-t">' + esc(keep(w.t)) + '</span></a>'; }).join('');
     $('mxSeries').firstElementChild.textContent = series === 'All' ? 'All Works' : series;
     each($('mxDrop').children, function (b) { if (b.getAttribute('data-s') === series) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     markRow(); fit(); }
@@ -155,7 +159,7 @@ var MX_WORKS = [
   each(mx.querySelectorAll('.views button'), function (b) { b.addEventListener('click', function () { location.hash = '#' + b.getAttribute('data-view'); }); });
 
   /* a work's neighbours: within the series shown, or the whole Gallery when the work is not in it */
-  function around(w, d) { var ws = shown(), i = ws.indexOf(w); if (i < 0) { ws = MX_WORKS; i = ws.indexOf(w); } return ws[(i + d + ws.length) % ws.length]; }
+  function around(w, d) { var ws = view === 'grid' ? inColumns() : shown(), i = ws.indexOf(w); if (i < 0) { ws = MX_WORKS; i = ws.indexOf(w); } return ws[(i + d + ws.length) % ws.length]; }
 
   var mode = 'list', cur = null, fromIndex = /[?&]from=index\b/.test(location.search);   /* (since 2026-12-27, Grace) a work opened from the Index goes back to the Index, until the Gallery itself is opened */
   function route() { var h = decodeURIComponent(location.hash.replace('#', '')), m = /^(?:look|work)=(.+)$/.exec(h), w = m && byFile[m[1]];

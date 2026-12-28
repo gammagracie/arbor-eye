@@ -121,6 +121,8 @@
   #mx .mx-grid a { display: block; text-align: center; color: var(--mx-ink); }
   #mx .mx-grid .box { display: grid; place-items: center; aspect-ratio: 3 / 2; margin-bottom: 12px; }
   #mx .mx-grid .box img { display: block; max-width: 100%; max-height: 100%; box-shadow: var(--mx-dark-glow); }
+  /* (since 2026-12-28, Grace) a vertical work the size of a horizontal one turned upright, in the middle of its column; each series starts on a new row (.new: gallery-mobile.js) */
+  #mx .mx-grid a.v .box { aspect-ratio: 1; } #mx .mx-grid a.v .box img { width: 66.667%; } #mx .mx-grid a.new { grid-column-start: 1; }
   #mx .mx-grid .mx-t { font-size: 14px; letter-spacing: 0.18em; }
   @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list { --row: 90px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v { height: calc(var(--row) + 30px); } #mx .mx-list a.v .th { height: 106px; } #mx .mx-list a.v .th img { max-height: 106px; } }
 
