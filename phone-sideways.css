@@ -1,5 +1,5 @@
 /* Phones turned sideways (since 2026-12-27, Grace): the picture on the left, the words on the right, on About, Contact, a work's page and Buy the Print; the Gallery's line of
-   buttons (and Go back to gallery / View original) moves up beside the logo, so the works get the height. Loaded last on About.dc.html, Contact-tabs.dc.html, gallery.html and
+   buttons (and View original) moves up beside the logo, so the works get the height. Loaded last on About.dc.html, Contact-tabs.dc.html, gallery.html and
    Gallery.dc.html. Upright phones, tablets and desktop: nothing here applies (min-width 600px: nor does it when an upright phone's keyboard makes the window wider than tall). */
 @media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
   /* About and Contact */
@@ -33,13 +33,24 @@
   #mx .mx-list a.v { height: calc(var(--row) + 24px); } #mx .mx-list a.v .th { height: 82px; } #mx .mx-list a.v .th img { max-height: 82px; }
   html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 20px, rgb(110, 110, 112) 110px, var(--mx-mul) 240px); }
 
+  /* a vertical work's moving picture 25% larger, or its paper edge slides into view at the side */
+  #mx .bg img.tall { left: -12.5%; right: auto; width: 125%; }
+  @media (min-width: 700px) { #mx .bg img.tall { left: -65%; width: 230%; } }
+
   /* a work's page: the work stays on the left, the words scroll on the right */
   html[data-theme="dark"] #mx[data-mode="work"] .bg::after { background: linear-gradient(to right, rgb(150, 150, 152), rgb(125, 125, 127) 25%, var(--mx-mul) 58%); }
-  #v-work .scroll { margin-top: 0; padding: 16px var(--pad) 32px calc(42% + 88px); -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); }
-  #v-work .frame { position: absolute; left: var(--pad); top: 16px; bottom: 28px; width: 42%; margin: 0; }
-  #v-work .frame img { max-height: calc(100vh - var(--head) - 44px); max-height: calc(100svh - var(--head) - 44px); }
-  #v-work .plus { top: auto; bottom: 0; right: auto; left: calc(100% + 14px); }
-  #v-work .facts { margin-bottom: 28px; }
+  #v-work .scroll { margin-top: 0; padding: 16px var(--pad) 32px calc(42% + 113px); -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); }
+  #v-work .frame { position: absolute; left: var(--pad); top: 16px; bottom: 56px; width: min(42%, calc((100vh - var(--head) - 72px) * 1.5617)); width: min(42%, calc((100svh - var(--head) - 72px) * 1.5617)); margin: 0; }   /* as wide as a horizontal work that tall, so its left edge is the logo's */
+  #mx .mx-bar .b-work .back { position: fixed; left: var(--pad); bottom: 18px; }   /* (later on 2026-12-27, Grace) Go back to gallery under the work, bottom left; the arrows stay up beside the search icon */
+  #mx .mx-bar .b-work .steps { margin-left: auto; }
+  #mxPrev svg { clip-path: inset(-1px 8px -1px -1px); transform: translateX(4px); } #mxNext svg { clip-path: inset(-1px -1px -1px 8px); transform: translateX(-4px); }   /* the arrows' lines a third shorter (24px, now 16px), the heads the same (Grace) */
+  #v-work .frame img { max-height: calc(100vh - var(--head) - 72px); max-height: calc(100svh - var(--head) - 72px); }
+  #v-work .plus { top: auto; bottom: 0; right: auto; left: calc(100% + 14px); width: 22px; height: 22px; }
+  #v-work .plus::before { inset: -11px; } #v-work .plus svg { width: 9px; height: 9px; }
+  /* the words as on Buy the Print: 14px, regular, closer together, Series 4, Select | 2024 (sideways only, Grace) */
+  #v-work .q { margin-bottom: 14px; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.01em; }
+  #v-work .l2 { gap: 8px 0; } #workYear:not(:empty)::before { content: '|'; margin: 0 12px 0 8px; }
+  #v-work .facts { margin-bottom: 28px; font-size: 14px; font-weight: 400; }
 
   /* Buy the Print: the same */
   html:has(.print-car) { --print-h: calc(100vh - 146px); --print-h: calc(100svh - 146px); }

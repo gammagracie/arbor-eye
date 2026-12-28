@@ -73,7 +73,7 @@
   @keyframes mx-sculpt { 0% { opacity: 0; } 12.7% { opacity: 1; } 76.2% { opacity: 1; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { #mx .photo.tree .fig img:not(.sculpt) { opacity: 1; animation: none !important; } #mx .photo.tree .fig img.sculpt { display: none; } }
 
-  /* TRIAL (since 2026-12-27, Grace), only at About.dc.html?tol=2#tree: another opening. The sculpture fades in and holds as above; the fresco fades in behind it;
+  /* (since 2026-12-27, Grace) the opening in use (about-mobile.js puts .tol2 on; a trial at ?tol=2 until later that day; the one above is still at ?tol=1). The sculpture fades in and holds as above; the fresco fades in behind it;
      as soon as the fresco shows, it moves left, its right side and foot fading into the ground, as the sculpture moves up and right, shrinking to 80%, and settles over its right edge
      (the edge stands behind the stem),
      and the small steel tree fades in beside it. --h2: the sculpture's height at the end; --stem: where its stem stands; --edge: the fresco's right edge.
