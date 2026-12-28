@@ -43,10 +43,11 @@
   .print-info .cta { background: #FFFFFF !important; color: #141414 !important; }
   /* (since 2026-12-28, Grace) upright with room beside the words (tablets): two columns under the print, so the page is shorter: the title, quote and series; the price, sizes, frames and Add to cart */
   @media (min-width: 660px) and (max-aspect-ratio: 4999/4000) {   /* narrower, a long title (Beautiful Discord) has no room beside the sizes */
-    .print-info { grid-template-columns: minmax(0, 1fr) minmax(292px, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 40px !important; }
+    .print-info { grid-template-columns: minmax(0, 1fr) minmax(292px, 1fr); grid-template-rows: repeat(3, auto) 1fr auto; column-gap: 40px !important; }
     .print-info > * { grid-column: 1; }
-    .print-info > .pi-buy { grid-area: 1 / 2 / -1 / 3; display: grid !important; gap: 20px; align-content: start; justify-self: stretch; }
-    .print-info .pi-sizes { padding-top: 27px !important; }
+    .print-info > .pi-buy { grid-area: 1 / 2 / 5 / 3; display: grid !important; gap: 20px; align-content: start; justify-self: stretch; }
+    .print-info > .cta { grid-area: 5 / 1 / 6 / 3; max-width: none !important; }   /* (later that day, Grace) Add to cart across both columns */
+    .print-info > .pi-line { align-self: start; } .print-info .pi-sizes { padding-top: 27px !important; }
     @media (max-width: 699px) { .print-info .pi-line { flex-direction: column; gap: 8px; } .print-info .pi-year::before { content: none !important; } }   /* narrow: the year under the series */
   }
 
