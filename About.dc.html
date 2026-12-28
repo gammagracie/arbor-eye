@@ -72,8 +72,9 @@
 <link rel="stylesheet" href="phone-sideways.css?v=17">
 </head>
 <body>
-<script src="nav-hold.js?v=3" data-hold></script>
+<script src="nav-hold.js?v=4" data-hold></script>
 <script src="menu-line.js?v=1"></script>
+<script src="soft-fade.js?v=1"></script>   <!-- (since 2026-12-28, Grace) desktop: soft fades between pages, tabs and paintings -->
 <script src="swipe.js?v=1"></script>
 <x-dc>
 <helmet>
@@ -500,7 +501,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
         <div class="ab-pin" style="display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ab-gap); align-items: center">
           <div class="ab-portrait-crop"><img class="ab-portrait" src="uploads/about/ned-portrait.webp" alt="Ned Church beside his plexiglass painting easel" style="display: block; width: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top"></div>
           <div class="ab-bio" style="justify-self: start; max-width: var(--ab-measure)">
-            <h2 class="ab-head">Biography</h2>
+            <h2 class="ab-head">Ned Church</h2>   <!-- (since 2026-12-28, Grace) as on phones; it read Biography -->
             <div class="ab-copy bt"><p>I am a Vermont-born watercolor painter whose practice began in the wake of a childhood accident that left me with a spinal cord injury. Painting with a brush held in my mouth became both an outlet and a way of rediscovering what was possible. My father, Gilbert “Geebo” Church, an artist himself, recognized in watercolor the possibility of a new form of expression and independence — a practice still physical, yet largely my own — and offered the guidance and encouragement that helped bring it&nbsp;forward.</p>
         <p>Working with 4 x 6–inch formats, my paintings explore the tension between control and acceptance. Watercolor is a medium that moves on its own terms — bleeding, pooling, and surprising the brush that guides it. The more I work with the medium, the more I recognize a rhythm that feels both familiar and instructive. Over time, I’ve realized that this process — one of discovery and adjustment — has brought me closer to my father’s approach: beginning with a vision, guided by intuition, and allowing the painting to reveal itself. In his words: “The work will tell you what it wants; you just have to be patient enough to listen.” I’ve come to recognize that his words speak more than just painting; they reflect a way of living. They are a reminder that patience and persistence can shape not only the creative process but also the way we meet what life places before&nbsp;us.</p>
         <p>My paintings are less about demonstrating what is seen than about capturing what is felt — a record of time, movement, and response. Each piece becomes both an exploration and a conversation, inviting others to find their own meaning in the shapes and colors that&nbsp;emerge.</p></div>
@@ -847,7 +848,7 @@ class Component extends DCLogic {
       tabJustify: m ? 'center' : 'flex-start',
       tabGap: m ? '24px' : '40px',
       tabs: [['bio', 'Biography'], ['tree', 'Tree of Life'], ['process', 'Process'], ['studio', 'Studio']].map(([k, label]) => ({
-        label, selected: this.state.tab === k, pick: () => { this.setState({ tab: k }); history.replaceState(null, '', '#' + (k === 'bio' ? 'biography' : k)); window.scrollTo({ top: 0, behavior: 'instant' }); },   // (since 2026-11-02 under 1000px too, the links being below the content: the new tab starts at its top)   // desktop (since 2026-11-01): the page never jumps; it stays at the top, the footer just below the fold (it used to scroll to the tabs, pulling the footer into view)
+        label, selected: this.state.tab === k, pick: () => { if (this.state.tab === k) return; aeSwap('.ab-main > section > div:not([role="tablist"])', () => { this.setState({ tab: k }); history.replaceState(null, '', '#' + (k === 'bio' ? 'biography' : k)); window.scrollTo({ top: 0, behavior: 'instant' }); }); },   // (since 2026-11-02 under 1000px too, the links being below the content: the new tab starts at its top)   // desktop (since 2026-11-01): the page never jumps; it stays at the top, the footer just below the fold (it used to scroll to the tabs, pulling the footer into view)
         weight: this.state.tab === k ? 700 : 400, color: this.state.tab === k ? '#141414' : '#6E6A63', border: this.state.tab === k ? '1px solid #141414' : '1px solid transparent'
       })),
       stackAbout: stack, wideAbout: !stack,   // under 1000px the stacked layout with carousels; 1000px and wider the desktop views
@@ -870,7 +871,7 @@ class Component extends DCLogic {
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=6">
 <script src="touch-zoom.js?v=2"></script>
-<script src="zoom-view.js?v=10"></script>
+<script src="zoom-view.js?v=11"></script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
 <script>
 // (since 2026-11-23, Grace, Ned's screen) over 2000px wide: the Tree of Life text starts exactly under the nav's GALLERY. The text's place

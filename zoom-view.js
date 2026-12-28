@@ -85,9 +85,15 @@
       const ar = (d, lab, svg) => { const b = document.createElement('button'); b.className = 'dot-arrow'; b.setAttribute('aria-label', lab); b.innerHTML = svg; b.onclick = () => step(d); return b; };   // (since 2026-11-25) a thin chevron either side of the dots
       pill.append(ar(-1, 'Previous', '<svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg>'));
       items.forEach((_, k) => { const d = document.createElement('button'); d.className = 'zv-dot'; d.setAttribute('aria-label', 'Show ' + (k + 1) + ' of ' + items.length);
-        if (k === i) d.setAttribute('aria-current', 'true'); d.onclick = () => { i = k; show(); }; pill.append(d); }); pill.append(ar(1, 'Next', '<svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg>')); }
+        if (k === i) d.setAttribute('aria-current', 'true'); d.onclick = () => { i = k; turnTo(); }; pill.append(d); }); pill.append(ar(1, 'Next', '<svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg>')); }
   }
-  function step(d) { i = (i + d + items.length) % items.length; show(); }
+  // (since 2026-12-28, Grace) desktop: a soft fade from picture to picture
+  let fadeT = 0; const soft = () => matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches;
+  function turnTo() { const el = box.firstElementChild; if (!soft() || !el || !el.animate) { show(); return; }
+    clearTimeout(fadeT); el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
+    fadeT = setTimeout(() => { if (box.hidden) return; show(); const n = box.firstElementChild; if (!n) return; const a = n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out', fill: 'backwards' });
+      if (n.tagName === 'IMG' && !n.complete) { a.pause(); const go = () => a.play(); n.addEventListener('load', go, { once: true }); setTimeout(go, 1500); } }, 170); }
+  function step(d) { i = (i + d + items.length) % items.length; turnTo(); }
   function close() { box.hidden = bar.hidden = scale.hidden = dotsEl.hidden = xEl.hidden = true; box.textContent = ''; document.body.style.overflow = ''; still(); if (back && back.focus) back.focus(); }
   // pinch(sel, open): on touch screens a pinch on the page's own picture (sel) opens the view and goes on enlarging it
   window.ZoomView = { pinch(sel, open) { if (!window.TouchZoom) return; if (!box) build(); tz.pinchFrom(sel, then => { open(); then(); }); }, open(list, k, opts) { if (!box) build(); items = list; i = k || 0; useDots = !!(opts && opts.dots) && list.length > 1; startAt = (opts && opts.start) || 1; most = (opts && opts.max) || 5; range.max = most; if (tz) tz.max = most;   /* (since 2026-12-27, Grace) max: the most it enlarges, 5x unless given (Buy the Print on phones and tablets 8x) */   /* (since 2026-11-28, Grace) opens at its smallest, 1x (was 2x) */ noScale = !!(opts && opts.noScale); dotsEl.classList.toggle('zv-plain', !!(opts && opts.plainDots));   // (noScale: no slider; plainDots: Process's dots without the glass pill)   // (start: the level it opens at, 2x unless asked) back = document.activeElement;

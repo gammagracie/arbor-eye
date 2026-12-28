@@ -60,6 +60,10 @@
   }
   addEventListener('load', function () { keep(); setTimeout(keep, 1500); });
 
+  // (since 2026-12-28, Grace) how many words the menu has: Home's has one more (MORE), so its words stand elsewhere. Between two menus that differ the copy goes as
+  // soon as the page's own header is drawn (it waited the full 5 seconds for the words to come to the same place, and then the menu jumped)
+  function words(h) { return [].slice.call(h.querySelectorAll('a')).filter(function (a) { return a.offsetWidth && a.textContent.trim(); }).length; }
+
   function note(to) {
     // desktop header only (over 1024px wide): at 1024 and below, Home's header is not the same as the other pages', so a copy would show the wrong one
     if (!matchMedia('(min-width: 1025px)').matches) return;
@@ -80,7 +84,7 @@
     undo.forEach(function (u) { void getComputedStyle(u[0]).transform; u[0].style.setProperty('transition', u[3], u[4]); });   // settled before the transition is back, so nothing animates
     TF = null;
     var marks = {}; links.forEach(function (a) { var r = a.getBoundingClientRect(); marks[a.getAttribute('data-t')] = [r.left, r.top]; });
-    try { sessionStorage.setItem(KEY, JSON.stringify({ html: html, bg: hs.backgroundColor, w: innerWidth, h: innerHeight, to: to, t: Date.now(), marks: marks, left: hr.left, top: hr.top })); } catch (e) {}
+    try { sessionStorage.setItem(KEY, JSON.stringify({ n: words(h), html: html, bg: hs.backgroundColor, w: innerWidth, h: innerHeight, to: to, t: Date.now(), marks: marks, left: hr.left, top: hr.top })); } catch (e) {}
   }
 
   document.addEventListener('click', function (e) {
@@ -103,7 +107,7 @@
     var h = document.querySelector('header'), ok = false;
     if (h && h.offsetWidth && whole(h)) {
       ok = true;
-      [].slice.call(h.querySelectorAll('a[data-t]')).forEach(function (a) { var m = d.marks[a.getAttribute('data-t')]; if (!m || !a.offsetWidth) return; var r = a.getBoundingClientRect(); if (Math.abs(r.left - m[0]) > 0.6 || Math.abs(r.top - m[1]) > 0.6) ok = false; });
+      if (d.n === words(h)) [].slice.call(h.querySelectorAll('a[data-t]')).forEach(function (a) { var m = d.marks[a.getAttribute('data-t')]; if (!m || !a.offsetWidth) return; var r = a.getBoundingClientRect(); if (Math.abs(r.left - m[0]) > 0.6 || Math.abs(r.top - m[1]) > 0.6) ok = false; });
     }
     if (ok || Date.now() - t0 > 5000) requestAnimationFrame(function () { requestAnimationFrame(function () { box.remove(); }); });
     else requestAnimationFrame(wait);

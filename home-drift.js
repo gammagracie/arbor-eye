@@ -39,7 +39,11 @@
   const SKEY = 'ae-ned-seen', HOME = MODE === '4' && !/home-desk/.test(location.pathname);
   const KEEP = HOME;   // (since 2026-12-21, Grace) the homepage and Home Hover 1-3: the painting keeps moving, and the works keep changing, while the pointer rests on it
   const SEEN = HOME && (() => { try { const n = performance.getEntriesByType('navigation')[0];
-    return sessionStorage.getItem(SKEY) === '1' && !!n && n.type === 'navigate' && !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { return false; } })();
+    const kept = sessionStorage.getItem('ae-home-back') === '1'; sessionStorage.removeItem('ae-home-back');
+    return sessionStorage.getItem(SKEY) === '1' && (kept || (!!n && (n.type === 'back_forward' || (n.type === 'navigate' && !!document.referrer && new URL(document.referrer).origin === location.origin)))); } catch (e) { return false; } })();
+  // (since 2026-12-28, Grace) Ned's photo and the Tree of Life only on the first load; back from any page of the site (a link, the logo, the browser's Back): ARBOR & EYE over
+  // Brilliance, then the paintings go on. A page the browser had kept as it was starts that way too
+  if (HOME) addEventListener('pageshow', e => { if (e.persisted) { try { sessionStorage.setItem('ae-home-back', '1'); } catch (x) {} location.reload(); } });
   const ARTS = [
     ['Brilliance', 'brilliance', 'Series 4 · Select', 'Light reveals what was always there.', [0.118, 0.878, 0.170, 0.830]],
     ['Symbiosis', 'symbiosis', 'Series 3 · Core', 'Distinct forms exist through mutual relationships.', [0.120, 0.883, 0.188, 0.818]],
@@ -360,6 +364,7 @@
       mini.appendChild(mi); cam.append(im); if (N4B) cam.append(mini); w.append(cam, fl); if (N4A) w.append(mini);
     } else w.append(im, fl);
     return Promise.race([im.decode(), new Promise((_, no) => setTimeout(no, 5000))]).then(() => {
+      if (HOME) try { sessionStorage.setItem(SKEY, '1'); } catch (e) {}   // seen from its first moment
       [bx, w].forEach(e => run(e, [{ opacity: 0 }, { opacity: 1 }], 1000));   // the photo and the box's shadow together
       setTimeout(() => { new Image().src = src(0); }, 600);   // the full Brilliance, while the photo is up
       if (N4A) {   // the slow zoom quickens into a push as the photo fades; the painting comes in a little large and settles into the box
@@ -415,10 +420,11 @@
       const { R } = geo(), w = document.createElement('div'); w.className = 'hd-intro'; Object.assign(w.style, { left: R.x + 'px', right: 'auto', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' });
       w.innerHTML = '<img class="tr" src="uploads/arbor-mark-white.svg" alt=""><span class="w"><img src="uploads/intro-logo-spaced.png" alt=""></span>'; fs.insertBefore(w, hit); introEls = [w];
       const tr = w.firstChild, wd = w.lastChild, T = (ms, f) => setTimeout(f, ms);   // the homepage's own timings
-      T(100, () => tr.style.opacity = 1); T(1800, () => tr.style.opacity = 0); T(2600, () => wd.style.opacity = 1); T(8100, () => wd.style.opacity = 0); T(9100, () => { w.remove(); opened = true; });   // (since 2026-12-21, Grace) the words stay 2.5s longer
+      if (SEEN) { tr.remove(); T(500, () => wd.style.opacity = 1); T(5000, () => wd.style.opacity = 0); T(6000, () => { w.remove(); opened = true; }); }   // (since 2026-12-28, Grace) no tree
+      else { T(100, () => tr.style.opacity = 1); T(1800, () => tr.style.opacity = 0); T(2600, () => wd.style.opacity = 1); T(8100, () => wd.style.opacity = 0); T(9100, () => { w.remove(); opened = true; }); }   // (since 2026-12-21, Grace) the words stay 2.5s longer
       if (NED) follow();   // an arrow key pressed while the photo was up
     });
-    hit.addEventListener('click', () => { if (NED && !started) return; location.href = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]); });
+    hit.addEventListener('click', () => { if (NED && !started) return; const to = 'Gallery.dc.html#' + encodeURIComponent(ARTS[cur][0]); if (window.aeGo) aeGo(to); else location.href = to; });
     addEventListener('mousemove', e => { const on = opened && e.target === hit; if (on === hoverHold) return; hoverHold = on; infoEl.classList.toggle('show', on); if (!KEEP) lives.forEach(x => on ? x.pause() : x.play()); });   // resting on the painting shows its title (and, but for the homepage, holds it)
     const follow = () => setTimeout(() => { if (NED && !started) return; const k = dcIndex(); if (k !== cur) { introEls.forEach(e => e.remove()); introEls = []; opened = true; step(current(), 0, k, false); } }, 60);
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-rail]')) follow(); }, true);

@@ -65,8 +65,9 @@ if (matchMedia('(max-width: 1023px)').matches && !/[?&](print|paper)\b/.test(loc
 }</style>
 </head>
 <body>
-<script src="nav-hold.js?v=3" data-hold></script>
+<script src="nav-hold.js?v=4" data-hold></script>
 <script src="menu-line.js?v=1"></script>
+<script src="soft-fade.js?v=1"></script>   <!-- (since 2026-12-28, Grace) desktop: soft fades between pages, tabs and paintings -->
 <script src="swipe.js?v=1"></script>
 <script src="touch-zoom.js?v=2"></script>
 <x-dc>
@@ -129,6 +130,7 @@ p, h1, h2, h3, li { text-wrap: pretty; }
 .next-work { box-sizing: border-box; width: 50px; height: 50px; padding: 0; border: 1px solid #A8A39A; border-radius: 0; background: #FDFDFB; color: #45423D; cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s ease, color 0.2s ease; }
 .next-work:hover { border-color: #141414; color: #141414; }
 .next-work .chev { display: none; }
+.print-nav { display: none; } @media (min-width: 1024px) { .print-nav { position: absolute; left: 0; top: 0; z-index: 15; display: flex; gap: 10px; } }   /* (since 2026-12-28, Grace) Buy the Print's back and next, desktop only; placed by the script at the end of the page */
 /* (since 2026-12-23, Grace, last) desktop (1024px and wider): the boxed arrows again (the glass circles were tried that day), a little smaller: 44px (50px under 1024px) */
 @media (min-width: 1024px) { .next-work { width: 30.6px; height: 30.6px; } .next-work svg:not(.chev) { width: 16.5px; height: 9.7px; } .work-nav { gap: 10px; } }   /* (since 2026-12-26, Grace) 70% of the 43.7px boxes and their 23.6 x 13.8px arrows, 10px apart (was 14px) */     /* (later) 15% over the 38px: box 43.7px, arrow 23.6 x 13.8px; 14px apart (7px more, the left box moved left) */
 /* (later that day, Grace) locked: at any size the arrows keep one place on the screen, just above where the footer sits, whatever the work, the scrolling or the footer */
@@ -553,6 +555,11 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <button class="tp-btn next" onClick="{{ lbNext }}" aria-label="Next"><span class="tp-ic"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="m5 17 8-8-8-8" stroke="currentColor" stroke-linecap="square"></path></svg></span></button>
         </div>
       </sc-if>
+      <!-- (since 2026-12-28, Grace) desktop: back and next at the bottom right, as on the detail page: the print of the work before or after -->
+      <div class="print-nav">
+        <button class="next-work prev-work" onClick="{{ prevWork }}" aria-label="Previous print" title="Previous print"><svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="6.5 0.5 0.5 6 6.5 11.5"></polyline></svg><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 7H1M7 1 1 7l6 6"></path></svg></button>
+        <button class="next-work" onClick="{{ nextWork }}" aria-label="Next print" title="Next print"><svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1"><polyline points="0.5 0.5 6.5 6 0.5 11.5"></polyline></svg><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 7h23M17 1l6 6-6 6"></path></svg></button>
+      </div>
     </section>
   </sc-if>
 </main>
@@ -761,16 +768,16 @@ class Component extends DCLogic {
     this.nextTo = to; im.src = detailSrc(this.arts[to]);
     // (since 2026-12-21, Grace) between a vertical and a horizontal, whose places differ, the work and its text fade out, change unseen and fade in,
     // once the new picture is really there; between two of a kind nothing moves, so they change at once
-    const grid = () => { const w = document.querySelector('.detail-img'); return w && w.parentElement; };
+    const grid = () => { const w = document.querySelector('.detail-img, .print-car'); return w && w.parentElement; };
     const show = () => { if (this.nextTo !== to) return;
       const g = grid(), r = im.naturalWidth ? im.naturalWidth / im.naturalHeight : shapeOf(this.arts[to]);
-      if (g && g.animate && !this.state.zoom && (r < 1) !== (this.state.detailRatio < 1) && !this.fadeA) {
-        this.fadeA = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
-        setTimeout(() => swap(), 190); return; }
+      if (g && g.animate && !this.state.zoom && !this.fadeA) {   // (since 2026-12-28, Grace) a soft fade between any two works (it was only between a vertical and a horizontal)
+        this.fadeA = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+        setTimeout(() => swap(), 210); return; }
       if (this.fadeA && this.fadeA.playState !== 'finished') { setTimeout(show, 30); return; }
       swap(); };
-    const fadeIn = () => { const a = this.fadeA, w = document.querySelector('.detail-img img'); if (!a) return;
-      const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (this.fadeA !== a || this.nextTo != null) return; this.fadeA = null; const g = grid(); a.cancel(); if (g) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' }); }));
+    const fadeIn = () => { const a = this.fadeA, w = document.querySelector('.detail-img img, .print-stage img'); if (!a) return;
+      const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (this.fadeA !== a || this.nextTo != null) return; this.fadeA = null; const g = grid(); a.cancel(); if (g) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); }));
       Promise.race([w && w.decode ? w.decode() : null, new Promise(d => setTimeout(d, 1500))]).then(go, go); };
     const swap = () => { if (this.nextTo !== to) return; this.nextTo = null; this.shapeFor = im.naturalWidth ? this.arts[to].src : null;
       this.setState(Object.assign({ sel: to, detailView: 0, zoomVid: false }, im.naturalWidth ? { detailRatio: im.naturalWidth / im.naturalHeight } : {}), () => { fadeIn(); const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); top(); requestAnimationFrame(() => { top(); requestAnimationFrame(top); }); /* at once, not gliding (since 2026-12-06, Grace: the work slid into place); again for two frames, past a scroll still under way */ new Image().src = detailSrc(this.arts[after(to)]); }); };
@@ -1001,7 +1008,7 @@ class Component extends DCLogic {
     addEventListener('hashchange', () => {
       const w = decodeURIComponent(location.hash.slice(1)); if (!w) return;
       const j = this.arts.findIndex(a => a.title === w || a.src.split('/').pop() === w);
-      if (j >= 0) { this.setState({ sel: j, zoom: false, printView: false, lightbox: false, openMenu: null }); window.scrollTo(0, 0); }
+      if (j >= 0) aeSwap('main', () => { this.setState({ sel: j, zoom: false, printView: false, lightbox: false, openMenu: null }); window.scrollTo(0, 0); });
     });
     this.onKey = (e) => {
       if (this.state.lightbox) {
@@ -1252,10 +1259,10 @@ const nearArt = (e, pad = 20) => {
         try { sessionStorage.setItem('ae-gallery-return', '1'); } catch (e) {}   /* (since 2026-11-15) the gallery reopens as it was left */
         if (fromOtherPage && history.length > 1) { history.back(); return; }
         if (PAPER) { location.href = 'paper-tones.html'; return; }
-        location.href = 'gallery.html';   // (since 2026-11-13, Grace) otherwise to GALLERY (GX3)
+        aeGo('gallery.html');   // (since 2026-11-13, Grace) otherwise to GALLERY (GX3)
       },
-      openPrint: () => { this.setState({ printView: true, printVid: false }); window.scrollTo(0, 0); },
-      viewOriginal: () => { if (this.mqStack.matches) { location.href = 'gallery.html#work=' + encodeURIComponent(this.arts[this.state.sel].src.split('/').pop()); return; } this.setState({ printView: false }); window.scrollTo(0, 0); },
+      openPrint: () => aeSwap('main', () => { this.setState({ printView: true, printVid: false }); window.scrollTo(0, 0); }),
+      viewOriginal: () => { if (this.mqStack.matches) { location.href = 'gallery.html#work=' + encodeURIComponent(this.arts[this.state.sel].src.split('/').pop()); return; } aeSwap('main', () => { this.setState({ printView: false }); window.scrollTo(0, 0); }); },
       // buy page, desktop (the same proportions at every screen size): the wall about 61% of the content width and a little taller
       // than wide, the print filling it inside a 12.5% margin, a 6% gap, then the text column, centred on the wall's height
       printCols: m ? '1fr' : 'minmax(0, 61fr) minmax(0, 33fr)',
@@ -1392,7 +1399,7 @@ const nearArt = (e, pad = 20) => {
 <link rel="stylesheet" href="phone-sideways.css?v=17">
 <script>/* the dark buy page: how far it has scrolled, 0 to 1 (print-mobile.css) */
 (function () { function f() { document.documentElement.style.setProperty('--pd', Math.max(0, Math.min(1, scrollY / 220)).toFixed(3)); } addEventListener('scroll', f, { passive: true }); f(); })();</script>
-<script src="zoom-view.js?v=10"></script>
+<script src="zoom-view.js?v=11"></script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
 <script>
 // (since 2026-11-17, Grace) side by side (desktop): the magnify icon sits right of the work, its ink left-aligned with the text above it
@@ -1477,6 +1484,10 @@ addEventListener('pointermove', e => {
   const wide = matchMedia('(min-width: 1024px)');
   (function place() {
     requestAnimationFrame(place);
+    // (since 2026-12-28, Grace) Buy the Print: their right edge on Add to cart's, level with the dots under the print, never closer than 24px under the button
+    const pn = document.querySelector('.print-nav'), cta = pn && document.querySelector('.print-info .cta'), dot = pn && document.querySelector('.print-car .dot-arrow');
+    if (pn && cta && dot && wide.matches) { const c = cta.getBoundingClientRect(), d = dot.getBoundingClientRect(), h = pn.offsetHeight, top = Math.max(d.top + d.height / 2 - h / 2, c.bottom + 24);
+      const n = pn.getBoundingClientRect(), x = c.right - n.right, y = top - n.top; if (Math.abs(x) > 0.3) pn.style.left = ((parseFloat(pn.style.left) || 0) + x).toFixed(1) + 'px'; if (Math.abs(y) > 0.3) pn.style.top = ((parseFloat(pn.style.top) || 0) + y).toFixed(1) + 'px'; }   // (it belongs to the page and scrolls with it)
     const nav = document.querySelector('.work-nav'); if (!nav) return;
     const ix = document.querySelector('a[href^="mailto:"][href*="Inquiry"]'), mag = document.querySelector('.mag-btn:not(.print-mag)');
     let b = null; if (ix) { const r = document.createRange(); r.selectNodeContents(ix); const q = r.getBoundingClientRect(), ls = parseFloat(getComputedStyle(ix).letterSpacing) || 0; b = { width: q.width, right: q.right - ls }; }
