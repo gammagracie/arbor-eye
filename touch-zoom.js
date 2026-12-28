@@ -6,7 +6,8 @@
 // TouchZoom({ box, scale, range, val, bars }): selectors of the view, its scale, slider, level and every control that steps aside.
 // Returns { level, aim, reset, to, glide, busy, pinchFrom }.
 window.TouchZoom = !matchMedia('(pointer: coarse)').matches ? null : function (o) {
-  const MAX = 5, TOP = 56, FOOT = 200, CALM = matchMedia('(prefers-reduced-motion: reduce)');   // TOP, FOOT: the room above the picture and, for the controls, below
+  let MAX = 5;   // (since 2026-12-27, Grace) the most it enlarges: 5x, or what the view asks for (max, below; Buy the Print 8x)
+  const TOP = 56, FOOT = 200, CALM = matchMedia('(prefers-reduced-motion: reduce)');   // TOP, FOOT: the room above the picture and, for the controls, below
   const css = document.createElement('style');
   css.textContent = `${o.box} { overflow: hidden !important; touch-action: none !important; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
 ${o.box} img { position: absolute !important; left: 0; top: 0; margin: 0 !important; max-width: none !important; box-sizing: border-box !important; transition: none !important; transform-origin: 0 0; will-change: transform; touch-action: none !important; -webkit-touch-callout: none; }
@@ -21,9 +22,13 @@ body.tz-moving :is(${o.bars}) { opacity: 0; pointer-events: none; }`;
   function measure() {   // the screen, and the picture's size at 1x
     const b = box(), el = pic(); if (!el) return B = null;
     if (el.naturalWidth) ratio = el.naturalWidth / el.naturalHeight;
-    if (!look || look.el !== el || look.src !== el.src) {
-      ['border-width', 'padding', 'box-shadow'].forEach(p => { if (look && look.el === el && look.own[p] != null) el.style.setProperty(p, look.own[p]); });
-      const c = getComputedStyle(el); look = { el, src: el.src, f: parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft), border: parseFloat(c.borderLeftWidth), pad: parseFloat(c.paddingLeft), shadow: c.boxShadow, own: { 'border-width': el.style.borderWidth, padding: el.style.padding, 'box-shadow': el.style.boxShadow } };
+    if (!look || look.el !== el || look.src !== el.src || look.mat !== el.dataset.mat) {
+      ['border-width', 'padding', 'box-shadow'].forEach(p => { if (look && look.el === el && look.mat === el.dataset.mat && look.own[p] != null) el.style.setProperty(p, look.own[p]); });
+      const c = getComputedStyle(el); look = { el, src: el.src, mat: el.dataset.mat, f: parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft), border: parseFloat(c.borderLeftWidth), pad: parseFloat(c.paddingLeft), shadow: c.boxShadow, own: { 'border-width': el.style.borderWidth, padding: el.style.padding, 'box-shadow': el.style.boxShadow } };
+    }
+    if (look.mat) {   // (since 2026-12-27, Grace) a framed work (data-mat: its width and height in inches): frame and mat keep their share of it
+      const k = look.mat.split(',').map(Number), w = Math.min(b.clientWidth * 0.9, Math.max(120, b.clientHeight - TOP - FOOT) * k[0] / k[1]);
+      return B = { W: b.clientWidth, H: b.clientHeight, w, h: w * k[1] / k[0], mx: b.clientWidth * 0.05, inch: w / k[0] };
     }
     const W = b.clientWidth, H = b.clientHeight, f = 2 * look.f, w = Math.min(W * 0.9, (Math.max(120, H - TOP - FOOT) - f) * ratio + f);
     return B = { W, H, w, h: (w - f) / ratio + f, mx: W * 0.05 };
@@ -40,10 +45,11 @@ body.tz-moving :is(${o.bars}) { opacity: 0; pointer-events: none; }`;
     if (v) { let t = v; while (t.firstChild) t = t.firstChild; const label = Math.round(k * 10) / 10 + 'x'; if (t.nodeType === 3) { if (t.nodeValue !== label) t.nodeValue = label; } else t.textContent = label; }
   }
   function lay() {   // at rest: laid out at its level, so it is sharp; frame and shadow in proportion. Same place, same size
-    const el = pic(); if (!el || !B) return; drawn = s;
-    el.style.setProperty('width', (B.w * s).toFixed(2) + 'px', 'important');
-    if (look.f) { el.style.borderWidth = look.border * s + 'px'; el.style.padding = look.pad * s + 'px'; }
-    if (look.shadow && look.shadow !== 'none') el.style.boxShadow = px(look.shadow, s);
+    const el = pic(); if (!el || !B) return; drawn = Math.min(s, 5);   // (past 5x the scan has no more detail: it is laid out at 5x and enlarged, so a phone's memory is spared)
+    el.style.setProperty('width', (B.w * drawn).toFixed(2) + 'px', 'important');
+    if (B.inch) el.style.padding = [2.25, 2.5, 2.75].map(n => (n * B.inch * drawn).toFixed(2) + 'px').join(' ');
+    else if (look.f) { el.style.borderWidth = look.border * drawn + 'px'; el.style.padding = look.pad * drawn + 'px'; }
+    if (look.shadow && look.shadow !== 'none') el.style.boxShadow = px(look.shadow, drawn);
     put();
   }
   const stop = () => { cancelAnimationFrame(raf); raf = 0; goal = null; };
@@ -115,6 +121,7 @@ body.tz-moving :is(${o.bars}) { opacity: 0; pointer-events: none; }`;
   addEventListener('load', e => { if (e.target === pic() && !sl && !raf) { if (g) { measure(); [x, y] = keep(s, x, y); lay(); grab(g.t); return; } if (s === 1) reset(); else if (measure()) { [x, y] = keep(s, x, y); lay(); } } }, true);
   addEventListener('resize', () => { if (!pic() || g || sl) return; stop(); if (measure()) { [x, y] = keep(s, x, y); lay(); } });
   return {
+    get max() { return MAX; }, set max(v) { MAX = v; },
     get level() { return s; }, get aim() { return goal != null ? goal : s; }, get busy() { return !!g && g.two; }, reset, to, glide,
     // a pinch that began on the page's own picture: pinching out opens the view and the same two fingers go on enlarging it
     pinchFrom(sel, open) {

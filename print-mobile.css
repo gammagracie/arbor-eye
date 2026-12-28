@@ -1,0 +1,49 @@
+/* Buy the Print on phones and tablets (under 1024px), always dark (since 2026-12-27, Grace): the detail page's ground (gallery-mobile.css), the work much enlarged and drifting
+   under a multiply grey, white words, and the header's darkness shared by every page (--nav-shade in nav-index.css). Desktop is unchanged.
+   Used by Gallery.dc.html; everything here applies only while its buy view (.print-car) is on the page. --pd, 0 at the top to 1 once scrolled 220px, is set by the
+   script at the foot of that page: the brighter top of the ground darkens as the words move up over it. */
+.pd-bg { display: none; }
+@media (max-width: 1023px) {
+  html:has(.print-car) { background: #000 !important; } html:has(.print-car) body { background: transparent !important; }   /* the black on html only: on body it would cover the ground */
+  html:has(.print-car) .shell { background: transparent !important; }
+  .pd-bg { display: block; position: fixed; z-index: -1; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+  /* the same ground again over the page, only behind the header, with a feathered foot: what scrolls up melts into it, with no bar and no line */
+  .pd-bg.pd-top { z-index: 15; height: 150px; --a: calc(56px + 12px * var(--pd, 0)); --b: calc(48px + 30px * var(--pd, 0)); -webkit-mask-image: linear-gradient(#000 var(--a), rgba(0, 0, 0, 0.92) calc(var(--a) + var(--b) * 0.15), rgba(0, 0, 0, 0.74) calc(var(--a) + var(--b) * 0.32), rgba(0, 0, 0, 0.5) calc(var(--a) + var(--b) * 0.5), rgba(0, 0, 0, 0.26) calc(var(--a) + var(--b) * 0.68), rgba(0, 0, 0, 0.08) calc(var(--a) + var(--b) * 0.85), transparent calc(var(--a) + var(--b))); mask-image: linear-gradient(#000 var(--a), rgba(0, 0, 0, 0.92) calc(var(--a) + var(--b) * 0.15), rgba(0, 0, 0, 0.74) calc(var(--a) + var(--b) * 0.32), rgba(0, 0, 0, 0.5) calc(var(--a) + var(--b) * 0.5), rgba(0, 0, 0, 0.26) calc(var(--a) + var(--b) * 0.68), rgba(0, 0, 0, 0.08) calc(var(--a) + var(--b) * 0.85), transparent calc(var(--a) + var(--b))); }   /* longer once scrolled; at rest it ends above View original */
+  .pd-in { position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #000; isolation: isolate; }
+  .pd-in img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: contrast(1.25) saturate(1.3); animation: pd-pan 24.6s cubic-bezier(0.3, 0.12, 0.7, 0.88) infinite alternate; will-change: transform; }
+  .pd-in::before { content: ""; position: absolute; z-index: 1; inset: 0; mix-blend-mode: multiply; --k: calc(1 - var(--pd, 0));
+    background: linear-gradient(rgb(calc(40 + 215 * var(--k)), calc(40 + 215 * var(--k)), calc(41 + 214 * var(--k))) 30px, rgb(calc(40 + 110 * var(--k)), calc(40 + 110 * var(--k)), calc(41 + 111 * var(--k))) 105px, rgb(calc(40 + 85 * var(--k)), calc(40 + 85 * var(--k)), calc(41 + 86 * var(--k))) max(26%, 165px), rgb(40, 40, 41) max(46%, 330px)); }   /* (330px: a phone on its side has no hard line) */
+  .pd-in::after { content: ""; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: var(--nav-shade-h); background: var(--nav-shade); }
+  @keyframes pd-pan { from { transform: translate(10%, 0) scale(1.55); } to { transform: translate(-10%, 0) scale(1.83); } }
+  @media (min-width: 700px) { .pd-in img { inset: -41.5%; width: 183%; height: 183%; animation-name: pd-pan-big; } }   /* tablets: only ever shrunk, never blown up */
+  @keyframes pd-pan-big { from { transform: translate(5.4645%, 0) scale(0.84699); } to { transform: translate(-5.4645%, 0) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .pd-in img { animation: none; transform: scale(1.55); } @media (min-width: 700px) { .pd-in img { transform: scale(0.84699); } } }
+
+  /* header: no ground and no line of its own (the open menu's black, in nav-index.css, still wins) */
+  html:has(.print-car) header { background: transparent !important; border-bottom-color: transparent !important; box-shadow: none !important; }
+  html:has(.print-car) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) !important; }
+  html:has(.print-car) header button[aria-label="Menu"] span { background: #FFFFFF !important; }
+  html:has(.print-car) header [data-search-open] { color: #FFFFFF !important; }
+
+  /* the print, its dots and + */
+  .print-stage { background: transparent !important; }
+  .print-stage img, .print-stage video { box-shadow: 0 0 12px 12px rgba(0, 0, 0, 0.33), 0 6px 24px rgba(0, 0, 0, 0.385) !important; }
+  html:has(.print-car) .back-link { color: #FFFFFF !important; border-bottom-color: #FFFFFF !important; }
+
+  /* the words */
+  .print-info, .print-info p, .print-info a { color: #E4E3E0 !important; }
+  .print-info h1, .print-info p.pi-quote { color: #FFFFFF !important; }
+  .print-info .pi-series { border-bottom-color: rgba(255, 255, 255, 0.34) !important; }
+  .print-info .pi-size { background: transparent !important; border-color: #FFFFFF !important; color: #FFFFFF !important; }
+  .print-info .pi-size[aria-pressed="true"] { background: #FFFFFF !important; color: #141414 !important; }
+  .print-info .frame-pick button > span { color: #E4E3E0 !important; border-color: rgba(255, 255, 255, 0.75) !important; }
+  .print-info .cta { background: #FFFFFF !important; color: #141414 !important; }
+
+  html:has(.print-car) footer { background: transparent !important; border-top-color: rgba(255, 255, 255, 0.2) !important; }
+  html:has(.print-car) footer * { color: #E4E3E0 !important; }
+  html:has(.print-car) footer img { filter: invert(1); }
+
+  /* the zoom view opened from here: the dark ground of the detail page's, its controls white */
+  html:has(.print-car) .zv { background: #0A0B0D; }
+  html:has(.print-car) .zv-btn, html:has(.print-car) .zv-scale { background: #FFFFFF; }
+}

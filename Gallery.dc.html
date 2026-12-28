@@ -65,7 +65,7 @@
 <script src="nav-hold.js?v=3" data-hold></script>
 <script src="menu-line.js?v=1"></script>
 <script src="swipe.js?v=1"></script>
-<script src="touch-zoom.js?v=1"></script>
+<script src="touch-zoom.js?v=2"></script>
 <x-dc>
 <helmet>
 
@@ -119,7 +119,7 @@ p, h1, h2, h3, li { text-wrap: pretty; }
 .mag-btn svg { display: block; }
 /* (since 2026-12-06, Grace) under 1024px: the magnify icon on the work's page (under the work) and on Buy the Print (right, on the dots' line), larger for a
    finger; a tap on the work opens the zoom too. In the zoom, one finger moves the work and two pinch it */
-.print-mag { display: none; }
+.print-mag, .pi-price { display: none; }
 /* (since 2026-12-06, Grace) the work's page: a 50px square with a gray border, far bottom right of the window, goes on to the next work's page, through all the works
    and round to the first. It rises with the footer; under 1024px it stays at the bottom right while the page scrolls and stops above the footer */
 .work-nav { position: fixed; right: 24px; bottom: calc(16px + var(--footer-h)); z-index: 15; display: flex; gap: 8px; }   /* (since 2026-12-06, Grace: temporary) a back button beside the next one; to take it away, delete the .prev-work button */
@@ -144,10 +144,22 @@ p, h1, h2, h3, li { text-wrap: pretty; }
   .zoom-dock { margin-top: 26px !important; }
   .detail-img .zoom-dock { justify-items: end !important; }   /* (since 2026-12-27, Grace) the + on the work's right edge (it was centred under it), and the text 25px higher (phones: above) */
   @media (min-width: 768px) { .detail-text { margin-top: -25px !important; } }
-  .print-mag { display: flex; position: absolute; right: var(--side-pad); top: calc(100% + 8px); }
+  /* (since 2026-12-27, Grace) Buy the Print's + looks like the detail page's (#v-work .plus in gallery-mobile.css) at 80%: 24px, centred on the dots' line; a finger's 44px target round it */
+  .print-mag { display: flex; position: absolute; right: var(--side-pad); top: calc(100% + 12px); width: 24px; height: 24px; background: linear-gradient(170deg, #FFFFFF, #E3EAF5); box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2); }
+  .print-mag::before { content: ''; position: absolute; inset: -10px; } .print-mag::after { display: none; }
+  .print-mag svg { width: 9.6px; height: 9.6px; stroke-width: 1.3; }
+  .print-info .pi-quote { margin-top: -12.5px !important; margin-bottom: -1.5px !important; line-height: 20px; font-size: 14px !important; font-weight: 400 !important; }   /* (since 2026-12-27, Grace) its lines 3px further apart (17px, now 20px), the gaps round it unchanged */   /* (since 2026-12-27, Grace) title to quote 30% less (36px, now 25px) */
+  .print-info h1 { margin-top: -12px !important; }   /* (since 2026-12-27, Grace) the title 12px closer to PRINT */
+  /* (since 2026-12-27, Grace) no word Size; the price sits above the chosen size's box only */
+  .pi-price-line, .pi-size-word { display: none; } .pi-sizes { padding-top: 34px !important; width: 100%; max-width: 420px; }   /* as wide as the frame swatches under it: three equal boxes, the last one's right side on the last swatch's */
+  .pi-size { position: relative; white-space: nowrap; } .pi-size[aria-pressed="true"] .pi-price { display: block; position: absolute; left: -3px; right: 3px; padding-left: 0.08em; text-align: center; bottom: calc(100% + 11px); font-size: calc(16px * var(--fs)); line-height: 1; color: #FFFFFF; }
+  .frame-pick > div:has(> button) { flex-wrap: nowrap !important; gap: 10px !important; }   /* the swatches stay on one line on the narrowest phones; spread as before on the others */
+  .pi-size { flex: 1 1 0; padding-left: 0 !important; padding-right: 0 !important; text-align: center; } .pi-sizes > [role="group"] { flex-wrap: nowrap !important; }
+  .pi-line { display: flex !important; flex-wrap: wrap; align-items: baseline; margin-top: -8px; }   /* (since 2026-12-27, Grace) the series and year 30% closer to the quote (27px, now 19px), on one line: Series 4, Select | 2024 */
+  .pi-line:has(.pi-series) .pi-year::before { content: '|'; margin: 0 12px 0 8px; }
   /* Buy the Print: the gray wall reaches both edges of the screen, the print running from the logo's left edge to the menu icon's right edge */
-  .print-car { margin: 0 calc(-1 * var(--side-pad)) 34px; }
-  .print-stage { min-height: 0 !important; padding: 36px var(--side-pad) !important; }
+  .print-car { margin: -8px calc(-1 * var(--side-pad)) 34px; }   /* (since 2026-12-27, Grace) the print 24px under View original (it was 68px), the dots and + 12px under the print (48px): the wall has no colour now, so no room round the print */
+  .print-stage { min-height: 0 !important; padding: 0 var(--side-pad) !important; }
   .print-stage img, .print-stage video { max-height: 78vh !important; max-height: 78svh !important; }
 }
 .zoom-bar .tp-btn { position: relative; }
@@ -460,6 +472,9 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
     </section>
   </sc-if>
   <sc-if value="{{ isPrint }}" hint-placeholder-val="{{ false }}">
+    <!-- (since 2026-12-27, Grace) phones and tablets: the dark ground, the work drifting, and the same again behind the header (print-mobile.css) -->
+    <div class="pd-bg" aria-hidden="true"><div class="pd-in">{{ printGround }}</div></div>
+    <div class="pd-bg pd-top" aria-hidden="true"><div class="pd-in">{{ printGround }}</div></div>
     <section data-screen-label="Gallery — Print detail" style="padding: {{ topPad }} 0 72px; display: grid; gap: 32px; align-content: start">
       <div>
         <button class="back-link" onClick="{{ viewOriginal }}" style="border: none; background: transparent; cursor: pointer; padding: 0 0 3px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.16em; text-transform: uppercase; color: #141414; border-bottom: 1px solid #141414" style-hover="color: #6E6B66">View original</button>
@@ -479,24 +494,26 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           </div>
           <button class="mag-btn print-mag" onClick="{{ openLightbox }}" aria-label="Enlarge print"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"></path></svg></button>
         </div>
-        <div style="order: {{ printInfoOrder }}; display: grid; gap: 20px; align-content: start; justify-items: start; padding-top: {{ printInfoPad }}">
+        <div class="print-info" style="order: {{ printInfoOrder }}; display: grid; gap: 20px; align-content: start; justify-items: start; padding-top: {{ printInfoPad }}">
           <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Print</p>
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
           <!-- (since 2026-10-24) under the title, as on the detail page: the description in quotation marks, then the series (a link to
                G5 showing that series), then the price -->
-          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p class="pi-quote" style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <div class="pi-line" style="display: contents">   <!-- (since 2026-12-27, Grace) phones and tablets: series | year on one line -->
           <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
-          <a href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
+          <a class="pi-series" href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
           </sc-if>
           <sc-if value="{{ hasYear }}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">{{ detailYear }}</p>
+          <p class="pi-year" style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">{{ detailYear }}</p>
           </sc-if>
-          <p style="margin: 0; font-size: calc(16px * var(--fs)); letter-spacing: 0.08em">{{ printPrice }}</p>
-          <div style="display: grid; gap: 14px; padding-top: 16px">
-            <p style="margin: 0; font-size: calc(12px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase">Size</p>
-            <div style="display: flex; gap: 14px; flex-wrap: wrap">
+          </div>
+          <p class="pi-price-line" style="margin: 0; font-size: calc(16px * var(--fs)); letter-spacing: 0.08em">{{ printPrice }}</p>
+          <div class="pi-sizes" style="display: grid; gap: 14px; padding-top: 16px">
+            <p class="pi-size-word" style="margin: 0; font-size: calc(12px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase">Size</p>
+            <div role="group" aria-label="Size" style="display: flex; gap: 14px; flex-wrap: wrap">
               <sc-for list="{{ sizes }}" as="sz" hint-placeholder-count="3">
-                <button onClick="{{ sz.pick }}" style="border: 1px solid #141414; background: {{ sz.bg }}; color: {{ sz.color }}; padding: 10px 22px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.08em; cursor: pointer">{{ sz.label }}</button>
+                <button class="pi-size" aria-pressed="{{ sz.on }}" onClick="{{ sz.pick }}" style="border: 1px solid #141414; background: {{ sz.bg }}; color: {{ sz.color }}; padding: 10px 22px; font-family: inherit; font-size: calc(12px * var(--fs)); letter-spacing: 0.08em; cursor: pointer"><span class="pi-price">{{ printPrice }}</span>{{ sz.label }}</button>
               </sc-for>
             </div>
           </div>
@@ -560,9 +577,8 @@ const VIDEOS = ['ascent_living-current.jpg', 'structure_framework.jpg', 'ascent_
 const FILM_ONCE = ['assets/videos/ascent_inner-eclipse'];
 // (since 2026-11-08, Grace) works with photographs of the framed print on a wall: the buy page shows the photograph for that frame
 // (its framing carousel, the frame swatches and the enlarged view)
-const MOCKUPS = {
-  'ascent_koi.jpg': { white: 'assets/frames/ascent_koi-white.webp', wood: 'assets/frames/ascent_koi-wood.webp', black: 'assets/frames/ascent_koi-black.webp' }
-};
+// (since 2026-12-27, Grace: every frame and mat alike) none in use: Koi's photographs (assets/frames/) had another frame and mat, so Koi is drawn like the rest
+const MOCKUPS = {};
 // the framing views of every work, in carousel order (since 2026-11-08 a wood frame on every work, drawn in #BB8958 where there is
 // no photograph): unframed, white, wood, black
 const frameViews = a => [['none', 'Unframed'], ['white', 'White frame'], ['wood', 'Wood frame'], ['black', 'Black frame']];
@@ -603,6 +619,10 @@ const PRINT_CLEAN = ['structure_still-point.jpg', 'structure_the-geometry-of-tim
 // (later on 2026-12-21, Grace) the gallery's calmer paper everywhere here: the page, the zoom and Buy the Print (assets/gal-*; it was works-m70 and print)
 // (since 2026-12-21, Grace: nothing jumps) each work's shape known before its picture has loaded, so the page is laid out right from the first frame
 const shapeOf = d => d.orient === 'Vertical' && !/core_untitled/.test(d.src) ? 2133 / 3200 : /core_articulation/.test(d.src) ? 3200 / 1420 : 3200 / 2049;
+// (since 2026-12-27, Grace) the frame and mat of Arbor-Eye-weighted-bottom-framing.pdf, in inches, on every framed view: frame 0.5, mat 1.75 top, 2 sides, 2.25 bottom,
+// round a mat window 9.25 on its short side (the 6.75 of paint and the 1.25 of paper round it, which the scans have). They grow and shrink with the picture.
+// matOf: the framed work's width and height in inches (Articulation, the long one, at the other horizontals' scale)
+const matOf = d => { const r = shapeOf(d), s = r > 2 ? 6.41 : 9.25; return [(r < 1 ? s : s * r) + 5, (r < 1 ? s / r : s) + 5]; };
 const detailSrc = d => d.src.replace(/^assets\/gal-works-m70\/(?=(core|select|convergence|spectrum|the-turning|tonal)_)/, 'assets/gal-works-detail/');
 const printSrc = d => { const f = d.src.split('/').pop(); return PRINT_CLEAN.includes(f) ? 'assets/gal-print/' + f : d.src; };
 // (since 2026-12-04, Grace) a title over 35 characters breaks onto two lines, as even as the words allow, at least two words on the second
@@ -1076,7 +1096,7 @@ class Component extends DCLogic {
     const pinV = !oneCol && this.state.detailRatio < 1, pinH = !oneCol && !pinV, vPos = (this.state.detailV || '').split(' ');   // (since 2026-12-06) side by side, a vertical work: the text's left, width and top, from measureDetail(); a horizontal one (pinH): the work's top, the text's top, the height of both
     const custom = this.state.frame === 'custom', frame = custom ? 'none' : this.state.frame;   // (since 2026-11-17) Custom shows the work unframed
     const views = frameViews(sel != null ? this.arts[sel] : null);   // (since 2026-11-08) per work: a wood view where it has one
-    const detailFrame = views[this.state.detailView][0] === 'none' ? 0 : 76; // frame (16px) + mount (22px) on each side
+    const detailMat = views[this.state.detailView][0] !== 'none' && sel != null ? matOf(this.arts[sel]) : null, detailFrame = 0;   // (since 2026-12-27) framed: the whole frame's shape, below; nothing added in px
     // (since 2026-10-26, desktop and tablet) horizontals 12% smaller than before (77.4% of the largest that fits); verticals are the same
     // box turned on its side (as tall as a horizontal is wide), but never so tall that the magnify icon under them leaves the screen
     // and the page never scrolls (the screen's height less the header and 218px)
@@ -1099,7 +1119,7 @@ const nearArt = (e, pad = 20) => {
     };
     const VCLEAR = 'calc(1.0905vh + 12px)';
     const detailW = (() => {
-      const r = Math.min(1.5002, this.state.detailRatio), f = detailFrame;   // (since 2026-12-06) Articulation, the one wider than 3:2, as wide as the others
+      const r = detailMat ? detailMat[0] / detailMat[1] : Math.min(1.5002, this.state.detailRatio), f = detailFrame;   // (since 2026-12-06) Articulation, the one wider than 3:2, as wide as the others
       if (m) return 'min(100%, calc((84vh - var(--header-h) - ' + f + 'px) * ' + r + ' + ' + f + 'px))';
       // (since 2026-11-04) 12% larger again: 0.85184 x 1.12
       // (since 2026-12-21, Grace) in-between windows, where the header's margins are under 50px: the work gives up what the text's 25px shift takes, so the text keeps clear of the window's edge
@@ -1118,8 +1138,11 @@ const nearArt = (e, pad = 20) => {
     // A frame is drawn around the print: coloured border with a white mount inside; 'none' is just the artwork
     const wallShadow = '0 6px 24px rgba(20,20,20,0.20)';
     // both states share numeric border/padding values so switching frames animates smoothly
-    const ease = { boxSizing: 'border-box', transition: 'border 0.5s ease, padding 0.5s ease, background-color 0.5s ease, box-shadow 0.5s ease' };
-    const framed = (f, sh = wallShadow) => Object.assign({}, ease, f === 'none' ? { border: '0 solid transparent', padding: 0, background: 'transparent', boxShadow: sh } : { border: '16px solid ' + FRAME_COLOUR[f], padding: '22px', background: '#FBFAF7', boxShadow: '0 0 0 1px rgba(20,20,20,0.12), ' + sh });
+    const ease = { boxSizing: 'border-box', transition: 'padding 0.5s ease, background-color 0.5s ease, box-shadow 0.5s ease' };
+    // W: the framed work's whole width (any CSS length). The frame's face is the background round the mat's own rectangle, so no part of it is a fixed number of px
+    const mat = sel != null ? matOf(this.arts[sel]) : [1, 1], matR = mat[0] / mat[1];
+    const framed = (f, sh = wallShadow, W = '0px') => { const u = n => 'calc((' + W + ') * ' + (n / mat[0]).toFixed(5) + ')', pc = n => ((1 - 1 / n) * 100).toFixed(3) + '%';
+      return Object.assign({}, ease, f === 'none' ? { padding: 0, background: 'transparent', boxShadow: sh } : { padding: u(2.25) + ' ' + u(2.5) + ' ' + u(2.75), background: 'linear-gradient(#FBFAF7, #FBFAF7) center / ' + pc(mat[0]) + ' ' + pc(mat[1]) + ' no-repeat ' + FRAME_COLOUR[f], boxShadow: '0 0 0 1px rgba(20,20,20,0.12), ' + sh }); };
     const detailShadow = '0 6px 16px rgba(20,20,20,0.14), 6px 9px 16px rgba(20,20,20,0.392)';   // (since 2026-11-13, Grace) the original's detail image: GX2's shadow on its works
     const printShadow = '0 13.5px 54px rgba(20,20,20,0.45)';   // the buy (print) page and the original's detail image (since 2026-10-21): 2.25 times the wall shadow (three times, then 75% of that)
     const d = sel != null ? this.arts[sel] : null;
@@ -1127,6 +1150,10 @@ const nearArt = (e, pad = 20) => {
     const mockOf = f => (d && d.mock && d.mock[f]) || null;
     const mockAlt = f => d.title + ', ' + (views.find(v => v[0] === f) || ['', ''])[1].toLowerCase() + ', on a wall';
     // the framing carousels' slides: the three framing views, then the work's film where it has one (since 2026-11-02)
+    // (since 2026-12-27) the framed print's width on the buy page: the largest that fits its wall (phones and tablets: the page's width, 78% of the screen's height)
+    const detailFullW = this.state.detailGrow ? 'calc(' + detailW + ' + ' + this.state.detailGrow.toFixed(1) + 'px)' : detailW;
+    const lbW = 'min(calc(100vw - 48px), calc((100vh - 152px) * ' + ((views[this.state.lbIndex] || views[0])[0] === 'none' ? this.state.lbRatio : matR) + '))', zoomW = 'calc(min(90vw, (100vh - 256px) * ' + (detailMat ? matR : this.state.lbRatio) + ') * ' + this.state.zoomLevel + ')';
+    const wallH = 'min(calc(61cqw * 820 / 773), calc(100vh - var(--header-h) - 150px))', printW = m ? 'min(100%, calc(78svh * ' + matR.toFixed(5) + '))' : matR < 1 ? 'calc(min(45.75cqw, calc(' + wallH + ' - 48px)) * ' + matR.toFixed(5) + ')' : 'min(100%, calc((' + wallH + ' - 15.25cqw) * ' + matR.toFixed(5) + '))';
     const vid = !!(d && d.video), nPc = views.length + (vid ? 1 : 0);
     const pcI = vid && this.state.printVid ? views.length : Math.max(0, views.findIndex(v => v[0] === frame));
     const zI = vid && this.state.zoomVid ? views.length : this.state.detailView;   // the zoom view's slide (its film last, since 2026-11-02)
@@ -1175,6 +1202,7 @@ const nearArt = (e, pad = 20) => {
       isGrid: sel == null,
       isDetail: sel != null && !this.state.printView,
       isPrint: sel != null && this.state.printView,
+      printGround: d && m && React.createElement('img', { key: d.src, src: 'assets/works-m70-2000/' + d.src.split('/').pop(), alt: '' }),   // (since 2026-12-27) the dark ground's picture, phones and tablets only
       c3: L === 'g3' ? '#141414' : '#C9C5BD',
       c2: L === 'g2' ? '#141414' : '#C9C5BD',
       c1: L === 'g1' ? '#141414' : '#C9C5BD',
@@ -1240,7 +1268,7 @@ const nearArt = (e, pad = 20) => {
       printThumbSize: m ? '72px' : '104px',
       printStageMin: m ? '320px' : '0',
       printThumb: d && React.createElement('img', { src: d.src, alt: '', onError: this.ph(d), style: { maxWidth: '100%', maxHeight: '100%', display: 'block' } }),
-      printImg: d && (vid && this.state.printVid ? film(m ? { maxWidth: '100%', maxHeight: 'min(58vh, 680px)', width: 'auto', height: 'auto' } : { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }) : mockOf(frame) ? React.createElement('img', { key: 'mock-' + frame, src: mockOf(frame), alt: mockAlt(frame), style: Object.assign({ display: 'block' }, m ? { maxWidth: '100%', maxHeight: 'min(58vh, 680px)', width: 'auto', height: 'auto' } : { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }) }) : React.createElement('img', { src: printSrc(d), alt: d ? d.title : '', 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), style: Object.assign({ maxWidth: '100%', maxHeight: m ? 'min(58vh, 680px)' : '100%', width: 'auto', height: 'auto', display: 'block', boxSizing: 'border-box' }, !m && d.orient === 'Vertical' ? { maxHeight: 'none', height: 'min(45.75cqw, calc(min(calc(61cqw * 820 / 773), calc(100vh - var(--header-h) - 150px)) - 48px))' } : {}, framed(frame, printShadow)) })),   // (since 2026-10-24) a portrait print as tall as a landscape print is wide (the wall's width less its 12.5% margins), 24px clear of the wall's top and bottom at least   // desktop: the print fills the wall inside its margin
+      printImg: d && (vid && this.state.printVid ? film(m ? { maxWidth: '100%', maxHeight: 'min(58vh, 680px)', width: 'auto', height: 'auto' } : { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }) : mockOf(frame) ? React.createElement('img', { key: 'mock-' + frame, src: mockOf(frame), alt: mockAlt(frame), style: Object.assign({ display: 'block' }, m ? { maxWidth: '100%', maxHeight: 'min(58vh, 680px)', width: 'auto', height: 'auto' } : { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }) }) : React.createElement('img', { src: printSrc(d), alt: d ? d.title : '', 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), style: Object.assign({ maxWidth: '100%', maxHeight: m ? 'min(58vh, 680px)' : '100%', width: 'auto', height: 'auto', display: 'block', boxSizing: 'border-box' }, !m && d.orient === 'Vertical' ? { maxHeight: 'none', height: 'min(45.75cqw, calc(min(calc(61cqw * 820 / 773), calc(100vh - var(--header-h) - 150px)) - 48px))' } : {}, frame === 'none' ? {} : { width: printW, height: 'auto', maxWidth: 'none', maxHeight: 'none' }, framed(frame, printShadow, printW)) })),   // (since 2026-10-24) a portrait print as tall as a landscape print is wide (the wall's width less its 12.5% margins), 24px clear of the wall's top and bottom at least   // desktop: the print fills the wall inside its margin
       // frame swatches
       // (since 2026-11-17, Grace) Unframed first, then White, Black, Natural (wood), then Custom: a bar like the others, outlined, brushed-silver
       // (a metallic gradient, since later on 2026-11-17) with five black lines at 45 degrees; Custom shows the work unframed, with Frame and Mount reading Custom
@@ -1254,7 +1282,7 @@ const nearArt = (e, pad = 20) => {
       // lightbox carousel of the framing views
       lightboxOpen: this.state.lightbox,
       // (since 2026-11-25, Grace) the print opens in the shared zoom view (zoom-view.js), the original's slider zoom, not the plain lightbox
-      openLightbox: (e) => nearArt(e) && window.ZoomView.open(views.map(([f, label]) => mockOf(f) ? { src: mockOf(f), alt: mockAlt(f) } : { src: printSrc(d), alt: d.title + ', ' + label.toLowerCase(), style: framed(f, '0 6px 24px rgba(20,20,20,0.20)') }).concat(vid ? [{ src: d.video + '.mp4', poster: d.video + '.jpg', video: true, alt: d.title + ', framed, in a room' }] : []), pcI),
+      openLightbox: (e) => nearArt(e) && window.ZoomView.open(views.map(([f, label]) => mockOf(f) ? { src: mockOf(f), alt: mockAlt(f) } : { src: printSrc(d), alt: d.title + ', ' + label.toLowerCase(), style: framed(f, '0 6px 24px rgba(20,20,20,0.20)'), mat: f === 'none' ? null : mat }).concat(vid ? [{ src: d.video + '.mp4', poster: d.video + '.jpg', video: true, alt: d.title + ', framed, in a room' }] : []), pcI, m ? { max: 8 } : undefined),   // (since 2026-12-27, Grace) phones and tablets: up to 8x
       // the buy page's print: arrows and dots step through the framing views (the frame colour choice follows)
       pcPrev: (e) => { e.stopPropagation(); pcGo((pcI + nPc - 1) % nPc); },
       pcNext: (e) => { e.stopPropagation(); pcGo((pcI + 1) % nPc); },
@@ -1271,13 +1299,14 @@ const nearArt = (e, pad = 20) => {
       lbPrev: (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + nPc - 1) % nPc })); },
       lbNext: (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + 1) % nPc })); },
       // sized from the image's own ratio so it fills the overlay without distortion
-      lightboxImg: d && (vid && this.state.lbIndex === views.length ? film({ height: 'calc(100vh - 152px)', width: 'auto', maxWidth: 'calc(100vw - 48px)', boxShadow: '0 6px 24px rgba(20,20,20,0.20)' }, (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + (this.side(e) === 1 ? 1 : nPc - 1)) % nPc })); }) : React.createElement('img', { src: mockOf((views[this.state.lbIndex] || views[0])[0]) || d.src, alt: mockOf((views[this.state.lbIndex] || views[0])[0]) ? mockAlt(views[this.state.lbIndex][0]) : d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onClick: (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + (this.side(e) === 1 ? 1 : nPc - 1)) % nPc })); }, onTouchStart: (e) => this.viewTouchStart(e), onTouchEnd: (e) => this.viewSwipe(e, d2 => this.setState(s => ({ lbIndex: (s.lbIndex + d2 + nPc) % nPc }))), onLoad: (e) => this.setState({ lbRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }), style: Object.assign({ width: 'min(calc(100vw - 48px), calc((100vh - 152px) * ' + this.state.lbRatio + '))', height: 'auto', display: 'block', cursor: 'default' }, mockOf((views[this.state.lbIndex] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.lbIndex] || views[0])[0])) })),
+      lightboxImg: d && (vid && this.state.lbIndex === views.length ? film({ height: 'calc(100vh - 152px)', width: 'auto', maxWidth: 'calc(100vw - 48px)', boxShadow: '0 6px 24px rgba(20,20,20,0.20)' }, (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + (this.side(e) === 1 ? 1 : nPc - 1)) % nPc })); }) : React.createElement('img', { src: mockOf((views[this.state.lbIndex] || views[0])[0]) || d.src, alt: mockOf((views[this.state.lbIndex] || views[0])[0]) ? mockAlt(views[this.state.lbIndex][0]) : d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onClick: (e) => { e.stopPropagation(); this.setState(s => ({ lbIndex: (s.lbIndex + (this.side(e) === 1 ? 1 : nPc - 1)) % nPc })); }, onTouchStart: (e) => this.viewTouchStart(e), onTouchEnd: (e) => this.viewSwipe(e, d2 => this.setState(s => ({ lbIndex: (s.lbIndex + d2 + nPc) % nPc }))), onLoad: (e) => this.setState({ lbRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }), style: Object.assign({ width: lbW, height: 'auto', display: 'block', cursor: 'default' }, mockOf((views[this.state.lbIndex] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.lbIndex] || views[0])[0], undefined, lbW)) })),
       hasDesc: !!(d && d.desc),
-      printPrice: ['$225', '$425', '$595'][this.state.size],   // (since 2026-12-10, Grace) 12 x 18 added at $425; 24 x 36 ($1,195) dropped
+      printPrice: '$' + ([225, 425, 595][this.state.size] + (frame === 'none' ? 0 : 100)),   // (since 2026-12-27, Grace) framed, any color: $100 more than unframed   // (since 2026-12-10, Grace) 12 x 18 added at $425; 24 x 36 ($1,195) dropped
       sizes: ['8 \u00d7 12\u2033', '12 \u00d7 18\u2033', '16 \u00d7 24\u2033'].map((label, idx) => ({
         label,
         bg: this.state.size === idx ? '#141414' : '#FFFFFF',
         color: this.state.size === idx ? '#FFFFFF' : '#141414',
+        on: this.state.size === idx ? 'true' : 'false',
         pick: () => this.setState({ size: idx })
       })),
       addToCart: () => this.setState(s => ({ added: s.added + 1 })),
@@ -1300,9 +1329,9 @@ const nearArt = (e, pad = 20) => {
       zoomIn: () => this.zoomGlide(Math.min(5, Math.floor(this.zoomAim() * 2 + 0.001) / 2 + 0.5)),
       zoomOut: () => this.zoomGlide(Math.max(1, Math.ceil(this.zoomAim() * 2 - 0.001) / 2 - 0.5)),
       zoomImg: d && (vid && this.state.zoomVid ? film({ height: 'calc(100vh - 256px)', width: 'auto', maxWidth: '90vw', flex: 'none', boxShadow: '0 6px 24px rgba(20,20,20,0.20)' }) : React.createElement('img', { src: mockOf((views[this.state.detailView] || views[0])[0]) || (this.state.printView ? printSrc(d) : d.src), alt: mockOf((views[this.state.detailView] || views[0])[0]) ? mockAlt(views[this.state.detailView][0]) : d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ lbRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
-        draggable: false,
+        draggable: false, 'data-mat': detailMat ? detailMat.join() : undefined,   // (touch-zoom.js draws the frame at every level)
 
-        style: Object.assign(this.tz ? { height: 'auto', display: 'block' } : { width: 'calc(min(90vw, (100vh - 256px) * ' + this.state.lbRatio + ') * ' + this.state.zoomLevel + ')', height: 'auto', display: 'block', flex: 'none', touchAction: 'manipulation', cursor: this.state.zoomLevel > 1 ? 'grab' : 'default' }, mockOf((views[this.state.detailView] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.detailView] || views[0])[0])) })),
+        style: Object.assign(this.tz ? { height: 'auto', display: 'block' } : { width: zoomW, height: 'auto', display: 'block', flex: 'none', touchAction: 'manipulation', cursor: this.state.zoomLevel > 1 ? 'grab' : 'default' }, mockOf((views[this.state.detailView] || views[0])[0]) ? { boxShadow: 'none' } : framed((views[this.state.detailView] || views[0])[0], undefined, this.tz ? '0px' : zoomW)) })),
       detailCols: oneCol || pinV ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
       detailFoot: pinV ? '40px' : '72px',   // (verticals: 72px made the page 15px taller than the screen)
       detailItems: oneCol ? 'center' : 'start',
@@ -1327,8 +1356,8 @@ const nearArt = (e, pad = 20) => {
       detailInfoPad: m ? '0' : '48px',
       detailTitleSize: m ? 'min(34px, 9.4vw)' : '46px',   // (since 2026-11-01) the title on the detail and buy pages alike: 85% of this, less 4px (the buy page's was the full size)
       // never taller than the screen: the framed box is capped at 84vh below the header (about 8% of the screen clear above and below), so vertical works stop at the viewport instead of running off it
-      detailImg: d && React.createElement('img', { src: detailSrc(d), decoding: 'sync', alt: d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ detailRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
-        style: Object.assign({ width: this.state.detailGrow ? 'calc(' + detailW + ' + ' + this.state.detailGrow.toFixed(1) + 'px)' : detailW, height: 'auto', aspectRatio: 'auto ' + this.state.detailRatio.toFixed(5), color: 'transparent' /* no words in the empty box while it loads */, display: 'block', boxSizing: 'border-box', /* stacked (since 2026-12-06, Grace): a work wider than 3:2 keeps a 3:2 work's height, so its text starts where the others' do */ margin: oneCol ? '0 auto' + (this.state.detailRatio > 1.55 ? ' calc(' + detailW + ' * ' + (1 / 1.5002 - 1 / this.state.detailRatio).toFixed(5) + ')' : '') : (this.state.detailRatio < 1 ? VCLEAR + ' 0 0 ' : '0 0 0 ') + this.state.detailImgOff.toFixed(1) + 'px' }, framed((views[this.state.detailView] || views[0])[0], detailShadow)) }),   // desktop / tablet: 88% of the largest that fits, starting on the logo's line
+      detailImg: d && React.createElement('img', { src: detailMat ? d.src : detailSrc(d), decoding: 'sync', alt: d.title, 'data-alt-title': d.title, 'data-alt-tag': d.desc, onError: this.ph(d), onLoad: (e) => this.setState({ detailRatio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight }),
+        style: Object.assign({ width: detailFullW, height: 'auto', aspectRatio: 'auto ' + this.state.detailRatio.toFixed(5), color: 'transparent' /* no words in the empty box while it loads */, display: 'block', boxSizing: 'border-box', /* stacked (since 2026-12-06, Grace): a work wider than 3:2 keeps a 3:2 work's height, so its text starts where the others' do */ margin: oneCol ? '0 auto' + (this.state.detailRatio > 1.55 && !detailMat ? ' calc(' + detailW + ' * ' + (1 / 1.5002 - 1 / this.state.detailRatio).toFixed(5) + ')' : '') : (this.state.detailRatio < 1 ? VCLEAR + ' 0 0 ' : '0 0 0 ') + this.state.detailImgOff.toFixed(1) + 'px' }, framed((views[this.state.detailView] || views[0])[0], detailShadow, detailFullW)) }),   // desktop / tablet: 88% of the largest that fits, starting on the logo's line
       detailTextShift: 'translateX(' + ((oneCol ? 0 : 25) - this.state.detailShift).toFixed(1) + 'px)' /* (since 2026-12-21, Grace) desktop: the text 25px further right */ + (oneCol ? '' : ' translateY(-25px)'),   // (since 2026-11-17, Grace) side by side: the text 25px higher
       detailDotsW: this.state.detailDotsW,
       detailDotsL: this.state.detailImgOff.toFixed(1) + 'px',
@@ -1353,7 +1382,10 @@ const nearArt = (e, pad = 20) => {
 }
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=6">
-<script src="zoom-view.js?v=9"></script>
+<link rel="stylesheet" href="print-mobile.css?v=1">   <!-- (since 2026-12-27, Grace) Buy the Print dark on phones and tablets -->
+<script>/* the dark buy page: how far it has scrolled, 0 to 1 (print-mobile.css) */
+(function () { function f() { document.documentElement.style.setProperty('--pd', Math.max(0, Math.min(1, scrollY / 220)).toFixed(3)); } addEventListener('scroll', f, { passive: true }); f(); })();</script>
+<script src="zoom-view.js?v=10"></script>
 <script src="body-fit.js?v=12" data-nav="home"></script>
 <script>
 // (since 2026-11-17, Grace) side by side (desktop): the magnify icon sits right of the work, its ink left-aligned with the text above it

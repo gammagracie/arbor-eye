@@ -7,7 +7,7 @@
     minus: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14" stroke="currentColor"></path></svg>',
     plus: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor"></path></svg>',
     close: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m1 1 14 14M1 15 15 1" stroke="currentColor"></path></svg>' };
-  let box, bar, scale, dotsEl, xEl, useDots = false, startAt = 1, noScale = false, range, val, items = [], i = 0, level = 1, ratio = 1, back = null, pan = null, pinch = null, gBase = 1, mt = 0;
+  let box, bar, scale, dotsEl, xEl, useDots = false, startAt = 1, most = 5, noScale = false, range, val, items = [], i = 0, level = 1, ratio = 1, back = null, pan = null, pinch = null, gBase = 1, mt = 0;
   const btn = (cls, label, ic) => '<button class="zv-btn ' + cls + '" aria-label="' + label + '"><span class="zv-ic">' + ic + '</span></button>';
   let tz = null;   // (since 2026-12-08, Grace) touch screens: touch-zoom.js does all the zooming and moving
   const lv = () => tz ? tz.level : level, aim = () => tz ? tz.aim : level;
@@ -29,11 +29,11 @@
     document.body.append(box, bar, scale, dotsEl, xEl);
     xEl.querySelector('button').onclick = close;
     range = scale.querySelector('.zv-range'); val = scale.querySelector('.zv-val');
-    const ST = 4 / 6;
-    bar.querySelector('.zout').onclick = () => stepTo(Math.max(1, 1 + (Math.ceil((aim() - 1) / ST - 0.001) - 1) * ST));
-    bar.querySelector('.zin').onclick = () => stepTo(Math.min(5, 1 + (Math.floor((aim() - 1) / ST + 0.001) + 1) * ST)); bar.querySelector('.xl').onclick = close;
+    const ST = () => (most - 1) / 6;
+    bar.querySelector('.zout').onclick = () => stepTo(Math.max(1, 1 + (Math.ceil((aim() - 1) / ST() - 0.001) - 1) * ST()));
+    bar.querySelector('.zin').onclick = () => stepTo(Math.min(most, 1 + (Math.floor((aim() - 1) / ST() + 0.001) + 1) * ST())); bar.querySelector('.xl').onclick = close;
     range.oninput = () => zoomMid(parseFloat(range.value));
-    scale.querySelectorAll('.zv-sb').forEach(b => b.onclick = () => stepTo(b.dataset.z > 0 ? Math.min(5, Math.floor(aim() * 2 + 0.001) / 2 + 0.5) : Math.max(1, Math.ceil(aim() * 2 - 0.001) / 2 - 0.5)));
+    scale.querySelectorAll('.zv-sb').forEach(b => b.onclick = () => stepTo(b.dataset.z > 0 ? Math.min(most, Math.floor(aim() * 2 + 0.001) / 2 + 0.5) : Math.max(1, Math.ceil(aim() * 2 - 0.001) / 2 - 0.5)));
     box.addEventListener('pointerdown', e => { if (pinch || e.isPrimary === false || e.button !== 0 || level <= 1 || !e.target.closest('img')) return; e.preventDefault(); pan = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop }; box.classList.add('zv-drag'); });
     addEventListener('pointermove', e => { if (pan) { box.scrollLeft = pan.l - (e.clientX - pan.x); box.scrollTop = pan.t - (e.clientY - pan.y); moving(); } glint(e); }, { passive: true });
     addEventListener('pointerup', () => { pan = null; box.classList.remove('zv-drag'); still(); });
@@ -59,12 +59,13 @@
     el.style.setProperty('--gx', Math.max(-20, Math.min(120, (e.clientX - b.left) / b.width * 100)).toFixed(1) + '%');
     el.style.setProperty('--gy', Math.max(-40, Math.min(140, (e.clientY - b.top) / b.height * 100)).toFixed(1) + '%'); };
   const media = () => box.querySelector('img, video');
-  const size = () => { if (tz) return; const el = media(); if (el && el.tagName === 'IMG') el.style.width = 'calc(min(90vw, (100vh - 256px) * ' + ratio + ') * ' + level + ')';
+  // (since 2026-12-27, Grace) item.mat: a framed work's width and height in inches (matOf in Gallery.dc.html); its frame and mat keep their share of it at every level
+  const size = () => { if (tz) return; const el = media(), mt = items[i].mat; if (el && el.tagName === 'IMG') { const w = 'min(90vw, (100vh - 256px) * ' + (mt ? mt[0] / mt[1] : ratio) + ') * ' + level; el.style.width = 'calc(' + w + ')'; if (mt) el.style.padding = [2.25, 2.5, 2.75].map(n => 'calc(' + w + ' * ' + n / mt[0] + ')').join(' '); }
     range.value = String(Math.round(level * 100) / 100); val.textContent = (Math.round(level * 10) / 10) + 'x'; };
   const stepTo = to => tz ? tz.glide(to) : zoomMid(to);
   function zoomTo(to, cx, cy) {
     if (tz) { tz.to(to, cx, cy); return; }
-    const el = media(); if (!el || el.tagName !== 'IMG') return; to = Math.max(1, Math.min(5, to)); if (Math.abs(to - level) < 0.001) return;
+    const el = media(); if (!el || el.tagName !== 'IMG') return; to = Math.max(1, Math.min(most, to)); if (Math.abs(to - level) < 0.001) return;
     const r = el.getBoundingClientRect(), fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height, b = box.getBoundingClientRect();
     level = to; size(); box.scrollLeft = el.offsetLeft + fx * el.offsetWidth - (cx - b.left); box.scrollTop = el.offsetTop + fy * el.offsetHeight - (cy - b.top);
   }
@@ -75,7 +76,7 @@
     let el;
     if (it.video) { el = document.createElement('video'); el.src = it.src; if (it.poster) el.poster = it.poster; el.autoplay = el.loop = el.muted = el.playsInline = true;
       el.style.cssText = 'width: auto; height: calc(100vh - 256px); max-width: 90vw'; scale.hidden = true; }
-    else { el = document.createElement('img'); el.alt = it.alt || ''; el.draggable = false; scale.hidden = noScale; if (it.style) Object.assign(el.style, it.style);
+    else { el = document.createElement('img'); el.alt = it.alt || ''; el.draggable = false; scale.hidden = noScale; if (it.style) Object.assign(el.style, it.style); if (it.mat) { el.dataset.mat = it.mat.join(); el.style.transition = 'none'; }
       el.onload = () => { if (tz) return; ratio = el.naturalWidth / el.naturalHeight; size(); centre(); }; el.src = it.src; }
     box.append(el); size(); centre();
     [1, items.length - 1].forEach(d => { const n = items[(i + d) % items.length]; if (n && !n.video) new Image().src = n.src; });   // (the neighbours ready for a swipe)
@@ -89,7 +90,7 @@
   function step(d) { i = (i + d + items.length) % items.length; show(); }
   function close() { box.hidden = bar.hidden = scale.hidden = dotsEl.hidden = xEl.hidden = true; box.textContent = ''; document.body.style.overflow = ''; still(); if (back && back.focus) back.focus(); }
   // pinch(sel, open): on touch screens a pinch on the page's own picture (sel) opens the view and goes on enlarging it
-  window.ZoomView = { pinch(sel, open) { if (!window.TouchZoom) return; if (!box) build(); tz.pinchFrom(sel, then => { open(); then(); }); }, open(list, k, opts) { if (!box) build(); items = list; i = k || 0; useDots = !!(opts && opts.dots) && list.length > 1; startAt = (opts && opts.start) || 1;   /* (since 2026-11-28, Grace) opens at its smallest, 1x (was 2x) */ noScale = !!(opts && opts.noScale); dotsEl.classList.toggle('zv-plain', !!(opts && opts.plainDots));   // (noScale: no slider; plainDots: Process's dots without the glass pill)   // (start: the level it opens at, 2x unless asked) back = document.activeElement;
+  window.ZoomView = { pinch(sel, open) { if (!window.TouchZoom) return; if (!box) build(); tz.pinchFrom(sel, then => { open(); then(); }); }, open(list, k, opts) { if (!box) build(); items = list; i = k || 0; useDots = !!(opts && opts.dots) && list.length > 1; startAt = (opts && opts.start) || 1; most = (opts && opts.max) || 5; range.max = most; if (tz) tz.max = most;   /* (since 2026-12-27, Grace) max: the most it enlarges, 5x unless given (Buy the Print on phones and tablets 8x) */   /* (since 2026-11-28, Grace) opens at its smallest, 1x (was 2x) */ noScale = !!(opts && opts.noScale); dotsEl.classList.toggle('zv-plain', !!(opts && opts.plainDots));   // (noScale: no slider; plainDots: Process's dots without the glass pill)   // (start: the level it opens at, 2x unless asked) back = document.activeElement;
     box.hidden = false; bar.hidden = useDots; dotsEl.hidden = xEl.hidden = !useDots; scale.classList.toggle('zv-low', useDots); document.body.style.overflow = 'hidden'; show();
     (useDots ? xEl : bar).querySelector('.xl').focus({ preventScroll: true }); } };
 })();
