@@ -59,10 +59,10 @@
   @media (max-height: 700px) { #mx .photo:not(.tol) img.zoom { transform: translateY(20px) scale(1.2); } }   /* short phones: the photo is shallower and his head starts nearer the logo, so it settles 20px lower as it grows */
   #mx .photo.tol { --fig: calc(max(min(62vh, 560px), 380px) - 196px); --fig: calc(max(min(62svh, 560px), 380px) - 196px); --tol: calc(var(--fig) * 0.8); height: calc(81px + var(--fig) * 0.9 + 26px); min-height: 0; background: #151618; }   /* (since 2026-12-26, Grace) on the dark ground, as in the intro to Tree of Life on About */
   #mx .photo.tol img { top: calc(61px + var(--fig) * 0.1); left: 50%; width: auto; height: var(--tol); translate: calc(-37.2% - 4px) 0; object-fit: contain; filter: none; }   /* (since 2026-12-26, Grace) Shipping: the Tree of Life sculpture (the cut-out, uploads/about/tree-of-life-sculpture.webp) in the same place and at the same size as in the intro to Tree of Life on About (about-mobile.css): as far down, as tall, its stem 4px left of the middle */
-  #mx .photo.tol::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 88%, var(--mx-bg)); }
+  #mx .photo.tol::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 88%, var(--mx-bg) calc(100% - 5px)); }
   #mx .photo.tol + .body { margin-top: -6px; }
   #mx .photo:not(.tol)::after, #mx .scrim { transform: translateZ(0); }   /* (since 2026-12-27, Grace) the fades are drawn on their own layers as the zooming photo is, so all three share one left and right edge (a hairline of unfaded photo showed at the left) */
-  #mx .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 58%, rgba(var(--mx-bg-rgb), 0.78) 86%, var(--mx-bg)); }
+  #mx .photo::after { content: ""; position: absolute; inset: 0 0 -3px; background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 58%, rgba(var(--mx-bg-rgb), 0.78) 86%, var(--mx-bg) calc(100% - 5px)); }   /* (since 2026-12-27, Grace) full ground 2px before the photo's foot and on past it: the photo's height is seldom a whole pixel, and a line of it showed under the fade */
   #mx .body { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: -34px; padding: 0 var(--pad); }
   #mx .body .cap { color: var(--mx-ink); margin: 0 0 8px; }
   #mx .body h1 { margin: 0 0 14px -1px; }
