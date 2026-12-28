@@ -38,8 +38,8 @@
   @media (min-width: 700px) { #mx .bg img.tall { left: -65%; width: 230%; } }
 
   /* a work's page: the work stays on the left, the words scroll on the right */
-  html[data-theme="dark"] #mx[data-mode="work"] .bg::after { background: linear-gradient(to right, rgb(150, 150, 152), rgb(125, 125, 127) 25%, var(--mx-mul) 58%); }
-  #v-work .scroll { margin-top: 0; padding: 16px var(--pad) 32px calc(42% + 113px); -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); }
+  html[data-theme="dark"] #mx[data-mode="work"] .bg::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 50px, rgba(0, 0, 0, 0) 110px), linear-gradient(to right, rgb(150, 150, 152), rgb(125, 125, 127) 25%, var(--mx-mul) 58%); }
+  #v-work .scroll { margin-top: 0; padding: 16px var(--pad) 32px calc(42% + 103px); -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); }
   #v-work .frame { position: absolute; left: var(--pad); top: 16px; bottom: 56px; width: min(42%, calc((100vh - var(--head) - 72px) * 1.5617)); width: min(42%, calc((100svh - var(--head) - 72px) * 1.5617)); margin: 0; }   /* as wide as a horizontal work that tall, so its left edge is the logo's */
   #mx .mx-bar .b-work .back { position: fixed; left: var(--pad); bottom: 18px; }   /* (later on 2026-12-27, Grace) Go back to gallery under the work, bottom left; the arrows stay up beside the search icon */
   #mx .mx-bar .b-work .steps { margin-left: auto; }
@@ -51,6 +51,10 @@
   #v-work .q { margin-bottom: 14px; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.01em; }
   #v-work .l2 { gap: 8px 0; } #workYear:not(:empty)::before { content: '|'; margin: 0 12px 0 8px; }
   #v-work .facts { margin-bottom: 28px; font-size: 14px; font-weight: 400; }
+  /* Email to enquire and Buy the print on one line; the letters a little smaller where the column is narrow */
+  #v-work .links { display: flex; flex-wrap: wrap; gap: 14px; } #v-work .links a { white-space: nowrap; font-size: 10px; letter-spacing: 0.03em; }
+  @media (min-width: 740px) { #v-work .links { gap: 14px 22px; } #v-work .links a { font-size: 10.5px; letter-spacing: 0.06em; } }
+  @media (min-width: 840px) { #v-work .links { gap: 14px 24px; } #v-work .links a { font-size: 11.5px; letter-spacing: 0.1em; } }
 
   /* Buy the Print: the same */
   html:has(.print-car) { --print-h: calc(100vh - 146px); --print-h: calc(100svh - 146px); }
