@@ -27,6 +27,7 @@
   #mx .head .mx-icons button { width: 44px; height: 44px; display: grid; place-items: center; }
   #mx .head svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
   #mx .scrim { position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css; the tints in two columns and on the work page start under the header (83px) so they add nothing to it */
+  #mx .scrim { height: var(--shade-h, 230px); background: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.76) 35%, rgba(0,0,0,0.58) 52%, rgba(0,0,0,0.24) 77%, rgba(0,0,0,0)); }   /* (since 2026-12-27, Grace) longer and darker here than on the other pages, so the series menu, the view icons, Go back to gallery and the arrows under the header stand out */
   #mx .mx-burger { gap: 5px; align-content: center; scale: 1.25; }
   #mx .mx-burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
   body.mx-menu-open #mx .mx-burger i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }

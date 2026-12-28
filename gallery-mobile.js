@@ -89,11 +89,18 @@ var MX_WORKS = [
 
   /* the moving picture: two images, one fading over the other when the work changes */
   var bgs = mx.querySelectorAll('.bg img'), bgN = 0, bgFile = null;
-  function setBg(w) { if (!w || w.f === bgFile) return; bgFile = w.f; var next = bgs[1 - bgN], old = bgs[bgN];
-    next.className = w.r < 1 ? 'tall' : ''; next.onload = function () { next.classList.add('on'); old.classList.remove('on'); };
-    next.src = FULL + w.f; bgN = 1 - bgN; markRow();
-    /* (since 2026-12-27, Grace) the 2000px picture was stretched too far and looked soft (phones too, now that it fills the screen): once it is up, the 3200px one of the same work takes its place */
-    if (!(navigator.connection && navigator.connection.saveData)) { var big = new Image(); big.src = BIG + w.f; big.decode().then(function () { if (bgFile === w.f) next.src = big.src; }).catch(function () {}); } }
+  function setBg(w) { if (!w || w.f === bgFile) return; var first = !bgFile; bgFile = w.f; var next = bgs[1 - bgN], old = bgs[bgN];
+    next.className = w.r < 1 ? 'tall' : ''; next.onload = function () { if (bgFile !== w.f) return; next.classList.add('on'); old.classList.remove('on'); };
+    /* (since 2026-12-27, Grace: there is always a painting behind) the small picture first, which the list has already loaded, so the ground is never black; then the 2000px one in its place, then the 3200px one
+       (the 2000px picture looks soft when it fills the screen). One that fails to load is tried twice more; until then the one before it stays. */
+    if (first) { next.style.transition = 'none'; next.classList.add('on'); setTimeout(function () { next.style.transition = ''; }, 1500); }   /* the first painting of a visit is simply there, with no fade up from black */
+    next.src = THUMB + w.f; bgN = 1 - bgN; markRow();
+    function load(url, tries, then) { var im = new Image();
+      function put() { if (bgFile !== w.f) return; next.src = im.src; if (then) then(); }
+      im.onload = function () { if (im.decode) im.decode().then(put, put); else put(); };
+      im.onerror = function () { if (tries && bgFile === w.f) setTimeout(function () { load(url, tries - 1, then); }, 1500); };
+      im.src = url; }
+    load(FULL + w.f, 2, navigator.connection && navigator.connection.saveData ? null : function () { setTimeout(function () { if (bgFile === w.f) load(BIG + w.f, 2); }, first ? 1500 : 900); }); }   /* the largest one waits until the page, or the fade, has settled */
 
   /* list and two columns */
   var list = $('mxList'), grid = $('mxGrid');

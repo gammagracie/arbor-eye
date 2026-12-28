@@ -1202,7 +1202,7 @@ const nearArt = (e, pad = 20) => {
       isGrid: sel == null,
       isDetail: sel != null && !this.state.printView,
       isPrint: sel != null && this.state.printView,
-      printGround: d && m && React.createElement('img', { key: d.src, src: 'assets/works-m70-2000/' + d.src.split('/').pop(), alt: '' }),   // (since 2026-12-27) the dark ground's picture, phones and tablets only
+      printGround: d && m && React.createElement('img', { key: d.src, src: 'assets/works-m70-2000/' + d.src.split('/').pop(), alt: '', style: { background: 'url("assets/gal-thumbs-m70/' + d.src.split('/').pop() + '") center / cover' } }),   // (since 2026-12-27) the dark ground's picture, phones and tablets only; the small one stands behind it until it has loaded, so the ground is never black
       c3: L === 'g3' ? '#141414' : '#C9C5BD',
       c2: L === 'g2' ? '#141414' : '#C9C5BD',
       c1: L === 'g1' ? '#141414' : '#C9C5BD',
@@ -1382,8 +1382,8 @@ const nearArt = (e, pad = 20) => {
 }
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=6">
-<link rel="stylesheet" href="print-mobile.css?v=3">   <!-- (since 2026-12-27, Grace) Buy the Print dark on phones and tablets -->
-<link rel="stylesheet" href="phone-sideways.css?v=9">
+<link rel="stylesheet" href="print-mobile.css?v=4">   <!-- (since 2026-12-27, Grace) Buy the Print dark on phones and tablets -->
+<link rel="stylesheet" href="phone-sideways.css?v=10">
 <script>/* the dark buy page: how far it has scrolled, 0 to 1 (print-mobile.css) */
 (function () { function f() { document.documentElement.style.setProperty('--pd', Math.max(0, Math.min(1, scrollY / 220)).toFixed(3)); } addEventListener('scroll', f, { passive: true }); f(); })();</script>
 <script src="zoom-view.js?v=10"></script>

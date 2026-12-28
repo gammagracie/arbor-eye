@@ -13,7 +13,7 @@
   .pd-in img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: contrast(1.25) saturate(1.3); animation: pd-pan 24.6s cubic-bezier(0.3, 0.12, 0.7, 0.88) infinite alternate; will-change: transform; }
   .pd-in::before { content: ""; position: absolute; z-index: 1; inset: 0 -2px; mix-blend-mode: multiply; --k: calc(1 - var(--pd, 0));
     background: linear-gradient(rgb(calc(40 + 215 * var(--k)), calc(40 + 215 * var(--k)), calc(41 + 214 * var(--k))) 30px, rgb(calc(40 + 110 * var(--k)), calc(40 + 110 * var(--k)), calc(41 + 111 * var(--k))) 105px, rgb(calc(40 + 85 * var(--k)), calc(40 + 85 * var(--k)), calc(41 + 86 * var(--k))) max(26%, 165px), rgb(40, 40, 41) max(46%, 330px)); }   /* (330px: a phone on its side has no hard line) */
-  .pd-in::after { content: ""; position: absolute; z-index: 2; top: 0; left: -2px; right: -2px; height: var(--nav-shade-h); background: var(--nav-shade); }
+  .pd-in::after { content: ""; position: absolute; z-index: 2; top: 0; left: -2px; right: -2px; height: var(--shade-h, 230px); background: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.76) 35%, rgba(0,0,0,0.58) 52%, rgba(0,0,0,0.24) 77%, rgba(0,0,0,0)); }   /* (since 2026-12-27, Grace) as in the Gallery: down past View original */
   @keyframes pd-pan { from { transform: translate(10%, 0) scale(1.55); } to { transform: translate(-10%, 0) scale(1.83); } }
   @media (min-width: 700px) { .pd-in img { inset: -41.5%; width: 183%; height: 183%; animation-name: pd-pan-big; } }   /* tablets: only ever shrunk, never blown up */
   @keyframes pd-pan-big { from { transform: translate(5.4645%, 0) scale(0.84699); } to { transform: translate(-5.4645%, 0) scale(1); } }

@@ -3,7 +3,7 @@
    Gallery.dc.html. Upright phones, tablets and desktop: nothing here applies (min-width 600px: nor does it when an upright phone's keyboard makes the window wider than tall). */
 @media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
   /* About and Contact */
-  #mx { --pic: 42vw; --pic: round(42vw, 1px); --nav-shade-h: 88px; }   /* whole pixels, or a hairline shows beside the photo; the header's darkness ends above the headings */
+  #mx { --pic: 42vw; --pic: round(42vw, 1px); --nav-shade-h: 88px; --shade-h: 150px; }   /* whole pixels, or a hairline shows beside the photo; the header's darkness ends above the headings */
   #mx .mx-main { position: absolute; inset: 0; }
   #mx .screen { flex-direction: row; }
   #mx .mx-main .screen .photo { flex: none; width: var(--pic); height: 100%; min-height: 0; background: var(--mx-bg); }
@@ -59,7 +59,7 @@
   @media (min-width: 840px) { #v-work .links { gap: 14px 24px; } #v-work .links a { font-size: 11.5px; letter-spacing: 0.1em; } }
 
   /* Buy the Print: the same */
-  html:has(.print-car) { --print-h: calc(100vh - 146px); --print-h: calc(100svh - 146px); }
+  html:has(.print-car) { --shade-h: 150px; --print-h: calc(100vh - 146px); --print-h: calc(100svh - 146px); }
   section[data-screen-label*="Print detail"] { padding-top: 14px !important; padding-bottom: 0 !important; gap: 0 !important; }
   section[data-screen-label*="Print detail"] > div:has(> .back-link) { position: fixed; z-index: 31; top: 41px; left: 236px; }
   body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) section[data-screen-label*="Print detail"] > div:has(> .back-link) { visibility: hidden; }
