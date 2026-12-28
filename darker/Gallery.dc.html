@@ -387,7 +387,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <p style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Original</p>
           <div class="dt-head">
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
-          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 400; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
           </div>
           <!-- (since 2026-12-09, Grace) phones: the year on the series' line, beside it -->
           <div class="dt-sy">
@@ -467,7 +467,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
           <!-- (since 2026-10-24) under the title, as on the detail page: the description in quotation marks, then the series (a link to
                G5 showing that series), then the price -->
-          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 400; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
           <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
           <a href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
           </sc-if>

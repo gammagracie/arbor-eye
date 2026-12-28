@@ -30,6 +30,9 @@
   .print-stage img, .print-stage video { box-shadow: 0 0 12px 12px rgba(0, 0, 0, 0.33), 0 6px 24px rgba(0, 0, 0, 0.385) !important; }
   html:has(.print-car) .back-link { color: #FFFFFF !important; border-bottom-color: #FFFFFF !important; }
 
+  /* (since 2026-12-28, Grace) View original fades as it scrolls up under the logo (it crossed it); not on their side, where it stands beside the logo */
+  @media not all and (min-width: 600px) and (min-aspect-ratio: 5/4) { html:has(.print-car) .back-link { opacity: clamp(0, 1 - 6 * var(--pd, 0), 1); } }
+
   /* the words */
   .print-info, .print-info p, .print-info a { color: #E4E3E0 !important; }
   .print-info h1, .print-info p.pi-quote { color: #FFFFFF !important; }
@@ -38,6 +41,14 @@
   .print-info .pi-size[aria-pressed="true"] { background: #FFFFFF !important; color: #141414 !important; }
   .print-info .frame-pick button > span { color: #E4E3E0 !important; border-color: rgba(255, 255, 255, 0.75) !important; }
   .print-info .cta { background: #FFFFFF !important; color: #141414 !important; }
+  /* (since 2026-12-28, Grace) upright with room beside the words (tablets): two columns under the print, so the page is shorter: the title, quote and series; the price, sizes, frames and Add to cart */
+  @media (min-width: 660px) and (max-aspect-ratio: 4999/4000) {   /* narrower, a long title (Beautiful Discord) has no room beside the sizes */
+    .print-info { grid-template-columns: minmax(0, 1fr) minmax(292px, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 40px !important; }
+    .print-info > * { grid-column: 1; }
+    .print-info > .pi-buy { grid-area: 1 / 2 / -1 / 3; display: grid !important; gap: 20px; align-content: start; justify-self: stretch; }
+    .print-info .pi-sizes { padding-top: 27px !important; }
+    @media (max-width: 699px) { .print-info .pi-line { flex-direction: column; gap: 8px; } .print-info .pi-year::before { content: none !important; } }   /* narrow: the year under the series */
+  }
 
   html:has(.print-car) footer { background: transparent !important; border-top-color: rgba(255, 255, 255, 0.2) !important; }
   html:has(.print-car) footer * { color: #E4E3E0 !important; }

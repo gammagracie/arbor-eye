@@ -416,7 +416,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <p class="dt-orig" style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">Original<span class="dt-ltd" style="visibility: {{ limitedVis }}">Ltd. Ed.</span></p>   <!-- (since 2026-12-25, Grace) under 1024px the Limited Edition works say Ltd. Ed. at the right of this line, in place of the icon line below -->
           <div class="dt-head">
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
-          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 400; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
           </div>
           <!-- (since 2026-12-09, Grace) phones: the year on the series' line, beside it -->
           <div class="dt-sy">
@@ -499,7 +499,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: calc({{ detailTitleSize }} * var(--fs) * 0.85 - 4px); letter-spacing: 0.1em; text-transform: uppercase; color: #646464; white-space: pre-line">{{ detailTitle }}</h1>
           <!-- (since 2026-10-24) under the title, as on the detail page: the description in quotation marks, then the series (a link to
                G5 showing that series), then the price -->
-          <p class="pi-quote" style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 600; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
+          <p class="pi-quote" style="margin: 0; font-size: calc(15px * var(--fs)); font-weight: 400; letter-spacing: 0.01em; padding-top: 8px; max-width: {{ detailDescMax }}; text-wrap: balance; white-space: pre-line; display: {{ quoteDisplay }}; color: #646464; padding-left: 0.444em; text-indent: -0.444em">{{ detailQuote }}</p>
           <div class="pi-line" style="display: contents">   <!-- (since 2026-12-27, Grace) phones and tablets: series | year on one line -->
           <sc-if value="{{ hasSeries }}" hint-placeholder-val="{{ true }}">
           <a class="pi-series" href="{{ seriesHref }}" style="font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63; border-bottom: 1px solid #C9C5BD; padding-bottom: 2px" style-hover="color: #141414">{{ detailSeries }}</a>
@@ -508,6 +508,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
           <p class="pi-year" style="margin: 0; font-size: calc(13px * var(--fs)); letter-spacing: 0.3em; text-transform: uppercase; color: #6E6A63">{{ detailYear }}</p>
           </sc-if>
           </div>
+          <div class="pi-buy" style="display: contents">   <!-- (since 2026-12-28, Grace) upright tablets: the second column (print-mobile.css) -->
           <p class="pi-price-line" style="margin: 0; font-size: calc(16px * var(--fs)); letter-spacing: 0.08em">{{ printPrice }}</p>
           <div class="pi-sizes" style="display: grid; gap: 14px; padding-top: 16px">
             <p class="pi-size-word" style="margin: 0; font-size: calc(12px * var(--fs)); letter-spacing: 0.18em; text-transform: uppercase">Size</p>
@@ -536,6 +537,7 @@ a[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibilit
             </div>
           </div>
           <button class="cta" onClick="{{ addToCart }}" style="align-self: start; width: 100%; max-width: 420px; background: #141414; color: #FFFFFF; border: none; padding: 16px 24px; font-family: inherit; font-size: calc(13px * var(--fs)); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; margin-top: 28px">Add to cart</button>
+          </div>
         </div>
       </div>
       <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
@@ -1177,7 +1179,7 @@ const nearArt = (e, pad = 20) => {
     const baseCols = m ? (L === 'g3' ? 2 : 1) : L === 'g3' ? (this.state.narrowGrid ? 2 : 3) : L === 'g2' ? 2 : 1;
     const cols = baseCols === 1 ? 1 : baseCols + (vertical ? 1 : 0);
     const filtered = this.arts.map((a, k) => ({ a, k })).filter(({ a }) => this.shows(a, this.state));
-    const quoteOf = d => { const t = keepEnd((d.desc || 'Description text goes here').trim()), n = t.indexOf('\n'); return n < 0 ? '\u201c' + t + '\u201d' : '\u201c' + t.slice(0, n) + '\u201d' + t.slice(n); };
+    const quoteOf = d => { const t = keepEnd((d.desc || 'Description text goes here').trim()).replace(/(\S)—/g, '$1\u2060—')   /* a line never starts with a dash */, n = t.indexOf('\n'); return n < 0 ? '\u201c' + t + '\u201d' : '\u201c' + t.slice(0, n) + '\u201d' + t.slice(n); };
     if (!window.dtWorks) window.dtWorks = this.arts.filter(a => !a.hidden).map(a => ({ src: a.src, v: a.orient === 'Vertical' && !/core_untitled/.test(a.src) /* Recurrence: listed vertical, its picture is wide */, t: keepEnd(twoLine(a.title)), q: quoteOf(a), long: longTag(a), open: /\n/.test(a.desc || '') }));   // for headRoom(), at the end of the page
     return {
       cartCount,
@@ -1382,7 +1384,7 @@ const nearArt = (e, pad = 20) => {
 }
 </script>
 <link rel="stylesheet" href="zoom-view.css?v=6">
-<link rel="stylesheet" href="print-mobile.css?v=4">   <!-- (since 2026-12-27, Grace) Buy the Print dark on phones and tablets -->
+<link rel="stylesheet" href="print-mobile.css?v=8">   <!-- (since 2026-12-27, Grace) Buy the Print dark on phones and tablets -->
 <link rel="stylesheet" href="phone-sideways.css?v=14">
 <script>/* the dark buy page: how far it has scrolled, 0 to 1 (print-mobile.css) */
 (function () { function f() { document.documentElement.style.setProperty('--pd', Math.max(0, Math.min(1, scrollY / 220)).toFixed(3)); } addEventListener('scroll', f, { passive: true }); f(); })();</script>
