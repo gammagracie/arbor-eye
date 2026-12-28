@@ -1,7 +1,7 @@
-/* Phones turned sideways (since 2026-12-27, Grace): the picture on the left, the words on the right, on About, Contact, a work's page and Buy the Print; the Gallery's line of
+/* Phones and tablets turned sideways (since 2026-12-27, Grace; tablets later that day: the script at the top of each page lays them out 960px wide, and the tablet scales it to fit): the picture on the left, the words on the right, on About, Contact, a work's page and Buy the Print; the Gallery's line of
    buttons (and View original) moves up beside the logo, so the works get the height. Loaded last on About.dc.html, Contact-tabs.dc.html, gallery.html and
-   Gallery.dc.html. Upright phones, tablets and desktop: nothing here applies (min-width 600px: nor does it when an upright phone's keyboard makes the window wider than tall). */
-@media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+   Gallery.dc.html. Upright phones, tablets and desktop: nothing here applies (at least 5:4, so not an upright tablet's either; min-width 600px: nor does it when an upright phone's keyboard makes the window wider than tall). */
+@media (min-width: 600px) and (max-width: 1023px) and (min-aspect-ratio: 5/4) {
   /* About and Contact */
   #mx { --pic: 42vw; --pic: round(42vw, 1px); --nav-shade-h: 88px; --shade-h: 150px; }   /* whole pixels, or a hairline shows beside the photo; the header's darkness ends above the headings */
   #mx .mx-main { position: absolute; inset: 0; }
@@ -16,6 +16,12 @@
   #mx .tabs:not(:has(a:nth-child(3))) { justify-content: flex-start; gap: 40px; }
   #mx .photo.tree .fig { width: 100%; bottom: 0; }
   #mx.tol2 .photo.tree .fig img { --stem: calc(100cqw - 14px - 0.266 * var(--h2)); }
+  @media (min-height: 501px) {   /* tablets on their side: the picture is tall and narrow, so the sculpture keeps to its width and stands midway down, and the fresco moves over to keep Christ whole beside it */
+    #mx.tol2 .photo.tree .fig img { --sh: min(100cqh - 112px, 110cqw); --h2: calc(var(--sh) * 0.8); --drop: calc((100cqh - 112px - var(--sh)) / 2); }
+    #mx.tol2 .photo.tree .fig img.sculpt { top: calc(81px + var(--drop)); height: var(--sh); }
+    #mx.tol2 .photo.tree .fig img.pin { top: calc(98px + var(--drop) + 0.388 * var(--h2)); }
+    #mx.tol2 .photo.tree .fig img:not(.sculpt):not(.pin) { object-position: 34% 0; }
+  }
   #mx .mx-main .photo.tol img { top: 92px; height: calc(100vh - 124px); height: calc(100svh - 124px); }
 
   #mxMenu a { padding: 19px 0; }
@@ -41,7 +47,7 @@
   html[data-theme="dark"] #mx[data-mode="work"] .bg::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 50px, rgba(0, 0, 0, 0) 110px), linear-gradient(to right, rgb(150, 150, 152), rgb(125, 125, 127) 25%, var(--mx-mul) 58%); }
   #v-work .scroll { margin-top: 0; padding: 16px var(--pad) 12px calc(42% + 103px); -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 10px), transparent); }   /* the foot's fade is only for words scrolling under the links; the darkness there is on the ground, behind the words (Grace) */
   #v-work .frame { position: absolute; left: var(--pad); top: 16px; bottom: 56px; width: min(42%, calc((100vh - var(--head) - 72px) * 1.5617)); width: min(42%, calc((100svh - var(--head) - 72px) * 1.5617)); margin: 0; }   /* as wide as a horizontal work that tall, so its left edge is the logo's */
-  #mx .mx-bar .b-work .back { position: fixed; left: var(--pad); bottom: 18px; }   /* (later on 2026-12-27, Grace) Go back to gallery under the work, bottom left; the arrows stay up beside the search icon */
+  #mx .mx-bar .b-work .back { position: absolute; left: calc(var(--pad) - 236px); top: calc(100vh - 46.5px); top: calc(100svh - 46.5px); transform: translateY(-100%); }   /* (later on 2026-12-27, Grace) Go back to gallery under the work, bottom left; the arrows stay up beside the search icon */
   #mx .mx-bar .b-work .steps { margin-left: auto; }
   #mxPrev svg { clip-path: inset(-1px 8px -1px -1px); transform: translateX(4px); } #mxNext svg { clip-path: inset(-1px -1px -1px 8px); transform: translateX(-4px); }   /* the arrows' lines a third shorter (24px, now 16px), the heads the same (Grace) */
   #v-work .frame img { max-height: calc(100vh - var(--head) - 72px); max-height: calc(100svh - var(--head) - 72px); }
@@ -57,6 +63,20 @@
   @media (max-width: 660px) { #v-work .links { gap: 10px; } #v-work .links a { letter-spacing: 0; } }
   @media (min-width: 740px) { #v-work .links { gap: 14px 22px; } #v-work .links a { font-size: 10.5px; letter-spacing: 0.06em; } }
   @media (min-width: 840px) { #v-work .links { gap: 14px 24px; } #v-work .links a { font-size: 11.5px; letter-spacing: 0.1em; } }
+
+  /* (later on 2026-12-27, Grace) tablets on their side, a horizontal work's page (its box starts at the top of the screen, or the work's shadow is cut off in a line under the header): the work larger and in the middle, the words in two columns under it, the first on the work's left edge; the three links stay on their line at the foot. A vertical work (.tall) keeps the layout above, the work left and the words together on the right.
+     .tall, --r (the work's width to its height) and .swap (while a work of another shape is on its way) come from gallery-mobile.js */
+  @media (min-height: 540px) {
+    #v-work .scroll, #v-work .links { transition: opacity 0.3s ease; } #v-work.swap .scroll, #v-work.swap .links { opacity: 0; transition: none; }
+    #v-work:not(.tall) { --ih: calc(100vh - 283px); --ih: calc(100svh - 283px); --iw: min(var(--ih) * var(--r, 1.55), 100vw - 180px); --x1: calc((100vw - var(--iw)) / 2); --x2: max(50vw + 20px, var(--x1) + 302px); }
+    #v-work:not(.tall) .scroll { display: grid; grid-template-columns: calc(var(--x2) - var(--x1) - 32px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 32px; margin-top: calc(-1 * var(--head)); padding: calc(var(--head) + 12px) var(--pad) 0 var(--x1); -webkit-mask-image: none; mask-image: none; }
+    #v-work:not(.tall) .frame { position: static; grid-column: 1 / -1; width: auto; height: var(--ih); margin: 0 calc(-1 * var(--pad)) 24px calc(-1 * var(--x1)); }
+    #v-work:not(.tall) .frame img { max-width: var(--iw); max-height: var(--ih); }
+    #v-work:not(.tall) :is(.l1, h1, .q) { grid-column: 1; } #v-work:not(.tall) .l2 { grid-area: 2 / 2; } #v-work:not(.tall) .facts { grid-area: 3 / 2 / 5 / 3; margin-top: 12px; }
+    #v-work:not(.tall) h1 { margin: 8px 0 8px -1px; } #v-work:not(.tall) .q { margin-bottom: 0; }
+    #v-work:not(.tall) .links { margin-left: var(--x2); }
+    html[data-theme="dark"] #mx[data-mode="work"]:has(#v-work:not(.tall)) .bg::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 50px, rgba(0, 0, 0, 0) 110px), linear-gradient(rgb(140, 140, 142) 45%, var(--mx-mul) 72%); }
+  }
 
   /* Buy the Print: the same */
   html:has(.print-car) { --shade-h: 150px; --print-h: calc(100vh - 146px); --print-h: calc(100svh - 146px); }

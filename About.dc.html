@@ -14,11 +14,11 @@
   b.innerHTML = d.html; document.documentElement.appendChild(b); window.__aeNavHold = { d: d, box: b, t0: Date.now() };
 } catch (e) {} })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* (since 2026-12-01, Grace) upright tablets, 768-1024px wide (iPad, iPad Air, iPad Pro 12.9"), get the phone layout: the page is laid out 767px wide, the widest phone layout, and the tablet scales it to fit. On turning to landscape it goes back to the tablet's own width. Desktop browsers ignore the viewport tag, so desktops are unchanged. */
+<script>/* (since 2026-12-01, Grace) upright tablets, 768-1024px wide (iPad, iPad Air, iPad Pro 12.9"), get the phone layout: the page is laid out 767px wide, the widest phone layout, and the tablet scales it to fit. Desktop browsers ignore the viewport tag, so desktops are unchanged. */
 (function () { var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
   function fit() { var s = Math.min(screen.width, screen.height), o = screen.orientation && screen.orientation.type,
       up = o ? o.indexOf('portrait') === 0 : (typeof orientation === 'number' ? Math.abs(orientation) !== 90 : screen.height > screen.width);
-    var c = s >= 768 && s <= 1024 && up ? 'width=767' : s < 350 && up ? 'width=350, initial-scale=1' /* (since 2026-12-06, Grace) no page narrower than 350px: smaller screens scroll sideways */ : 'width=device-width, initial-scale=1'; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }
+    var c = s >= 768 && s <= 1024 && up ? 'width=767' : s >= 600 && s <= 1040 && !up && Math.max(screen.width, screen.height) >= 1024 ? 'width=960' /* (since 2026-12-27, Grace) tablets on their side: the phones' landscape layout, laid out 960px wide and scaled to fit */ : s < 350 && up ? 'width=350, initial-scale=1' /* (since 2026-12-06, Grace) no page narrower than 350px: smaller screens scroll sideways */ : 'width=device-width, initial-scale=1'; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }
   fit(); addEventListener('orientationchange', fit); if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fit);
 })();</script>
 <title>Arbor &amp; Eye | About</title>
@@ -39,7 +39,7 @@
 <style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
 @media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
-<script>/* preview only: the window size, top left, for checking layouts */ if (location.port === '8766') addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99999;padding:4px 8px;background:#141414;color:#FDFDFB;font:12px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
+<script>/* preview only: the window size, top middle, for checking layouts */ if (/^(8742|8766)$/.test(location.port)) addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.style.cssText = 'position:fixed;left:50%;top:3px;transform:translateX(-50%);white-space:nowrap;z-index:99999;padding:3px 7px;background:#141414;color:#FDFDFB;font:11px/1.2 Helvetica,sans-serif;letter-spacing:0.04em;border-radius:3px;pointer-events:none;opacity:0.85'; var u = function () { b.textContent = innerWidth + ' \u00d7 ' + innerHeight; }; u(); addEventListener('resize', u); document.body.appendChild(b); });</script>
 <style>/* (since 2026-12-09, Grace) phones: Biography shows only the first photo of Ned (no carousel, arrows or dots), from the logo's left edge to the menu icon's right edge */
 @media (max-width: 767px) {
   div:has(> [data-car="bio"]) { width: 100% !important; justify-self: stretch !important; }
@@ -69,7 +69,7 @@
 <!-- (2026-12-24, Grace) under 1024px: the Mobile Exploration layouts (#mx, at the end of the page); dark unless Light was chosen in its menu -->
 <script>document.documentElement.setAttribute('data-theme', 'dark');   /* (since 2026-12-27, Grace) the mobile views are always dark; the Dark / Light choice is gone, and one saved earlier is not read */</script>
 <link rel="stylesheet" href="about-mobile.css?v=29">
-<link rel="stylesheet" href="phone-sideways.css?v=10">
+<link rel="stylesheet" href="phone-sideways.css?v=14">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>

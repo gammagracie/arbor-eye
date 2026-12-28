@@ -161,7 +161,10 @@ var MX_WORKS = [
   function route() { var h = decodeURIComponent(location.hash.replace('#', '')), m = /^(?:look|work)=(.+)$/.exec(h), w = m && byFile[m[1]];
     closeDrop();
     if (w) { mode = 'work'; cur = w; setBg(w);
-      var img = $('workImg'); img.src = FULL + w.f; img.alt = w.t + ', ' + w.m.toLowerCase() + ' by Ned Church';
+      var img = $('workImg'), box = $('v-work'), put = function () { if (cur !== w) return; box.classList.remove('swap'); box.classList.toggle('tall', w.r < 1); box.style.setProperty('--r', w.r); img.src = FULL + w.f; };
+      /* to a work of another shape, the picture and its place change together, once the new picture is here (.tall, --r and .swap: tablets on their side, phone-sideways.css) */
+      if (img.getAttribute('src') && Math.abs(box.style.getPropertyValue('--r') - w.r) > 0.1) { box.classList.add('swap'); var pre = new Image(); pre.onload = pre.onerror = put; pre.src = FULL + w.f; } else put();
+      img.alt = w.t + ', ' + w.m.toLowerCase() + ' by Ned Church';
       $('workLtd').hidden = !w.l; $('workYear').textContent = w.y; $('workTitle').textContent = keep(w.t); $('workQuote').textContent = keep(w.q); $('workQuote').hidden = !w.q;
       $('workSeries').textContent = w.sl.replace(' / ', ', '); $('workSize').textContent = w.z; $('workMedium').textContent = w.m;
       $('workMail').setAttribute('href', 'mailto:NSChurch@gmail.com?subject=' + encodeURIComponent('Inquiry: ' + w.t));
@@ -211,6 +214,7 @@ var MX_WORKS = [
     else if (mode === 'list' && bgFile && byFile[bgFile]) { setBg(around(byFile[bgFile], d)); rowIntoView(); } }, { passive: true });
   /* (since 2026-12-27, Grace) a tap on the moving painting behind the list opens that work's page, so one can tell what it is */
   $('v-list').addEventListener('click', function (e) { if ((e.target === this || e.target === list) && bgFile) location.hash = '#work=' + bgFile; });
+  $('workImg').addEventListener('load', function () { if (this.naturalHeight) $('v-work').style.setProperty('--r', this.naturalWidth / this.naturalHeight); });   /* the picture's own proportions, to the pixel: the words under it start on its left edge (tablets on their side) */
   $('mxExpand').addEventListener('click', openZoom); $('workImg').addEventListener('click', openZoom);
 
   /* menu */
@@ -222,7 +226,7 @@ var MX_WORKS = [
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeDrop(); closeZoom(); } });
 
   /* (since 2026-12-27, Grace) phones turned sideways (phone-sideways.css, the same sizes): Email to enquire and Buy the print stand under the scrolling words, level with Go back to gallery; upright they are the last of the words */
-  var sideways = matchMedia('(min-width: 600px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 500px)'), links = document.querySelector('#v-work .links');
+  var sideways = matchMedia('(min-width: 600px) and (max-width: 1023px) and (min-aspect-ratio: 5/4)'), links = document.querySelector('#v-work .links');
   function placeLinks() { (sideways.matches ? $('v-work') : $('workScroll')).appendChild(links); }
   if (sideways.addEventListener) sideways.addEventListener('change', placeLinks); else sideways.addListener(placeLinks);
   placeLinks();
