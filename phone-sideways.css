@@ -22,7 +22,7 @@
     #mx.tol2 .photo.tree .fig img.pin { top: calc(98px + var(--drop) + 0.388 * var(--h2)); }
     #mx.tol2 .photo.tree .fig img:not(.sculpt):not(.pin) { object-position: 34% 0; }
   }
-  #mx .mx-main .photo.tol img { top: 92px; height: calc(100vh - 124px); height: calc(100svh - 124px); }
+  #mx .mx-main .photo.tol img { --h: min(100vh - 96px, 45vw); --h: min(100svh - 96px, 45vw); height: var(--h); top: calc(84px + (100vh - 96px - var(--h)) * 0.42); top: calc(84px + (100svh - 96px - var(--h)) * 0.42); }
 
   #mxMenu a { padding: 19px 0; }
 
@@ -33,7 +33,7 @@
   #mx .drop { z-index: 32; top: 76px; left: 222px; max-height: calc(100vh - 86px); max-height: calc(100svh - 86px); overflow-y: auto; }
   #mx .drop button { padding-top: 8px; padding-bottom: 8px; }
   #mx .view { top: var(--head); }
-  #mx .mx-list { --row: 66px; height: calc(100vh - var(--head)); height: calc(100svh - var(--head)); padding-top: 24px; }
+  #mx .mx-list, #mx .mx-grid { --row: 66px; height: calc(100vh - var(--head)); height: calc(100svh - var(--head)); padding-top: 24px; }
   #mx .mx-list a { grid-template-columns: 92px 1fr auto; }
   #mx .th { width: 92px; height: 58px; } #mx .th img { max-width: 92px; max-height: 58px; }
   #mx .mx-list a.v { height: calc(var(--row) + 24px); } #mx .mx-list a.v .th { height: 82px; } #mx .mx-list a.v .th img { max-height: 82px; }
@@ -44,7 +44,7 @@
   @media (min-width: 700px) { #mx .bg img.tall { left: -65%; width: 230%; } }
 
   /* a work's page: the work stays on the left, the words scroll on the right */
-  html[data-theme="dark"] #mx[data-mode="work"] .bg::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 50px, rgba(0, 0, 0, 0) 110px), linear-gradient(to right, rgb(150, 150, 152), rgb(125, 125, 127) 25%, var(--mx-mul) 58%); }
+  html[data-theme="dark"] #mx[data-mode="work"] .bg::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 50px, rgba(0, 0, 0, 0) 110px), linear-gradient(to right, rgb(168, 168, 170), rgb(145, 145, 147) 25%, var(--mx-mul) 58%); }
   #v-work .scroll { margin-top: 0; padding: 16px var(--pad) 12px calc(42% + 103px); -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 10px), transparent); }   /* the foot's fade is only for words scrolling under the links; the darkness there is on the ground, behind the words (Grace) */
   #v-work .frame { position: absolute; left: var(--pad); top: 16px; bottom: 56px; width: min(42%, calc((100vh - var(--head) - 72px) * 1.5617)); width: min(42%, calc((100svh - var(--head) - 72px) * 1.5617)); margin: 0; }   /* as wide as a horizontal work that tall, so its left edge is the logo's */
   #mx .mx-bar .b-work .back { position: absolute; left: calc(var(--pad) - 236px); top: calc(100vh - 46.5px); top: calc(100svh - 46.5px); transform: translateY(-100%); }   /* (later on 2026-12-27, Grace) Go back to gallery under the work, bottom left; the arrows stay up beside the search icon */
@@ -52,7 +52,7 @@
   #mxPrev svg { clip-path: inset(-1px 8px -1px -1px); transform: translateX(4px); } #mxNext svg { clip-path: inset(-1px -1px -1px 8px); transform: translateX(-4px); }   /* the arrows' lines a third shorter (24px, now 16px), the heads the same (Grace) */
   #v-work .frame img { max-height: calc(100vh - var(--head) - 72px); max-height: calc(100svh - var(--head) - 72px); }
   #v-work .plus { top: auto; bottom: 0; right: auto; left: calc(100% + 14px); width: 22px; height: 22px; }
-  #v-work .plus::before { inset: -11px; } #v-work .plus svg { width: 9px; height: 9px; }
+  #v-work .plus::before { inset: -11px; } #v-work .plus svg { width: 9.6px; height: 9.6px; }
   /* the words as on Buy the Print: 14px, regular, closer together, Series 4, Select | 2024 (sideways only, Grace) */
   #v-work .q { margin-bottom: 14px; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.01em; }
   #v-work .l2 { gap: 8px 0; } #workYear:not(:empty)::before { content: '|'; margin: 0 12px 0 8px; }
@@ -75,7 +75,7 @@
     #v-work:not(.tall) :is(.l1, h1, .q) { grid-column: 1; } #v-work:not(.tall) .l2 { grid-area: 2 / 2; } #v-work:not(.tall) .facts { grid-area: 3 / 2 / 5 / 3; margin-top: 12px; }
     #v-work:not(.tall) h1 { margin: 8px 0 8px -1px; } #v-work:not(.tall) .q { margin-bottom: 0; }
     #v-work:not(.tall) .links { margin-left: var(--x2); }
-    html[data-theme="dark"] #mx[data-mode="work"]:has(#v-work:not(.tall)) .bg::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 50px, rgba(0, 0, 0, 0) 110px), linear-gradient(rgb(140, 140, 142) 45%, var(--mx-mul) 72%); }
+    html[data-theme="dark"] #mx[data-mode="work"]:has(#v-work:not(.tall)) .bg::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 50px, rgba(0, 0, 0, 0) 110px), linear-gradient(rgb(158, 158, 160) 45%, var(--mx-mul) 72%); }
   }
 
   /* Buy the Print: the same */
@@ -89,5 +89,5 @@
   .print-stage img, .print-stage video { max-height: var(--print-h) !important; }
   .print-mag { right: 0; }
   .print-info { padding-top: 4px !important; }
-  .pd-in::before { background: linear-gradient(to right, rgb(calc(40 + 110 * var(--k)), calc(40 + 110 * var(--k)), calc(41 + 111 * var(--k))), rgb(calc(40 + 85 * var(--k)), calc(40 + 85 * var(--k)), calc(41 + 86 * var(--k))) 25%, rgb(40, 40, 41) 58%); }
+  .pd-in::before { background: linear-gradient(to right, rgb(calc(58 + 110 * var(--k)), calc(58 + 110 * var(--k)), calc(60 + 110 * var(--k))), rgb(calc(58 + 87 * var(--k)), calc(58 + 87 * var(--k)), calc(60 + 87 * var(--k))) 25%, rgb(58, 58, 60) 58%); }
 }

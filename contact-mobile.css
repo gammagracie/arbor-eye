@@ -30,9 +30,7 @@
   body.mx-menu-open #mx .burger i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
   body.mx-menu-open #mx .burger i:nth-child(2) { opacity: 0; }
   body.mx-menu-open #mx .burger i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-  body.mx-menu-open #mx .head { position: fixed; z-index: 110; background: #000; }
-  #mxMenu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s; }
-  body.mx-menu-open #mxMenu { clip-path: inset(0); visibility: visible; }
+  #mxMenu { position: fixed; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; }   /* its dark sheet, and how it opens and closes: the end of nav-index.css */
   #mxMenu { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }   /* (since 2026-12-26, Grace) menu-line.js sets this menu's side padding from the old header's logo, which is hidden here; a measurement taken at a wider window stayed and pushed the links to the middle. This menu always keeps the 24px margins. */
   #mxMenu a { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
   #mxMenu a:last-child { border-bottom: none; }
@@ -58,7 +56,8 @@
   #mx .photo:not(.tol) img.zoom { transform: scale(1.2); }
   @media (max-height: 700px) { #mx .photo:not(.tol) img.zoom { transform: translateY(20px) scale(1.2); } }   /* short phones: the photo is shallower and his head starts nearer the logo, so it settles 20px lower as it grows */
   #mx .photo.tol { --fig: calc(max(min(62vh, 560px), 380px) - 196px); --fig: calc(max(min(62svh, 560px), 380px) - 196px); --tol: calc(var(--fig) * 0.8); height: calc(81px + var(--fig) * 0.9 + 26px); min-height: 0; background: #151618; }   /* (since 2026-12-26, Grace) on the dark ground, as in the intro to Tree of Life on About */
-  #mx .photo.tol img { top: calc(61px + var(--fig) * 0.1); left: 50%; width: auto; height: var(--tol); translate: calc(-37.2% - 4px) 0; object-fit: contain; filter: none; }   /* (since 2026-12-26, Grace) Shipping: the Tree of Life sculpture (the cut-out, uploads/about/tree-of-life-sculpture.webp) in the same place and at the same size as in the intro to Tree of Life on About (about-mobile.css): as far down, as tall, its stem 4px left of the middle */
+  /* (since 2026-12-28, Grace: larger, less stem) Shipping: only the crown of the Tree of Life, over three times its size before, its stem fading into the ground above the ampersand (tree-of-life-crown.webp, cut from the full-size "Transparent Tree of Life.png") */
+  #mx .photo.tol img { top: 80px; left: 50%; width: auto; height: calc(100% - 80px); translate: -50% 0; object-fit: contain; filter: none; -webkit-mask-image: linear-gradient(#000 84%, transparent 99%); mask-image: linear-gradient(#000 84%, transparent 99%); }
   #mx .photo.tol::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 88%, var(--mx-bg) calc(100% - 5px)); }
   #mx .photo.tol + .body { margin-top: -6px; }
   #mx .photo:not(.tol)::after, #mx .scrim { transform: translateZ(0); }   /* (since 2026-12-27, Grace) the fades are drawn on their own layers as the zooming photo is, so all three share one left and right edge (a hairline of unfaded photo showed at the left) */

@@ -62,16 +62,15 @@ header a.nav-index, header a.nav-index::after { text-shadow: 1px 2px 3px rgba(20
 /* (since 2026-12-27, Grace) Under 1024px, one darkness behind the logo and icons on every page over a picture or a dark ground: the homepage (home-panel.css), Gallery,
    About and Contact (gallery-, about- and contact-mobile.css) all draw this. Change it here only. */
 :root { --nav-shade-h: 150px; --nav-shade: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0)); }
-/* (since 2026-11-28, Grace) PHONES, the open menu goes dark: the header black with the white logo and a white X, the menu over the
+/* (since 2026-11-28, Grace) PHONES, the open menu goes dark: the white logo and a white X (the dark sheet behind them and the links: at the end of this file), the menu over the
    page on 85% black with white words, icons and fine white rules (earlier that day 80%, then 90%, white). The open menu is
    body.menu-open on the static pages and the visible "Mobile menu" nav on the templated ones (Home, About, Contact, the artwork page) */
 @media (max-width: 1023px) {
-  body.menu-open header, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header { background: #000 !important; border-bottom-color: #000 !important; }
   body.menu-open header a[aria-label="Arbor & Eye"] img, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) !important; }
   body.menu-open header button.burger span, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header button[aria-label="Menu"] span { background: #fff !important; }
   body.menu-open [data-search-open], body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) [data-search-open] { color: #fff !important; }
-  body.menu-open .menu, nav[data-screen-label="Mobile menu"] { background: rgba(0, 0, 0, 0.85) !important; color: #fff !important; }
-  body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) footer { background: #000 !important; border-top-color: #000 !important; color: #fff !important; }   /* (since 2026-12-27, Grace: the dark grounds alike on every page) the footer under the open menu was a white strip */
+  body.menu-open .menu, nav[data-screen-label="Mobile menu"] { background: none !important; color: #fff !important; }
+  body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) footer { z-index: 31 !important; background: none !important; border-top-color: transparent !important; color: #fff !important; animation: menu-foot 0.65s ease; }   /* (since 2026-12-27, Grace: the dark grounds alike on every page) the footer under the open menu was a white strip; (since 2026-12-28) it stands on the menu's own sheet, with no strip */
   body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) footer * { color: #fff !important; }
   body.menu-open .menu *, nav[data-screen-label="Mobile menu"] * { color: #fff !important; border-color: rgba(255, 255, 255, 0.22) !important; }
   body.menu-open .menu svg, nav[data-screen-label="Mobile menu"] svg { stroke: #fff !important; }
@@ -133,8 +132,36 @@ body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]
 .filter-menu [role="listbox"] { animation: drop-draw 0.65s cubic-bezier(0.45, 0, 0.25, 1); }
 .filter-menu > .fm-list { clip-path: inset(0 -50px 100% -50px); transition: clip-path 0.25s ease, display 0.25s allow-discrete; }
 .filter-menu.open > .fm-list { clip-path: inset(0 -50px -60px -50px); }
-@media (max-width: 1024px) {
+@media (width: 1024px) {   /* (narrower: the soft sheet below) */
   nav.menu, nav[data-screen-label="Mobile menu"] { transform: none !important; clip-path: inset(0 0 100% 0); transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s !important; }
   body.menu-open nav.menu, nav[data-screen-label="Mobile menu"][style*="visibility: visible"] { clip-path: inset(0); }
 }
 @media (prefers-reduced-motion: reduce) { .filter-menu [role="listbox"] { animation: none; } .filter-menu > .fm-list, nav.menu, nav[data-screen-label="Mobile menu"] { transition: none !important; } }
+/* (since 2026-12-28, Grace: no hard line behind the logo as the menu opens, stands open or closes) Under 1024px the open menu is one dark sheet over the whole
+   screen (it was a black header with a separate panel under it). The header draws it behind its own logo and icons: black at the top, easing to 85%. It comes down
+   and goes back up with a soft edge half a screen tall, the links with it. For every page, here only: Home, Buy the Print and the artwork page (header, "Mobile
+   menu"), the static pages (header, .menu) and Gallery, About, Contact and Index (#mx .head, #mxMenu). */
+@keyframes menu-foot { from { opacity: 0; } }
+@media (max-width: 1023px) {
+  header::after, #mx .head::after { content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; visibility: hidden; background: linear-gradient(#000, rgba(0, 0, 0, 0.97) 83px, rgba(0, 0, 0, 0.91) 150px, rgba(0, 0, 0, 0.85) 230px);
+    -webkit-mask: linear-gradient(#000 40%, rgba(0, 0, 0, 0.85) 44%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.15) 56%, transparent 60%) 0 100% / 100% 250% no-repeat; mask: linear-gradient(#000 40%, rgba(0, 0, 0, 0.85) 44%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.15) 56%, transparent 60%) 0 100% / 100% 250% no-repeat; }
+  nav.menu, nav[data-screen-label="Mobile menu"] { z-index: 31 !important; transform: none !important; overflow-y: auto; }   /* (a phone on its side: the last links could not be reached) */
+  #mxMenu { z-index: 120; visibility: hidden; }
+  nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu {   /* the first of the two masks: links scrolled on a short screen fade at the menu's top and foot */
+    -webkit-mask: linear-gradient(transparent, #000 14px calc(100% - 14px), transparent) 0 0 / 100% 100% no-repeat, linear-gradient(#000 40%, rgba(0, 0, 0, 0.85) 44%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.15) 56%, transparent 60%) 0 100% / 100% 250% no-repeat; -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 14px calc(100% - 14px), transparent) 0 0 / 100% 100% no-repeat, linear-gradient(#000 40%, rgba(0, 0, 0, 0.85) 44%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.15) 56%, transparent 60%) 0 100% / 100% 250% no-repeat; mask-composite: intersect; }
+  header::after, #mx .head::after, nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { transition: -webkit-mask-position 0.65s cubic-bezier(0.45, 0, 0.25, 1), mask-position 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s !important; }
+  body.menu-open header::after, body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header::after, body.mx-menu-open #mx .head::after { visibility: visible; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  body.menu-open nav.menu, nav[data-screen-label="Mobile menu"][style*="visibility: visible"], body.mx-menu-open #mxMenu { visibility: visible; -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; }
+  /* a white page (the artwork page): the logo and icons turn white, and dark again, as the sheet passes behind them, not before (html.menu-shut: Gallery.dc.html, setMenu) */
+  body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header a[aria-label="Arbor & Eye"] img { transition: filter 0.2s ease 0.08s; } html.menu-shut header a[aria-label="Arbor & Eye"] img { transition: filter 0.22s ease 0.3s; }
+  body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header [data-search-open] { transition: color 0.2s ease 0.08s; } html.menu-shut header [data-search-open] { transition: color 0.22s ease 0.3s; }
+  body:has(nav[data-screen-label="Mobile menu"][style*="visibility: visible"]) header button[aria-label="Menu"] span { transition: transform 0.2s, opacity 0.2s, background-color 0.2s ease 0.08s !important; } html.menu-shut header button[aria-label="Menu"] span { transition: transform 0.2s, opacity 0.2s, background-color 0.22s ease 0.3s !important; }
+  #mx .head { transition: z-index 0s 0.65s; }   /* stays on top until the sheet has gone */
+  body.mx-menu-open #mx .head { position: fixed; z-index: 110; transition: none; }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) { header::after, #mx .head, #mx .head::after, nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { transition: none !important; } footer { animation: none !important; } }
+/* (since 2026-12-28, Grace: no white background on phones and tablets) the live pages (html.m-dark) stand on the dark ground from the first frame, their footers too */
+@media (max-width: 1023px) {
+  html.m-dark { background: #151618 !important; } html.m-dark body { background: transparent !important; } html.ae-away body { display: none !important; }
+  html.m-dark footer { background: #151618 !important; border-top-color: rgba(255, 255, 255, 0.22) !important; color: #fff !important; } html.m-dark footer * { color: #fff !important; }
+}

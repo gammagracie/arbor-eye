@@ -66,12 +66,12 @@
   }
   .hp.flow .hp-bg { animation: hp-drift 48s ease-in-out infinite; will-change: transform; }
   .hp.flow.still .hp-bg { animation-play-state: paused; }
-  /* the header over the painting: no background or rule, the logo and menu icon white (back to normal while the menu is open) */
-  html:not(.hp-menu) header { background: transparent !important; border-bottom-color: transparent !important; }
+  /* the header over the painting: no background or rule, also while the menu is open (since 2026-12-28; the menu's sheet covers it), the logo and menu icon white */
+  html:root header { background: transparent !important; border-bottom-color: transparent !important; }
   /* (since 2026-11-28, Grace) 25% black shading behind the logo and menu icon, fading out below the header; on the header itself, so it stays behind them */
   /* (since 2026-11-29, Grace) the top shading 25% black fading to clear at 10% of the screen's height; the bottom one, behind the
      thumbnails, 25% black at the screen's foot fading to clear 8% of the screen's height up (they were the header + 60px, and 150px) */
-  html:not(.hp-menu) header::before { content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: -1; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css; the overall tint above starts under the header so it adds nothing to it */
+  html:root header::before { content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: -1; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css; the overall tint above starts under the header so it adds nothing to it */
   html:not(.hp-menu) header a[aria-label="Arbor & Eye"] img { filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
   html:not(.hp-menu) header button[aria-label="Menu"] { filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
   html:not(.hp-menu) header [data-search-open] { color: #fff !important; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }   /* (since 2026-12-06, Grace) the search icon white too */

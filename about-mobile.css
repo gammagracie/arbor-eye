@@ -30,7 +30,6 @@
   #mx.over .head { color: #FFFFFF; }
   #mx .scrim { display: none; position: absolute; z-index: 29; top: 0; left: 0; right: 0; height: var(--nav-shade-h, 150px); pointer-events: none; background: var(--nav-shade, linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.66) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0))); }   /* the same on every page (since 2026-12-27, Grace): set in nav-index.css */
   #mx.over .scrim { display: block; }
-  body.mx-menu-open #mx .scrim { display: none; }
 
   /* (since 2026-12-24, Grace) the four screens, one over another in the space above the tabs; the one leaving fades out fast (0.18s), then the
      new one fades in (0.4s), so the photo and text change softly, never one over the other, and the tabs never move */
@@ -93,6 +92,11 @@
   #mx.tol2 #mx-tree.on .photo.tree .fig img.pin { animation: mx-in 1s ease 2.9s both; }   /* (later on 2026-12-27, Grace) the move starts at 1.8s, just before the fresco begins to show (2s), and takes 1.3s, so it is under way before the fresco is fully there */
   @keyframes mx-tol2-sculpt { from { transform: translateX(calc(-37.2% - 4px)); } to { transform: translate(calc(-37.2% + var(--stem) - 50cqw), 17px) scale(0.8); } }
   @keyframes mx-tol2-fresco { from { transform: none; --mx-soft-edge: 1; } to { transform: translateX(calc(var(--edge) - 100cqw)); --mx-soft-edge: 1; } }
+  /* (since 2026-12-28, Grace) the page as it is now: the last picture of that opening, still, from the start (the moving one: ?tol=2) */
+  #mx.tol-still.tol2:has(#mx-tree) .scrim { animation: none; }
+  #mx.tol-still.tol2 #mx-tree .photo.tree .fig img { animation: none !important; opacity: 1; }
+  #mx.tol-still.tol2 .photo.tree .fig img.sculpt { transform: translate(calc(-37.2% + var(--stem) - 50cqw), 17px) scale(0.8); }
+  #mx.tol-still.tol2 .photo.tree .fig img:not(.sculpt):not(.pin) { transform: translateX(calc(var(--edge) - 100cqw)); --mx-soft-edge: 1; }
   @media (prefers-reduced-motion: reduce) { #mx.tol2:has(#mx-tree.on) .scrim { animation: none; } #mx.tol2 #mx-tree.on .photo.tree .fig img { display: block; animation-duration: 0.01s !important; animation-delay: 0s !important; } }
 
   /* text over the foot of the photo */
@@ -138,10 +142,9 @@
   body.mx-menu-open #mx .burger i:nth-child(2) { opacity: 0; }
   body.mx-menu-open #mx .burger i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
   body.mx-menu-open { overflow: hidden !important; }
-  body.mx-menu-open #mx .head { position: fixed; z-index: 110; background: #000; color: #FFFFFF !important; }
+  body.mx-menu-open #mx .head { color: #FFFFFF !important; }
   body.mx-menu-open #mx .head .logo img { filter: invert(1) !important; }
-  #mxMenu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s; }
-  body.mx-menu-open #mxMenu { clip-path: inset(0); visibility: visible; }
+  #mxMenu { position: fixed; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; }   /* its dark sheet, and how it opens and closes: the end of nav-index.css */
   #mxMenu { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }   /* (since 2026-12-26, Grace) menu-line.js sets this menu's side padding from the old header's logo, which is hidden here; a measurement taken at a wider window stayed and pushed the links to the middle. This menu always keeps the 24px margins. */
   #mxMenu a { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
   #mxMenu a:last-child { border-bottom: none; }

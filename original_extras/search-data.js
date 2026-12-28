@@ -5,7 +5,7 @@ window.SEARCH_DATA = {
 "t": "Brilliance",
 "s": "Select",
 "d": "Light reveals what was always there.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "select_brilliance.jpg",
 "v": false,
 "y": "2024"
@@ -14,7 +14,7 @@ window.SEARCH_DATA = {
 "t": "Script",
 "s": "Core",
 "d": "Repeated strokes form a visual language.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "core_script.jpg",
 "v": false,
 "y": "2003"
@@ -23,7 +23,7 @@ window.SEARCH_DATA = {
 "t": "Symbiosis",
 "s": "Core",
 "d": "Distinct forms exist through mutual relationships.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "core_symbiosis.jpg",
 "v": false,
 "y": "2003"
@@ -32,7 +32,7 @@ window.SEARCH_DATA = {
 "t": "Conduit",
 "s": "Core",
 "d": "Pathways connect a shared structure.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "core_conduit.jpg",
 "v": false,
 "y": "2003"
@@ -50,7 +50,7 @@ window.SEARCH_DATA = {
 "t": "Chamber",
 "s": "Core",
 "d": "Defined spaces establish internal relationships.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "core_chamber.jpg",
 "v": false,
 "y": "2003"
@@ -68,7 +68,7 @@ window.SEARCH_DATA = {
 "t": "Habitat",
 "s": "Core",
 "d": "Living forms establish a shared environment.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "core_habitat.jpg",
 "v": false,
 "y": "2003"
@@ -86,7 +86,7 @@ window.SEARCH_DATA = {
 "t": "Upwelling",
 "s": "Core",
 "d": "Parallel forms organize a living field.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "core_upwelling.jpg",
 "v": false,
 "y": "1994"
@@ -104,7 +104,7 @@ window.SEARCH_DATA = {
 "t": "Passage",
 "s": "The Turning",
 "d": "The journey continues.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "the-turning_passage.jpg",
 "v": false,
 "y": "2024"
@@ -113,7 +113,7 @@ window.SEARCH_DATA = {
 "t": "Aurora",
 "s": "Select",
 "d": "Creation unfolds through harmony.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "select_aurora.jpg",
 "v": false,
 "y": "2024"
@@ -167,7 +167,7 @@ window.SEARCH_DATA = {
 "t": "Resonance",
 "s": "Select",
 "d": "Connection amplifies possibility.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "select_resonance.jpg",
 "v": false,
 "y": "2024"
@@ -248,7 +248,7 @@ window.SEARCH_DATA = {
 "t": "Crossings",
 "s": "Structure",
 "d": "Color settles where forms overlap and diverge.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "structure_crossings.jpg",
 "v": true,
 "y": "2025"
@@ -482,7 +482,7 @@ window.SEARCH_DATA = {
 "t": "Coastal Silence",
 "s": "Ascent",
 "d": "Stillness settles as movement comes to rest.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "ascent_coastal-silence.jpg",
 "v": true,
 "y": "2025"
@@ -617,7 +617,7 @@ window.SEARCH_DATA = {
 "t": "Canopy",
 "s": "Tonal",
 "d": "Life surrounds us.",
-"m": "Acrylic and pastel on canvas",
+"m": "Watercolor on paper",
 "f": "tonal_canopy.jpg",
 "v": false,
 "y": "2024"

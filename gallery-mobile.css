@@ -33,9 +33,7 @@
   body.mx-menu-open #mx .mx-burger i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
   body.mx-menu-open #mx .mx-burger i:nth-child(2) { opacity: 0; }
   body.mx-menu-open #mx .mx-burger i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-  body.mx-menu-open #mx .head { position: fixed; z-index: 110; background: #000; }
-  #mxMenu { position: fixed; z-index: 100; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.85); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.65s cubic-bezier(0.45, 0, 0.25, 1), visibility 0.65s; }
-  body.mx-menu-open #mxMenu { clip-path: inset(0); visibility: visible; }
+  #mxMenu { position: fixed; top: calc(var(--head) - 1px); bottom: 0; left: 0; right: 0; display: grid; align-content: start; overflow-y: auto; padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom)); color: #FFFFFF; font-size: 13px; line-height: normal; letter-spacing: 0.16em; text-transform: uppercase; }   /* its dark sheet, and how it opens and closes: the end of nav-index.css */
   #mxMenu { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }   /* (since 2026-12-26, Grace) menu-line.js sets this menu's side padding from the old header's logo, which is hidden here; a measurement taken at a wider window stayed and pushed the links to the middle. This menu always keeps the 24px margins. */
   #mxMenu a { display: flex; align-items: center; gap: 14px; padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
   #mxMenu a:last-child { border-bottom: none; }
@@ -55,8 +53,7 @@
   html[data-theme="dark"] #mx[data-mode="list"] .bg, html[data-theme="dark"] #mx[data-mode="grid"] .bg { height: 100%; background: #000; -webkit-mask-image: none; mask-image: none; }
   html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { mix-blend-mode: multiply; }
   html[data-theme="dark"] #mx[data-mode="list"] .bg img, html[data-theme="dark"] #mx[data-mode="grid"] .bg img { filter: contrast(1.25) saturate(1.3); }
-  html[data-theme="dark"] #mx[data-mode="list"] .bg::after { background: linear-gradient(#FFFFFF 30%, rgb(96, 96, 98) 48%, var(--mx-mul) 61%); }
-  html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 83px, rgb(96, 96, 98) max(20%, 165px), var(--mx-mul) max(32%, 250px)); }
+  html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 30%, rgb(96, 96, 98) 48%, var(--mx-mul) 61%); }
   @keyframes mx-pan-big { from { transform: translate(5.4645%, 0) scale(0.84699); } to { transform: translate(-5.4645%, 0) scale(1); } }
   @keyframes mx-pan { from { transform: translate(10%, 0) scale(1.55); } to { transform: translate(-10%, 0) scale(1.83); } }
   @media (prefers-reduced-motion: reduce) { #mx .bg img { animation: none; transform: scale(1.55); } @media (min-width: 700px) { #mx .bg img { transform: scale(0.84699); } } #mx *, #mxMenu { transition: none !important; } }
@@ -126,25 +123,29 @@
   /* (since 2026-12-28, Grace) a vertical work the size of a horizontal one turned upright, in the middle of its column; each series starts on a new row (.new: gallery-mobile.js) */
   #mx .mx-grid a.v .box { aspect-ratio: 1; } #mx .mx-grid a.v .box img { width: 66.667%; } #mx .mx-grid a.new { grid-column-start: 1; }
   #mx .mx-grid .mx-t { font-size: 14px; letter-spacing: 0.18em; }
-  @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list { --row: 90px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v { height: calc(var(--row) + 30px); } #mx .mx-list a.v .th { height: 106px; } #mx .mx-list a.v .th img { max-height: 106px; } }
+  /* (since 2026-12-28, Grace) the columns start where the list starts, as tall as the list, with the same clear painting above them (a tap on it opens that work, as in the list) */
+  #v-grid { justify-content: flex-end; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #mx .mx-grid { --row: 72px; --fe: 25px; flex: none; height: calc(var(--row) * 4 + 34px + var(--fe) + 20px); height: calc(round(down, 46vh, var(--row)) + 34px + var(--fe) + 20px); height: calc(round(down, 46svh, var(--row)) + 34px + var(--fe) + 20px); margin-bottom: env(safe-area-inset-bottom); padding: 39px var(--pad) 60px; cursor: default; }
+  @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list, #mx .mx-grid { --row: 90px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v { height: calc(var(--row) + 30px); } #mx .mx-list a.v .th { height: 106px; } #mx .mx-list a.v .th img { max-height: 106px; } }
 
 
   /* the work's own page: the work on its paper with a soft glow, over the same work enlarged and drifting */
   #mx[data-mode="work"] .bg { height: 100%; }
   #mx[data-mode="work"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 83px, rgba(var(--mx-bg-rgb), 0.5) max(26%, 165px), rgba(var(--mx-bg-rgb), 0.93) max(44%, 300px), var(--mx-bg) max(58%, 390px)); }
   /* (since 2026-12-27, Grace) no solid black under the text: the list's multiply, slightly darker (about 84%, 40 of 255; the list 80%) so the small text reads, with the list's contrast and saturation */
-  html[data-theme="dark"] #mx[data-mode="work"] { --mx-mul: rgb(40, 40, 41); }
+  html[data-theme="dark"] #mx[data-mode="work"] { --mx-mul: rgb(58, 58, 60); }   /* (since 2026-12-28, Grace: a bit more transparent; it was 40 40 41) */
   html[data-theme="dark"] #mx[data-mode="work"] .bg { background: #000; -webkit-mask-image: none; mask-image: none; }
   html[data-theme="dark"] #mx[data-mode="work"] .bg img { filter: contrast(1.25) saturate(1.3); }
-  html[data-theme="dark"] #mx[data-mode="work"] .bg::after { mix-blend-mode: multiply; background: linear-gradient(#FFFFFF 30px, rgb(150, 150, 152) 105px, rgb(125, 125, 127) max(26%, 165px), var(--mx-mul) max(46%, 330px)); }   /* (330px: no hard line on short screens) */
+  html[data-theme="dark"] #mx[data-mode="work"] .bg::after { mix-blend-mode: multiply; background: linear-gradient(#FFFFFF 30px, rgb(168, 168, 170) 105px, rgb(145, 145, 147) max(26%, 165px), var(--mx-mul) max(46%, 330px)); }   /* (330px: no hard line on short screens) */
   /* (since 2026-12-27, Grace) the scrolling area starts 56px higher, under the line with the arrows, and fades in over its first 60px: the glow round the paper was cut off in a hard line where the area began */
   #v-work .scroll { flex: 1; min-height: 0; margin-top: -56px; padding: 62px var(--pad) calc(44px + env(safe-area-inset-bottom)); -webkit-mask-image: linear-gradient(transparent 16px, #000 60px); mask-image: linear-gradient(transparent 16px, #000 60px); }
   #v-work .frame { display: grid; place-items: center; margin: 0 0 61px; }
   #v-work .fit { position: relative; display: block; }
   /* the + under the work, at its right edge */
-  #v-work .plus { position: absolute; top: calc(100% + 16px); right: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #1C1C1C; background: linear-gradient(170deg, #FFFFFF, #E3EAF5); box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2); }
+  #v-work .plus { position: absolute; top: calc(100% + 16px); right: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #1C1C1C; background: linear-gradient(170deg, rgba(236, 244, 255, 0.40), rgba(214, 228, 250, 0.28)), #FDFDFB; box-shadow: inset 1.5px 1.5px 1px -0.4px rgba(255, 255, 255, 1), inset -1px -1.5px 1px -0.4px rgba(190, 210, 240, 0.75), inset 0 2px 4px -1.5px rgba(255, 255, 255, 0.6), inset 0 -4px 7px -3px rgba(40, 70, 120, 0.22), inset 0 0 7px 0.7px rgba(255, 255, 255, 0.3), inset 0 -10px 14px -10px rgba(20, 30, 60, 0.22), 0 5px 16px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2); }
   #v-work .plus::before { content: ""; position: absolute; inset: -8px; }
-  #v-work .plus svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  #v-work .plus::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 0.7px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.6)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }   /* (since 2026-12-28, Grace) the + has the look of the desktop page's (.mag-btn in Gallery.dc.html): its pearl, rim of light and thin plus */
+  #v-work .plus svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; }
   #v-work .frame img { display: block; max-width: 100%; max-height: 58vh; max-height: 58svh; cursor: zoom-in; box-shadow: var(--mx-dark-glow-2); }
   #v-work .l1, #v-work .l2 { margin: 0; font-size: 13px; line-height: 1.3; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mx-text); }
   #v-work .l1 .bar-sep { margin: 0 0.3em; }

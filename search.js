@@ -45,6 +45,15 @@
 .srch .d { display: block; margin-top: 3px; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: calc(13px * var(--fs, 1)); color: #5E5B56; }
 .srch mark { background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .srch-empty { margin: 28px 0 0; font-family: "Neuzeit Grotesk", "Helvetica Neue", Helvetica, sans-serif; font-size: calc(14px * var(--fs, 1)); color: #5E5B56; }
+/* (since 2026-12-28, Grace: no white on phones and tablets) dark under 1024px, on the live pages (html.m-dark) */
+@media (max-width: 1023px) {
+  .m-dark .srch { background: rgba(12, 13, 15, 0.9); }
+  .m-dark .srch-row, .m-dark .srch.q #srch-list, .m-dark .srch.q .srch-count { background: #1D1F22; } .m-dark .srch-row { box-shadow: 0 0 0 25px #1D1F22; border-bottom-color: #FFFFFF; }
+  .m-dark .srch :is(.srch-row svg, input, li a) { color: #FFFFFF; } .m-dark .srch input::placeholder { color: #A9A7A2; } .m-dark .srch input::-webkit-search-cancel-button { filter: invert(1) grayscale(1); }
+  .m-dark .srch :is(h2, .srch-count, .d, .srch-empty) { color: #C9C7C2; }
+  .m-dark .srch li a:hover, .m-dark .srch li a[aria-selected="true"] { background: rgba(255, 255, 255, 0.1); } .m-dark .srch li a:focus-visible { outline-color: #FFFFFF; }
+  .m-dark .srch-x { background: #1D1F22; color: #FFFFFF; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+}
 @media (prefers-reduced-motion: no-preference) { .srch.open { animation: srch-in 0.25s ease; } @keyframes srch-in { from { opacity: 0; } } }
 `;
   const fold = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -100,7 +109,7 @@
     const pages = D.pages.map(p => ({ p, s: score(p, words, [[p.t, 10], [p.k, 2]]) })).filter(x => x.s).sort((a, b) => b.s - a.s);
     let html = '';
     if (works.length) html += '<h2>Works</h2><ul role="listbox" aria-label="Works">' + works.map(({ w }) =>
-      `<li><a role="option" href="Gallery.dc.html#${encodeURIComponent(w.f)}"><img class="${w.v ? 'v' : ''}" src="assets/gal-thumbs-m70/${esc(w.f)}" alt="" loading="lazy"><span><span class="t">${mark(pair(w.t), words)}</span><span class="d">${mark(w.s, words)}${w.y ? ' · ' + mark(w.y, words) : ''}${w.d ? ' · ' + mark(w.d, words) : ''}</span></span></a></li>`).join('') + '</ul>';
+      `<li><a role="option" href="${matchMedia('(max-width: 1023px)').matches ? 'gallery.html#work=' : 'Gallery.dc.html#'}${encodeURIComponent(w.f)}"><img class="${w.v ? 'v' : ''}" src="assets/gal-thumbs-m70/${esc(w.f)}" alt="" loading="lazy"><span><span class="t">${mark(pair(w.t), words)}</span><span class="d">${mark(w.s, words)}${w.y ? ' · ' + mark(w.y, words) : ''}${w.d ? ' · ' + mark(w.d, words) : ''}</span></span></a></li>`).join('') + '</ul>';
     if (pages.length) html += '<h2>Pages</h2><ul role="listbox" aria-label="Pages">' + pages.map(({ p }) => `<li><a role="option" href="${esc(p.u)}"><span><span class="t">${mark(pair(p.t), words)}</span></span></a></li>`).join('') + '</ul>';
     list.innerHTML = html || '';
     const n = works.length + pages.length;

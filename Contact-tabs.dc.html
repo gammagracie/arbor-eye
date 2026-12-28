@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="m-dark">
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="assets/fonts/neuzeit.css?v=3">   <!-- (since 2026-12-03) the nav font, in the head so it is there with the first frame -->
@@ -31,15 +31,15 @@
 </script>
 <script src="./support.js"></script>
 <script src="alt-text.js?v=13" data-auto></script>
-<script src="search-data.js?v=8" defer></script>
+<script src="search-data.js?v=9" defer></script>
 <script src="steady.js?v=3"></script>
-<script src="search.js?v=15" defer></script>
+<script src="search.js?v=16" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=36">
+<link rel="stylesheet" href="nav-index.css?v=37">
 <style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
 @media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
@@ -58,8 +58,8 @@
   addEventListener('resize', set); addEventListener('load', set); document.addEventListener('DOMContentLoaded', function () { set(); setTimeout(set, 300); setTimeout(set, 1200); });
 })();</script>
 <script>document.documentElement.setAttribute('data-theme', 'dark');   /* (since 2026-12-27, Grace) the mobile views are always dark; the Dark / Light choice is gone, and one saved earlier is not read */</script>
-<link rel="stylesheet" href="contact-mobile.css?v=10">
-<link rel="stylesheet" href="phone-sideways.css?v=14">
+<link rel="stylesheet" href="contact-mobile.css?v=11">
+<link rel="stylesheet" href="phone-sideways.css?v=15">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -544,7 +544,7 @@ class Component extends DCLogic {
       </div>
     </section>
     <section class="screen" id="mx-shipping" aria-label="Shipping">
-      <div class="photo tol"><img src="uploads/about/tree-of-life-sculpture.webp" alt="Arbor &amp; Eye Tree of Life sculpture"></div>
+      <div class="photo tol"><img src="uploads/about/tree-of-life-crown.webp" alt="Arbor &amp; Eye Tree of Life sculpture"></div>
       <div class="body">
         <p class="cap">Contact</p>
         <h1>Shipping</h1>

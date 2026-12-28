@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="m-dark">
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="assets/fonts/neuzeit.css?v=3">   <!-- (since 2026-12-03) the nav font, in the head so it is there with the first frame -->
@@ -27,15 +27,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <script src="./support.js"></script>
 <script src="alt-text.js?v=13" data-auto></script>
-<script src="search-data.js?v=8" defer></script>
+<script src="search-data.js?v=9" defer></script>
 <script src="steady.js?v=3"></script>
-<script src="search.js?v=15" defer></script>
+<script src="search.js?v=16" defer></script>
 <link rel="stylesheet" href="sticky-nav.css?v=4">   <!-- TEST: sticky header (2026-11-06); remove this line to take it out -->
 <link rel="stylesheet" href="nav-match.css?v=4">
 <link rel="stylesheet" href="a11y.css?v=3">   <!-- (since 2026-11-09) focus rings, reduce motion, screen-reader headings -->
 <script src="a11y.js?v=3"></script>
 <script src="footer-peek.js?v=5"></script>
-<link rel="stylesheet" href="nav-index.css?v=36">
+<link rel="stylesheet" href="nav-index.css?v=37">
 <style>/* (since 2026-12-06, Grace) About and Contact under 1024px: the footer has the copyright line again, beside the Instagram icon and arbor.eye */
 @media (max-width: 1023px) { body footer > div > p:first-child { display: block !important; } }</style>
 <style>/* (since 2026-12-01, Grace, every page) INDEX, the search icon and the bag icon 2px higher in the header */ header a[href="works-index.html"], header [data-search-open], header a[aria-label="Cart"] { position: relative; top: -2px; }</style>
@@ -68,8 +68,8 @@
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
 <!-- (2026-12-24, Grace) under 1024px: the Mobile Exploration layouts (#mx, at the end of the page); dark unless Light was chosen in its menu -->
 <script>document.documentElement.setAttribute('data-theme', 'dark');   /* (since 2026-12-27, Grace) the mobile views are always dark; the Dark / Light choice is gone, and one saved earlier is not read */</script>
-<link rel="stylesheet" href="about-mobile.css?v=29">
-<link rel="stylesheet" href="phone-sideways.css?v=14">
+<link rel="stylesheet" href="about-mobile.css?v=30">
+<link rel="stylesheet" href="phone-sideways.css?v=15">
 </head>
 <body>
 <script src="nav-hold.js?v=3" data-hold></script>
@@ -942,7 +942,7 @@ class Component extends DCLogic {
       <div class="photo full car">
         <img src="uploads/about/painting-process.webp" alt="Ned Church from behind, painting with a brush held in his mouth, the paper taped to a clear easel" loading="lazy">
         <img loading="lazy" src="uploads/about/studio-table.webp" alt="Pans of watercolor and a roll of blue tape on the studio table" style="width: 215%; height: 215%; inset: auto auto -6% -22%">
-        <video data-src="uploads/about/process-film-1.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table"></video>
+        <video data-src="uploads/about/process-film-1-fast.mp4" poster="uploads/about/process-film-1.jpg" muted loop playsinline preload="none" aria-label="Peeling the tape from a finished painting on the work table"></video>
         <img src="uploads/about/process-ned-window.webp" alt="Ned Church painting with a brush held in his mouth at his window, the painting on a clear easel arm" loading="lazy" style="object-position: 50% 30%">
       </div>
       <div class="body">
@@ -977,6 +977,6 @@ class Component extends DCLogic {
   <a href="works-index.html">Index</a>
   <a href="#" aria-label="Cart"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M21.5 21.5v-15h-19v15h19ZM8 6V5a4 4 0 1 1 8 0v1"></path></svg></span></a>
 </nav>
-<script src="about-mobile.js?v=6"></script>
+<script src="about-mobile.js?v=7"></script>
 </body>
 </html>

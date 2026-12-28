@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="m-dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,6 +40,8 @@ li a b { font-weight: 400; text-decoration: underline; text-decoration-color: #b
 li a:hover b { text-decoration-color: var(--ink); }
 li a em.tag { font-style: normal; font-size: 13px; letter-spacing: 0.04em; color: var(--soft); margin-left: 6px; }
 li a span { display: block; color: var(--soft); font-size: 15px; margin-top: 2px; }
+/* (since 2026-12-28, Grace) phones and tablets: dark, as the rest of the site */
+@media (max-width: 1023px) { :root { --paper: #151618; --ink: #FFFFFF; --soft: #A9A7A2; --line: rgba(255, 255, 255, 0.22); } html { background: #151618; } header img { filter: invert(1); } li a:hover, li a:focus-visible { background: rgba(255, 255, 255, 0.07); } li a b { text-decoration-color: rgba(255, 255, 255, 0.45); } }
 @media (max-width: 600px) { header img { width: 160px; } h1 { font-size: 34px; } main { padding-top: 40px; } }
 </style>
 </head>
@@ -64,6 +66,7 @@ li a span { display: block; color: var(--soft); font-size: 15px; margin-top: 2px
     <li><a href="home-hover-3.html"><b>Home Hover 3</b><span>As Home Hover 2, with the hover text ending under MORE in the top nav.</span></a></li>
     <li><a href="home-desk-4.html"><b>Trial 4 - with NED</b><span>Opens on the photo of Ned at the window, which flashes to white; then the painting, out to the box’s edges.</span></a></li>
     <li><a href="mobile-test.html"><b>Mobile test</b> <em class="tag">- applies to MOBILE ONLY</em><span>On phones: opens on the photo of Ned at the window, as Trial 4, which flashes to white, then the moving painting.</span></a></li>
+    <li><a href="About.dc.html?tol=2#tree"><b>Mobile animated ToL</b> <em class="tag">- applies to MOBILE ONLY</em><span>On phones: Tree of Life opening with movement, the sculpture alone, then the fresco coming in beside it. As it was until Dec 28.</span></a></li>
     <li><a href="mobile-exploration.html"><b>Mobile Exploration</b><span>Ned’s mobile layouts: Ned Church, Tree of Life, Process, Studio, Get in touch, Index, and the cinematic Gallery with its artwork page. Dark or light, from its menu.</span></a></li>
     <li><a href="previous-gallery.html"><b>Previous Gallery</b><span>The Gallery as it was until Dec 27, before the new phone and tablet Gallery took its place under 1024px.</span></a></li>
     <li><a href="original_extras/index.html"><b>_original_extras</b><span>The whole site as it was on Dec 24, before the Mobile Exploration layouts took over the phone views. Opens on its homepage; its nav stays inside the copy.</span></a></li>

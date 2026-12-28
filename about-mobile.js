@@ -22,8 +22,9 @@
     if (cur !== id) { if (mq.matches) scrollTo(0, 0); var c = sec.querySelector('.mx-copy'); c.scrollTop = 0; c.classList.remove('up'); }
     cur = id; over(); films(sec);
   }
-  /* (since 2026-12-27, Grace) how Tree of Life opens: the sculpture moves aside as the fresco comes in (.tol2 in about-mobile.css). The opening before it is still at About.dc.html?tol=1#tree */
-  if (!/[?&]tol=1\b/.test(location.search)) { mx.classList.add('tol2'); mx.querySelector('#mx-tree .fig').insertAdjacentHTML('beforeend', '<img class="pin" src="uploads/about/tree-of-life-pin.webp" alt="The small steel tree">'); }
+  /* (since 2026-12-27, Grace) how Tree of Life opens: the sculpture moves aside as the fresco comes in (.tol2 in about-mobile.css). The opening before it is still at About.dc.html?tol=1#tree
+     (2026-12-28, Grace) no movement any more: the picture it ended on is there at once (.tol-still); the moving one is kept at About.dc.html?tol=2#tree, on the More page as Mobile animated ToL */
+  if (!/[?&]tol=1\b/.test(location.search)) { mx.classList.add('tol2'); if (!/[?&]tol=2\b/.test(location.search)) mx.classList.add('tol-still'); mx.querySelector('#mx-tree .fig').insertAdjacentHTML('beforeend', '<img class="pin" src="uploads/about/tree-of-life-pin.webp" alt="The small steel tree">'); }
   addEventListener('hashchange', show); show();
   mq.addEventListener('change', function () { closeMenu(); films(document.getElementById('mx-' + cur)); });
 

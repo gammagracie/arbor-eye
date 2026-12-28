@@ -52,7 +52,7 @@
   const MQ = matchMedia('(max-width: 1023px)');   // (since 2026-12-03, Grace) every screen under 1024px wide, upright or not
   let cur = 0, swap = 0, arT = 0, x0 = null, y0 = null, warmed = false, started = false;
   const q = s => document.querySelector(s);
-  const href = k => 'Gallery.dc.html#' + encodeURIComponent(W[k][0]);
+  const href = k => 'gallery.html#work=' + encodeURIComponent(W[k][0]);
   const mod = k => (k % W.length + W.length) % W.length;
   // Home's thumbnail crop: the scan zoomed so a thin edge of its paper shows (the painting 85.2% of the width, 82% of the height)
   const zoom = f => { if (!f) return ''; const [x0, x1, y0, y1] = f, k = Math.min(0.852 / (x1 - x0), 0.82 / (y1 - y0)), at = (lo, hi) => Math.min(0, Math.max(1 - k, 0.5 - (lo + hi) / 2 * k)) * 100; return 'translate(' + at(x0, x1).toFixed(2) + '%, ' + at(y0, y1).toFixed(2) + '%) scale(' + k.toFixed(4) + ')'; };
