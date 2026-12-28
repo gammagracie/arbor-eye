@@ -156,7 +156,7 @@
   #v-work .facts { margin: 18px 0 40px; font-size: 14.5px; line-height: 1.5; color: var(--mx-text); }
   #v-work .facts p { margin: 0; }
   #v-work .facts .ms { display: flex; flex-wrap: wrap; column-gap: 28px; }
-  #v-work .facts .cert { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  #v-work .facts .cert { display: flex; align-items: center; gap: 10px; margin-top: 12px; }   /* (since 2026-12-28, Grace: more space between the two lines; it was 4px) */
   #v-work .facts .cert svg { flex: none; }
   #v-work .links { display: grid; justify-items: start; gap: 22px; }
   #v-work .links a { position: relative; padding-bottom: 4px; border-bottom: 1px solid currentColor; font-size: 11.5px; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--mx-ink); }
@@ -166,7 +166,8 @@
     #v-work .scroll { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: auto; align-content: start; column-gap: 40px; }
     #v-work .frame { grid-column: 1 / -1; }
     #v-work :is(.l1, h1, .q) { grid-column: 1; } #v-work .q { margin-bottom: 0; }
-    #v-work .l2 { grid-area: 2 / 2; } #v-work .facts { grid-area: 3 / 2 / 5 / 3; margin-bottom: 0; }
+    #v-work .l2 { grid-area: 2 / 2; }
+    #v-work .q, #v-work .facts { align-self: baseline; } #v-work .facts { grid-area: 4 / 2; margin: 0; }   /* (later on 2026-12-28, Grace) medium and size on the line of the description's first line, the certificate under them */
     #v-work .links { grid-area: 5 / 1 / 6 / 3; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; margin-top: 34px; }
   }
 
