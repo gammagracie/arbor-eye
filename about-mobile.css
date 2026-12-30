@@ -150,4 +150,24 @@
   #mxMenu a:last-child { border-bottom: none; }
   #mxMenu a[aria-current] { font-weight: 700; }
   @media (prefers-reduced-motion: reduce) { #mx *, #mxMenu { transition: none !important; } }
+
+  /* (since 2026-12-30, Grace) upright tablets: the whole section lower (the photos 64% of the screen, 560px at most before), and Ned and the fresco lower in it, clear of the logo:
+     Ned is the phones' picture (more backdrop above him), the fresco starts 44px down, soft at its top */
+  @media (min-width: 700px) and (min-height: 860px) and (max-aspect-ratio: 5/4) {
+    #mx { --ph: min(64vh, 100vh - 396px); --ph: min(64svh, 100svh - 396px); }   /* the second: what leaves the words whole on the smaller iPads */
+    #mx .photo.full, #mx .photo.tree { height: var(--ph); }
+    #mx .photo.full { -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent calc(100% - 4px)); mask-image: linear-gradient(#000 calc(100% - 14px), transparent calc(100% - 4px)); }   /* the photo itself ends before its box does, or a hairline of it shows at the foot */
+    #mx .photo img.mx-ned { object-position: 50% 0; }
+    #mx-studio .photo.car > :nth-child(1) { top: -20%; height: 114%; object-position: 41% 50% !important; -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%); }   /* Ned higher in Studio's first photo: a little larger and moved up, its foot ending in the dark */
+    #mx .photo.tree .fig { top: 44px; width: min(calc(100% - 25px), calc((var(--ph) - 128px) * 0.95)); }
+    #mx.tol-still.tol2 .photo.tree .fig img:not(.sculpt):not(.pin) { --top: linear-gradient(transparent, #000 90px); --side: linear-gradient(to right, #000 89%, transparent 98.5%); --foot: linear-gradient(#000 74%, transparent);
+      -webkit-mask-image: var(--top), var(--side), var(--foot); -webkit-mask-composite: source-in; mask-image: var(--top), var(--side), var(--foot); mask-composite: intersect; clip-path: inset(0 1% 0 0); }   /* the clip: its last fraction of a pixel escaped the fade, a faint line beside the sculpture */
+    /* (since 2026-12-30, Grace) larger words: headings 32px (24px before), text 18px (15px), tabs 13.5px (12px) */
+    #mx h1 { font-size: 32px; } #mx .dots, #mx .dots button { height: 42px; }
+    #mx .body p { max-width: 680px; font-size: 18px; line-height: 1.65; }
+    /* (later that day, Grace) Process and Studio: the words lower, the dots where they were; 42px is as far as Studio's text allows */
+    #mx .hrow h1 { margin-top: 42px; }
+    #mx .hrow + .mx-copy { padding-bottom: 20px; -webkit-mask-image: linear-gradient(transparent, #000 var(--f0), #000 calc(100% - 20px), transparent); mask-image: linear-gradient(transparent, #000 var(--f0), #000 calc(100% - 20px), transparent); }
+    #mx .tabs a { font-size: 13.5px; }
+  }
 }

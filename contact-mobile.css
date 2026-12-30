@@ -60,6 +60,10 @@
   #mx .photo.tol img { top: 80px; left: 50%; width: auto; height: calc(100% - 80px); translate: -50% 0; object-fit: contain; filter: none; -webkit-mask-image: linear-gradient(#000 84%, transparent 99%); mask-image: linear-gradient(#000 84%, transparent 99%); }
   #mx .photo.tol::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 88%, var(--mx-bg) calc(100% - 5px)); }
   #mx .photo.tol + .body { margin-top: -6px; }
+  @media (min-width: 700px) and (min-height: 860px) and (max-aspect-ratio: 5/4) {   /* (since 2026-12-30, Grace: zoom in) upright tablets: the crown about half as large again, as tall as leaves the words whole above the tabs */
+    #mx .photo.tol { height: min(100vh - 622px, 600px); height: min(100svh - 622px, 600px); }
+    #mx .photo.tol img { top: 68px; height: calc((100% - 68px) / 0.76); max-width: none; -webkit-mask-image: linear-gradient(#000 60%, transparent 76%); mask-image: linear-gradient(#000 60%, transparent 76%); }
+  }
   #mx .photo:not(.tol)::after, #mx .scrim { transform: translateZ(0); }   /* (since 2026-12-27, Grace) the fades are drawn on their own layers as the zooming photo is, so all three share one left and right edge (a hairline of unfaded photo showed at the left) */
   #mx .photo::after { content: ""; position: absolute; inset: 0 0 -3px; background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 58%, rgba(var(--mx-bg-rgb), 0.78) 86%, var(--mx-bg) calc(100% - 5px)); }   /* (since 2026-12-27, Grace) full ground 2px before the photo's foot and on past it: the photo's height is seldom a whole pixel, and a line of it showed under the fade */
   #mx .body { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: -34px; padding: 0 var(--pad); }
@@ -83,4 +87,10 @@
   #mx .send { padding: 22px 0 6px; border-bottom: 0; }
   #mx .note { margin: 4px 0 0; min-height: 1.6em; font-size: 13px; color: var(--mx-soft); }
   #mx .hp { position: absolute; left: -9999px; }
+  /* (since 2026-12-30, Grace) upright tablets, larger words: headings 32px (26px before), text 18px (15px), small capitals 13.5px (12px) */
+  @media (min-width: 700px) and (min-height: 860px) and (max-aspect-ratio: 5/4) {
+    #mx h1 { font-size: 32px; } #mx .body, #mx input, #mx textarea { font-size: 18px; } #mx .copy { line-height: 1.5; } #mx .copy p { margin-bottom: 14px; text-wrap: pretty; } #mx-contact .copy p { text-wrap: balance; } #mx .copy h2 { margin-top: 22px; }
+    #mx .photo:not(.tol) { margin-bottom: -14px; } #mx textarea { height: 104px; }
+    #mx .cap, #mx .copy h2, #mx label span, #mx .tabs a { font-size: 13.5px; } #mx .note { font-size: 15px; }
+  }
 }

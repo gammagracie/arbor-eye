@@ -68,8 +68,8 @@
 <style>/* (since 2026-12-09, Grace) Gallery Option 2 hidden from the menu */ nav a[href="gallery-option-2.html"], .menu a[href="gallery-option-2.html"] { display: none !important; }</style>
 <!-- (2026-12-24, Grace) under 1024px: the Mobile Exploration layouts (#mx, at the end of the page); dark unless Light was chosen in its menu -->
 <script>document.documentElement.setAttribute('data-theme', 'dark');   /* (since 2026-12-27, Grace) the mobile views are always dark; the Dark / Light choice is gone, and one saved earlier is not read */</script>
-<link rel="stylesheet" href="about-mobile.css?v=30">
-<link rel="stylesheet" href="phone-sideways.css?v=17">
+<link rel="stylesheet" href="about-mobile.css?v=31">
+<link rel="stylesheet" href="phone-sideways.css?v=18">
 </head>
 <body>
 <script src="nav-hold.js?v=4" data-hold></script>
@@ -916,7 +916,7 @@ class Component extends DCLogic {
   </div>
   <div class="mx-main">
     <section class="screen on" id="mx-bio" data-over aria-labelledby="mx-h-bio">
-      <div class="photo full"><picture><source media="(max-width: 599px)" srcset="uploads/about/ned-portrait-phone.webp"><img class="mx-ned" loading="lazy" src="./uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on"></picture></div>
+      <div class="photo full"><picture><source media="(max-width: 599px), (min-width: 700px) and (max-width: 1023px) and (min-height: 860px) and (max-aspect-ratio: 5/4)" srcset="uploads/about/ned-portrait-phone.webp"><img class="mx-ned" loading="lazy" src="./uploads/about/ned-portrait.webp" alt="Ned Church beside the clear easel he paints on"></picture></div>
       <div class="body">
         <h1 id="mx-h-bio">Ned Church</h1>
         <div class="mx-copy" tabindex="0" role="region" aria-labelledby="mx-h-bio">

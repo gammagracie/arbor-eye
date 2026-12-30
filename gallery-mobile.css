@@ -126,7 +126,8 @@
   /* (since 2026-12-28, Grace) the columns start where the list starts, as tall as the list, with the same clear painting above them (a tap on it opens that work, as in the list) */
   #v-grid { justify-content: flex-end; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #mx .mx-grid { --row: 72px; --fe: 25px; flex: none; height: calc(var(--row) * 4 + 34px + var(--fe) + 20px); height: calc(round(down, 46vh, var(--row)) + 34px + var(--fe) + 20px); height: calc(round(down, 46svh, var(--row)) + 34px + var(--fe) + 20px); margin-bottom: env(safe-area-inset-bottom); padding: 39px var(--pad) 60px; cursor: default; }
-  @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list, #mx .mx-grid { --row: 90px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v { height: calc(var(--row) + 30px); } #mx .mx-list a.v .th { height: 106px; } #mx .mx-list a.v .th img { max-height: 106px; } }
+  @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list, #mx .mx-grid { --row: 90px; } #mx .mx-grid { padding-top: 37.7px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v { height: calc(var(--row) + 30px); } #mx .mx-list a.v .th { height: 106px; } #mx .mx-list a.v .th img { max-height: 106px; } }
+  @media (min-width: 700px) and (min-height: 501px) { #mx .mx-list .mx-t { font-size: 20px; } #mx .mx-grid .mx-t { font-size: 16.5px; } }   /* (since 2026-12-30, Grace) tablets: larger names (17px and 14px before); on their side 19px and 16px, in phone-sideways.css */
 
 
   /* the work's own page: the work on its paper with a soft glow, over the same work enlarged and drifting */

@@ -15,14 +15,38 @@
   #mx .tabs { position: absolute; left: calc(var(--pic) + 28px); right: var(--pad); bottom: 0; margin: 0; padding: 14px 0 12px; gap: 14px; justify-content: space-between; }
   #mx .tabs:not(:has(a:nth-child(3))) { justify-content: flex-start; gap: 40px; }
   #mx .photo.tree .fig { width: 100%; bottom: 0; }
+  /* (since 2026-12-30, Grace) Process and Studio: a dark foot on the photo, a bit taller than the tabs' bar and fading upwards, the photos' dots in the middle of it */
+  #mx .mx-main .screen .photo.car::after { content: ""; position: absolute; inset: 0; height: auto; --c: var(--mx-bg-rgb); pointer-events: none;
+    background: linear-gradient(rgba(var(--c), 0.94), rgba(var(--c), 0.8) 32%, rgba(var(--c), 0.42) 66%, rgba(var(--c), 0)) top / 100% var(--top-dark, 132px) no-repeat,   /* and a dark top fading downwards, behind the logo */
+      linear-gradient(rgba(var(--c), 0), rgba(var(--c), 0.5) 32%, rgba(var(--c), 0.86) 62%, rgba(var(--c), 0.97)) bottom / 100% 72px no-repeat; }
+  #mx .mx-main #mx-contact.screen .photo::after { content: ""; position: absolute; inset: 0 -3px; transform: none; height: auto; --c: var(--mx-bg-rgb); pointer-events: none; background: linear-gradient(rgba(var(--c), 0.94), rgba(var(--c), 0.8) 32%, rgba(var(--c), 0.42) 66%, rgba(var(--c), 0)) top / 100% var(--top-dark, 132px) no-repeat; }   /* the same dark top on Contact's photo */
+  #mx .mx-main .screen .body .dots { position: absolute; left: calc(var(--pic) / -2); bottom: 14px; height: 44px; margin: 0; translate: -50% 0; } #mx .mx-main .screen .body .dots button { height: 44px; }
+  #mx .mx-main .screen .body .dots button:not([aria-current])::before { background: var(--mx-ink); opacity: 0.5; }
+  #mx-studio .photo.car > :nth-child(1) { top: -22%; height: 122%; object-position: 51% 50% !important; }   /* (since 2026-12-30, Grace) the first photo a little larger, so Ned can sit further left and higher */
   #mx.tol2 .photo.tree .fig img { --stem: calc(100cqw - 14px - 0.266 * var(--h2)); }
   @media (min-height: 501px) {   /* tablets on their side: the picture is tall and narrow, so the sculpture keeps to its width and stands midway down, and the fresco moves over to keep Christ whole beside it */
     #mx.tol2 .photo.tree .fig img { --sh: min(100cqh - 112px, 110cqw); --h2: calc(var(--sh) * 0.8); --drop: calc((100cqh - 112px - var(--sh)) / 2); }
     #mx.tol2 .photo.tree .fig img.sculpt { top: calc(81px + var(--drop)); height: var(--sh); }
     #mx.tol2 .photo.tree .fig img.pin { top: calc(98px + var(--drop) + 0.388 * var(--h2)); }
     #mx.tol2 .photo.tree .fig img:not(.sculpt):not(.pin) { object-position: 34% 0; }
+    /* (since 2026-12-30, Grace) About, tablets on their side: the photos further right, so nobody's head is cut off at the left: the photo a little wider, the picture moved over in it.
+       Tree of Life: the fresco fades away to the right as the other photos do */
+    #mx:has(#mx-bio), #mx:has(#mx-contact) { --pic: 53vw; --pic: round(53vw, 1px); }   /* (later on 2026-12-30, Grace) the photos wider and the words narrower, the same on About and Contact (47% and 42% before) */
+    #mx { --top-dark: 190px; }
+    #mx .photo img.mx-ned { object-position: 0 50%; }
+    #mx .photo.car > * { object-position: 43% 50%; }
+    #mx-process .photo.car > :nth-child(2) { translate: 50px 0; }
+    #mx-process .photo.car > :nth-child(4) { object-position: 26% 30% !important; }
+    #mx-studio .photo.car > :nth-child(1) { object-position: 49% 50% !important; }
+    #mx.tol-still.tol2 .photo.tree .fig img:not(.sculpt):not(.pin) { transform: none; object-position: 70% 0; -webkit-mask-image: linear-gradient(to right, #000 62%, rgba(0, 0, 0, 0.4) 84%, transparent calc(100% - 4px)); mask-image: linear-gradient(to right, #000 62%, rgba(0, 0, 0, 0.4) 84%, transparent calc(100% - 4px)); clip-path: inset(0 3px 0 0); }
+    /* (since 2026-12-30, Grace) About and Contact, larger words: headings 30px (24px and 26px before), text 17px (15px), small capitals 13px (12px) */
+    #mx .mx-main .body h1 { font-size: 30px; } #mx .dots, #mx .dots button { height: 39px; }
+    #mx .mx-main .body, #mx .mx-main .body p, #mx .mx-main .body input, #mx .mx-main .body textarea { font-size: 17px; line-height: 1.65; }
+    #mx .mx-main .body .cap, #mx .mx-main .copy h2, #mx label span, #mx .tabs a { font-size: 13px; } #mx .mx-main .body .note { font-size: 14px; }
+    #mx .mx-main .copy, #mx .mx-main .copy p { line-height: 1.55; } #mx .mx-main .body textarea { height: 132px; }
   }
   #mx .mx-main .photo.tol img { --h: min(100vh - 96px, 45vw); --h: min(100svh - 96px, 45vw); height: var(--h); top: calc(84px + (100vh - 96px - var(--h)) * 0.42); top: calc(84px + (100svh - 96px - var(--h)) * 0.42); }
+  @media (min-height: 501px) { #mx .mx-main .photo.tol img { --h: min(100vh - 128px, 56vw); --h: min(100svh - 128px, 56vw); } }
 
   #mxMenu a { padding: 19px 0; }
 
@@ -38,6 +62,14 @@
   #mx .th { width: 92px; height: 58px; } #mx .th img { max-width: 92px; max-height: 58px; }
   #mx .mx-list a.v { height: calc(var(--row) + 24px); } #mx .mx-list a.v .th { height: 82px; } #mx .mx-list a.v .th img { max-height: 82px; }
   html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 20px, rgb(110, 110, 112) 110px, var(--mx-mul) 240px); }
+
+  /* (since 2026-12-30, Grace) tablets on their side: the list and the columns start about two thirds down, level with each other, under the clear painting, as on upright tablets (a tap on it opens that work) */
+  @media (min-height: 501px) {
+    #mx .mx-list, #mx .mx-grid { height: calc(var(--row) * 3 + 79px); height: calc(round(down, 36vh, var(--row)) + 79px); height: calc(round(down, 36svh, var(--row)) + 79px); padding-top: 34px; }
+    #mx .mx-grid { padding-top: 34.6px; -webkit-mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 20px), transparent); }
+    html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 38%, rgb(96, 96, 98) 56%, var(--mx-mul) 70%); }
+    #mx .mx-list .mx-t { font-size: 19px; } #mx .mx-grid .mx-t { font-size: 16px; }
+  }
 
   /* a vertical work's moving picture 25% larger, or its paper edge slides into view at the side */
   #mx .bg img.tall { left: -12.5%; right: auto; width: 125%; }
