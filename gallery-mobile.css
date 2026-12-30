@@ -112,6 +112,15 @@
   #mx .mx-list a.v .th img { max-height: 82px; }
   #mx .mx-list .mx-t, #mx .mx-grid .mx-t { font-family: "EB Garamond", "Times New Roman", serif; font-size: 17px; line-height: 1.25; letter-spacing: 0.2em; text-transform: uppercase; }
 
+  /* (since 2026-12-30, Grace) upright phones: the list's pictures the size of the two columns' pictures (half the width; a vertical work the same size turned upright), the names the columns' size */
+  @media (max-width: 699px) and (max-aspect-ratio: 5/4) {
+    #mx .mx-list { --photo: calc((100vw - 2 * var(--pad) - 20px) / 2); overflow-anchor: none; }
+    #mx .mx-list a { grid-template-columns: var(--photo) 1fr auto; gap: 14px; height: calc(var(--photo) / 1.5 + 10px); }
+    #mx .mx-list .th { width: var(--photo); height: calc(var(--photo) / 1.5); } #mx .mx-list .th img { width: 100%; max-width: 100%; max-height: calc(var(--photo) / 1.5); aspect-ratio: auto 3 / 2; }   /* its room is kept before it has loaded, so it loads as soon as the edge of its row shows */
+    #mx .mx-list a.v { height: calc(var(--photo) + 14px); } #mx .mx-list a.v .th { height: var(--photo); } #mx .mx-list a.v .th img { width: 66.667%; max-height: var(--photo); aspect-ratio: auto 2 / 3; }
+    #mx .mx-list .mx-t { font-size: 14px; letter-spacing: 0.18em; }
+  }
+
   /* two columns */
   #mx[data-mode="grid"] .bg { height: 34vh; height: 34svh; }
   #mx[data-mode="grid"] .bg::after { background: linear-gradient(rgba(var(--mx-bg-rgb), 0) 83px, rgba(var(--mx-bg-rgb), 0.8) max(60%, 160px), var(--mx-bg) 90%); }
