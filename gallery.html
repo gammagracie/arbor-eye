@@ -290,6 +290,7 @@ html.touch .page.moving .caption, html.touch .page.moving .step { opacity: 0; tr
 .strip-wrap { flex: none; position: relative; z-index: 5; margin-top: -120px; padding: 120px 0 29px; pointer-events: none;   /* 29px under the strip: 15px higher since 2026-10-21 */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--side-pad), #000 calc(100% - var(--side-pad)), transparent);
           mask-image: linear-gradient(90deg, transparent, #000 var(--side-pad), #000 calc(100% - var(--side-pad)), transparent); }
+.strip-wrap { overflow-x: clip; }   /* (since 2026-12-29, Grace) the thumbnails past the window's edges no longer count as page: the Tab key, landing on one, slid the whole page sideways. The look is the same (the fade above already ends there) */
 .strip { overflow: visible; padding: 6px 0; display: flex; justify-content: safe center; }
 /* (GX3 trial, since 2026-11-06) a thin pill under the works showing above: 3px high, as wide as their thumbnails together, #333 at 30% */
 .strip { position: relative; }
@@ -1216,6 +1217,7 @@ function buildStrip() { track.innerHTML = ''; WORKS.forEach((w, k) => {
   track.appendChild(b);
 }); }
 buildStrip();
+track.addEventListener('focusin', e => { const b = e.target.closest('.thumb'); if (b && b.matches(':focus-visible')) centreOn(b); });   // (since 2026-12-29, Grace) the Tab key: the strip goes along to the thumbnail it is on (a mouse click doesn't count)
 
 // ---- Filmstrip motion (mouse devices)
 // The row is a track moved with translate3d. The mouse position across the screen sets where the row should be
