@@ -255,12 +255,30 @@
       mx.putImageData(id, 0, 0); return m;
     }
     var paperCut = null;
-    function layerImage(test, dilate) {
+    // one paint only: the family's own colour, keeping just the light and dark of the brushwork
+    var full = null, fullLum = null;
+    function onePaint(col) {
+      var i, N = WW * WH;
+      if (!full) {
+        var fc = mk(WW, WH), fx = fc.getContext('2d', { willReadFrequently: true });
+        fx.drawImage(img, 0, 0, WW, WH); full = fx.getImageData(0, 0, WW, WH).data;
+        fullLum = new Float32Array(N);
+        for (i = 0; i < N; i++) fullLum[i] = 0.3 * full[i * 4] + 0.59 * full[i * 4 + 1] + 0.11 * full[i * 4 + 2];
+      }
+      var c = mk(WW, WH), x = c.getContext('2d'), id = x.createImageData(WW, WH), o = id.data;
+      var cl = Math.max(1, 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2]);
+      for (i = 0; i < N; i++) {
+        var f = clamp(fullLum[i] / cl, 0.84, 1.16);
+        o[i * 4] = Math.min(255, col[0] * f); o[i * 4 + 1] = Math.min(255, col[1] * f); o[i * 4 + 2] = Math.min(255, col[2] * f); o[i * 4 + 3] = 255;
+      }
+      x.putImageData(id, 0, 0); return c;
+    }
+    function layerImage(test, dilate, col) {
       var m = maskCanvas(test), L = mk(WW, WH), lx = L.getContext('2d');
       lx.imageSmoothingEnabled = true; lx.imageSmoothingQuality = 'high';
       var r; lx.drawImage(m, 0, 0, WW, WH);
       lx.globalCompositeOperation = 'source-in';
-      lx.drawImage(img, 0, 0, WW, WH);
+      lx.drawImage(col ? onePaint(col) : img, 0, 0, WW, WH);
       if (paperCut) { lx.globalCompositeOperation = 'destination-out'; lx.drawImage(paperCut, 0, 0, WW, WH); }
       return L;
     }
@@ -319,7 +337,7 @@
     wx.fillStyle = 'rgb(' + (cen[bg][0] | 0) + ',' + (cen[bg][1] | 0) + ',' + (cen[bg][2] | 0) + ')';
     wx.fillRect(0, 0, WW, WH);
     for (j = pyr.length - 1; j >= 1; j--) for (var r = 0; r < 4; r++) wx.drawImage(pyr[j], 0, 0, WW, WH);
-    wx.drawImage(layerImage(ground(3), 1), 0, 0);
+    wx.drawImage(layerImage(ground(3), 1, cen[bg]), 0, 0);
     wx.globalCompositeOperation = 'destination-out';
     wx.drawImage(paperCut, 0, 0, WW, WH);
     wx.globalCompositeOperation = 'source-over';
@@ -327,7 +345,7 @@
     layers = [{ wash: true, img: wash, strokes: washStrokes(bx0 * S, by0 * S, (bx1 + 1) * S, (by1 + 1) * S, rnd) }];
     order.forEach(function (k) {
       layers.push({
-        img: layerImage(function (i) { return label[i] === k && !paper[i]; }, 3),
+        img: layerImage(function (i) { return label[i] === k && !paper[i]; }, 3, cen[k]),
         strokes: strokesFor(label, paper, k, rnd)
       });
     });
@@ -588,7 +606,7 @@
     var bx = base.getContext('2d');
     layers.forEach(function (L) { if (!L.baked) { bx.drawImage(L.img, 0, 0); L.baked = true; } });
     dctx.drawImage(base, 0, 0);
-    var fade = instant ? 0 : (opt.paper === 'black' ? 1.6 : 0.7);
+    var fade = instant ? 0 : (opt.paper === 'black' ? 1.6 : 1.1);
     canvas.style.transition = 'opacity ' + fade + 's ease';
     canvas.style.opacity = 0;
     document.body.classList.add('lit');
