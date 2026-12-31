@@ -103,23 +103,18 @@
   #mx .mx-list { --row: 72px; --fe: 25px; height: calc(var(--row) * 4 + 34px + var(--fe) + 20px); height: calc(round(down, 46vh, var(--row)) + 34px + var(--fe) + 20px); height: calc(round(down, 46svh, var(--row)) + 34px + var(--fe) + 20px); flex: none; margin-bottom: env(safe-area-inset-bottom); padding: 34px var(--pad) calc(var(--fe) + 20px);
     -webkit-mask-image: linear-gradient(transparent 8px, #000 30px, #000 calc(100% - var(--fe)), transparent); mask-image: linear-gradient(transparent 8px, #000 30px, #000 calc(100% - var(--fe)), transparent); }
   #mx .mx-list a.end { margin-bottom: 20px; }   /* (since 2026-12-27, Grace) the list loops: 20px more after the last work, before the series begins again; the list keeps 20px more at its foot so the row there still shows whole when that space is in view */
-  #mx .mx-list a { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 22px; height: var(--row); color: var(--mx-ink); }
-  #mx .th { display: grid; place-items: center; width: 92px; height: 62px; }
-  #mx .th img { display: block; width: auto; height: auto; max-width: 92px; max-height: 62px; box-shadow: var(--mx-dark-glow); }
-  /* (since 2026-12-27, Grace) vertical works 82px high, 106px on tablets (150% of their first size, then 88% of that), their left edge on the horizontal works' left edge; their rows are taller by as much, so the space between works stays the same */
-  #mx .mx-list a.v { height: calc(var(--row) + 24px); }
-  #mx .mx-list a.v .th { height: 82px; justify-items: start; }
-  #mx .mx-list a.v .th img { max-height: 82px; }
+  /* (since 2026-12-31, Grace; upright phones since 2026-12-30) every phone and tablet, both ways: the list's pictures are the size of the columns' pictures (--photo: a column's width, two columns or, from 700px, three; a vertical work the same size turned upright).
+     The rows no longer follow --row: it only sets the list's height, the same as the columns' */
+  #mx .mx-list { --photo: calc((100vw - 2 * var(--pad) - 20px) / 2); overflow-anchor: none; }
+  @media (min-width: 700px) { #mx .mx-list { --photo: calc((100vw - 2 * var(--pad) - 56px) / 3); padding-top: 32.7px; } }
+  #mx .mx-list a { display: grid; grid-template-columns: var(--photo) 1fr auto; align-items: center; gap: 22px; height: calc(var(--photo) / 1.5 + 10px); color: var(--mx-ink); }
+  #mx .th { display: grid; place-items: center; width: var(--photo); height: calc(var(--photo) / 1.5); }
+  #mx .th img { display: block; width: 100%; height: auto; max-height: calc(var(--photo) / 1.5); aspect-ratio: auto 3 / 2; box-shadow: var(--mx-dark-glow); }   /* its room is kept before it has loaded, so it loads as soon as the edge of its row shows */
+  #mx .mx-list a.v { height: calc(var(--photo) + 14px); }   /* a vertical work's left edge on the horizontal works' left edge */
+  #mx .mx-list a.v .th { height: var(--photo); justify-items: start; }
+  #mx .mx-list a.v .th img { width: 64%; max-height: var(--photo); aspect-ratio: 16 / 25; object-fit: cover; }   /* exactly a horizontal work turned upright (600 x 384): the vertical pictures are 400 x 600, so 2% of blank paper is left out at each side */
   #mx .mx-list .mx-t, #mx .mx-grid .mx-t { font-family: "EB Garamond", "Times New Roman", serif; font-size: 17px; line-height: 1.25; letter-spacing: 0.2em; text-transform: uppercase; }
-
-  /* (since 2026-12-30, Grace) upright phones: the list's pictures the size of the two columns' pictures (half the width; a vertical work the same size turned upright), the names the columns' size */
-  @media (max-width: 699px) and (max-aspect-ratio: 5/4) {
-    #mx .mx-list { --photo: calc((100vw - 2 * var(--pad) - 20px) / 2); overflow-anchor: none; }
-    #mx .mx-list a { grid-template-columns: var(--photo) 1fr auto; gap: 14px; height: calc(var(--photo) / 1.5 + 10px); }
-    #mx .mx-list .th { width: var(--photo); height: calc(var(--photo) / 1.5); } #mx .mx-list .th img { width: 100%; max-width: 100%; max-height: calc(var(--photo) / 1.5); aspect-ratio: auto 3 / 2; }   /* its room is kept before it has loaded, so it loads as soon as the edge of its row shows */
-    #mx .mx-list a.v { height: calc(var(--photo) + 14px); } #mx .mx-list a.v .th { height: var(--photo); } #mx .mx-list a.v .th img { width: 66.667%; max-height: var(--photo); aspect-ratio: auto 2 / 3; }
-    #mx .mx-list .mx-t { font-size: 14px; letter-spacing: 0.18em; }
-  }
+  @media (max-width: 699px) and (max-aspect-ratio: 5/4) { #mx .mx-list a { gap: 14px; } #mx .mx-list .mx-t { font-size: 14px; letter-spacing: 0.18em; } }   /* upright phones: the names the columns' size */
 
   /* two columns */
   #mx[data-mode="grid"] .bg { height: 34vh; height: 34svh; }
@@ -130,12 +125,12 @@
   #mx .mx-grid .box { display: grid; place-items: center; aspect-ratio: 3 / 2; margin-bottom: 12px; }
   #mx .mx-grid .box img { display: block; max-width: 100%; max-height: 100%; box-shadow: var(--mx-dark-glow); }
   /* (since 2026-12-28, Grace) a vertical work the size of a horizontal one turned upright, in the middle of its column; each series starts on a new row (.new: gallery-mobile.js) */
-  #mx .mx-grid a.v .box { aspect-ratio: 1; } #mx .mx-grid a.v .box img { width: 66.667%; } #mx .mx-grid a.new { grid-column-start: 1; }
+  #mx .mx-grid a.v .box { aspect-ratio: 1; } #mx .mx-grid a.v .box img { width: 64%; aspect-ratio: 16 / 25; object-fit: cover; } #mx .mx-grid a.new { grid-column-start: 1; }
   #mx .mx-grid .mx-t { font-size: 14px; letter-spacing: 0.18em; }
   /* (since 2026-12-28, Grace) the columns start where the list starts, as tall as the list, with the same clear painting above them (a tap on it opens that work, as in the list) */
   #v-grid { justify-content: flex-end; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #mx .mx-grid { --row: 72px; --fe: 25px; flex: none; height: calc(var(--row) * 4 + 34px + var(--fe) + 20px); height: calc(round(down, 46vh, var(--row)) + 34px + var(--fe) + 20px); height: calc(round(down, 46svh, var(--row)) + 34px + var(--fe) + 20px); margin-bottom: env(safe-area-inset-bottom); padding: 39px var(--pad) 60px; cursor: default; }
-  @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list, #mx .mx-grid { --row: 90px; } #mx .mx-grid { padding-top: 37.7px; } #mx .mx-list a { grid-template-columns: 120px 1fr auto; } #mx .th { width: 120px; height: 80px; } #mx .th img { max-width: 120px; max-height: 80px; } #mx .mx-list a.v { height: calc(var(--row) + 30px); } #mx .mx-list a.v .th { height: 106px; } #mx .mx-list a.v .th img { max-height: 106px; } }
+  @media (min-width: 700px) { #mx .mx-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; } #mx .mx-list, #mx .mx-grid { --row: 90px; } #mx .mx-grid { padding-top: 37.7px; } }
   @media (min-width: 700px) and (min-height: 501px) { #mx .mx-list .mx-t { font-size: 20px; } #mx .mx-grid .mx-t { font-size: 16.5px; } }   /* (since 2026-12-30, Grace) tablets: larger names (17px and 14px before); on their side 19px and 16px, in phone-sideways.css */
 
 

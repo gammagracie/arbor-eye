@@ -58,15 +58,13 @@
   #mx .drop button { padding-top: 8px; padding-bottom: 8px; }
   #mx .view { top: var(--head); }
   #mx .mx-list, #mx .mx-grid { --row: 66px; height: calc(100vh - var(--head)); height: calc(100svh - var(--head)); padding-top: 24px; }
-  #mx .mx-list a { grid-template-columns: 92px 1fr auto; }
-  #mx .th { width: 92px; height: 58px; } #mx .th img { max-width: 92px; max-height: 58px; }
-  #mx .mx-list a.v { height: calc(var(--row) + 24px); } #mx .mx-list a.v .th { height: 82px; } #mx .mx-list a.v .th img { max-height: 82px; }
+  #mx .mx-list { padding-top: 19px; }   /* (since 2026-12-31, Grace) the pictures' sizes: gallery-mobile.css, the same as the columns'; this puts the first one level with the columns' first row */
   html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 20px, rgb(110, 110, 112) 110px, var(--mx-mul) 240px); }
 
   /* (since 2026-12-30, Grace) tablets on their side: the list and the columns start about two thirds down, level with each other, under the clear painting, as on upright tablets (a tap on it opens that work) */
   @media (min-height: 501px) {
     #mx .mx-list, #mx .mx-grid { height: calc(var(--row) * 3 + 79px); height: calc(round(down, 36vh, var(--row)) + 79px); height: calc(round(down, 36svh, var(--row)) + 79px); padding-top: 34px; }
-    #mx .mx-grid { padding-top: 34.6px; -webkit-mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 20px), transparent); }
+    #mx .mx-list { padding-top: 29.6px; } #mx .mx-grid { padding-top: 34.6px; -webkit-mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 20px), transparent); }
     html[data-theme="dark"] #mx[data-mode="list"] .bg::after, html[data-theme="dark"] #mx[data-mode="grid"] .bg::after { background: linear-gradient(#FFFFFF 38%, rgb(96, 96, 98) 56%, var(--mx-mul) 70%); }
     #mx .mx-list .mx-t { font-size: 19px; } #mx .mx-grid .mx-t { font-size: 16px; }
   }
