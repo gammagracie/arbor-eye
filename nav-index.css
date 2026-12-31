@@ -159,6 +159,17 @@ body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]
   #mx .head { transition: z-index 0s 0.65s; }   /* stays on top until the sheet has gone */
   body.mx-menu-open #mx .head { position: fixed; z-index: 110; transition: none; }
 }
+/* (since 2026-12-31, Grace) tablets, both ways: the open menu 1.75 times its size, words, rows and bag (13px words in 72px rows before, now 22.75px in 126px). On their side the rows are 1.75 times the 54px they had there, or a little less, so that the longest menu
+   (Home, with More) shows whole without scrolling */
+@media (min-width: 700px) and (max-width: 1023px) and (min-height: 501px) {
+  nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { --menu-gap: 49px; font-size: 22.75px !important; }
+  :is(nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu) > a { padding-top: var(--menu-gap) !important; padding-bottom: var(--menu-gap) !important; }
+  :is(nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu) > a svg { width: 42px; height: 42px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) and (min-height: 501px) and (min-aspect-ratio: 5/4) {
+  nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { --menu-gap: min(33.25px, calc((100vh - 320px) / 11)); --menu-gap: min(33.25px, calc((100svh - 320px) / 11)); padding-bottom: 0 !important; }
+  :is(nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu) > a:last-child { padding-bottom: 16px !important; }
+}
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { header::after, #mx .head, #mx .head::after, nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { transition: none !important; } footer { animation: none !important; } }
 /* (since 2026-12-28, Grace: no white background on phones and tablets) the live pages (html.m-dark) stand on the dark ground from the first frame, their footers too */
 @media (max-width: 1023px) {
