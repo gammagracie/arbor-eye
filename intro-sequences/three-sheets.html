@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Arbor &amp; Eye intro trial: three sheets</title>
+<link rel="stylesheet" href="../intro-stroke/intro-common.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="frame" id="frame">
+    <img id="final" alt="">
+    <canvas id="c"></canvas>
+    <div class="wordmark" id="wordmark"><img src="../uploads/intro-logo-spaced.png" alt="Arbor &amp; Eye"></div>
+  </div>
+</div>
+
+<div class="bar" id="bar">
+  <a class="back" href="index.html">All four</a>
+  <span class="name">Three sheets</span>
+  <label>Ends on
+    <select id="selP">
+      <option value="symbiosis">Symbiosis</option>
+      <option value="affinity">Affinity</option>
+      <option value="emergence">Emergence</option>
+      <option value="script">Script</option>
+      <option value="conduit">Conduit</option>
+      <option value="habitat">Habitat</option>
+      <option value="chamber">Chamber</option>
+      <option value="upwelling">Upwelling</option>
+      <option value="brilliance">Brilliance</option>
+    </select>
+  </label>
+  <label>Length
+    <select id="selSpeed">
+      <option value="1.4">Quicker</option>
+      <option value="1" selected>Normal</option>
+      <option value="0.65">Slower</option>
+    </select>
+  </label>
+  <button id="replay" type="button">Replay</button>
+</div>
+
+<script src="../intro-stroke/intro-common.js"></script>
+<script src="seq-common.js"></script>
+<script>
+Seq.run(function (R, W, H) {
+  'use strict';
+  // one loaded brush, three sheets side by side: each paint visits all three before the next is picked up
+  var mk = Intro.mk, sheets = [R[0], R[1], R[2]], FAM = ['green', 'yellow', 'red', 'blue', 'grey', 'white', 'dark'];
+  function family(L) {
+    if (L.white) return 'white'; if (L.dark) return 'dark';
+    var r = L.col[0], g = L.col[1], b = L.col[2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), h;
+    if (mx < 62) return 'dark'; if (mx - mn < 34) return 'grey';
+    h = mx === r ? 60 * (g - b) / (mx - mn) : mx === g ? 120 + 60 * (b - r) / (mx - mn) : 240 + 60 * (r - g) / (mx - mn); h = (h + 360) % 360;
+    return h < 24 || h > 320 ? 'red' : h < 62 ? 'yellow' : h < 150 ? 'green' : 'blue';
+  }
+  var t = 0.25, all = [];
+  sheets.forEach(function (r, i) { var L = r.layers[0]; Seq.schedule(L, 0.62); all.push({ L: L, i: i, t: t + i * 0.3, d: 0.7 }); });
+  t += 1.35;
+  FAM.forEach(function (f) {
+    var any = false, w = f === 'dark' ? 0.75 : 0.5;
+    sheets.forEach(function (r, i) {
+      var ls = r.layers.slice(1).filter(function (l) { return family(l) === f; });
+      ls.forEach(function (L, q) { any = true; var d = w / ls.length; Seq.schedule(L, d * 0.92); all.push({ L: L, i: i, t: t + i * 0.13 + q * d, d: d }); });
+    });
+    if (any) t += w + 0.12;
+  });
+  all.forEach(function (o) { o.m = new Seq.Mask(W, H, o.L.strokes, o.L !== sheets[o.i].layers[0]); });
+  var done = t + 0.15, zoom = 1.15, tmp = mk(W, H), bases = sheets.map(function () { return mk(W, H); }), live = sheets.map(function () { return mk(W, H); });
+  var gap = W * 0.02, sw = W * 0.47, sh = sw * H / W, at = [[-1, -1], [1, -1], [0, 1]];
+  return {
+    end: done + zoom + 0.1,
+    reset: function () { bases.forEach(function (b, i) { b.getContext('2d').drawImage(sheets[i].blank, 0, 0); }); all.forEach(function (o) { o.m.reset(); o.baked = false; }); },
+    draw: function (ctx, t) {
+      live.forEach(function (c, i) { c.getContext('2d').drawImage(bases[i], 0, 0); });
+      all.forEach(function (o) {
+        if (o.baked || t < o.t) return;
+        if (t >= o.t + o.d) { bases[o.i].getContext('2d').drawImage(o.L.img, 0, 0); live[o.i].getContext('2d').drawImage(o.L.img, 0, 0); o.baked = true; return; }
+        o.m.draw(t - o.t); o.m.fill(Seq.ease(((t - o.t) / o.d - 0.62) / 0.38));
+        live[o.i].getContext('2d').drawImage(Seq.through(tmp, o.m, o.L.img), 0, 0);
+      });
+      // then the last sheet comes forward to fill the page
+      var e = Seq.ease((t - done) / zoom), k = Math.pow(W / sw, e), a = Seq.ease((t - done + 0.35) / 0.4);
+      ctx.globalAlpha = 1; ctx.fillStyle = '#dedbd4'; ctx.fillRect(0, 0, W, H); ctx.imageSmoothingQuality = 'high';
+      live.forEach(function (c, i) {
+        var w = sw * k, h = sh * k, x = W / 2 + at[i][0] * (sw + gap) / 2 * k - w / 2, y = H / 2 + (at[i][1] - e) * (sh + gap * 0.6) / 2 * k - h / 2;
+        ctx.save(); ctx.shadowColor = 'rgba(30,24,16,.28)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5; ctx.drawImage(c, x, y, w, h); ctx.restore();
+        if (a > 0) { ctx.globalAlpha = a; ctx.drawImage(sheets[i].art, x, y, w, h); ctx.globalAlpha = 1; }
+      });
+    }
+  };
+});
+</script>
+</body>
+</html>

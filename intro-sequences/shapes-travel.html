@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Arbor &amp; Eye intro trial: shapes travel</title>
+<link rel="stylesheet" href="../intro-stroke/intro-common.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="frame" id="frame">
+    <img id="final" alt="">
+    <canvas id="c"></canvas>
+    <div class="wordmark" id="wordmark"><img src="../uploads/intro-logo-spaced.png" alt="Arbor &amp; Eye"></div>
+  </div>
+</div>
+
+<div class="bar" id="bar">
+  <a class="back" href="index.html">All four</a>
+  <span class="name">Shapes travel</span>
+  <label>Ends on
+    <select id="selP">
+      <option value="symbiosis">Symbiosis</option>
+      <option value="affinity">Affinity</option>
+      <option value="emergence">Emergence</option>
+      <option value="script">Script</option>
+      <option value="conduit">Conduit</option>
+      <option value="habitat">Habitat</option>
+      <option value="chamber">Chamber</option>
+      <option value="upwelling">Upwelling</option>
+      <option value="brilliance">Brilliance</option>
+    </select>
+  </label>
+  <label>Length
+    <select id="selSpeed">
+      <option value="1.4">Quicker</option>
+      <option value="1" selected>Normal</option>
+      <option value="0.65">Slower</option>
+    </select>
+  </label>
+  <button id="replay" type="button">Replay</button>
+</div>
+
+<script src="../intro-stroke/intro-common.js"></script>
+<script src="seq-common.js"></script>
+<script>
+Seq.run(function (R, W, H) {
+  'use strict';
+  // paint leaves one picture and re-forms as the next: each shape goes to the nearest shape of a like colour
+  var mk = Intro.mk, last = R[2], clamp = Seq.clamp;
+  function dot(p) { return { col: p.col, cx: p.cx, cy: p.cy, area: 1, dark: p.dark, pts: p.pts.map(function () { return [p.cx, p.cy]; }) }; }
+  function pair(A, B) {
+    var c = [], ua = {}, ub = {}, out = [];
+    A.forEach(function (a, i) { B.forEach(function (b, j) {
+      var dc = Math.hypot(a.col[0] - b.col[0], a.col[1] - b.col[1], a.col[2] - b.col[2]);
+      if (dc > 105) return;
+      c.push([dc * 3 + Math.hypot(a.cx - b.cx, a.cy - b.cy) * 0.5 + Math.abs(Math.log(a.area / b.area)) * 90, i, j]);
+    }); });
+    c.sort(function (p, q) { return p[0] - q[0]; });
+    c.forEach(function (e) { if (ua[e[1]] || ub[e[2]]) return; ua[e[1]] = ub[e[2]] = 1; out.push({ a: A[e[1]], b: B[e[2]] }); });
+    A.forEach(function (a, i) { if (!ua[i]) out.push({ a: a, b: dot(a) }); });
+    B.forEach(function (b, j) { if (!ub[j]) out.push({ a: dot(b), b: b }); });
+    out.forEach(function (m) {
+      // turn the outlines so matching points start together
+      var N = m.a.pts.length, best = 1e18, bo = 0, o, i, s;
+      for (o = 0; o < N; o += 2) {
+        for (i = 0, s = 0; i < N; i += 5) { var p = m.a.pts[i], q = m.b.pts[(i + o) % N]; s += Math.pow(p[0] - m.a.cx - q[0] + m.b.cx, 2) + Math.pow(p[1] - m.a.cy - q[1] + m.b.cy, 2); }
+        if (s < best) { best = s; bo = o; }
+      }
+      m.to = m.a.pts.map(function (_, i) { return m.b.pts[(i + bo) % N]; });
+    });
+    return out;
+  }
+  // one colour moves at a time: colours in order of how much of the next picture they cover
+  function plan(ms, t, span) {
+    var g = {}, keys;
+    ms.forEach(function (m) { var c = m.b.area > 1 ? m.b.col : m.a.col; m.key = c.join(); g[m.key] = g[m.key] || { a: 0, dark: m.b.dark }; g[m.key].a += Math.max(m.a.area, m.b.area); });
+    keys = Object.keys(g).sort(function (p, q) { return (g[p].dark ? 1 : 0) - (g[q].dark ? 1 : 0) || g[q].a - g[p].a; });
+    var move = Math.min(0.75, span * 0.5), gap = (span - move) / Math.max(1, keys.length - 1);
+    ms.forEach(function (m) { m.t = t + keys.indexOf(m.key) * gap; m.d = move; });
+    return ms;
+  }
+  var T = [{ t: 0.95, d: 1.5 }, { t: 3.2, d: 1.8 }, { t: 5.75, d: 1.8 }];
+  var steps = [plan(pair([], R[0].pieces), T[0].t, T[0].d), plan(pair(R[0].pieces, R[1].pieces), T[1].t, T[1].d), plan(pair(R[1].pieces, R[2].pieces), T[2].t, T[2].d)];
+  var grounds = R.map(function (r, i) {
+    var st = r.layers[0].strokes; if (i) st = st.map(function (s) { return Object.assign({}, s, { cum: s.cum }); });
+    var L = { strokes: st }; Seq.schedule(L, 0.8); return new Seq.Mask(W, H, L.strokes, i > 0);
+  });
+  var gt = [0.2, T[1].t - 0.25, T[2].t - 0.25];
+  // flat ground, so nothing of the old picture shows through
+  var flat = R.map(function (r) { var c = mk(W, H), x = c.getContext('2d'); x.drawImage(r.wash, 0, 0); return c; });
+  var tmp = mk(W, H), sheet = mk(W, H), sx = sheet.getContext('2d'), pts = [];
+  for (var i = 0; i < 110; i++) pts.push([0, 0]);
+  return {
+    end: T[2].t + T[2].d + 0.35,
+    reset: function () { grounds.forEach(function (g) { g.reset(); }); },
+    draw: function (ctx, t) {
+      var s = t < T[1].t - 0.25 ? 0 : t < T[2].t - 0.25 ? 1 : 2, i, j;
+      ctx.globalAlpha = 1; ctx.drawImage(last.blank, 0, 0);
+      sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, W, H);
+      if (s) sx.drawImage(flat[s - 1], 0, 0);
+      grounds[s].draw(t - gt[s]); grounds[s].fill(Seq.ease((t - gt[s] - 0.55) / 0.3));
+      sx.drawImage(Seq.through(tmp, grounds[s], flat[s]), 0, 0);
+      var ms = steps[s].map(function (m) { var e = Seq.ease((t - m.t) / m.d); return { m: m, e: e, z: m.a.area + (m.b.area - m.a.area) * e }; });
+      ms.sort(function (p, q) { return q.z - p.z; });
+      ms.forEach(function (o) {
+        if (o.z < 4) return;
+        var m = o.m, e = o.e, a = m.a.pts, b = m.to, arc = Math.sin(e * Math.PI) * 0.12, dx = m.b.cx - m.a.cx, dy = m.b.cy - m.a.cy;
+        for (j = 0; j < 110; j++) { pts[j][0] = a[j][0] + (b[j][0] - a[j][0]) * e - dy * arc; pts[j][1] = a[j][1] + (b[j][1] - a[j][1]) * e + dx * arc; }
+        sx.fillStyle = Seq.rgb([0, 1, 2].map(function (c) { return m.a.col[c] + (m.b.col[c] - m.a.col[c]) * e; }));
+        Seq.trace(sx, pts); sx.fill();
+      });
+      // the sheet's grain through the paint
+      sx.globalCompositeOperation = 'source-atop'; sx.globalAlpha = 0.16; sx.drawImage(last.blank, 0, 0); sx.globalAlpha = 1;
+      ctx.drawImage(sheet, 0, 0);
+      // each picture settles into the real one for a moment, then lets go
+      var full = T[s].t + T[s].d, a1 = Seq.ease((t - full + 0.05) / 0.3);
+      if (s < 2) a1 *= 1 - Seq.ease((t - (T[s + 1].t - 0.55)) / 0.3);
+      if (a1 > 0) { ctx.globalAlpha = a1; ctx.drawImage(R[s].art, 0, 0); ctx.globalAlpha = 1; }
+    }
+  };
+});
+</script>
+</body>
+</html>

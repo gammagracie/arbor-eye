@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Arbor &amp; Eye intro trial: cut paper</title>
+<link rel="stylesheet" href="../intro-stroke/intro-common.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="frame" id="frame">
+    <img id="final" alt="">
+    <canvas id="c"></canvas>
+    <div class="wordmark" id="wordmark"><img src="../uploads/intro-logo-spaced.png" alt="Arbor &amp; Eye"></div>
+  </div>
+</div>
+
+<div class="bar" id="bar">
+  <a class="back" href="index.html">All four</a>
+  <span class="name">Cut paper</span>
+  <label>Ends on
+    <select id="selP">
+      <option value="symbiosis">Symbiosis</option>
+      <option value="affinity">Affinity</option>
+      <option value="emergence">Emergence</option>
+      <option value="script">Script</option>
+      <option value="conduit">Conduit</option>
+      <option value="habitat">Habitat</option>
+      <option value="chamber">Chamber</option>
+      <option value="upwelling">Upwelling</option>
+      <option value="brilliance">Brilliance</option>
+    </select>
+  </label>
+  <label>Length
+    <select id="selSpeed">
+      <option value="1.4">Quicker</option>
+      <option value="1" selected>Normal</option>
+      <option value="0.65">Slower</option>
+    </select>
+  </label>
+  <button id="replay" type="button">Replay</button>
+</div>
+
+<script src="../intro-stroke/intro-common.js"></script>
+<script src="seq-common.js"></script>
+<script>
+Seq.run(function (R, W, H) {
+  'use strict';
+  // three pictures laid one on another like cut paper: a painted sheet, then its shapes, one colour at a time
+  var mk = Intro.mk, last = R[2], rnd = Intro.rng(5), D = [2.0, 2.1, 2.5], t = 0.3, items = [];
+  function piece(r, p) {
+    var pad = 4, x = Math.floor(p.x0) - pad, y = Math.floor(p.y0) - pad, c = mk(Math.ceil(p.x1 - p.x0) + pad * 2, Math.ceil(p.y1 - p.y0) + pad * 2), g = c.getContext('2d');
+    // only its own colour: an outline stays open in the middle
+    g.translate(-x, -y); Seq.trace(g, p.pts); g.lineWidth = 5; g.stroke(); g.fill();
+    var L = r.layers.filter(function (l) { return l.k === p.k; })[0];
+    g.globalCompositeOperation = 'source-in'; g.drawImage(L.img, 0, 0);
+    return { c: c, x: x + c.width / 2, y: y + c.height / 2 };
+  }
+  R.forEach(function (r, s) {
+    var from = [[-1, 0.05], [1, -0.05], [0, 1]][s];
+    items.push({ c: r.wash, x: W / 2, y: H / 2, fx: from[0] * W * 1.05, fy: from[1] * H * 1.1, rot: (s % 2 ? 0.07 : -0.07), t: t, d: 0.6, lift: 26 });
+    var ks = []; r.pieces.forEach(function (p) { if (p.rank < 99 && ks.indexOf(p.rank) < 0) ks.push(p.rank); });
+    ks.sort(function (a, b) { return a - b; });
+    var t1 = t + 0.5, room = D[s] - 0.5 - 0.42 - 0.3, slot = room / ks.length, seen = {};
+    r.pieces.forEach(function (p) {
+      if (p.rank === 99) return;
+      var ki = ks.indexOf(p.rank), n = seen[p.rank] = (seen[p.rank] || 0) + 1, q = piece(r, p);
+      var left = p.cx, right = W - p.cx, up = p.cy, down = H - p.cy, m = Math.min(left, right, up, down);
+      q.fx = m === left ? -left - q.c.width : m === right ? right + q.c.width : 0;
+      q.fy = m === up ? -up - q.c.height : m === down ? down + q.c.height : 0;
+      q.rot = (rnd() - 0.5) * 1.3; q.d = 0.42; q.lift = 14; q.area = p.area; q.cx = p.cx; q.cy = p.cy; q.p = p; q.s = s;
+      q.t = t1 + ki * slot + Math.min(slot * 0.8, n * 0.02);
+      items.push(q);
+    });
+    t += D[s];
+  });
+  items.sort(function (a, b) { return a.t + a.d - b.t - b.d; });
+  var base = mk(W, H), b = base.getContext('2d'), n = 0;
+  function put(g, o, e) {
+    var up = 1 - e;
+    g.save(); g.translate(o.x + o.fx * up, o.y + o.fy * up); g.rotate(o.rot * up); g.scale(1 + 0.1 * up, 1 + 0.1 * up);
+    g.shadowColor = 'rgba(30,24,16,' + (0.2 + 0.12 * up) + ')'; g.shadowBlur = 3 + o.lift * up; g.shadowOffsetX = 1 + o.lift * 0.5 * up; g.shadowOffsetY = 2 + o.lift * 0.8 * up;
+    g.drawImage(o.c, -o.c.width / 2, -o.c.height / 2); g.restore();
+  }
+  return {
+    end: items[items.length - 1].t + items[items.length - 1].d + 0.35,
+    reset: function () { n = 0; b.clearRect(0, 0, W, H); b.drawImage(last.blank, 0, 0); },
+    draw: function (ctx, t) {
+      while (n < items.length && t >= items[n].t + items[n].d) put(b, items[n++], 1);
+      ctx.globalAlpha = 1; ctx.drawImage(base, 0, 0);
+      for (var i = n; i < items.length; i++) if (t > items[i].t) put(ctx, items[i], Seq.out((t - items[i].t) / items[i].d));
+    }
+  };
+});
+</script>
+</body>
+</html>
