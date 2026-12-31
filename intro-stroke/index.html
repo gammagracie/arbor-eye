@@ -273,8 +273,8 @@
       }
       x.putImageData(id, 0, 0); return c;
     }
-    function layerImage(test, dilate, col) {
-      var m = maskCanvas(test), L = mk(WW, WH), lx = L.getContext('2d');
+    function layerImage(test, dilate, col, firm) {
+      var m = firm ? maskCanvas(test, 0.3, 0.5) : maskCanvas(test), L = mk(WW, WH), lx = L.getContext('2d');
       lx.imageSmoothingEnabled = true; lx.imageSmoothingQuality = 'high';
       var r; lx.drawImage(m, 0, 0, WW, WH);
       lx.globalCompositeOperation = 'source-in';
@@ -345,7 +345,7 @@
     layers = [{ wash: true, img: wash, strokes: washStrokes(bx0 * S, by0 * S, (bx1 + 1) * S, (by1 + 1) * S, rnd) }];
     order.forEach(function (k) {
       layers.push({
-        img: layerImage(function (i) { return label[i] === k && !paper[i]; }, 3, cen[k]),
+        img: layerImage(function (i) { return label[i] === k && !paper[i]; }, 3, cen[k], true),
         strokes: strokesFor(label, paper, k, rnd)
       });
     });
@@ -532,10 +532,24 @@
     }
     return c;
   });
+  // a firmer brush for the colours laid over the ground: a loaded flat tip with a crisp edge and a few dry hairs
+  var hardTips = [21, 34, 55].map(function (seed) {
+    var r = mulberry32(seed), T = 160, c = mk(T, T), x = c.getContext('2d'), i;
+    x.fillStyle = '#fff';
+    x.beginPath(); x.ellipse(T / 2, T / 2, T * 0.2, T * 0.44, 0, 0, 6.2832); x.fill();
+    for (i = 0; i < 9; i++) {
+      var o = (i + 0.5) / 9 * 2 - 1;
+      x.beginPath(); x.ellipse(T / 2 + (r() - 0.5) * T * 0.16, T / 2 + o * T * 0.45, T * (0.03 + r() * 0.03), T * (0.03 + r() * 0.03), 0, 0, 6.2832); x.fill();
+    }
+    // dry gaps between hairs
+    x.globalCompositeOperation = 'destination-out';
+    for (i = 0; i < 5; i++) { x.globalAlpha = 0.35 + r() * 0.4; x.fillRect(0, T * (0.12 + r() * 0.76), T, T * (0.008 + r() * 0.012)); }
+    return c;
+  });
   var Q = [0, 0];
-  function paint(ctx, s, d0, d1) {
+  function paint(ctx, s, d0, d1, hard) {
     var gap = Math.max(2.5, s.w * 0.07), k = Math.ceil(d0 / gap), dd, pos, sc;
-    ctx.globalAlpha = 0.5;
+    ctx.globalAlpha = hard ? 0.95 : 0.5;
     for (; (dd = k * gap) < d1; k++) {
       pos = Math.min(dd, s.len); at(s, pos, 0, P);
       at(s, Math.min(s.len, pos + gap * 2), 0, Q); var bx = Q[0], by = Q[1];
@@ -543,7 +557,7 @@
       // press down as the mark begins
       sc = 0.6 + 0.4 * ease(dd / (s.w * 0.5));
       ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(Math.atan2(by - Q[1], bx - Q[0])); ctx.scale(sc, sc * s.flip);
-      ctx.drawImage(tips[s.tip], -s.w / 2, -s.w / 2, s.w, s.w); ctx.restore();
+      ctx.drawImage((hard ? hardTips : tips)[s.tip], -s.w / 2, -s.w / 2, s.w, s.w); ctx.restore();
     }
     ctx.globalAlpha = 1;
   }
@@ -582,7 +596,7 @@
         if (lt < s.t || s.done >= s.vl) continue;
         var target = ease((lt - s.t) / s.d) * s.vl;
         if (target > s.done) {
-          paint(smx, s, s.done, target);
+          paint(smx, s, s.done, target, li > 0);
           s.done = target;
         }
       }
