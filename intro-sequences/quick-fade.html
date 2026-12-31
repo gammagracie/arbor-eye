@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Arbor &amp; Eye intro trial: quick fade</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f3f1ed; }
+  #page { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #intro { position: fixed; inset: 0; overflow: hidden; background: #f3f1ed; cursor: pointer; }
+  /* full bleed, enlarged just enough to leave the paper margin outside the window */
+  #intro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); opacity: 0; }
+  #replay { position: fixed; right: 16px; bottom: 16px; z-index: 5; font: 600 13px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; background: #1c1b19; border: 0; border-radius: 3px; padding: 11px 18px; cursor: pointer; }
+  #replay:focus-visible { outline: 2px solid #f0c24b; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<iframe id="page" title="Arbor &amp; Eye homepage"></iframe>
+<div id="intro" aria-hidden="true"></div>
+<button id="replay" type="button">Replay</button>
+<script>
+(function () {
+  'use strict';
+  var HOME = '../index.html', DIR = 'fade/', EXT = '.webp';
+  // ends on Brilliance, the painting the homepage opens with
+  var WORKS = ['symbiosis', 'affinity', 'emergence', 'script', 'upwelling', 'chamber', 'brilliance'];
+  // seconds: gap between pictures (under three a second, so it never flashes), each fade, last hold, dissolve
+  var GAP = 0.36, FADE = 0.45, HOLD = 0.3, DISSOLVE = 1.5;
+  var intro = document.getElementById('intro'), page = document.getElementById('page'), t0 = 0, raf = 0, run = 0;
+  var end = (WORKS.length - 1) * GAP + FADE + HOLD;
+  var imgs = WORKS.map(function (w) { var i = new Image(); i.alt = ''; i.src = DIR + w + EXT; intro.appendChild(i); return i; });
+  function ease(x) { return x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - Math.cos(Math.PI * x) / 2; }
+  function draw(t) {
+    imgs.forEach(function (im, i) { im.style.opacity = ease((t - i * GAP) / FADE); });
+    intro.style.opacity = 1 - ease((t - end) / DISSOLVE);
+    intro.style.display = t >= end + DISSOLVE ? 'none' : 'block';
+  }
+  // is the homepage's own painting up yet? the last picture waits for it, four seconds at most
+  function ready() {
+    try {
+      var w = page.contentWindow, n = [].slice.call(w.document.querySelectorAll('img')).filter(function (e) { return /brilliance\.(jpg|webp)/.test(e.src) && e.getBoundingClientRect().width > w.innerWidth * 0.5; })[0], o = 1;
+      if (!n || !n.complete) return false;
+      while (n && n.nodeType === 1) { o *= +w.getComputedStyle(n).opacity; n = n.parentElement; }
+      return o > 0.97;
+    } catch (e) { return true; }
+  }
+  var waited = 0, last = 0, open = false;
+  function tick(now) {
+    if (!open && now - t0 >= end * 1000) { if (ready() || waited > 4000) open = true; else { waited += now - last; t0 = now - end * 1000; } }
+    last = now;
+    var t = (now - t0) / 1000; draw(t); if (t < end + DISSOLVE) raf = requestAnimationFrame(tick); }
+  function loaded(el) { return new Promise(function (ok) { if (el.complete) ok(); else el.onload = el.onerror = ok; }); }
+  function start() {
+    var me = ++run; cancelAnimationFrame(raf);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { page.src = HOME; intro.style.display = 'none'; return; }
+    draw(0);
+    Promise.all(imgs.map(loaded)).then(function () {
+      if (me !== run) return;
+      var begin = function () { if (me === run && !t0) { t0 = last = performance.now(); waited = 0; open = false; raf = requestAnimationFrame(tick); } };
+      t0 = 0; page.onload = begin; page.src = HOME + '?intro=' + me; setTimeout(begin, 2500);
+    });
+  }
+  intro.addEventListener('click', function () { if (t0) t0 = Math.min(t0, performance.now() - end * 1000); });
+  document.getElementById('replay').addEventListener('click', start);
+  window.__intro = { end: end, total: end + DISSOLVE, seek: function (t) { run++; cancelAnimationFrame(raf); draw(t); } };
+  start();
+})();
+</script>
+</body>
+</html>
