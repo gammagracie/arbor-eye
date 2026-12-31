@@ -159,16 +159,16 @@ body:not(.arrows) :is(button[aria-label^="Previous"], button[aria-label^="Next"]
   #mx .head { transition: z-index 0s 0.65s; }   /* stays on top until the sheet has gone */
   body.mx-menu-open #mx .head { position: fixed; z-index: 110; transition: none; }
 }
-/* (since 2026-12-31, Grace) tablets, both ways: the open menu 1.75 times its size, words, rows and bag (13px words in 72px rows before, now 22.75px in 125px), and the whole menu starts one row further down (--menu-row).
+/* (since 2026-12-31, Grace) tablets, both ways: the open menu 1.75 times its size, words, rows and bag (13px words in 72px rows before, now 22.75px in 125px), and the whole menu starts one row further down (--menu-row), on their side 32px less than that (--menu-up).
    On their side the rows are at most 1.75 times the 54px they had there. On shorter screens, both ways, the rows are as much lower as it takes for the longest menu (Home, with More) to show whole without scrolling: the same rows on every page.
    Up to 1024px, not 1023px: the light menu of the desktop pages at exactly 1024px too */
 @media (min-width: 700px) and (max-width: 1024px) and (min-height: 501px) {
-  nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { --menu-most: 49px; --menu-gap: min(var(--menu-most), calc((100vh - 355px) / 13)); --menu-gap: min(var(--menu-most), calc((100svh - 355px) / 13)); --menu-row: calc(2 * var(--menu-gap) + 27px); padding-top: calc(8px + var(--menu-row)) !important; padding-bottom: 0 !important; font-size: 22.75px !important; }
+  nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { --menu-most: 49px; --menu-gap: min(var(--menu-most), calc((100vh - 355px) / 13)); --menu-gap: min(var(--menu-most), calc((100svh - 355px) / 13)); --menu-row: calc(2 * var(--menu-gap) + 27px); padding-top: calc(8px + var(--menu-row) - var(--menu-up, 0px)) !important; padding-bottom: 0 !important; font-size: 22.75px !important; }
   :is(nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu) > a { padding-top: var(--menu-gap) !important; padding-bottom: var(--menu-gap) !important; }
   :is(nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu) > a:last-child { padding-bottom: 16px !important; }
   :is(nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu) > a svg { width: 42px; height: 42px; }
 }
-@media (min-width: 700px) and (max-width: 1024px) and (min-height: 501px) and (min-aspect-ratio: 5/4) { nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { --menu-most: 33.25px; } }
+@media (min-width: 700px) and (max-width: 1024px) and (min-height: 501px) and (min-aspect-ratio: 5/4) { nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { --menu-most: 33.25px; --menu-up: 32px; } }
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { header::after, #mx .head, #mx .head::after, nav.menu, nav[data-screen-label="Mobile menu"], #mxMenu { transition: none !important; } footer { animation: none !important; } }
 /* (since 2026-12-28, Grace: no white background on phones and tablets) the live pages (html.m-dark) stand on the dark ground from the first frame, their footers too */
 @media (max-width: 1023px) {
